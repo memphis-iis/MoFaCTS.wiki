@@ -56,3 +56,13 @@ MoFaCTs uses MongoDB as a database backing store.  As of writing there are 15 co
 * userProfileData - collection for user related metadata (don't touch this)
 * userTimesLog - the main collection for recording user interactions with the system.  This records user actions at a fine level of detail.  This collection is replayed (inputted to the unit engine, more on that later) to resume interaction with an incomplete tdf session and to present student performance on reporting pages.  Top level entry names are student ids.  Keys one level down are tdf filenames with the ending ".xml" converted to "_xml" (like userMetrics).  Entries one level down from tdf filenames are detailed logs of everything a user does with the tdf from selection to completion.  The action key of bottom level entries describes the general system interaction happening (e.g. profile tdf selection means a user clicked a tdf on the main profile page or was auto directed to it from an experiment login, question means a stimulus was presented, answer means the user provided input or timed out, etc.).
 * users - the main collection for defining system users.  This contains the timestamp of the last time a user logged in and their useragent on login.
+
+# General codebase information
+
+Session variables persist across the lifetime of the browser tab being open unless explicitly reset.  When adding a new session variable, it's generally desirable to add it to sessionCleanUp() in mofacts/lib/sessionUtils.js as this function is called whenever session variables should be reset.
+
+mofacts/server/methods.js has a function which publishes default collection data to the client.  This mostly only contains the logged in user's own information.  For data other than what is published by default, a server method call should be used (publishing entire collections is both bad security practice and slows down the entire website).
+
+All files in mofacts/client/views are loaded simultaneously upon the user navigating to the website.  This means that any declarations in the global scope are immediately executed upon navigating to index{.js,.html}.  Therefore, it's best to initialize page data in the template's rendered or onrendered functions unless it is explicitly needed to be loaded before the user begins to navigate to the page.   In addition this means that global variables may conflict between any two pages so variables should be named uniquely for all pages.
+
+Currently MoFaCTs targets ES6 (this is a specific standard version for javascript) so that users with older devices/browsers can use it.  Code in mofacts/server can use whichever ecmascript version desired as this doesn't affect user browser compatibility.
