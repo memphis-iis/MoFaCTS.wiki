@@ -4,38 +4,38 @@ This is the programmers guide to MoFaCTs.  It contains an overview of the basic 
 
 MoFaCTs is written in Meteor.js, a framework which is built on top of node and "compiles" down to node.  The default templating engine for Meteor, blaze, is used for the frontend.  Meteor has a number of default folders that are set up for the codebase.  They are:
 
-* client - all code that is delivered to and run client side for the website
-* client/views - the actual pages for viewing in the website.  Items can have .html, .js, or .css extensions.  For files with the same name and different extensions .html is the general page display html, .js is the javascript for running on that page, and .css is the stylesheets for styling that page.
-* common - code that can be accessed by either the client or server
-* private - files that are only accessible to the server process
-* public - files accessible to the client, e.g. media files
-* server - code run only on the server side
+* [client](https://github.com/memphis-iis/mofacts-ies/tree/master/mofacts/client) - all code that is delivered to and run client side for the website
+* [client/views](https://github.com/memphis-iis/mofacts-ies/tree/master/mofacts/client/views) - the actual pages for viewing in the website.  Items can have .html, .js, or .css extensions.  For files with the same name and different extensions .html is the general page display html, .js is the javascript for running on that page, and .css is the stylesheets for styling that page.
+* [common](https://github.com/memphis-iis/mofacts-ies/tree/master/mofacts/common) - code that can be accessed by either the client or server
+* [private](https://github.com/memphis-iis/mofacts-ies/tree/master/mofacts/private) - files that are only accessible to the server process
+* [public](https://github.com/memphis-iis/mofacts-ies/tree/master/mofacts/public) - files accessible to the client, e.g. media files
+* [server](https://github.com/memphis-iis/mofacts-ies/tree/master/mofacts/server) - code run only on the server side
 
-The general function of MoFaCTs is to allow students to study in a flashcard like environment by completing cloze items (aka stimuli).  Tdfs are the main "instructions" for how to present the individual stimuli, with stim files being the collection of actual stimuli.  There are generally two ways a student can begin practice of a tdf, either by selecting the tdf from the main profile page or by having it autoselected when the student navigates to the corresponding tdf's experiment link (which way depends on how the student logs in).  In either case the user will pass through mofacts/client/views/profile which sets up the initial tdf data for use in the study session (on experiment this is invisible to the user, but still happens).
+The general function of MoFaCTs is to allow students to study in a flashcard like environment by completing cloze items (aka stimuli).  Tdfs are the main "instructions" for how to present the individual stimuli, with stim files being the collection of actual stimuli.  There are generally two ways a student can begin practice of a tdf, either by selecting the tdf from the main profile page or by having it autoselected when the student navigates to the corresponding tdf's experiment link (which way depends on how the student logs in).  In either case the user will pass through [mofacts/client/views/profile](https://github.com/memphis-iis/mofacts-ies/blob/master/mofacts/client/views/profile.js) which sets up the initial tdf data for use in the study session (on experiment this is invisible to the user, but still happens).
 
-mofacts/client/views/card{.js,.html} is the most important page in MoFaCTs.  It handles presenting the study session and recording results.  mofacts/client/views/profile{.js,.html} sets up the initial variables to tell card.js which tdf is selected and how to run it.  Once card.js is loaded a unit engine (mofacts/client/lib/unitEngine.js) is initialized to handle the state of the study session.  If a student has previously worked on the same tdf and not completed it then the previous interactions of the system (userTimesLog entries) are replayed up to the point where the student left off (card.js -> processUserTimesLog()), with each entry updating the state of the unit engine until we have the same state as was left off with.
+* [mofacts/client/views/card](https://github.com/memphis-iis/mofacts-ies/blob/master/mofacts/client/views/card.js) is the most important page in MoFaCTs.  It handles presenting the study session and recording results.  [mofacts/client/views/profile](https://github.com/memphis-iis/mofacts-ies/blob/master/mofacts/client/views/profile.js) sets up the initial variables to tell card.js which tdf is selected and how to run it.  Once card.js is loaded a unit engine ([mofacts/client/lib/unitEngine.js](https://github.com/memphis-iis/mofacts-ies/blob/master/mofacts/client/lib/unitEngine.js)) is initialized to handle the state of the study session.  If a student has previously worked on the same tdf and not completed it then the previous interactions of the system (userTimesLog entries) are replayed up to the point where the student left off (card.js -> processUserTimesLog()), with each entry updating the state of the unit engine until we have the same state as was left off with.
 
-mofacts/client/lib/router.js handles associating views with url addresses.
+* [mofacts/client/lib/router.js](https://github.com/memphis-iis/mofacts-ies/blob/master/mofacts/client/lib/router.js) handles associating views with url addresses.
 
-mofacts/client/index{.js,.html} is the main entry point page for the website.  It wraps the views in mofacts/client/views and has the main navigation bars.  In addition it initializes the client side code.
+* [mofacts/client/index](https://github.com/memphis-iis/mofacts-ies/blob/master/mofacts/client/index.js) is the main entry point page for the website.  It wraps the views in mofacts/client/views and has the main navigation bars.  In addition it initializes the client side code.
 
-mofacts/client/views/signInOauth{.js,.html} is the main signin page for admins.  It uses google oauth to login users with usernames being their gmail addresses.
+* [mofacts/client/views/signInOauth](https://github.com/memphis-iis/mofacts-ies/blob/master/mofacts/client/views/signInOauth.js) is the main signin page for admins.  It uses google oauth to login users with usernames being their gmail addresses.
 
-mofacts/client/views/signIn{.js,.html} is the main signin page for students.  If a student navigates to MoFaCTs from an experiment link, <site url>/experiment/<experimentTarget>, this page is presented.  Depending on the tdf for the experiment a password field will be presented and required or not.
+* [mofacts/client/views/signIn](https://github.com/memphis-iis/mofacts-ies/blob/master/mofacts/client/views/signIn.js) is the main signin page for students.  If a student navigates to MoFaCTs from an experiment link, <site url>/experiment/<experimentTarget>, this page is presented.  Depending on the tdf for the experiment a password field will be presented and required or not.
 
-mofacts/client/views/signInSouthwest{.js,.html} is a special signin page for southwest students.  It allows them to select their instructor and class section so their data is presented to their instructor in the reporting pages.
+* [mofacts/client/views/signInSouthwest](https://github.com/memphis-iis/mofacts-ies/blob/master/mofacts/client/views/signInSouthwest.js) is a special signin page for southwest students.  It allows them to select their instructor and class section so their data is presented to their instructor in the reporting pages.
 
-mofacts/client/views/signUp{.js,.html} allows users to create a new login for the system
+* [mofacts/client/views/signUp](https://github.com/memphis-iis/mofacts-ies/blob/master/mofacts/client/views/signUp.js) allows users to create a new login for the system
 
-mofacts/client/views/versionInfo.js is a page generated during the build process which records the current code version for use in debugging error reports.  This page will always be out of date except on the machine that last deployed to production.
+* [mofacts/client/views/versionInfo.js](https://github.com/memphis-iis/mofacts-ies/blob/master/mofacts/client/views/versionInfo.js) is a page generated during the build process which records the current code version for use in debugging error reports.  This page will always be out of date except on the machine that last deployed to production.
 
-mofacts/server/methods.js is the main page for initializing the server.  Meteor.startup is the entrypoint for the server process and it reads the stim/tdf files from disk to initialize the database, sets up the server api calls available (Meteor.methods), creates the syncedCron jobs for sending out error reports, turk emails, health check, and logging the number of online users, among other things
+* [mofacts/server/methods.js](https://github.com/memphis-iis/mofacts-ies/blob/master/mofacts/server/methods.js) is the main page for initializing the server.  Meteor.startup is the entrypoint for the server process and it reads the stim/tdf files from disk to initialize the database, sets up the server api calls available (Meteor.methods), creates the syncedCron jobs for sending out error reports, turk emails, health check, and logging the number of online users, among other things
 
 In the top level code folder there are a few important files.  They are:
 
-.provisioning_script.sh - this is the vagrant provisioning script which defines how vagrant will set up the vm for development/testing users (note that in production we just run on the host OS directly)
+* [.provisioning_script.sh](https://github.com/memphis-iis/mofacts-ies/blob/master/.provisioning_script.sh) - this is the vagrant provisioning script which defines how vagrant will set up the vm for development/testing users (note that in production we just run on the host OS directly)
 
-mofacts-vagrant-build.sh - the build file for deploying to production.  This creates versionInfo.js with the git info so that we can tell if a user is using a cached version of MoFaCTs.  It also ssh's to the vagrant machine and builds the node tarball for deployment to production
+* [mofacts-vagrant-build.sh](https://github.com/memphis-iis/mofacts-ies/blob/master/mofacts-vagrant-build.sh) - the build file for deploying to production.  This creates versionInfo.js with the git info so that we can tell if a user is using a cached version of MoFaCTs.  It also ssh's to the vagrant machine and builds the node tarball for deployment to production
 
 # Database Structure
 
@@ -59,9 +59,9 @@ MoFaCTs uses MongoDB as a database backing store.  As of writing there are 15 co
 
 # General codebase information
 
-Session variables persist across the lifetime of the browser tab being open unless explicitly reset.  When adding a new session variable, it's generally desirable to add it to sessionCleanUp() in mofacts/lib/sessionUtils.js as this function is called whenever session variables should be reset.
+Session variables persist across the lifetime of the browser tab being open unless explicitly reset.  When adding a new session variable, it's generally desirable to add it to sessionCleanUp() in [mofacts/lib/sessionUtils.js](https://github.com/memphis-iis/mofacts-ies/blob/master/mofacts/lib/sessionUtils.js) as this function is called whenever session variables should be reset.
 
-mofacts/server/methods.js has a function which publishes default collection data to the client.  This mostly only contains the logged in user's own information.  For data other than what is published by default, a server method call should be used (publishing entire collections is both bad security practice and slows down the entire website).
+[mofacts/server/methods.js](https://github.com/memphis-iis/mofacts-ies/blob/master/mofacts/server/methods.js) has a function which publishes default collection data to the client.  This mostly only contains the logged in user's own information.  For data other than what is published by default, a server method call should be used (publishing entire collections is both bad security practice and slows down the entire website).
 
 All files in mofacts/client/views are loaded simultaneously upon the user navigating to the website.  This means that any declarations in the global scope are immediately executed upon navigating to index{.js,.html}.  Therefore, it's best to initialize page data in the template's rendered or onrendered functions unless it is explicitly needed to be loaded before the user begins to navigate to the page.   In addition this means that global variables may conflict between any two pages so variables should be named uniquely for all pages.
 
