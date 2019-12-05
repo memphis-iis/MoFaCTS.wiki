@@ -1,5 +1,42 @@
 This is the programmers guide to MoFaCTs.  It contains an overview of the basic architecture of MoFaCTs, an overview of the database structure, and general good to know information about the codebase.
 
+# Architecture Overview
+
+MoFaCTs is written in Meteor.js, a framework which is built on top of node and "compiles" down to node.  The default templating engine for Meteor, blaze, is used for the frontend.  Meteor has a number of default folders that are set up for the codebase.  They are:
+
+* client - all code that is delivered to and run client side for the website
+* client/views - the actual pages for viewing in the website.  Items can have .html, .js, or .css extensions.  For files with the same name and different extensions .html is the general page display html, .js is the javascript for running on that page, and .css is the stylesheets for styling that page.
+* common - code that can be accessed by either the client or server
+* private - files that are only accessible to the server process
+* public - files accessible to the client, e.g. media files
+* server - code run only on the server side
+
+The general function of MoFaCTs is to allow students to study in a flashcard like environment by completing cloze items (aka stimuli).  Tdfs are the main "instructions" for how to present the individual stimuli, with stim files being the collection of actual stimuli.  There are generally two ways a student can begin practice of a tdf, either by selecting the tdf from the main profile page or by having it autoselected when the student navigates to the corresponding tdf's experiment link (which way depends on how the student logs in).  In either case the user will pass through mofacts/client/views/profile which sets up the initial tdf data for use in the study session (on experiment this is invisible to the user, but still happens).
+
+mofacts/client/views/card{.js,.html} is the most important page in MoFaCTs.  It handles presenting the study session and recording results.  mofacts/client/views/profile{.js,.html} sets up the initial variables to tell card.js which tdf is selected and how to run it.  Once card.js is loaded a unit engine (mofacts/client/lib/unitEngine.js) is initialized to handle the state of the study session.  If a student has previously worked on the same tdf and not completed it then the previous interactions of the system (userTimesLog entries) are replayed up to the point where the student left off (card.js -> processUserTimesLog()), with each entry updating the state of the unit engine until we have the same state as was left off with.
+
+mofacts/client/lib/router.js handles associating views with url addresses.
+
+mofacts/client/index{.js,.html} is the main entry point page for the website.  It wraps the views in mofacts/client/views and has the main navigation bars.  In addition it initializes the client side code.
+
+mofacts/client/views/signInOauth{.js,.html} is the main signin page for admins.  It uses google oauth to login users with usernames being their gmail addresses.
+
+mofacts/client/views/signIn{.js,.html} is the main signin page for students.  If a student navigates to MoFaCTs from an experiment link, <site url>/experiment/<experimentTarget>, this page is presented.  Depending on the tdf for the experiment a password field will be presented and required or not.
+
+mofacts/client/views/signInSouthwest{.js,.html} is a special signin page for southwest students.  It allows them to select their instructor and class section so their data is presented to their instructor in the reporting pages.
+
+mofacts/client/views/signUp{.js,.html} allows users to create a new login for the system
+
+mofacts/client/views/versionInfo.js is a page generated during the build process which records the current code version for use in debugging error reports.  This page will always be out of date except on the machine that last deployed to production.
+
+mofacts/server/methods.js is the main page for initializing the server.  Meteor.startup is the entrypoint for the server process and it reads the stim/tdf files from disk to initialize the database, sets up the server api calls available (Meteor.methods), creates the syncedCron jobs for sending out error reports, turk emails, health check, and logging the number of online users, among other things
+
+In the top level code folder there are a few important files.  They are:
+
+.provisioning_script.sh - this is the vagrant provisioning script which defines how vagrant will set up the vm for development/testing users (note that in production we just run on the host OS directly)
+
+mofacts-vagrant-build.sh - the build file for deploying to production.  This creates versionInfo.js with the git info so that we can tell if a user is using a cached version of MoFaCTs.  It also ssh's to the vagrant machine and builds the node tarball for deployment to production
+
 # Database Structure
 
 MoFaCTs uses MongoDB as a database backing store.  As of writing there are 15 collections in the database.  They are:
