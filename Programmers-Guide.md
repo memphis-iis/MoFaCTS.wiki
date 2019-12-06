@@ -66,3 +66,15 @@ Session variables persist across the lifetime of the browser tab being open unle
 All files in mofacts/client/views are loaded simultaneously upon the user navigating to the website.  This means that any declarations in the global scope are immediately executed upon navigating to index{.js,.html}.  Therefore, it's best to initialize page data in the template's rendered or onrendered functions unless it is explicitly needed to be loaded before the user begins to navigate to the page.   In addition this means that global variables may conflict between any two pages so variables should be named uniquely for all pages.
 
 Currently MoFaCTs targets ES6 (this is a specific standard version for javascript) so that users with older devices/browsers can use it.  Code in mofacts/server can use whichever ecmascript version desired as this doesn't affect user browser compatibility.
+
+# Tests
+MoFaCTS uses the [Mocha](https://atmospherejs.com/meteortesting/mocha) driver package and the [Chai](https://www.chaijs.com/) assertion library to implement unit and integration tests (currently a work in progress).  Tests in this codebase should be in a separate file in the same directory as the module and should use the naming convention `foo.tests.js`
+
+To run tests* in Vagrant, use
+```
+./run_meteor test --driver-package meteortesting:mocha --settings ./settings.json
+```
+
+*The `--full-app` option may be used for integration testing.
+
+When writing tests, always use the `expect()` assertion style rather than `should()`.  This will ensure compatibility with Internet Explorer.
