@@ -72,9 +72,9 @@ MoFaCTS uses the [Mocha](https://atmospherejs.com/meteortesting/mocha) driver pa
 
 To run tests* in Vagrant, use
 ```
-./run_meteor test --driver-package meteortesting:mocha --settings ./settings.json
+TEST_WATCH=1 ./run_meteor test --driver-package meteortesting:mocha --settings ./settings.json
 ```
 
-*The `--full-app` option may be used for integration testing.
+*The `--full-app` option may be used for integration testing, and --once may be used without the TEST_WATCH variable to execute tests one time.
 
 When writing tests, always use the `expect()` assertion style rather than `should()`.  This will ensure compatibility with Internet Explorer.
