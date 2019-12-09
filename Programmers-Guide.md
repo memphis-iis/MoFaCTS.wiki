@@ -75,6 +75,6 @@ To run tests* in Vagrant, use
 TEST_WATCH=1 ./run_meteor test --driver-package meteortesting:mocha --settings ./settings.json
 ```
 
-*The `--full-app` option may be used for integration testing, and --once may be used without the TEST_WATCH variable to execute tests one time.
+*The `--full-app` option may be used for integration testing, and `--once` may be used without the `TEST_WATCH` variable to execute tests one time.  Applications using Meteor >1.8.1 do not require `TEST_WATCH` to be set.
 
 When writing tests, always use the `expect()` assertion style rather than `should()`.  This will ensure compatibility with Internet Explorer.
