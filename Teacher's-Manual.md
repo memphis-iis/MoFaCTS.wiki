@@ -10,8 +10,8 @@
 -Go to mofacts directory -  cd mofacts/mofacts, run dos2unix if needed, then ./run_meteor
 -Got to localhost:3000 in browser…. Use test login only to ensure you aren’t continuing a previous session when you intend to run a new test. -New id is required for new test, otherwise old data for id is preloaded.
 
-##Training Definition Files (TDFs)
-Sample File
+#Training Definition Files (TDFs)
+##Sample File
 {
    "tutor": {
       "setspec": {
