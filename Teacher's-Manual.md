@@ -1,9 +1,6 @@
 # Local Install Instructions
 Follow [ReadMe](https://github.com/memphis-iis/mofacts-ies#mofacts-readme)
 
-# Training Definition File (TDFs)
-Add TDF Example Here
-
 # Features
 
 ## Instruction Prompts and Questions
@@ -16,6 +13,9 @@ Note: These options are only required in experiment mode. For normal usage, the 
 API Keys
 
 Before any audio/speech options can take effect, you first must copy and paste your Google API key within the tags above. Once complete, place the tags inside of the "setspec" tag at the beginning of the desired TDF module.
+
+# Training Definition File (TDFs) Tags
+Add TDF Example Here
 
 ## audioInputEnabled
 
