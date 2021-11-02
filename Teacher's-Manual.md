@@ -1,7 +1,7 @@
 # Local Install Instructions
 Follow [ReadMe](https://github.com/memphis-iis/mofacts-ies#mofacts-readme)
 
-# Example Training Definition File (TDF)
+# Training Definition File (TDFs)
 Add TDF Example Here
 
 ## Instruction Prompts and Questions
