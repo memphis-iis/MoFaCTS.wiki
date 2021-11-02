@@ -85,48 +85,12 @@ Max number of wrong answers to display as options.
 Images
 In button trials where responseType == "image" the responses are interpreted as image paths and feedback is presented as an image.
 
-# Learning Session Parameters
-maxTrials 
+## maxTrials 
 Integer from 1 - infinity.  After the given number of trials have been completed, the unit will count as finished.  This is in addition to timed limits on learning sessions.
 Note: currently only in mofacts3 branch
 
 # Stimulus Files
-
-{
-   "setspec": {
-           "clusters": [
-               {
-                   "stims": [
-                       {
-                           "response": {
-                               "correctResponse": "correct",
-                               "incorrectResponses": [
-                                   "wrong 1",
-                                   "wrong 2",
-                                   "wrong 3"
-                               ]
-                           },
-                           "display": {
-                               "clozeText": "Each deal consists of two parts – the __________, where the four players bid in a clockwise rotation describing their hands, the play, where the side that wins the bidding __________ tries to take the tricks necessary to fulfill their contract and scoring.",
-                               "text":"",
-                               "audioSrc":"sounds/music2/1.mp3",
-                               "imgSrc":"images/TNplants/6151_IMG00198.JPG",
-                               "videoSrc":"https://bart.binarydolphin.com/shortfriends.webm"
-                           },
-           "alternateDisplays": [
-                               {
-                                   "clozeText": "Alt 0 ____ here"
-                               }
-                           ],
-   "parameter": "-0.479299999999998"
-                       }
-                   ]
-               }
-           ]
-       }
-}
-
-clozeText and text are mutually exclusive.  Any other combination of display tags are displayed/played simultaneously.
+Show Example Stim Here
 
 # Learning Sessions
 
