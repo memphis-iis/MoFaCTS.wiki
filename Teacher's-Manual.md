@@ -175,39 +175,6 @@ Both of the above are acceptable forms, the latter being the format for partitio
 
 Using HTML in Stimuli
 
-    MoFaCTS runs in HTML5, which gives the system a wide array of capabilities. The HTML coding can be used to alter the appearance of trials by bolding or italicizing text as well as to add images to the trials. This specific function of MoFaCTS allows the system to adapt to multimedia trials containing both images and text. See the example below for further explanation.
-
-
-The screenshot above corresponds to the below coding.
-
-<cluster>
-        <displayType>Cloze</displayType>
-        <display><![CDATA[The __________ result from a repeating pattern of units called <b>sarcomeres</b> within each muscle fiber.<br><img src="/images/AP/AP9/sarcoplasm.jpg">]]></display>
-        <display><![CDATA[The striations result from a repeating pattern of units called __________ within each muscle fiber<br><img src="/images/AP/AP9/sarcoplasm.jpg">]]></display>
-        <response>sarcoplasm</response>
-        <response>myofibrils fig</response>
-        <parameter>0,.7</parameter>
-        <parameter>0,.7</parameter>
-        <tags>
-          <weightGroup>21</weightGroup>
-          <orderGroup>1</orderGroup>
-          <corefClusters>1</corefClusters>
-          <corefClusterTotalWeight>10</corefClusterTotalWeight>
-          <corefClusterBackwardWeight>2</corefClusterBackwardWeight>
-          <corefClusterForwardWeight>7</corefClusterForwardWeight>
-          <rootDistance>2</rootDistance>
-          <startDistance>0</startDistance>
-        </tags>
-        <tags>
-          <weightGroup>21</weightGroup>
-          <orderGroup>1</orderGroup>
-          <semanticRole>ARG2</semanticRole>
-          <rootDistance>4</rootDistance>
-          <startDistance>10</startDistance>
-        </tags>
-      </cluster>
-
-
-In the cluster above, the initial coding <![CDATA[ indicates that basic HTML functions can now be used within the cluster. In the second sentence, the word sarcomeres is bolded in the trial by inserting the appropriate HTML tags before and after the word (<b>sarcomeres</b>). This particular cluster also has an image associated with it, as seen above, which is referenced by the <img src="/images/AP/AP9/sarcomeres.jpg"> at the end of each sentence. The image tag refers to the image’s specific location in the file directory of the MoFaCTS program. The image tag could be placed before the cloze text to show the image at the top of the screen.
+    MoFaCTS runs in HTML5, which gives the system a wide array of capabilities. The HTML coding can be used to alter the appearance of trials by bolding or italicizing text as well as to add images to the trials. This specific function of MoFaCTS allows the system to adapt to multimedia trials containing both images and text. 
 
 
