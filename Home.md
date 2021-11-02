@@ -4,7 +4,6 @@ Welcome to the wiki for MoFaCTs!  This wiki contains the guides for programmers 
 
 Please see the sidebar to the right for the wiki menu.
 
-
 <!-- Output copied to clipboard! -->
 
 
@@ -870,7 +869,7 @@ An Assessment Session portion of a TDF is a uniquely tailored set of unit “rul
 
 Contains single-character group names for each set of templates A to _K_ (e.g. A, B, C, … _K_).
 
-ex. _&lt;groupnames>_A B C_&lt;/groupnames>_
+ex. _<groupnames>_A B C_</groupnames>_
 
 _Three groups labeled A, B, and C._
 
@@ -878,7 +877,7 @@ _Three groups labeled A, B, and C._
 
 Contained integers determine the number of times a cluster will repeat in a template.**<span style="text-decoration:underline;">							</span>**        
 
-ex. _&lt;clustersrepeated>_1 3 3_&lt;/clustersrepeated> _*_Previously &lt;grouptemplatesizes>_
+ex. _<clustersrepeated>_1 3 3_</clustersrepeated> _*_Previously <grouptemplatesizes>_
 
 _Clusters will be displayed once in group A, repeated three times in both groups B and C_
 
@@ -886,7 +885,7 @@ _Clusters will be displayed once in group A, repeated three times in both groups
 
 Contained integers determine the number of times a template will repeat.
 
-ex. _&lt;templatesrepeated>_2 2 2_&lt;/templatesrepeated> _*_Previously &lt;grouptemplatenum>_
+ex. _<templatesrepeated>_2 2 2_</templatesrepeated> _*_Previously <grouptemplatenum>_
 
 _Groups A, B, and C will all be presented twice._
 
@@ -914,7 +913,7 @@ An initial, visual arrangement of each group index.
 
 ex.
 
-_&lt;initialpositions> _*_Previously &lt;conditionpositionsbygroup>_
+_<initialpositions> _*_Previously <conditionpositionsbygroup>_
 
 	A_1 A_2 A_1
 
@@ -922,7 +921,7 @@ _&lt;initialpositions> _*_Previously &lt;conditionpositionsbygroup>_
 
 	C_1 C_2 C_1
 
-_&lt;/initialpositions>_
+_</initialpositions>_
 
 _Each template of a new index is in the 0th position.  In this example, the **second** A_1, B_1, and C_1 are all indexed at position 2 of 0-2.  A_2, B_2, and C_2 are in the 0th position, since they occur for a first and only one time._
 
@@ -930,13 +929,13 @@ _Each template of a new index is in the 0th position.  In this example, the **se
 
 Boolean value that determines randomization within a group name.
 
-ex_. &lt;randomizegroups>_true_&lt;/randomizegroups> _*_Previously &lt;randomizeconditionsbygroup>_
+ex_. <randomizegroups>_true_</randomizegroups> _*_Previously <randomizeconditionsbygroup>_
 
 **<span style="text-decoration:underline;">Cluster List</span>**
 
 Clusters to be used by groups.
 
-ex. _&lt;clusterlist>_0-7_&lt;/clusterlist> _
+ex. _<clusterlist>_0-7_</clusterlist> _
 
 _If there are 10 clusters, only 0-7 will be used_
 
@@ -944,15 +943,15 @@ _If there are 10 clusters, only 0-7 will be used_
 
 Boolean value that determines if clusters are to be randomly assigned to groups.
 
-ex. _&lt;assignrandomclusters>_false_&lt;/assignrandomclusters>_
+ex. _<assignrandomclusters>_false_</assignrandomclusters>_
 
 **<span style="text-decoration:underline;">Permute Final Result</span>**
 
-ex. _&lt;permutefinalresult>_0-10_&lt;/permutefinalresult>_
+ex. _<permutefinalresult>_0-10_</permutefinalresult>_
 
 _or_
 
-_&lt;permutefinalresult>_0-3 4-7 8-10_&lt;/permutefinalresult>_
+_<permutefinalresult>_0-3 4-7 8-10_</permutefinalresult>_
 
 _Both of the above are acceptable forms, the latter being the format for partitioned permutations_
 
@@ -974,59 +973,59 @@ _Both of the above are acceptable forms, the latter being the format for partiti
 
 The screenshot above corresponds to the below coding.
 
-&lt;cluster>
+<cluster>
 
-        &lt;displayType>Cloze&lt;/displayType>
+        <displayType>Cloze</displayType>
 
-        &lt;display>&lt;![CDATA[The __________ result from a repeating pattern of units called &lt;b>sarcomeres&lt;/b> within each muscle fiber.&lt;br>&lt;img src="/images/AP/AP9/sarcoplasm.jpg">]]>&lt;/display>
+        <display><![CDATA[The __________ result from a repeating pattern of units called <b>sarcomeres</b> within each muscle fiber.<br><img src="/images/AP/AP9/sarcoplasm.jpg">]]></display>
 
-        &lt;display>&lt;![CDATA[The striations result from a repeating pattern of units called __________ within each muscle fiber&lt;br>&lt;img src="/images/AP/AP9/sarcoplasm.jpg">]]>&lt;/display>
+        <display><![CDATA[The striations result from a repeating pattern of units called __________ within each muscle fiber<br><img src="/images/AP/AP9/sarcoplasm.jpg">]]></display>
 
-        &lt;response>sarcoplasm&lt;/response>
+        <response>sarcoplasm</response>
 
-        &lt;response>myofibrils fig&lt;/response>
+        <response>myofibrils fig</response>
 
-        &lt;parameter>0,.7&lt;/parameter>
+        <parameter>0,.7</parameter>
 
-        &lt;parameter>0,.7&lt;/parameter>
+        <parameter>0,.7</parameter>
 
-        &lt;tags>
+        <tags>
 
-          &lt;weightGroup>21&lt;/weightGroup>
+          <weightGroup>21</weightGroup>
 
-          &lt;orderGroup>1&lt;/orderGroup>
+          <orderGroup>1</orderGroup>
 
-          &lt;corefClusters>1&lt;/corefClusters>
+          <corefClusters>1</corefClusters>
 
-          &lt;corefClusterTotalWeight>10&lt;/corefClusterTotalWeight>
+          <corefClusterTotalWeight>10</corefClusterTotalWeight>
 
-          &lt;corefClusterBackwardWeight>2&lt;/corefClusterBackwardWeight>
+          <corefClusterBackwardWeight>2</corefClusterBackwardWeight>
 
-          &lt;corefClusterForwardWeight>7&lt;/corefClusterForwardWeight>
+          <corefClusterForwardWeight>7</corefClusterForwardWeight>
 
-          &lt;rootDistance>2&lt;/rootDistance>
+          <rootDistance>2</rootDistance>
 
-          &lt;startDistance>0&lt;/startDistance>
+          <startDistance>0</startDistance>
 
-        &lt;/tags>
+        </tags>
 
-        &lt;tags>
+        <tags>
 
-          &lt;weightGroup>21&lt;/weightGroup>
+          <weightGroup>21</weightGroup>
 
-          &lt;orderGroup>1&lt;/orderGroup>
+          <orderGroup>1</orderGroup>
 
-          &lt;semanticRole>ARG2&lt;/semanticRole>
+          <semanticRole>ARG2</semanticRole>
 
-          &lt;rootDistance>4&lt;/rootDistance>
+          <rootDistance>4</rootDistance>
 
-          &lt;startDistance>10&lt;/startDistance>
+          <startDistance>10</startDistance>
 
-        &lt;/tags>
+        </tags>
 
-      &lt;/cluster>
+      </cluster>
 
-In the cluster above, the initial coding _&lt;![CDATA[ _indicates that basic HTML functions can now be used within the cluster. In the second sentence, the word **sarcomeres **is bolded in the trial by inserting the appropriate HTML tags before and after the word (&lt;b>sarcomeres&lt;/b>). This particular cluster also has an image associated with it, as seen above, which is referenced by the &lt;img src="/images/AP/AP9/sarcomeres.jpg"> at the end of each sentence. The image tag refers to the image’s specific location in the file directory of the MoFaCTS program. The image tag could be placed before the cloze text to show the image at the top of the screen.
+In the cluster above, the initial coding _<![CDATA[ _indicates that basic HTML functions can now be used within the cluster. In the second sentence, the word **sarcomeres **is bolded in the trial by inserting the appropriate HTML tags before and after the word (<b>sarcomeres</b>). This particular cluster also has an image associated with it, as seen above, which is referenced by the <img src="/images/AP/AP9/sarcomeres.jpg"> at the end of each sentence. The image tag refers to the image’s specific location in the file directory of the MoFaCTS program. The image tag could be placed before the cloze text to show the image at the top of the screen.
 
 
 ## Impersonating Students {#impersonating-students}
@@ -1232,3 +1231,4 @@ Notes to self (Pavlik) based on this analysis
 		
 
 _	_
+
