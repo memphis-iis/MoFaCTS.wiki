@@ -1,9 +1,87 @@
-## Local Install Instructions
+# Local Install Instructions
 -Install latest versions of git, vagrant, virtual box, and an IDE like atom
 -Clone the project from online https://github.com/memphis-iis/mofacts-ies
 -Basic cloning instructions for Atom https://atom.io/packages/git-clone
 -Place the settings.json in mofacts-ies/mofacts
--Place the certs in mofacts-ies/mofacts/private/certs
+-Place the certs in mo#Training Definition Files (TDFs)
+##Sample File
+{
+   "tutor": {
+      "setspec": {
+         "name": "Internal Testing",
+         "lessonname": "Testing Tdf",
+         "userselect": "true",
+         "stimulusfile": "testStim.json",
+         "isModeled": "false",
+         "lfparameter": ".85",
+         "simTimeout": "3500",
+         "simCorrectProb": "0.85",
+         "audioInputEnabled": "true",
+         "prestimulusDisplay": "Prestimulus Display Text"
+      },
+      "unit": [
+         {
+            "unitinstructions": "Here comes the test assessment session",
+            "unitname": "Schedule Unit",
+            "deliveryparams": {
+               "practiceseconds": "1000000",
+               "drill": "7000",
+               "skipstudy": "false",
+               "purestudy": "5000",
+               "reviewstudy": "6000",
+               "correctprompt": "1000",
+               "fontsize": "2",
+               "correctscore": "1",
+               "incorrectscore": "0",
+”allowstimulusdropping”: “false”
+            },
+            "assessmentsession": {
+               "conditiontemplatesbygroup": {
+                  "groupnames": "A",
+                  "clustersrepeated": "1",
+                  "templatesrepeated": "1",
+                  "group”: "0,t,t,0"
+                   },
+               "initialpositions": "A_1",
+               "randomizegroups": "false",
+               "clusterlist": "0-0",
+               "assignrandomclusters": "false"
+            }
+         },
+         {
+            "unitinstructions": "Here comes the testing learning session.",
+            "unitinstructionsquestion": "Did you finish reading the chapter?",
+            "unitname": "Model Unit",
+            "learningsession": {
+               "clusterlist": "1-1",
+               "calculateProbability": "..."
+            },
+            "buttontrial": "false",
+            "buttonorder": "random",
+            "deliveryparams": {
+               "feedbackType": "simple",
+               "practiceseconds": "1000000",
+               "drill": "8000",
+               "purestudy": "16000",
+               "skipstudy": "false",
+               "reviewstudy": "5000",
+               "correctprompt": "1000",
+               "fontsize": "2",
+               "correctscore": "1",
+               "incorrectscore": "0",
+               "falseAnswerLimit": "3",
+               "timeuntilaudio": "2000",
+               "timeuntilaudiofeedback": "500",
+               "prestimulusdisplaytime": "5000"
+            }
+         },
+         {
+            "unitname": "last",
+            "unitinstructions": "You are all done."
+         }
+      ]
+   }
+}facts-ies/mofacts/private/certs
 -Place the glossary in mofacts-ies
 -Open a command window (in the example I have mofacts-ies2 which contains mofacts-ies which contains mofacts)
 -Run vagrant up, then vagrant ssh
