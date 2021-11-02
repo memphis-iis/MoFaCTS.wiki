@@ -4,9 +4,12 @@ Follow [ReadMe](https://github.com/memphis-iis/mofacts-ies#mofacts-readme)
 # Training Definition File (TDFs)
 Add TDF Example Here
 
+# Features
+
 ## Instruction Prompts and Questions
 Before each testing session, instructions may be used to prompt the participant by setting the unitinstructions tag. This will be displayed before the beginning of the testing session. Additionally, the unitinstructionsquestion tag can be used to display a required yes or no question regarding the unit that will not be counted towards unit score, but will influence the prediction of the AI. For example: “Did you read all of chapter 8?”. 
-Enabling/Disabling Speech Recognition and Text-to-Speech
+
+## Speech Recognition and Text-to-Speech
 Within the setspec tag at the beginning of each TDF module, you can enable/disable various types of audio/speech recognition features. This section gives a brief overview of the available options.
 
 Note: These options are only required in experiment mode. For normal usage, the student can set them directly on their profile page.
