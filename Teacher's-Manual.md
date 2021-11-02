@@ -6,6 +6,9 @@ Follow [ReadMe](https://github.com/memphis-iis/mofacts-ies#mofacts-readme)
 ## Instruction Prompts and Questions
 Before each testing session, instructions may be used to prompt the participant by setting the unitinstructions tag. This will be displayed before the beginning of the testing session. Additionally, the unitinstructionsquestion tag can be used to display a required yes or no question regarding the unit that will not be counted towards unit score, but will influence the prediction of the AI. For example: “Did you read all of chapter 8?”. 
 
+## Impersonating Students
+To impersonate a student without affecting the probability calculations, an Administrator or Teacher can select the Impersonate button next to the student’s email address in the User Admin page. To stop impersonating, one must log out of MoFACTs.
+
 ## Speech Recognition and Text-to-Speech
 Within the setspec tag at the beginning of each TDF module, you can enable/disable various types of audio/speech recognition features. This section gives a brief overview of the available options.
 
@@ -244,5 +247,3 @@ The screenshot above corresponds to the below coding.
 In the cluster above, the initial coding <![CDATA[ indicates that basic HTML functions can now be used within the cluster. In the second sentence, the word sarcomeres is bolded in the trial by inserting the appropriate HTML tags before and after the word (<b>sarcomeres</b>). This particular cluster also has an image associated with it, as seen above, which is referenced by the <img src="/images/AP/AP9/sarcomeres.jpg"> at the end of each sentence. The image tag refers to the image’s specific location in the file directory of the MoFaCTS program. The image tag could be placed before the cloze text to show the image at the top of the screen.
 
 
-## Impersonating Students
-To impersonate a student without affecting the probability calculations, an Administrator or Teacher can select the Impersonate button next to the student’s email address in the User Admin page. To stop impersonating, one must log out of MoFACTs.
