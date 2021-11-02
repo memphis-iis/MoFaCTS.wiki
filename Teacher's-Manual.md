@@ -1,9 +1,5 @@
 # Local Install Instructions
--Install latest versions of git, vagrant, virtual box, and an IDE like atom
--Clone the project from online https://github.com/memphis-iis/mofacts-ies
--Basic cloning instructions for Atom https://atom.io/packages/git-clone
--Place the settings.json in mofacts-ies/mofacts
--Place the certs in mo#Training Definition Files (TDFs)
+Follow [ReadMe](https://github.com/memphis-iis/mofacts-ies#mofacts-readme)
 ##Sample File
 {
    "tutor": {
