@@ -1,7 +1,3 @@
-#Student’s Manual
-    
-##Strategy
-
 ### What is optimal learning? 
 Optimal learning is achieved through mathematical algorithms that determine the most advantageous concept to practice next. These algorithms control the order of the questions presented in MoFaCTS and act to balance the level of difficulty of the practice session. Users will be presented less frequently with items answered correctly and more frequently with items answered incorrectly in order to maintain an optimal level of difficulty. This level of difficulty, roughly 70% accuracy, is neither too difficult nor too easy, ensuring students’ ability to continue progressing through the practice while still being appropriately challenged. 
 
