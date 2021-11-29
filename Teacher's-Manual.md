@@ -89,6 +89,9 @@ In button trials where responseType == "image" the responses are interpreted as 
 Integer from 1 - infinity.  After the given number of trials have been completed, the unit will count as finished.  This is in addition to timed limits on learning sessions.
 Note: currently only in mofacts3 branch
 
+## calculateProbability
+This parameter allows for a customized probability function. Debugging can be achieved by defining a string to p.debugLog inside of this parameter.
+
 # Stimulus Files
 Show Example Stim Here
 
