@@ -92,6 +92,9 @@ Note: currently only in mofacts3 branch
 ## calculateProbability
 This parameter allows for a customized probability function. Debugging can be achieved by defining a string to p.debugLog inside of this parameter.
 
+##setspec: disableProgressReport
+This paramenter when set to true disables the student progress report
+
 # Stimulus Files
 Show Example Stim Here
 
