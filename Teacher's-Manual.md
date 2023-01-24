@@ -96,7 +96,7 @@ This parameter allows for a customized probability function. Debugging can be ac
 This paramenter when set to true disables the student progress report
 
 # Stimulus Files
-An example stimulus file can be found [here](https://github.com/memphis-iis/mofacts-ies/blob/main/mofacts/private/stims/exampleStim.json)
+An example stimulus file can be found [here](https://github.com/memphis-iis/mofacts-ies/blob/b3c6634e1d7a5cc88f0c71ea45a8c184e2a79ee0/mofacts/private/stims/exampleStim.json)
 
 # Learning Sessions
 
