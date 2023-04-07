@@ -4,7 +4,7 @@ Follow [ReadMe](https://github.com/memphis-iis/mofacts-ies#mofacts-readme)
 # Features
 
 ## Instruction Prompts and Questions
-Before each testing session, instructions may be used to prompt the participant by setting the unitinstructions tag. This will be displayed before the beginning of the testing session. Additionally, the unitinstructionsquestion tag can be used to display a required yes or no question regarding the unit that will not be counted towards unit score, but will influence the prediction of the AI. For example: “Did you read all of chapter 8?”. 
+Before each testing session, instructions may be used to prompt the participant by setting the unitinstructions tag. This will be displayed before the beginning of the testing session. Additionally, the unitinstructionsquestion tag can be used to display a required yes or no question regalrding the unit that will not be counted towards unit score, but will influence the prediction of the AI. For example: “Did you read all of chapter 8?”. 
 
 ## Impersonating Students
 To impersonate a student without affecting the probability calculations, an Administrator or Teacher can select the Impersonate button next to the student’s email address in the User Admin page. To stop impersonating, one must log out of MoFACTs.
@@ -37,7 +37,8 @@ The audioPromptSpeakingRate tag adjusts how fast the text-to-speech system speak
 Out of Grammar Speech Inputs and Feedback
 
 The system can ignore out of grammar responses (random speech that does not apply to the answer). If you wish to not ignore these items, input “true inside the speechIgnoreOutOfGrammarResponses tag. Otherwise, when the system detects an out of grammar response, it will display to the student the text within the “speechOutOfGrammarFeedback” tag.
-Display Parameters
+
+#Display Parameters
 
 ## prestimulusDisplay
 
@@ -55,7 +56,7 @@ The timeuntilaudiofeedback tag sets how long to delay in milliseconds before pla
 ## numButtonListImageColumns
 
 The numButtonListImageColumns tag sets how many columns to divide up the buttonList into when it is image responses.
-Delivery Parameters
+#Delivery Parameters
 ## feedbackType 
 
 One of “simple”, “refutational”, “dialogue”.  This determines the type of feedback given.  Refutational does a simple concept definition lookup from the json specified at the path in settings.json -> definitionalFeedbackDataLocation. Dialogue initiates a conversational prompt.
@@ -100,7 +101,7 @@ An example stimulus file can be found [here](https://github.com/memphis-iis/mofa
 
 # Learning Sessions
 
-## Assessment Sessions
+# Assessment Sessions
 An Assessment Session portion of a TDF is a uniquely tailored set of unit “rules” that defines the encoding of the schedule creation process.  Each tag in the document binds a value to be sequentially processed by the Assessment Session’s corresponding Java class.  TDF documents made before the writing of this manual will need to have some tag names updated to match those found here.  Previous tag names can be found in the example under each entry.
 
 ## Group Names                                        
