@@ -27,9 +27,9 @@ Using the content generation
 | \<audioInputEnabled> | False | Whether SR is available |no
 | \<audioInputSensitivity> |  | Setting for microphone gain
 | \<speechIgnoreOutOf GrammarResponses> | True | Boolean, whether to ignore and force users to try again if we transcribe a response not within the answer set of a tdf while using speech to text. autostopTranscriptionAttemptLimit controls how many times this is attempted for unit in delivery params.
-| \<speechOutOfGrammarFeedback> | "Not a possible response." | Message to display if an answer not in the answer set is transcribed from speech recognition in the case that speechIgnoreOutOfGrammarResponses is set to true
-| \<enableAudioPromptAndFeedback> |False| Boolean to enable/disable text to speech
-| \<audioPromptSpeakingRate> | 1 |Value from 0.1 to 2 for the speed of text to speech. Acts as percentage relative to 1
+| \<speechOutOf GrammarFeedback> | "Not a possible response." | Message to display if an answer not in the answer set is transcribed from speech recognition in the case that speechIgnoreOutOfGrammarResponses is set to true
+| \<enableAudio PromptAndFeedback> |False| Boolean to enable/disable text to speech
+| \<audioPrompt SpeakingRate> | 1 |Value from 0.1 to 2 for the speed of text to speech. Acts as percentage relative to 1
 | \<textToSpeechAPIKey> |n/a  | Google TTS API key
 | \<shuffleclusters> |n/a  | Allows shuffling within groups of n clusters, specified as x-y, each of which is shuffled as a unit, and replaced in the sequence. ranges may overlap as process is 1 by 1
 | \<experimentTarget> |n/a  | location of no login link for tdf directly for experiments. Format is mofacts.optimallearning.org/experiment/experimentTarget 
