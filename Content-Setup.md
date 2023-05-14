@@ -45,24 +45,24 @@ Using the content generation
 
     1. Given a teacher, [**teacher**](#teacherDef) designates a unit <unit> of content in a tdf file 
 
-        * And \<deliveryparams> is designated with values
+        * And \<unit> is designated with values
         
-            | Fields | Default | Explanation |
-            |--------|---------|------------|
-            | \<unitname> | n/a | For tracking of data
-            | \<unitinstructions> |n/a  | Displayed with continue button
-            | \<buttonorder> | fixed | Fixed or random order of the buttons for all trials for this unit (avoids hardcoding in stimuli)
-            | \<deliveryparams> | n/a | Set of values described below related to content delivery
-            | \<buttontrial> | False | Whether the trials are displayed on the button interface if it is a learning session
-            | \<assessmentsession> | n/a  | Set of values describing unit if it is a designed pattern of trials (not optimization), this is one of two current fundamental types of units.
-            | \<learningsession> |n/a  | Set of values describing control by a selection algorithm, the other fundamental type of unit.
-            | \<buttonOptions> |n/a  | If option for \<buttontrial> is true, this is a comma delimited list of possible options
-            | \<instructionminseconds> | 0 | This is the mininmum time the student may may view the instructions (to better ensure reading)
-            | \<instructionmaxseconds> | 0 (which implies no maximuum) | This is the maximuum time the student may may view the instructions (to standardize instruction)
-            | \<turkemailsubject> | n/a  | Subject heading for the Amazon Turk message that reminds students to come back to practice the susequent unit later.
-            | \<turkemail> |n/a  | Contents of email
-            | \<turkbonus> |n/a  | Amount of the Amazon Turk bonus triggered if unit is reached
-            | \<picture> |n/a  | image presented with the unit instructions
+| Fields | Default | Explanation |
+|--------|---------|------------|
+| \<unitname> | n/a | For tracking of data
+| \<unitinstructions> |n/a  | Displayed with continue button
+| \<buttonorder> | fixed | Fixed or random order of the buttons for all trials for this unit (avoids hardcoding in stimuli)
+| \<deliveryparams> | n/a | Set of values described below related to content delivery
+| \<buttontrial> | False | Whether the trials are displayed on the button interface if it is a learning session
+| \<assessmentsession> | n/a  | Set of values describing unit if it is a designed pattern of trials (not optimization), this is one of two current fundamental types of units.
+| \<learningsession> |n/a  | Set of values describing control by a selection algorithm, the other fundamental type of unit.
+| \<buttonOptions> |n/a  | If option for \<buttontrial> is true, this is a comma delimited list of possible options
+| \<instructionminseconds> | 0 | This is the mininmum time the student may may view the instructions (to better ensure reading)
+| \<instructionmaxseconds> | 0 (which implies no maximuum) | This is the maximuum time the student may may view the instructions (to standardize instruction)
+| \<turkemailsubject> | n/a  | Subject heading for the Amazon Turk message that reminds students to come back to practice the susequent unit later.
+| \<turkemail> |n/a  | Contents of email
+| \<turkbonus> |n/a  | Amount of the Amazon Turk bonus triggered if unit is reached
+| \<picture> |n/a  | image presented with the unit instructions
      Then the **trials** will be provided with these parameters
 
 1. Trial delivery \<unit> parameters
@@ -74,34 +74,34 @@ Using the content generation
         * And \<deliveryparams> is designated with values
         
           | Fields | Default | Explanation |
-          |--------|---------|------------|
-          | \<showhistory> | false| enables scrolling history during practice
-          | \<forceCorrection> | false| forces the student to type the correct response after feedback
-          | \<scoringEnabled> | isLearningSession| enables or disables scoring in \<learningsession>
-          | \<purestudy> | 0| time in ms the system presents the [**item**](#itemDef) when it is a study only trial
-          | \<initialview> | 0| see TwoPartStim.json and TwoPartOptim.xml, allows 2 stimuli parts for an [**item**](#itemDef), the first of which is shown for initialview ms
-          | \<drill> | 0| time in ms the system waits before timeout, resets for each keypress to prevent timeouts during responding
-          | \<reviewstudy> | 0| time in ms the system presents the [**item**](#itemDef) after failure in a drill
-          | \<correctprompt> | 0| time in ms the system presents the "you got it right" message for the correct response, this is the delay after a correct response before the next trial begins
-          | \<skipstudy> | false| if true study trials can be skipped by pressing the spacebar
-          | \<lockoutminutes> | 0| the number of minutes that must be waited before the system allows the student to proceed, at which point the \<turkemail> is triggered if present; may occur multiple times as triggered by \<randomizedDelivery> option in \<setspec>
-          | \<fontsize> | 3| CSS font size (second part of a tag that is one of h1-h6)
-          | \<numButtonListImageColumns> | 2| if using buttonimages, this is how many columns to display
-          | \<correctscore> | 1| amount score increases for correct response
-          | \<incorrectscore> | 0| amount score decreases for incorrect response
-          | \<practiceseconds> | 0| the duration of practice for a \<learningsession>, the time after instructions during the unit
-          | \<autostopTimeoutThreshold> | 0| number of sequential trials that have timed out that triggers return to module select screen
-          | \<autostopTranscriptionAttemptLimit> | 3| try to transcribe a response this many times before giving up and forcing a default answer (first button in button trial or FORCEDINCORRECT for text input)
-          | \<timeuntilaudio> | 0| pause before audio plays before study, drill, or test trials
-          | \<timeuntilaudiofeedback> | 0| pause before feedback (review study) audio plays
-          | \<prestimulusdisplaytime> | 0| duration of the \<prestimulusDisplay> that is defined in the \<setspec> in ms
-          | \<forcecorrectprompt> | ''| if \<forceCorrection>==true then this is the prompt given to the student
-          | \<forcecorrecttimeout> | 0| If \<forceCorrection>==true then this is the duration before timeout (works like drill timer)
-          | \<studyFirst> | false| if in \<learningsession> give a study trial instead of drill the first time for each [**item**](#itemDef)
-          | \<checkOtherAnswers> | false| when true this will cause it to do check if the response exactly matches other in set resposes (in case responses are similar you need this), and mark it incorrect even if it close match to the orginal (within lfparameter threshold)
-          | \<feedbackType> | simple | Simple (feeedback that presents just the correct response the student was expected to type) is available for all practice, and refutational (feedback that disambiguates the student incorrect response from the correct response, pregenerated with Andrew Olney's plugin) and dialogue (a short chat about the confusion shown by the student's incorrect response, also from Olney subsystems) are possible for cloze.
-          | \<allowFeedbackTypeSelect> | false| This allows users to set the feedbackType above by selecting an option on profile (note they could still choose one and it would be ignored if not set to true)
-          | \<falseAnswerLimit> | 9999999     | The number of incorrect responses provided for each button trial from incorrectResponses array in [**item**](#itemDef)s or buttonOptions in unit declaration.  This can be used to select a subset of button options basically.  
+|--------|---------|------------|
+| \<showhistory> | false| enables scrolling history during practice
+| \<forceCorrection> | false| forces the student to type the correct response after feedback
+| \<scoringEnabled> | isLearningSession| enables or disables scoring in \<learningsession>
+| \<purestudy> | 0| time in ms the system presents the [**item**](#itemDef) when it is a study only trial
+| \<initialview> | 0| see TwoPartStim.json and TwoPartOptim.xml, allows 2 stimuli parts for an [**item**](#itemDef), the first of which is shown for initialview ms
+| \<drill> | 0| time in ms the system waits before timeout, resets for each keypress to prevent timeouts during responding
+| \<reviewstudy> | 0| time in ms the system presents the [**item**](#itemDef) after failure in a drill
+| \<correctprompt> | 0| time in ms the system presents the "you got it right" message for the correct response, this is the delay after a correct response before the next trial begins
+| \<skipstudy> | false| if true study trials can be skipped by pressing the spacebar
+| \<lockoutminutes> | 0| the number of minutes that must be waited before the system allows the student to proceed, at which point the \<turkemail> is triggered if present; may occur multiple times as triggered by \<randomizedDelivery> option in \<setspec>
+| \<fontsize> | 3| CSS font size (second part of a tag that is one of h1-h6)
+| \<numButtonListImageColumns> | 2| if using buttonimages, this is how many columns to display
+| \<correctscore> | 1| amount score increases for correct response
+| \<incorrectscore> | 0| amount score decreases for incorrect response
+| \<practiceseconds> | 0| the duration of practice for a \<learningsession>, the time after instructions during the unit
+| \<autostopTimeoutThreshold> | 0| number of sequential trials that have timed out that triggers return to module select screen
+| \<autostopTranscriptionAttemptLimit> | 3| try to transcribe a response this many times before giving up and forcing a default answer (first button in button trial or FORCEDINCORRECT for text input)
+| \<timeuntilaudio> | 0| pause before audio plays before study, drill, or test trials
+| \<timeuntilaudiofeedback> | 0| pause before feedback (review study) audio plays
+| \<prestimulusdisplaytime> | 0| duration of the \<prestimulusDisplay> that is defined in the \<setspec> in ms
+| \<forcecorrectprompt> | ''| if \<forceCorrection>==true then this is the prompt given to the student
+| \<forcecorrecttimeout> | 0| If \<forceCorrection>==true then this is the duration before timeout (works like drill timer)
+| \<studyFirst> | false| if in \<learningsession> give a study trial instead of drill the first time for each [**item**](#itemDef)
+| \<checkOtherAnswers> | false| when true this will cause it to do check if the response exactly matches other in set resposes (in case responses are similar you need this), and mark it incorrect even if it close match to the orginal (within lfparameter threshold)
+| \<feedbackType> | simple | Simple (feeedback that presents just the correct response the student was expected to type) is available for all practice, and refutational (feedback that disambiguates the student incorrect response from the correct response, pregenerated with Andrew Olney's plugin) and dialogue (a short chat about the confusion shown by the student's incorrect response, also from Olney subsystems) are possible for cloze.
+| \<allowFeedbackTypeSelect> | false| This allows users to set the feedbackType above by selecting an option on profile (note they could still choose one and it would be ignored if not set to true)
+| \<falseAnswerLimit> | 9999999     | The number of incorrect responses provided for each button trial from incorrectResponses array in [**item**](#itemDef)s or buttonOptions in unit declaration.  This can be used to select a subset of button options basically.  
 
      Then the **trials** will be provided with these parameters
 
