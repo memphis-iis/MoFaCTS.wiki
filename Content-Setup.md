@@ -26,7 +26,7 @@ Using the content generation
 | \<speechAPIKey> | n/a | Google SR API key
 | \<audioInputEnabled> | False | Whether SR is available |no
 | \<audioInputSensitivity> |  | Setting for microphone gain
-| \<speechIgnoreOutOfGrammarResponses> | True | Boolean, whether to ignore and force users to try again if we transcribe a response not within the answer set of a tdf while using speech to text. autostopTranscriptionAttemptLimit controls how many times this is attempted for unit in delivery params.
+| \<speechIgnoreOutOf GrammarResponses> | True | Boolean, whether to ignore and force users to try again if we transcribe a response not within the answer set of a tdf while using speech to text. autostopTranscriptionAttemptLimit controls how many times this is attempted for unit in delivery params.
 | \<speechOutOfGrammarFeedback> | "Not a possible response." | Message to display if an answer not in the answer set is transcribed from speech recognition in the case that speechIgnoreOutOfGrammarResponses is set to true
 | \<enableAudioPromptAndFeedback> |False| Boolean to enable/disable text to speech
 | \<audioPromptSpeakingRate> | 1 |Value from 0.1 to 2 for the speed of text to speech. Acts as percentage relative to 1
