@@ -1,10 +1,7 @@
 To setup some content for students, yourself, or someone else, you must create 2 files, a TDF and a stimulus file. 
 
-TDF files
+##TDF files
 
-Stimulus files
-
-Using the content generation
 
 1. \<setspec> parameters
 
@@ -154,4 +151,10 @@ Using the content generation
 
       Then the **tdf** \<assessmentsession> unit  will be produced if a **student** uses the **tdf** (presumably made available by a **teacher**) long enough for the \<assessmentsession> unit to occur in the ordered sequence of units for the tdf.      
 
+
+
+
+##Stimulus files
+
+##Using the content generation
 ---
