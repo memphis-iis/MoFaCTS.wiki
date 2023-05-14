@@ -1,28 +1,14 @@
-# Local Install Instructions
-Follow [ReadMe](https://github.com/memphis-iis/mofacts-ies#mofacts-readme)
 
-# Features
+## Features
 
-## Instruction Prompts and Questions
-Before each testing session, instructions may be used to prompt the participant by setting the unitinstructions tag. This will be displayed before the beginning of the testing session. Additionally, the unitinstructionsquestion tag can be used to display a required yes or no question regalrding the unit that will not be counted towards unit score, but will influence the prediction of the AI. For example: “Did you read all of chapter 8?”. 
 
-## Impersonating Students
+### Impersonating Students
 To impersonate a student without affecting the probability calculations, an Administrator or Teacher can select the Impersonate button next to the student’s email address in the User Admin page. To stop impersonating, one must log out of MoFACTs.
 
 ## Speech Recognition and Text-to-Speech
-Within the setspec tag at the beginning of each TDF module, you can enable/disable various types of audio/speech recognition features. This section gives a brief overview of the available options.
+Within the setspec tag at the beginning of each TDF module, you can enable/disable various types of audio/speech recognition features. This section gives a brief overview of the available options. Before any audio/speech options can take effect, you first must copy and paste your Google API key within the tags above. Once complete, place the tags inside of the "setspec" tag at the beginning of the desired TDF module. If they are not present, and SR or TTS is available, they user has the option to enter their own service key.
 
-Note: These options are only required in experiment mode. For normal usage, the student can set them directly on their profile page.
-API Keys
 
-Before any audio/speech options can take effect, you first must copy and paste your Google API key within the tags above. Once complete, place the tags inside of the "setspec" tag at the beginning of the desired TDF module.
-
-# Training Definition File (TDFs) Tags
-Add TDF Example Here
-
-## audioInputEnabled
-
-The audioInputEnabled tag is required if you wish to enable speech recognition. To enable, place the tag above within setspec. And to disable, simply remove. 
 
 ## audioInputSensitivity
 
