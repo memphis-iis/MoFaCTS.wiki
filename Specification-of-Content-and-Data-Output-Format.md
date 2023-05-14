@@ -1,5 +1,5 @@
 
-## Content Module Setup
+## Content Setup
 
 1. \<setspec> parameters
 
@@ -151,17 +151,10 @@
 
 ---
 
-## Data Output Module Setup
+## Data Output Format
 
 1. Output of student data in DataShop format
-
-    As a [**teacher**](#teacherDef) I want to be able to output data for a tdf used by students.
-
-    1. Given a teacher, [**teacher**](#teacherDef) navigates to the data download page  and clicks on the tdf name
-
-        * And there exists prior data for that tdf
-
-     Then the txt data tab delimited data file will be provide with these headers and defaults.  * indicates fields are outputted for instruction screen trials and instruction units, while assessment sessions and learning session trials (after the instructions) produce the whole list of values. 
+  \* indicates fields are outputted for instruction screen trials and instruction units, while assessment sessions and learning session trials (after the instructions) produce the whole list of values. 
      
      "CF" is with a parenthetical name is the standardized method for adding new fields not in DataShop format already, but old fields should be used in preference is consulation with Pavlik on case by case basis. DataShop format is specified here: https://datashop.memphis.edu/help?page=importFormatTd 
 
