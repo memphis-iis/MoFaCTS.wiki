@@ -14,9 +14,9 @@ Using the content generation
 
         * And \<setspec> is designated
         
-            | Fields | Default | Explanation | Required |
+            | Fields | Default | Explanation| Required |
             |--------|---------|------------|----------|
-            | \<name> |n/a  |Short name
+            | \<name> |n/a  |Short name|
             | \<lessonname> | n/a |Full name, punctuated as needed
             | \<userselect> | False | True indicates the tdf should be displayed on the main profile page
             | \<stimulusfile> | na  | Filename for corresponding stimulus list for tdf
