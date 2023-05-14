@@ -14,7 +14,7 @@ Using the content generation
 
         * And \<setspec> is designated
        
-| Fields | Default | Explanation | Required |
+| Fields | Default | Explanation | Reqd |
 |--------|---------|------------|----------|
 | \<name> |n/a  |Short name| yes
 | \<lessonname> | n/a |Full name, punctuated as needed
