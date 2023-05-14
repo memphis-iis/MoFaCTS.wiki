@@ -16,7 +16,7 @@ Using the content generation
         
             | Fields | Default | Explanation | Required |
             |--------|---------|------------|----------|
-            | \<name> |n/a  |Short name| true
+            | \<name> |n/a  |Short name| yes
             | \<lessonname> | n/a |Full name, punctuated as needed
             | \<userselect> | False | True indicates the tdf should be displayed on the main profile page
             | \<stimulusfile> | na  | Filename for corresponding stimulus list for tdf
@@ -24,7 +24,7 @@ Using the content generation
             | \<simTimeout> | integer >0 | How many milliseconds simulation takes per simulated test
             | \<simCorrectProb> | range from 0 to 1 | Chance that each simulated trial is correctly responded to
             | \<speechAPIKey> | n/a | Google SR API key
-            | \<audioInputEnabled> | False | Whether SR is available |optional
+            | \<audioInputEnabled> | False | Whether SR is available |no
             | \<audioInputSensitivity> |  | Setting for microphone gain
             | \<speechIgnoreOutOfGrammarResponses> | True | Boolean, whether to ignore and force users to try again if we transcribe a response not within the answer set of a tdf while using speech to text. autostopTranscriptionAttemptLimit controls how many times this is attempted for unit in delivery params.
             | \<speechOutOfGrammarFeedback> | "Not a possible response." | Message to display if an answer not in the answer set is transcribed from speech recognition in the case that speechIgnoreOutOfGrammarResponses is set to true
