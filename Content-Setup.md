@@ -13,42 +13,29 @@ Using the content generation
     1. Given a teacher, [**teacher**](#teacherDef) designates a tdf file 
 
         * And \<setspec> is designated
-        <style>
-table th:first-of-type {
-    width: 10%;
-}
-table th:nth-of-type(2) {
-    width: 10%;
-}
-table th:nth-of-type(3) {
-    width: 50%;
-}
-table th:nth-of-type(4) {
-    width: 30%;
-}
-</style>
-            | Fields | Default | Explanation | Required |
-            |--------|---------|------------|----------|
-            | \<name> |n/a  |Short name| yes
-            | \<lessonname> | n/a |Full name, punctuated as needed
-            | \<userselect> | False | True indicates the tdf should be displayed on the main profile page
-            | \<stimulusfile> | na  | Filename for corresponding stimulus list for tdf
-            | \<lfparameter> | 1  | set from 0 to 1 which indicates the percentage of the response characters for string responses that need to be correct. For example if the response is feemure and the answer is femur, the edit distance is 2, and the max length is 7 for the 2 words, so that mean score is 5/7 correct, and the item will be marked wrong if the lfparameter is grater than .714. The logic is that the lf parameter is the % of the word you must get correct to be marked close enough.
-            | \<simTimeout> | integer >0 | How many milliseconds simulation takes per simulated test
-            | \<simCorrectProb> | range from 0 to 1 | Chance that each simulated trial is correctly responded to
-            | \<speechAPIKey> | n/a | Google SR API key
-            | \<audioInputEnabled> | False | Whether SR is available |no
-            | \<audioInputSensitivity> |  | Setting for microphone gain
-            | \<speechIgnoreOutOfGrammarResponses> | True | Boolean, whether to ignore and force users to try again if we transcribe a response not within the answer set of a tdf while using speech to text. autostopTranscriptionAttemptLimit controls how many times this is attempted for unit in delivery params.
-            | \<speechOutOfGrammarFeedback> | "Not a possible response." | Message to display if an answer not in the answer set is transcribed from speech recognition in the case that speechIgnoreOutOfGrammarResponses is set to true
-            | \<enableAudioPromptAndFeedback> |False| Boolean to enable/disable text to speech
-            | \<audioPromptSpeakingRate> | 1 |Value from 0.1 to 2 for the speed of text to speech. Acts as percentage relative to 1
-            | \<textToSpeechAPIKey> |n/a  | Google TTS API key
-            | \<shuffleclusters> |n/a  | Allows shuffling within groups of n clusters, specified as x-y, each of which is shuffled as a unit, and replaced in the sequence. ranges may overlap as process is 1 by 1
-            | \<experimentTarget> |n/a  | location of no login link for tdf directly for experiments. Format is mofacts.optimallearning.org/experiment/experimentTarget 
-            | \<swapclusters> | n/a | Allows shuffling of groups of clusters, the n groups are shuffled, as specified by non-overlapping ranges. Shuffling the n groups occurs simultaneously. e.g. 0-3 4-6 7-9 indicates  3 groups and can result in 6 possible orders, groups 1,2,3; groups 1,3,2; 2,1,3; 2,3,1; 3,1,2; 3,2,1
-            | \<randomizedDelivery> |n/a  | This is the count for how many retention interval conditions the tdf contains. It requires a unit of the tdf to have retention interval marks equal to the count in a unit as follows: <br>\<deliveryparams><br>&nbsp;&nbsp;\<lockoutminutes># of minutes here</lockoutminutes><br></deliveryparams>
-            | \<prestimulusDisplay> |n/a | String for the intertrial prompt before each trial (duration specificied in delivery params) 
+       
+| Fields | Default | Explanation | Required |
+|--------|---------|------------|----------|
+| \<name> |n/a  |Short name| yes
+| \<lessonname> | n/a |Full name, punctuated as needed
+| \<userselect> | False | True indicates the tdf should be displayed on the main profile page
+| \<stimulusfile> | na  | Filename for corresponding stimulus list for tdf
+| \<lfparameter> | 1  | set from 0 to 1 which indicates the percentage of the response characters for string responses that need to be correct. For example if the response is feemure and the answer is femur, the edit distance is 2, and the max length is 7 for the 2 words, so that mean score is 5/7 correct, and the item will be marked wrong if the lfparameter is grater than .714. The logic is that the lf parameter is the % of the word you must get correct to be marked close enough.
+| \<simTimeout> | integer >0 | How many milliseconds simulation takes per simulated test
+| \<simCorrectProb> | range from 0 to 1 | Chance that each simulated trial is correctly responded to
+| \<speechAPIKey> | n/a | Google SR API key
+| \<audioInputEnabled> | False | Whether SR is available |no
+| \<audioInputSensitivity> |  | Setting for microphone gain
+| \<speechIgnoreOutOfGrammarResponses> | True | Boolean, whether to ignore and force users to try again if we transcribe a response not within the answer set of a tdf while using speech to text. autostopTranscriptionAttemptLimit controls how many times this is attempted for unit in delivery params.
+| \<speechOutOfGrammarFeedback> | "Not a possible response." | Message to display if an answer not in the answer set is transcribed from speech recognition in the case that speechIgnoreOutOfGrammarResponses is set to true
+| \<enableAudioPromptAndFeedback> |False| Boolean to enable/disable text to speech
+| \<audioPromptSpeakingRate> | 1 |Value from 0.1 to 2 for the speed of text to speech. Acts as percentage relative to 1
+| \<textToSpeechAPIKey> |n/a  | Google TTS API key
+| \<shuffleclusters> |n/a  | Allows shuffling within groups of n clusters, specified as x-y, each of which is shuffled as a unit, and replaced in the sequence. ranges may overlap as process is 1 by 1
+| \<experimentTarget> |n/a  | location of no login link for tdf directly for experiments. Format is mofacts.optimallearning.org/experiment/experimentTarget 
+| \<swapclusters> | n/a | Allows shuffling of groups of clusters, the n groups are shuffled, as specified by non-overlapping ranges. Shuffling the n groups occurs simultaneously. e.g. 0-3 4-6 7-9 indicates  3 groups and can result in 6 possible orders, groups 1,2,3; groups 1,3,2; 2,1,3; 2,3,1; 3,1,2; 3,2,1
+| \<randomizedDelivery> |n/a  | This is the count for how many retention interval conditions the tdf contains. It requires a unit of the tdf to have retention interval marks equal to the count in a unit as follows: <br>\<deliveryparams><br>&nbsp;&nbsp;\<lockoutminutes># of minutes here</lockoutminutes><br></deliveryparams>
+| \<prestimulusDisplay> |n/a | String for the intertrial prompt before each trial (duration specificied in delivery params) 
           
      Then the \<units> will be provided with these parameters
 
