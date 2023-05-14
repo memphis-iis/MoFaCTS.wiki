@@ -13,7 +13,20 @@ Using the content generation
     1. Given a teacher, [**teacher**](#teacherDef) designates a tdf file 
 
         * And \<setspec> is designated
-        
+        <style>
+table th:first-of-type {
+    width: 10%;
+}
+table th:nth-of-type(2) {
+    width: 10%;
+}
+table th:nth-of-type(3) {
+    width: 50%;
+}
+table th:nth-of-type(4) {
+    width: 30%;
+}
+</style>
             | Fields | Default | Explanation | Required |
             |--------|---------|------------|----------|
             | \<name> |n/a  |Short name| yes
