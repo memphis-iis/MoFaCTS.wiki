@@ -1,6 +1,6 @@
 To setup some content for students, yourself, or someone else, you must create 2 files, a TDF and a stimulus file. 
 
-##TDF files
+## TDF files
 
 
 1. \<setspec> parameters
@@ -154,7 +154,7 @@ To setup some content for students, yourself, or someone else, you must create 2
 
 
 
-##Stimulus files
+## Stimulus files
 
-##Using the content generation
+## Using the content generation
 ---
