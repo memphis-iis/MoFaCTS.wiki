@@ -22,10 +22,10 @@ To setup some content for students, yourself, or someone else, you must create 2
 | \<simCorrectProb> | range from 0 to 1 | Chance that each simulated trial is correctly responded to
 | \<speechAPIKey> | n/a | Google SR API key
 | \<audioInputEnabled> | False | Whether SR is available |no
-| \<audioInputSensitivity> |  | Setting for microphone gain
+| \<audioInputSensitivity> |  | Setting for microphone gain. Has a default value of 20. Varying it could potentially improve speech-to-text accuracy. Its value can vary between 0 and 60. | no
 | \<speechIgnoreOutOf GrammarResponses> | True | Boolean, whether to ignore and force users to try again if we transcribe a response not within the answer set of a tdf while using speech to text. autostopTranscriptionAttemptLimit controls how many times this is attempted for unit in delivery params.
 | \<speechOutOf GrammarFeedback> | "Not a possible response." | Message to display if an answer not in the answer set is transcribed from speech recognition in the case that speechIgnoreOutOfGrammarResponses is set to true
-| \<enableAudio PromptAndFeedback> |False| Boolean to enable/disable text to speech
+| \<enableAudio PromptAndFeedback> |False| Boolean to enable/disable text to speech | no
 | \<audioPrompt SpeakingRate> | 1 |Value from 0.1 to 2 for the speed of text to speech. Acts as percentage relative to 1
 | \<textToSpeechAPIKey> |n/a  | Google TTS API key
 | \<shuffleclusters> |n/a  | Allows shuffling within groups of n clusters, specified as x-y, each of which is shuffled as a unit, and replaced in the sequence. ranges may overlap as process is 1 by 1
