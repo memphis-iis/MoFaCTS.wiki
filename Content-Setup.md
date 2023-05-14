@@ -73,7 +73,7 @@ Using the content generation
 
         * And \<deliveryparams> is designated with values
         
-          | Fields | Default | Explanation |
+| Fields | Default | Explanation |
 |--------|---------|------------|
 | \<showhistory> | false| enables scrolling history during practice
 | \<forceCorrection> | false| forces the student to type the correct response after feedback
