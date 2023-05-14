@@ -1,4 +1,10 @@
+To setup some content for students, yourself, or someone else, you must create 2 files, a TDF and a stimulus file. 
 
+TDF files
+
+Stimulus files
+
+Using the content generation
 
 1. \<setspec> parameters
 
@@ -8,8 +14,8 @@
 
         * And \<setspec> is designated
         
-            | Fields | Default | Explanation |
-            |--------|---------|------------|
+            | Fields | Default | Explanation | Required |
+            |--------|---------|------------|----------|
             | \<name> |n/a  |Short name
             | \<lessonname> | n/a |Full name, punctuated as needed
             | \<userselect> | False | True indicates the tdf should be displayed on the main profile page
@@ -18,7 +24,7 @@
             | \<simTimeout> | integer >0 | How many milliseconds simulation takes per simulated test
             | \<simCorrectProb> | range from 0 to 1 | Chance that each simulated trial is correctly responded to
             | \<speechAPIKey> | n/a | Google SR API key
-            | \<audioInputEnabled> | False | Whether SR is available
+            | \<audioInputEnabled> | False | Whether SR is available |optional
             | \<audioInputSensitivity> |  | Setting for microphone gain
             | \<speechIgnoreOutOfGrammarResponses> | True | Boolean, whether to ignore and force users to try again if we transcribe a response not within the answer set of a tdf while using speech to text. autostopTranscriptionAttemptLimit controls how many times this is attempted for unit in delivery params.
             | \<speechOutOfGrammarFeedback> | "Not a possible response." | Message to display if an answer not in the answer set is transcribed from speech recognition in the case that speechIgnoreOutOfGrammarResponses is set to true
