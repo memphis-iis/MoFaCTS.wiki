@@ -1,8 +1,3 @@
-
-
-
-## Data Output Format
-
 1. Output of student data in DataShop format
   \* indicates fields are outputted for instruction screen trials and instruction units, while assessment sessions and learning session trials (after the instructions) produce the whole list of values. 
      
