@@ -10,13 +10,6 @@ Within the setspec tag at the beginning of each TDF module, you can enable/disab
 
 
 
-## audioInputSensitivity
-
-The audiInputSensitivity has a default value of 20 and is not required for speech recognition to work. Varying it could potentially improve speech-to-text accuracy. Its value can vary between 0 and 60. 
-enableAudioPromptAndFeedback
-
-This tag is required to allow the text-to-speech system to audibly read questions and feedback. As with enableInputAudio, you can enable this by placing the tag above within setspec. To disable, delete the tag. 
-
 ## audioPromptSpeakingRate
 
 The audioPromptSpeakingRate tag adjusts how fast the text-to-speech system speaks. This value can range between 0 and 2. With 0 being a very slow voice and 2 being very fast. The default value is 1. 
