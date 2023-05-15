@@ -114,6 +114,77 @@ To setup some content for students, yourself, or someone else, you must create 2
           * \<clusterlist> this is a consecutive list of x-y pairs indicating the sequential chunks of clusters (all stimuli in each cluster are always used in learning sessions), e.g. 0-6 12-17 would indicate the first 7 items, followed by items 13 to item 18. The example 12-17 0-6 is invalid, since it is nonsequntial
           * \<unitMode> this is one of several possible stimulus selection algorithms that specifies a method to select the next item to display for the learning session. threshold ceiling, distance, highest, and unspecified (default) are current options
           * \<calculateProbability> this is a javascript code block that may define fucntions, but must ultimately return a value, p (typically a probability), that may be used in the selection algorithms. The code block will have acces to a variety of state and history information for the user. The rather voluminous list of variables available is listed in the unitEngine.js file in the  calculateSingleProb function. 
+
+ // Current Indices
+      p.clusterIndex = cardIndex;
+      p.stimIndex = stimIndex;
+      p.hintLevel = hintLevel;
+      p.pFunc = pFunc
+
+      // Top-level metrics
+      p.userTotalResponses = cardProbabilities.numQuestionsAnswered;
+      p.userCorrectResponses = cardProbabilities.numCorrectAnswers;
+      
+      // Instruction metrics
+      p.instructionQuestionResult = card.instructionQuestionResult;
+
+      // Card/cluster metrics
+      p.questionSuccessCount = card.priorCorrect;
+      p.questionFailureCount = card.priorIncorrect;
+      p.questionTotalTests = p.questionSuccessCount + p.questionFailureCount;
+      p.questionStudyTrialCount = card.priorStudy;
+      p.questionSecsSinceLastShown = elapsed(card.lastSeen);
+      p.questionSecsSinceFirstShown = elapsed(card.firstSeen);
+      p.questionSecsPracticingOthers = secs(card.otherPracticeTime);
+
+      // Stimulus/cluster-version metrics
+      p.stimSecsSinceLastShown = elapsed(stim.lastSeen);
+      p.stimSecsSinceFirstShown = elapsed(stim.firstSeen);
+      p.stimSecsPracticingOthers = secs(stim.otherPracticeTime);
+      p.stim = stimCluster.stims[stimIndex];
+
+      p.stimSuccessCount = stim.priorCorrect;
+      p.stimFailureCount = stim.priorIncorrect;
+      p.stimStudyTrialCount = stim.priorStudy;
+      const stimAnswer = stimCluster.stims[stimIndex].correctResponse;
+      let answerText = Answers.getDisplayAnswerText(stimAnswer).toLowerCase();
+      p.stimResponseText = stripSpacesAndLowerCase(answerText); // Yes, lowercasing here is redundant. TODO: fix/cleanup
+      const currentStimuliSetId = Session.get('currentStimuliSetId');
+      answerText = answerText.replace(/\./g, '_');
+      p.answerText = answerText;
+
+      if (probFunctionHasHintSylls) {
+        if (!stimCluster.stims[stimIndex].syllables) {
+          console.log('no cached syllables for: ' + currentStimuliSetId + '|' + answerText);
+          throw new Error('can\'t find syllable data in database');
+        } else {
+          const stimSyllableData = stimCluster.stims[stimIndex].syllables;
+          p.syllables = stimSyllableData.length;
+          p.syllablesArray = stimSyllableData.syllables;
+        }
+      }
+     
+      p.resp = cardProbabilities.responses[p.stimResponseText];
+      p.responseSuccessCount = p.resp.priorCorrect;
+      p.responseFailureCount = p.resp.priorIncorrect;
+      p.responseOutcomeHistory = JSON.parse(JSON.stringify(p.resp.outcomeStack));
+      p.responseSecsSinceLastShown = elapsed(p.resp.lastSeen);
+      p.responseStudyTrialCount = p.resp.priorStudy;
+
+      p.stimParameters = stimCluster.stims[stimIndex].params.split(',').map((x) => _.floatval(x));
+
+      p.clusterPreviousCalculatedProbabilities = JSON.parse(JSON.stringify(card.previousCalculatedProbabilities));
+      p.clusterOutcomeHistory = JSON.parse(JSON.stringify(card.outcomeStack));
+
+      p.stimPreviousCalculatedProbabilities = JSON.parse(JSON.stringify(stim.previousCalculatedProbabilities));
+      p.stimOutcomeHistory = JSON.parse(JSON.stringify(stim.outcomeStack));
+      console.log('stimOutcomeHistory', typeof p.stimOutcomeHistory, p.stimOutcomeHistory)
+      if(typeof p.stimOutcomeHistory === 'string') {
+        p.stimOutcomeHistory = p.stimOutcomeHistory.split(',');
+      }
+
+      p.overallOutcomeHistory = Session.get('overallOutcomeHistory');
+
         * And the following optional tags are specified for \<unit>:
           * \<buttonorder>
           * \<buttonOptions>
