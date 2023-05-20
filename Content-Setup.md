@@ -115,7 +115,7 @@ To setup some content for students, yourself, or someone else, you must create 2
           * \<unitMode> this is one of several possible stimulus selection algorithms that specifies a method to select the next item to display for the learning session. threshold ceiling, distance, highest, and unspecified (default) are current options
           * \<calculateProbability> this is a javascript code block that may define fucntions, but must ultimately return a value, p (typically a probability), that may be used in the selection algorithms. The code block will have acces to a variety of state and history information for the user. The rather voluminous list of variables available is listed in the unitEngine.js file in the  calculateSingleProb function. 
 
- // Current Indices
+      // Current Indices
       p.clusterIndex = cardIndex;
       p.stimIndex = stimIndex;
       p.hintLevel = hintLevel;
@@ -184,6 +184,11 @@ To setup some content for students, yourself, or someone else, you must create 2
       }
 
       p.overallOutcomeHistory = Session.get('overallOutcomeHistory');
+
+
+Also
+allow prob function to disable stim item
+in probability function set p,available to false to disable it.
 
         * And the following optional tags are specified for \<unit>:
           * \<buttonorder>
