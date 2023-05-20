@@ -186,16 +186,14 @@ To setup some content for students, yourself, or someone else, you must create 2
       p.overallOutcomeHistory = Session.get('overallOutcomeHistory');
 
 
-Also
-allow prob function to disable stim item
-in probability function set p,available to false to disable it.
+Also: allow prob function to disable stim item in the probability function set p.available to false to disable it.
 
-        * And the following optional tags are specified for \<unit>:
-          * \<buttonorder>
-          * \<buttonOptions>
-        * And the following optional tags are specified for the \<learningsession>:
-          * \<displayminseconds> ) 0 is default (which implies no minimum) This is the mininmum time the student may may use the learning session for before they may skip to the next unit by pressign continue (to ensure some practice)
-          * \<displaymaxseconds> 0 is default (which implies no maximuum) This is the maximuum time the student may use the practice (to standardize practice amount for the unit)
+* And the following optional tags are specified for \<unit>:
+  * \<buttonorder>
+  * \<buttonOptions>
+* And the following optional tags are specified for the \<learningsession>:
+  * \<displayminseconds> ) 0 is default (which implies no minimum) This is the mininmum time the student may may use the learning session for before they may skip to the next unit by pressign continue (to ensure some practice)
+  * \<displaymaxseconds> 0 is default (which implies no maximuum) This is the maximuum time the student may use the practice (to standardize practice amount for the unit)
 
       Then the **tdf** \<learningsession> unit  will be produced if a **student** uses the **tdf** (presumably made available by a **teacher**) long enough for the \<learningsession> unit to occur in the ordered sequence of units for the tdf.                  
 
