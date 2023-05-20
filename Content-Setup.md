@@ -62,6 +62,8 @@ To setup some content for students, yourself, or someone else, you must create 2
 | \<picture> |n/a  | image presented with the unit instructions
      Then the **trials** will be provided with these parameters
 
+add deliveryParam resetStudentPerformance to any unit where you want the user's displayed progress to be reset.historical data is preserved.
+
 1. Trial delivery \<unit> parameters
 
     As a [**teacher**](#teacherDef) I want to be able to create a unit in a [**tdf**](#tdfDef) of content where each trial has certain features (qualitative and quantitative.)
