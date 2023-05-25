@@ -116,6 +116,7 @@ add deliveryParam resetStudentPerformance to any unit where you want the user's 
           * \<clusterlist> this is a consecutive list of x-y pairs indicating the sequential chunks of clusters (all stimuli in each cluster are always used in learning sessions), e.g. 0-6 12-17 would indicate the first 7 items, followed by items 13 to item 18. The example 12-17 0-6 is invalid, since it is nonsequntial
           * \<unitMode> this is one of several possible stimulus selection algorithms that specifies a method to select the next item to display for the learning session. threshold ceiling, distance, highest, and unspecified (default) are current options
           * \<calculateProbability> this is a javascript code block that may define fucntions, but must ultimately return a value, p (typically a probability), that may be used in the selection algorithms. The code block will have acces to a variety of state and history information for the user. The rather voluminous list of variables available is listed in the unitEngine.js file in the  calculateSingleProb function. 
+
 | Description | Variable | Assignment | Explanation |
 | --- | --- | --- | --- |
 | Current Indices | p.clusterIndex | cardIndex | The current index of the cluster. |
