@@ -130,32 +130,26 @@ add deliveryParam resetStudentPerformance to any unit where you want the user's 
 | | p.questionFailureCount | card.priorIncorrect | The count of failed questions. |
 | | p.questionTotalTests | p.questionSuccessCount + p.questionFailureCount | The total number of question tests. |
 | | p.questionStudyTrialCount | card.priorStudy | The count of study trials for the question. |
-| | p.questionSecsSinceLastShown | elapsed(card.lastSeen) | Seconds since the question was last shown. |
-| | p.questionSecsSinceFirstShown | elapsed(card.firstSeen) | Seconds since the question was first shown. |
-| | p.questionSecsPracticingOthers | secs(card.otherPracticeTime) | Seconds spent practicing other questions. |
-| Stimulus/cluster-version metrics | p.stimSecsSinceLastShown | elapsed(stim.lastSeen) | Seconds since the stimulus was last shown. |
-| | p.stimSecsSinceFirstShown | elapsed(stim.firstSeen) | Seconds since the stimulus was first shown. |
-| | p.stimSecsPracticingOthers | secs(stim.otherPracticeTime) | Seconds spent practicing other stimuli. |
+| | p.questionSecsSinceLastShown | elapsed (card.lastSeen) | Seconds since the question was last shown. |
+| | p.questionSecsSinceFirstShown | elapsed (card.firstSeen) | Seconds since the question was first shown. |
+| | p.questionSecsPracticingOthers | secs (card.otherPracticeTime) | Seconds spent practicing other questions. |
+| Stimulus/cluster-version metrics | p.stimSecsSinceLastShown | elapsed (stim.lastSeen) | Seconds since the stimulus was last shown. |
+| | p.stimSecsSinceFirstShown | elapsed (stim.firstSeen) | Seconds since the stimulus was first shown. |
+| | p.stimSecsPracticingOthers | secs (stim.otherPracticeTime) | Seconds spent practicing other stimuli. |
 | | p.stim | stimCluster.stims[stimIndex] | The current stimulus. |
 | | p.stimSuccessCount | stim.priorCorrect | The count of successful stimuli. |
 | | p.stimFailureCount | stim.priorIncorrect | The count of failed stimuli. |
 | | p.stimStudyTrialCount | stim.priorStudy | The count of study trials for the stimulus. |
-| | p.stimResponseText | stripSpacesAndLowerCase(answerText) | The response text for the stimulus, with spaces removed and converted to lowercase. |
-| | p.answerText | answerText.replace(/./g, '_') | The answer text with all characters replaced by underscores. |
-| Response metrics | p.resp | cardProbabilities.responses[p.stimResponseText] | The response object for the current stimulus response text. |
+| | p.stimResponseText | stripSpacesAndLowerCase (answerText) | The response text for the stimulus, with spaces removed and converted to lowercase. |
+| | p.answerText | answerText.replace (/./g, '_') | The answer text with all characters replaced by underscores. |
+| Response metrics | p.resp | cardProbabilities.responses [p.stimResponseText] | The response object for the current stimulus response text. |
 | | p.responseSuccessCount | p.resp.priorCorrect | The count of successful responses. |
 | | p.responseFailureCount | p.resp.priorIncorrect | The count of failed responses. |
-| | p.responseOutcomeHistory | JSON.parse(JSON.stringify(p.resp.outcomeStack)) | The outcome history of the response, deep-copied. |
-| | p.responseSecsSinceLastShown | elapsed(p.resp.lastSeen) | Seconds since the response was last shown. |
+| | p.responseOutcomeHistory | JSON.parse(JSON.stringify (p.resp.outcomeStack)) | The outcome history of the response, deep-copied. |
+| | p.responseSecsSinceLastShown | elapsed (p.resp.lastSeen) | Seconds since the response was last shown. |
 | | p.responseStudyTrialCount | p.resp.priorStudy | The count of study trials for the response. |
-| Cluster metrics | p.clusterPreviousCalculatedProbabilities | JSON.parse(JSON.stringify(card.previousCalculatedProbabilities)) | The previously calculated probabilities for the cluster, deep-copied. |
-| | p.clusterOutcomeI'm sorry for the previous message being cut off. Here's the continuation of the table:
+| Cluster metrics | p.clusterPreviousCalculatedProbabilities | JSON.parse(JSON.stringify (card.previousCalculatedProbabilities
 
-```markdown
-| | p.clusterOutcomeHistory | JSON.parse(JSON.stringify(card.outcomeStack)) | The outcome history of the cluster, deep-copied. |
-| Stimulus metrics | p.stimPreviousCalculatedProbabilities | JSON.parse(JSON.stringify(stim.previousCalculatedProbabilities)) | The previously calculated probabilities for the stimulus, deep-copied. |
-| | p.stimOutcomeHistory | JSON.parse(JSON.stringify(stim.outcomeStack)) | The outcome history of the stimulus, deep-copied. |
-| | p.overallOutcomeHistory | Session.get('overallOutcomeHistory') | The overall outcome history from the session. |
 
       // Current Indices
       p.clusterIndex = cardIndex;
