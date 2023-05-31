@@ -34,6 +34,10 @@ To setup some content for students, yourself, or someone else, you must create 2
 | \<randomizedDelivery> |n/a  | This is the count for how many retention interval conditions the tdf contains. It requires a unit of the tdf to have retention interval marks equal to the count in a unit as follows: <br>\<deliveryparams><br>&nbsp;&nbsp;\<lockoutminutes># of minutes here</lockoutminutes><br></deliveryparams>
 | \<prestimulusDisplay> |n/a | String for the intertrial prompt before each trial (duration specificied in delivery params) 
           
+"progressReporterparams": [optimumDifficulty, amount of trials to use as history for difficulty, minimum trials to display mastery rate, amount of trials to use as history for mastery rate, minimum trials to display estimated mastery duration, amount of trials to use as history for mastery time estimate]
+Defaults to Array [0.7,30,60,30,90,60]
+The Items Mastered Graph will display total items introduced over all trials, not limited to trials in history.
+
      Then the \<units> will be provided with these parameters
 
 1. \<unit> parameters
