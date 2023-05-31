@@ -33,10 +33,7 @@ To setup some content for students, yourself, or someone else, you must create 2
 | \<swapclusters> | n/a | Allows shuffling of groups of clusters, the n groups are shuffled, as specified by non-overlapping ranges. Shuffling the n groups occurs simultaneously. e.g. 0-3 4-6 7-9 indicates  3 groups and can result in 6 possible orders, groups 1,2,3; groups 1,3,2; 2,1,3; 2,3,1; 3,1,2; 3,2,1
 | \<randomizedDelivery> |n/a  | This is the count for how many retention interval conditions the tdf contains. It requires a unit of the tdf to have retention interval marks equal to the count in a unit as follows: <br>\<deliveryparams><br>&nbsp;&nbsp;\<lockoutminutes># of minutes here</lockoutminutes><br></deliveryparams>
 | \<prestimulusDisplay> |n/a | String for the intertrial prompt before each trial (duration specificied in delivery params) 
-          
-"progressReporterparams": [optimumDifficulty, amount of trials to use as history for difficulty, minimum trials to display mastery rate, amount of trials to use as history for mastery rate, minimum trials to display estimated mastery duration, amount of trials to use as history for mastery time estimate]
-Defaults to Array [0.7,30,60,30,90,60]
-The Items Mastered Graph will display total items introduced over all trials, not limited to trials in history.
+| \<progressReporterparams> | Array [0.7,30,60,30,90,60] | OptimumDifficulty, amount of trials to use as history for difficulty, minimum trials to display mastery rate, amount of trials to use as history for mastery rate, minimum trials to display estimated mastery duration, amount of trials to use as history for mastery time estimate. The Items Mastered Graph will display total items introduced over all trials, not limited to trials in history. | no |
 
      Then the \<units> will be provided with these parameters
 
