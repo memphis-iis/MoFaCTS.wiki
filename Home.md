@@ -4,7 +4,7 @@ Please see the sidebar to the right for the wiki menu.
 
 | Roles                  | Function             | Description                                       |
 |------------------------|----------------------|---------------------------------------------------|
-| All                    | [TDF Practice](#TDF-Practice)         | All roles can practice with TDFs.                 |
+| All                    | [Content Modules](#Content Modules)         | All roles can practice with TDFs.                 |
 | All                    | [User Profile Edit](#User-Profile-Edit)    | All roles can edit their own user profiles.       |
 | Admin, Teacher         | [Content Upload](#Content-Upload)       | Admins and Teachers can upload new content.       |
 | Admin, Teacher         | [Data Download](#Data-Download)        | Admins and Teachers can download data.            |
@@ -18,11 +18,46 @@ Please see the sidebar to the right for the wiki menu.
 | Admin                  | [Content Generation](#Content-Generation)   | Admins can generate content.                      |
 
 
-## <a id="TDF-Practice"></a>TDF Practice
-Content about TDF Practice goes here.
+## <a id="Content Modules"></a>Content Modules
+## Content Modules
+
+Content Modules are a key component of the MoFaCTS system. They provide the actual learning and practice experience.
+
+### Overview
+
+Content Modules provide a list of learning materials that the user can practice with. The available materials depend on the user's role and any selections made in the Teacher Select and Class Select sections. The options include:
+
+- Select a content module to practice with.
+- Enable or disable audio output for the selected module.
+- Enable or disable speech input for the selected module.
+
+### Unit Structure of Learning
+
+Content Modules are organized into units. These units include:
+
+- **Instructions**: These provide guidance on how to navigate and interact with the learning module.
+- **Learning Sessions**: These are the main content of the module where users engage with the learning material.
+- **Assessment Sessions**: These are evaluations that measure the user's understanding and retention of the learning material.
+
+### Types of Units
+
+Each unit in a Content Module can contain different types of trials or tasks. These include:
+
+- **Multiple Choice**: Users are presented with a question and multiple answer options, and they must select the correct one.
+- **Cloze**: Users are presented with a sentence with a missing word or phrase, and they must fill in the blank.
+- **Image**: Users are presented with an image and asked a question about it.
+- **Sound**: Users are presented with a sound or piece of audio and asked a question about it.
+- **Short Answer**: Users are asked a question and must provide a short written answer.
 
 ## <a id="User-Profile-Edit"></a>User Profile Edit
-Content about User Profile Edit goes here.
+### User Edit Functions
+
+Content Modules also include several user edit functions that allow users to customize their learning experience:
+
+- **Impersonation Mode**: If the user is an admin, they can enable impersonation mode. In this mode, nothing will be logged and the user can simulate the experience of other users.
+- **Tag Search**: This feature allows users to search for content modules by tag. The tags available depend on the modules that have been uploaded to the system.
+- **Content Module Practice**: If the user is an admin or a teacher, they can enable content module practice mode. In this mode, the user can practice with any content module, regardless of whether it is currently assigned to a class.
+- **Show Content Module Admin Info**: If the user is an admin, they can enable this feature to view additional information about the content modules, such as the number of times each module has been practiced and the average score.
 
 ## <a id="Content-Upload"></a>Content Upload
 
