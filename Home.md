@@ -41,7 +41,16 @@ In addition to TDFs and stimulus files, the system also supports the upload of o
 The actual processing of the uploaded files is handled in the `contentUpload.js` file. This includes functions for handling the file upload events, processing the uploaded files, and updating the list of uploaded files. The uploaded files are stored in a MongoDB collection, and the list of uploaded files is updated reactively based on this collection.
 
 ## <a id="Data-Download"></a>Data Download
-Content about Data Download goes here.
+
+The Data Download function provides several options for downloading data:
+
+1. **Teacher Select**: If the user is an admin, they can select a teacher from a dropdown menu. Once a teacher is selected, they can download all TDF data for the selected teacher.
+
+2. **Class Select**: If a teacher or class is selected, the user can select a class from a dropdown menu. Once a class is selected, they can download all TDF data for the selected class.
+
+3. **Data Downloads**: This section provides a list of data downloads available to the user. The options available depend on the user's role and any selections made in the Teacher Select and Class Select sections. The options include:
+    - Download all TDF data for the current user.
+    - Download specific TDF data files. The files available depend on the user's role and any selections made in the Teacher Select and Class Select sections.
 
 ## <a id="User-Admin"></a>User Admin
 Content about User Admin goes here.
