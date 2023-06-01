@@ -62,7 +62,18 @@ Content about Class Edit goes here.
 Content about TDF Assignment Edit goes here.
 
 ## <a id="Instructor-Reporting"></a>Instructor Reporting
-Content about Instructor Reporting goes here.
+
+The Instructor Reporting function provides a detailed report of student performance for instructors:
+
+1. **Class Selection**: If the user is an admin or a teacher, they can select a class from a dropdown menu. Once a class is selected, a report is generated for the selected class.
+
+2. **Select Chapter**: If a class is selected, the user can select a chapter from a dropdown menu. Once a chapter is selected, a report is generated for the selected chapter.
+
+3. **Practice Deadline**: If a chapter is selected, the user can set a practice deadline. The report will then be generated based on this deadline.
+
+4. **Filter By Due Date**: If a chapter has a due date set, the user can enable a filter to separate the report into two sections: one for students who completed before the due date and one for students who completed after the due date. The user can also set an exception date.
+
+5. **Class Data**: This section displays a table of student performance data. For each student, the table shows the student's username, percent correct, count, total time in minutes, and any exceptions. The user can also add or remove exceptions for each student.
 
 ## <a id="Show-TDF-admin-info"></a>Show TDF admin info
 Content about Show TDF admin info goes here.
