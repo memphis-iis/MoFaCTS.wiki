@@ -4,7 +4,7 @@ Please see the sidebar to the right for the wiki menu.
 
 | Roles                  | Function             | Description                                       |
 |------------------------|----------------------|---------------------------------------------------|
-| All                    | [Content Modules](#Content Modules)         | All roles can practice with TDFs.                 |
+| All                    | [Content Modules](#Content-Modules)         | All roles can practice with TDFs.                 |
 | All                    | [User Profile Edit](#User-Profile-Edit)    | All roles can edit their own user profiles.       |
 | Admin, Teacher         | [Content Upload](#Content-Upload)       | Admins and Teachers can upload new content.       |
 | Admin, Teacher         | [Data Download](#Data-Download)        | Admins and Teachers can download data.            |
@@ -18,8 +18,7 @@ Please see the sidebar to the right for the wiki menu.
 | Admin                  | [Content Generation](#Content-Generation)   | Admins can generate content.                      |
 
 
-## <a id="Content Modules"></a>Content Modules
-## Content Modules
+## <a id="Content-Modules"></a>Content Modules
 
 Content Modules are a key component of the MoFaCTS system. They provide the actual learning and practice experience.
 
