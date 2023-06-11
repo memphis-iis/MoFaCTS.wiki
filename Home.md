@@ -107,7 +107,23 @@ The User Administration functionality provides the following features:
 
 
 ## <a id="Class-Edit"></a>Class Edit
-Content about Class Edit goes here.
+## Class Edit Menu Functionality
+
+The Class Edit Menu functionality is a part of the MoFacts system, specifically designed for users with 'admin' or 'teacher' roles. It provides these users with the ability to manage class-related information within the system.
+
+### Features
+
+The Class Edit Menu functionality provides the following features:
+
+1. **Class Selection**: Teachers and admins can select a class from a dropdown menu. If a class is selected, its details are loaded into the form for editing. If no class is selected, the form is cleared for the creation of a new class.
+
+2. **Class Creation and Editing**: Teachers and admins can create a new class or edit an existing class. The form includes fields for the class name and sections. The class name cannot be blank. Section names are entered as a list, with one section name per line. Blank section names are not allowed.
+
+3. **Class Saving**: Teachers and admins can save the changes they have made to a class. If a new class is being created, it is added to the system. If an existing class is being edited, its details are updated in the system. After a class is saved, a message is displayed to confirm that the class was saved successfully.
+
+4. **Class Sections Update**: The system maintains a list of all class sections associated with the current user. This list is updated whenever a class is saved.
+
+This functionality is designed to make the management of classes and sections straightforward and efficient for teachers and administrators.
 
 ## <a id="TDF-Assignment-Edit"></a>TDF Assignment Edit
 Content about TDF Assignment Edit goes here.
