@@ -107,7 +107,6 @@ The User Administration functionality provides the following features:
 
 
 ## <a id="Class-Edit"></a>Class Edit
-## Class Edit Menu Functionality
 
 The Class Edit Menu functionality is a part of the MoFacts system, specifically designed for users with 'admin' or 'teacher' roles. It provides these users with the ability to manage class-related information within the system.
 
@@ -126,7 +125,18 @@ The Class Edit Menu functionality provides the following features:
 This functionality is designed to make the management of classes and sections straightforward and efficient for teachers and administrators.
 
 ## <a id="TDF-Assignment-Edit"></a>TDF Assignment Edit
-Content about TDF Assignment Edit goes here.
+
+The TDF Assignment Edit functionality is a part of the MoFacts system, specifically designed for users with 'admin' or 'teacher' roles. It provides these users with the ability to manage TDF (Tutor Description Format) assignments within the system.
+
+### Features
+
+The TDF Assignment Edit functionality provides the following features:
+
+1. **Class Selection**: Teachers and admins can select a class from a dropdown menu. The TDF assignments for the selected class are loaded for editing.
+
+2. **TDF Assignment Editing**: Teachers and admins can edit the TDF assignments for the selected class. They can select TDFs to be assigned to the class from a list of all available TDFs. They can also unselect TDFs that are currently assigned to the class.
+
+3. **TDF Assignment Saving**: Teachers and admins can save the changes they have made to the TDF assignments for the class. The updated TDF assignments are saved to the system.
 
 ## <a id="Instructor-Reporting"></a>Instructor Reporting
 
