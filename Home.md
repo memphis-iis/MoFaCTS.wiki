@@ -87,7 +87,24 @@ The Data Download function provides several options for downloading data:
     - Download specific TDF data files. The files available depend on the user's role and any selections made in the Teacher Select and Class Select sections.
 
 ## <a id="User-Admin"></a>User Admin
-Content about User Admin goes here.
+
+The User Administration functionality is a part of the MoFacts system, designed to provide administrative users with the ability to manage users within the system. This functionality is accessible to users who have been assigned either the 'admin' or 'teacher' role.
+
+### Features
+
+The User Administration functionality provides the following features:
+
+1. **Upload User File**: This feature allows administrators to upload a file containing user data. The data in the file is processed and used to update the user information in the system.
+
+2. **Reset Teacher Secret Keys**: This feature allows administrators to reset all teacher secret keys. This can be useful in scenarios where a key has been compromised or lost.
+
+3. **User List**: This feature displays a list of all users in the system. The list can be filtered by a specified string to make it easier to find specific users. For each user in the list, the following information and actions are available:
+
+   - **Username**: The username of the user.
+   - **Admin Status**: Indicates whether the user is an admin. Administrators have the option to remove a user from the admin role or add a user to the admin role.
+   - **Teacher Status**: Indicates whether the user is a teacher. Administrators have the option to remove a user from the teacher role or add a user to the teacher role.
+   - **Impersonate**: This action allows an administrator to impersonate the user. This can be useful for troubleshooting user-specific issues.
+
 
 ## <a id="Class-Edit"></a>Class Edit
 Content about Class Edit goes here.
