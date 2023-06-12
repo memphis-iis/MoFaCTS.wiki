@@ -6,7 +6,7 @@
 
 To build a tdf it is recommended to start with an example, which can be downloaded from the content page.
 
-1. All TDFs contain a setspec tag defining the setup for the module which applies to all units.
+# All TDFs contain a setspec tag defining the setup for the module which applies to all units.
        
 | Fields | Default | Explanation | Reqd |
 |--------|---------|------------|----------|
