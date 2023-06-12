@@ -153,10 +153,10 @@ The Instructor Reporting function provides a detailed report of student performa
 5. **Class Data**: This section displays a table of student performance data. For each student, the table shows the student's username, percent correct, count, total time in minutes, and any exceptions. The user can also add or remove exceptions for each student.
 
 ## <a id="Show-TDF-admin-info"></a>Show TDF admin info
-Content about Show TDF admin info goes here.
+Shows the owner and source of the uploaded content (for admin use).
 
 ## <a id="Disable-selected-TDFs"></a>Disable selected TDFs
-Content about Disable selected TDFs goes here.
+Allows administrative deactivation of tdfs that have been shared with others (for admin use).
 
 ## <a id="Admin-Controls"></a>Admin Controls
 Content about Admin Controls goes here.
