@@ -6,7 +6,7 @@
 
 To build a tdf it is recommended to start with an example, which can be downloaded from the content page.
 
-# All TDFs contain a setspec tag defining the setup for the module which applies to all units.
+1. All TDFs contain a setspec tag defining the setup for the module which applies to all units.
        
 | Fields | Default | Explanation | Reqd |
 |--------|---------|------------|----------|
@@ -90,12 +90,13 @@ add deliveryParam resetStudentPerformance to any unit where you want the user's 
 
 For learning sessions there are these details
 
-        * And the following required tags are specified for the unit>:
-          * deliveryparams>
-        * And the following required tags are specified for the learningsession>:
-          * clusterlist this is a consecutive list of x-y pairs indicating the sequential chunks of clusters (all stimuli in each cluster are always used in learning sessions), e.g. 0-6 12-17 would indicate the first 7 items, followed by items 13 to item 18. The example 12-17 0-6 is invalid, since it is nonsequntial
-          * unitMode this is one of several possible stimulus selection algorithms that specifies a method to select the next item to display for the learning session. threshold ceiling, distance, highest, and unspecified (default) are current options
-          * calculateProbability this is a javascript code block that may define fucntions, but must ultimately return a value, p (typically a probability), that may be used in the selection algorithms. The code block will have acces to a variety of state and history information for the user. The rather voluminous list of variables available is listed in the unitEngine.js file in the  calculateSingleProb function. 
+| Fields              | Default        | Explanation                                                                                                                                                                                                                                                                                                                             |
+|---------------------|----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| clusterlist         | not specified | This is a consecutive list of x-y pairs indicating the sequential chunks of clusters. All stimuli in each cluster are always used in learning sessions. For example, 0-6 12-17 would indicate the first 7 items, followed by items 13 to item 18. The example 12-17 0-6 is invalid, since it is nonsequential.                              |
+| unitMode            | unspecified    | This is one of several possible stimulus selection algorithms that specifies a method to select the next item to display for the learning session. Threshold, ceiling, distance, highest, and unspecified (default) are current options.                                                                                                 |
+| calculateProbability| not specified | This is a JavaScript code block that may define functions, but must ultimately return a value, typically a probability (p), that may be used in the selection algorithms. The code block will have access to a variety of state and history information for the user. The list of variables available is listed in the calculateSingleProb function in unitEngine.js file. |
+
+If a calculateProbability is used, you can rely on these values to output the final probability.
 
 | Description | Variable | Assignment | Explanation |
 | --- | --- | --- | --- |
