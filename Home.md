@@ -177,4 +177,20 @@ The Admin Control Panel functionality provides the following features:
 2. **Client Log Verbosity Control**: On the Admin Controls page, users can also control the verbosity level of the client-side logs. The options for client-side logs are similar to those for server logs.
 
 ## <a id="Content-Generation"></a>Content Generation
-Content about Content Generation goes here.
+
+The Content Generation functionality is a part of the MoFacts system, specifically designed for users with 'admin' roles. It provides these users with the ability to generate content based on the input text and a specified compression level.
+
+### Features
+
+The Content Generation functionality provides the following features:
+
+1. **Input Text**: Users can input text into a provided text box. The text should be divided into sections by inserting '###' between each section.
+
+2. **Compression Level Selection**: Users can select a compression level between 0.01 and 0.99. The compression level determines the amount of detail included in the generated content.
+
+3. **Email Input**: Users can input an email address where the generated content will be sent.
+
+4. **Content Generation**: Upon clicking the "Generate Content" button, the system begins the content generation process. The input text is split into sections based on the '###' delimiter, and the content generation function is called with the compression level, the sectioned text, and the user's email as parameters. An alert is displayed to inform the user that the content generation process has begun and that an email will be sent to the provided email address with the generated content once it is complete.
+
+This functionality is designed to make the content generation process straightforward and efficient for administrators.
+
