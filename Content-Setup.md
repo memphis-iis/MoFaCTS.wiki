@@ -132,44 +132,6 @@ If a calculateProbability is used, you can rely on these values to output the fi
 | Cluster metrics | p.clusterPreviousCalculatedProbabilities | JSON.parse(JSON.stringify (card.previousCalculatedProbabilities
 
 
-      // Current Indices
-      p.clusterIndex = cardIndex;
-      p.stimIndex = stimIndex;
-      p.hintLevel = hintLevel;
-      p.pFunc = pFunc
-
-      // Top-level metrics
-      p.userTotalResponses = cardProbabilities.numQuestionsAnswered;
-      p.userCorrectResponses = cardProbabilities.numCorrectAnswers;
-      
-      // Instruction metrics
-      p.instructionQuestionResult = card.instructionQuestionResult;
-
-      // Card/cluster metrics
-      p.questionSuccessCount = card.priorCorrect;
-      p.questionFailureCount = card.priorIncorrect;
-      p.questionTotalTests = p.questionSuccessCount + p.questionFailureCount;
-      p.questionStudyTrialCount = card.priorStudy;
-      p.questionSecsSinceLastShown = elapsed(card.lastSeen);
-      p.questionSecsSinceFirstShown = elapsed(card.firstSeen);
-      p.questionSecsPracticingOthers = secs(card.otherPracticeTime);
-
-      // Stimulus/cluster-version metrics
-      p.stimSecsSinceLastShown = elapsed(stim.lastSeen);
-      p.stimSecsSinceFirstShown = elapsed(stim.firstSeen);
-      p.stimSecsPracticingOthers = secs(stim.otherPracticeTime);
-      p.stim = stimCluster.stims[stimIndex];
-
-      p.stimSuccessCount = stim.priorCorrect;
-      p.stimFailureCount = stim.priorIncorrect;
-      p.stimStudyTrialCount = stim.priorStudy;
-      const stimAnswer = stimCluster.stims[stimIndex].correctResponse;
-      let answerText = Answers.getDisplayAnswerText(stimAnswer).toLowerCase();
-      p.stimResponseText = stripSpacesAndLowerCase(answerText); // Yes, lowercasing here is redundant. TODO: fix/cleanup
-      const currentStimuliSetId = Session.get('currentStimuliSetId');
-      answerText = answerText.replace(/\./g, '_');
-      p.answerText = answerText;
-
       if (probFunctionHasHintSylls) {
         if (!stimCluster.stims[stimIndex].syllables) {
           console.log('no cached syllables for: ' + currentStimuliSetId + '|' + answerText);
@@ -181,19 +143,12 @@ If a calculateProbability is used, you can rely on these values to output the fi
         }
       }
      
-      p.resp = cardProbabilities.responses[p.stimResponseText];
-      p.responseSuccessCount = p.resp.priorCorrect;
-      p.responseFailureCount = p.resp.priorIncorrect;
-      p.responseOutcomeHistory = JSON.parse(JSON.stringify(p.resp.outcomeStack));
-      p.responseSecsSinceLastShown = elapsed(p.resp.lastSeen);
-      p.responseStudyTrialCount = p.resp.priorStudy;
-
       p.stimParameters = stimCluster.stims[stimIndex].params.split(',').map((x) = _.floatval(x));
 
       p.clusterPreviousCalculatedProbabilities = JSON.parse(JSON.stringify(card.previousCalculatedProbabilities));
       p.clusterOutcomeHistory = JSON.parse(JSON.stringify(card.outcomeStack));
 
-      p.stimPreviousCalculatedProbabilities = JSON.parse(JSON.stringify(stim.previousCalculatedProbabilities));
+      
       p.stimOutcomeHistory = JSON.parse(JSON.stringify(stim.outcomeStack));
       console.log('stimOutcomeHistory', typeof p.stimOutcomeHistory, p.stimOutcomeHistory)
       if(typeof p.stimOutcomeHistory === 'string') {
@@ -204,12 +159,10 @@ If a calculateProbability is used, you can rely on these values to output the fi
 
 Also: allow prob function to disable stim item in the probability function set p.available to false to disable it.
 
-
 * And the following optional tags are specified for the learningsession>:
   * displayminseconds ) 0 is default (which implies no minimum) This is the mininmum time the student may may use the learning session for before they may skip to the next unit by pressign continue (to ensure some practice)
   * displaymaxseconds 0 is default (which implies no maximuum) This is the maximuum time the student may use the practice (to standardize practice amount for the unit)
 
-          
 
 5. Assessment, factorials designs, and survey unit creation
 
