@@ -159,7 +159,22 @@ Shows the owner and source of the uploaded content (for admin use).
 Allows administrative deactivation of tdfs that have been shared with others (for admin use).
 
 ## <a id="Admin-Controls"></a>Admin Controls
-Content about Admin Controls goes here.
+
+The Admin Control Panel functionality is a part of the MoFacts system, specifically designed for users with 'admin' roles. It provides these users with the ability to manage the verbosity level of the system logs.
+
+### Features
+
+The Admin Control Panel functionality provides the following features:
+
+1. **Log Verbosity Control**: On the Admin Controls page, users can control the verbosity level of the system logs. The verbosity level determines the amount of detail included in the logs. Users can select the verbosity level from the following options:
+
+   - **Server Logs Only**: This option enables logging of server events only.
+   - **Function Times Only**: This option enables logging of function execution times only.
+   - **Server Logs and Function Times**: This option enables logging of both server events and function execution times.
+
+   Users can select the verbosity level by clicking on the corresponding radio button. The selected verbosity level is saved and applied to the system logs.
+
+2. **Client Log Verbosity Control**: On the Admin Controls page, users can also control the verbosity level of the client-side logs. The options for client-side logs are similar to those for server logs.
 
 ## <a id="Content-Generation"></a>Content Generation
 Content about Content Generation goes here.
