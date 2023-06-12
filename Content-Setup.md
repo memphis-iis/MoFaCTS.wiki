@@ -4,8 +4,9 @@
 
 ## TDF files
 
+To build a tdf it is recommended to start with an example, which can be downloaded from the content page.
 
-1. \setspec parameters can be designated as follows:
+1. All TDFs contain a setspec tag defining the setup for the module which applies to all units.
        
 | Fields | Default | Explanation | Reqd |
 |--------|---------|------------|----------|
@@ -32,9 +33,7 @@
 | progressReporterparams | Array [0.7,30,60,30,90,60] | OptimumDifficulty, amount of trials to use as history for difficulty, minimum trials to display mastery rate, amount of trials to use as history for mastery rate, minimum trials to display estimated mastery duration, amount of trials to use as history for mastery time estimate. The Items Mastered Graph will display total items introduced over all trials, not limited to trials in history. | no |
 
      
-2. unit parameters can be designated as follows:
-
-A TDF is a sequence of units following the setspec (as described above).
+2. A TDF is a sequence of units following the setspec
         
 | Fields | Default | Explanation |
 |--------|---------|------------|
@@ -52,11 +51,8 @@ A TDF is a sequence of units following the setspec (as described above).
 | turkemail |n/a  | Contents of email
 | turkbonus |n/a  | Amount of the Amazon Turk bonus triggered if unit is reached
 | picture |n/a  | image presented with the unit instructions
-     Then the **trials** will be provided with these parameters
-
-
-
-3. deliveryparams is designated within each unit
+     
+3. deliveryparams is designated within each unit if it gives practices or quiz items of some type.
 
         
 | Fields | Default | Explanation |
