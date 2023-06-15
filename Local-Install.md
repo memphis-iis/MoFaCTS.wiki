@@ -1,6 +1,8 @@
 Follow [ReadMe](https://github.com/memphis-iis/mofacts-ies#mofacts-readme)
 
-# Local Install (Full vs Mini)
+# Local Install
+
+These instructions refer to another repository for this setup. The files mentioned are located here: https://github.com/memphis-iis/mofacts-docker
 
 MoFaCTS-Full is the comprehensive version of Dr. Phil Pavlik's MoFACTs system, which includes authoring tools utilizing Machine Learning. It requires additional containers from Dr. Andrew Olney's Docker Hub repositories. Due to its memory-intensive nature, it requires a minimum of 64GB RAM.
 
