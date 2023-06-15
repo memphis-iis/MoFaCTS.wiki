@@ -19,7 +19,8 @@ MoFaCTS-Mini is a more cost-effective version of the system that sacrifices auth
 A Vagrantfile is provided in this repository along with a provisioning script that sets up all the requirements. To use it:
 
 1. Use Git to pull https://github.com/memphis-iis/mofacts-docker into your preferred directory.
-2. Naviagte a PowerShell or Terminal Prompt to that directory
-3. Run the following commands: vagrant up && vagrant ssh
-4. Follow the instructions in the welcome message.
-5. In your host browser, navigate to `localhost:3000`.
+2. Edit the /mofactsAssets/settings.json to setup the admin user account.
+3. Naviagte a PowerShell or Terminal Prompt to that directory
+4. Run the following commands: vagrant up && vagrant ssh
+5. Follow the instructions in the welcome message.
+6. In your host browser, navigate to `localhost:3000`.
