@@ -1,6 +1,6 @@
 # MoFaCTs Server Install
 
-MoFaCTs uses docker containers for easy deployment. More information is available at: https://github.com/memphis-iis/mofacts-docker
+MoFaCTs uses docker containers for easy deployment. The compose scripts, assets, and vagrant setup files are located here: https://github.com/memphis-iis/mofacts-docker
 
 ## MoFACTs-Mini and MoFaCTs-Full
 
