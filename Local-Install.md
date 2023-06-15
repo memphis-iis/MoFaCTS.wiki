@@ -1,1 +1,25 @@
 Follow [ReadMe](https://github.com/memphis-iis/mofacts-ies#mofacts-readme)
+
+# Local Install (Full vs Mini)
+
+MoFaCTS-Full is the comprehensive version of Dr. Phil Pavlik's MoFACTs system, which includes authoring tools utilizing Machine Learning. It requires additional containers from Dr. Andrew Olney's Docker Hub repositories. Due to its memory-intensive nature, it requires a minimum of 64GB RAM.
+
+MoFaCTS-Mini is a more cost-effective version of the system that sacrifices authoring tools. It currently operates with around 3GB of RAM.
+
+
+## Software Requirements (Local)
+
+- Windows 10, Linux, or Mac OSX
+- Vagrant
+- Virtualbox
+- Git
+
+## Local Usage
+
+A Vagrantfile is provided in this repository along with a provisioning script that sets up all the requirements. To use it:
+
+1. Use Git to pull https://github.com/memphis-iis/mofacts-docker into your preferred directory.
+2. Naviagte a PowerShell or Terminal Prompt to that directory
+3. Run the following commands: vagrant up && vagrant ssh
+4. Follow the instructions in the welcome message.
+5. In your host browser, navigate to `localhost:3000`.
