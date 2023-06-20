@@ -27,7 +27,7 @@ A Vagrantfile is provided in this repository along with a provisioning script th
 5. Follow the instructions in the welcome message.
 6. In your host browser, navigate to `localhost:3000`.
 
-
+## Detailed Local Usage Guide
 
 1. **Use Git to pull https://github.com/memphis-iis/mofacts-docker into your preferred directory.**
 
