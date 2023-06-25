@@ -5,7 +5,6 @@ Please see the sidebar to the right for the wiki menu.
 | Roles                  | Function             | Description                                       |
 |------------------------|----------------------|---------------------------------------------------|
 | All                    | [Content Modules](#Content-Modules)         | All roles can practice with TDFs.                 |
-| All                    | [User Profile Edit](#User-Profile-Edit)    | All roles can edit their own user profiles.       |
 | Admin, Teacher         | [Content Upload](#Content-Upload)       | Admins and Teachers can upload new content.       |
 | Admin, Teacher         | [Data Download](#Data-Download)        | Admins and Teachers can download data.            |
 | Admin, Teacher         | [User Admin](#User-Admin)           | Admins and Teachers can manage users.             |
@@ -48,15 +47,13 @@ Each unit in a Content Module can contain different types of trials or tasks. Th
 - **Sound**: Users are presented with a sound or piece of audio and asked a question about it.
 - **Short Answer**: Users are asked a question and must provide a short written answer.
 
-## <a id="User-Profile-Edit"></a>User Profile Edit
-### User Edit Functions
-
 Content Modules also include several user edit functions that allow users to customize their learning experience:
 
 - **Impersonation Mode**: If the user is an admin, they can enable impersonation mode. In this mode, nothing will be logged and the user can simulate the experience of other users.
 - **Tag Search**: This feature allows users to search for content modules by tag. The tags available depend on the modules that have been uploaded to the system.
 - **Content Module Practice**: If the user is an admin or a teacher, they can enable content module practice mode. In this mode, the user can practice with any content module, regardless of whether it is currently assigned to a class.
 - **Show Content Module Admin Info**: If the user is an admin, they can enable this feature to view additional information about the content modules, such as the number of times each module has been practiced and the average score.
+- **Disable selected TDFs**: Allows administrative deactivation of tdfs that have been shared with others (for admin use).
 
 ## <a id="Content-Upload"></a>Content Upload
 
@@ -152,11 +149,6 @@ The Instructor Reporting function provides a detailed report of student performa
 
 5. **Class Data**: This section displays a table of student performance data. For each student, the table shows the student's username, percent correct, count, total time in minutes, and any exceptions. The user can also add or remove exceptions for each student.
 
-## <a id="Show-TDF-admin-info"></a>Show TDF admin info
-Shows the owner and source of the uploaded content (for admin use).
-
-## <a id="Disable-selected-TDFs"></a>Disable selected TDFs
-Allows administrative deactivation of tdfs that have been shared with others (for admin use).
 
 ## <a id="Admin-Controls"></a>Admin Controls
 
