@@ -177,8 +177,10 @@ Also: allow prob function to disable stim item in the probability function set p
           * randomchoices the random index mentioned in groups above
 
 ## Stimulus files
+
 Stimulus files should be generated using the format of one of the example files. "stims" field indicates a cluster of related stimuli (1 or more). A selection of clusters of items are specified as the "clusterlist", e.g., 0-5 to specify the first 6 groups. All items of each cluster are used for learningsessions and may be specified in the sequence for assessment sessions.
 
 ## Using the content generation
+
 For content generation our cloze generation algorithm can be used to make content from text. Enter the text, indicate the compression level (amount of sentences chosen for cloze items), and you will be emailed when the content is generated. This is another way to produce example files, but only produces examples of the cloze type.
 ---
