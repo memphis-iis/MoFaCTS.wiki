@@ -1,7 +1,5 @@
-1. Output of student data in DataShop format
-  \* indicates fields are outputted for instruction screen trials and instruction units, while assessment sessions and learning session trials (after the instructions) produce the whole list of values. 
-     
-     "CF" is with a parenthetical name is the standardized method for adding new fields not in DataShop format already, but old fields should be used in preference is consulation with Pavlik on case by case basis. DataShop format is specified here: https://datashop.memphis.edu/help?page=importFormatTd 
+## Output of student data in DataShop format
+  \* indicates fields are outputted for instruction screen trials and instruction units, while assessment sessions and learning session trials (after the instructions) produce the whole list of values.  "CF" in a name is the DataShop standardized method for adding new fields not in DataShop format already, but old fields should be used in preference in consulation with Pavlik on a case by case basis. DataShop format is specified here: https://pslcdatashop.web.cmu.edu/help?page=importFormatTd
 
   | Column Header | Default | Example Value | Explanation |
   |---------------|---------|---------------|-------------|
