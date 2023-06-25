@@ -1,12 +1,10 @@
-
-
- To setup some content for students, yourself, or someone else, you must create 2 files, a TDF and a stimulus file. 
+To setup some content for students, yourself, or someone else, you must create 2 files, a TDF and a stimulus file. 
 
 ## TDF files
 
-To build a tdf it is recommended to start with an example, which can be downloaded from the content page.
+To build a tdf it is recommended to start with an example, which can be downloaded from the content page. The file has a JSON structure, the first grouping is the "setspec":
 
-1. All TDFs contain a setspec tag defining the setup for the module which applies to all units.
+1. All TDFs contain a setspec tag defining the setup for the module, which applies to all units.
        
 | Fields | Default | Explanation | Reqd |
 |--------|---------|------------|----------|
@@ -31,9 +29,8 @@ To build a tdf it is recommended to start with an example, which can be download
 | randomizedDelivery |n/a  | This is the count for how many retention interval conditions the tdf contains. It requires a unit of the tdf to have retention interval marks equal to the count in a unit as follows: <br>deliveryparams><br>&nbsp;&nbsp;lockoutminutes># of minutes here</lockoutminutes><br></deliveryparams>
 | prestimulusDisplay |n/a | String for the intertrial prompt before each trial (duration specificied in delivery params) 
 | progressReporterparams | Array [0.7,30,60,30,90,60] | OptimumDifficulty, amount of trials to use as history for difficulty, minimum trials to display mastery rate, amount of trials to use as history for mastery rate, minimum trials to display estimated mastery duration, amount of trials to use as history for mastery time estimate. The Items Mastered Graph will display total items introduced over all trials, not limited to trials in history. | no |
-
      
-2. A TDF is a sequence of units following the setspec
+2. A TDF is a sequence of "units" following the setspec. Units have the following fields
         
 | Fields | Default | Explanation |
 |--------|---------|------------|
@@ -52,8 +49,7 @@ To build a tdf it is recommended to start with an example, which can be download
 | turkbonus |n/a  | Amount of the Amazon Turk bonus triggered if unit is reached
 | picture |n/a  | image presented with the unit instructions
      
-3. deliveryparams is designated within each unit if it gives practices or quiz items of some type.
-
+3. "deliveryparams" is designated within each unit if it gives practices or quiz items of some type.
         
 | Fields | Default | Explanation |
 |--------|---------|------------|
@@ -88,7 +84,7 @@ add deliveryParam resetStudentPerformance to any unit where you want the user's 
 
 4. Learning unit creation
 
-For learning sessions there are these details
+Some units are learning sessions and have practice described in the "learningsession" tag:
 
 | Fields              | Default        | Explanation                                                                                                                                                                                                                                                                                                                             |
 |---------------------|----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -96,7 +92,7 @@ For learning sessions there are these details
 | unitMode            | unspecified    | This is one of several possible stimulus selection algorithms that specifies a method to select the next item to display for the learning session. Threshold, ceiling, distance, highest, and unspecified (default) are current options.                                                                                                 |
 | calculateProbability| not specified | This is a JavaScript code block that may define functions, but must ultimately return a value, typically a probability (p), that may be used in the selection algorithms. The code block will have access to a variety of state and history information for the user. The list of variables available is listed in the calculateSingleProb function in unitEngine.js file. |
 
-If a calculateProbability is used, you can rely on these values to output the final probability.
+If a calculateProbability is used, you can rely on these values to compute the final probability used for selection.
 
 | Description | Variable | Assignment | Explanation |
 | --- | --- | --- | --- |
@@ -163,13 +159,9 @@ Also: allow prob function to disable stim item in the probability function set p
   * displayminseconds ) 0 is default (which implies no minimum) This is the mininmum time the student may may use the learning session for before they may skip to the next unit by pressign continue (to ensure some practice)
   * displaymaxseconds 0 is default (which implies no maximuum) This is the maximuum time the student may use the practice (to standardize practice amount for the unit)
 
-
-5. Assessment, factorials designs, and survey unit creation
-
-Given a teacher designates a unit unit of content in a tdf file with the assessmentsession tag
-
-        
-        * And the following required tags are specified for assessmentsession:
+5. Assessment, factorials designs, and survey unit creation is done with the "assessmentsession" field which is the alternative to the "learningsession" field.
+       
+        * And the following required fields are specified for assessmentsession:
           * conditiontemplatesbygroup see below
           * initialpositions a list of the positions of the stimuli repetitions after the templating is applied.  The key information here is the start location of each of the template repetitions. the template itself allow inference of the other positions, but the software requires them (it serves as a logic checksum for the schedule)
           * randomizegroups not used in recent memory (could be removed)
@@ -184,8 +176,9 @@ Given a teacher designates a unit unit of content in a tdf file with the assessm
         * And the following optional tags are specified for assessmentsession>:
           * randomchoices the random index mentioned in groups above
 
-
 ## Stimulus files
+Stimulus files should be generated using the format of one of the example files. "stims" field indicates a cluster of related stimuli (1 or more). A selection of clusters of items are specified as the "clusterlist", e.g., 0-5 to specify the first 6 groups. All items of each cluster are used for learningsessions and may be specified in the sequence for assessment sessions.
 
 ## Using the content generation
+For content generation our cloze generation algorithm can be used to make content from text. Enter the text, indicate the compression level (amount of sentences chosen for cloze items), and you will be emailed when the content is generated. This is another way to produce example files, but only produces examples of the cloze type.
 ---
