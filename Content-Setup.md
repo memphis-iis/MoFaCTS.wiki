@@ -183,4 +183,5 @@ Stimulus files should be generated using the format of one of the example files.
 ## Using the content generation
 
 For content generation, our cloze generation algorithm can be used to make content from text. Enter the text, indicate the compression level (amount of sentences chosen for cloze items), and you will be emailed when the content is generated. This is another way to produce example files, but only produces examples of the cloze type.
+
 ---
