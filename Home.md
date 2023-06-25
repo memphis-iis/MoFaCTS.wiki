@@ -28,6 +28,7 @@ Content Modules provide a list of learning materials that the user can practice 
 - Select a content module to practice with.
 - Enable or disable audio output for the selected module.
 - Enable or disable speech input for the selected module.
+- Tag Search for content modules by tag. The tags available depend on the modules that have been uploaded to the system.
 
 ### Unit Structure of Learning
 
@@ -47,11 +48,9 @@ Each unit in a Content Module can contain different types of trials or tasks. Th
 - **Sound**: Users are presented with a sound or piece of audio and asked a question about it.
 - **Short Answer**: Users are asked a question and must provide a short written answer.
 
-Content Modules also include several user edit functions that allow users to customize their learning experience:
+Content Modules also include several functions for admins:
 
 - **Impersonation Mode**: If the user is an admin, they can enable impersonation mode. In this mode, nothing will be logged and the user can simulate the experience of other users.
-- **Tag Search**: This feature allows users to search for content modules by tag. The tags available depend on the modules that have been uploaded to the system.
-- **Content Module Practice**: If the user is an admin or a teacher, they can enable content module practice mode. In this mode, the user can practice with any content module, regardless of whether it is currently assigned to a class.
 - **Show Content Module Admin Info**: If the user is an admin, they can enable this feature to view additional information about the content modules, such as the number of times each module has been practiced and the average score.
 - **Disable selected TDFs**: Allows administrative deactivation of tdfs that have been shared with others (for admin use).
 
