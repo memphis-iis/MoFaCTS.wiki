@@ -84,11 +84,7 @@ The Data Download function provides several options for downloading data:
 
 ## <a id="User-Admin"></a>User Admin
 
-The User Administration functionality is a part of the MoFacts system, designed to provide administrative users with the ability to manage users within the system. This functionality is accessible to users who have been assigned either the 'admin' or 'teacher' role.
-
-### Features
-
-The User Administration functionality provides the following features:
+The User Administration functionality is a part of the MoFacts system, designed to provide administrative users with the ability to manage users within the system. This functionality is accessible to users who have been assigned either the 'admin' or 'teacher' role. The User Administration functionality provides the following features:
 
 1. **Upload User File**: This feature allows administrators to upload a file containing user data. The data in the file is processed and used to update the user information in the system.
 
@@ -104,11 +100,7 @@ The User Administration functionality provides the following features:
 
 ## <a id="Class-Edit"></a>Class Edit
 
-The Class Edit Menu functionality is a part of the MoFacts system, specifically designed for users with 'admin' or 'teacher' roles. It provides these users with the ability to manage class-related information within the system.
-
-### Features
-
-The Class Edit Menu functionality provides the following features:
+The Class Edit Menu functionality is a part of the MoFacts system, specifically designed for users with 'admin' or 'teacher' roles. It provides these users with the ability to manage class-related information within the system. The Class Edit Menu functionality provides the following features:
 
 1. **Class Selection**: Teachers and admins can select a class from a dropdown menu. If a class is selected, its details are loaded into the form for editing. If no class is selected, the form is cleared for the creation of a new class.
 
@@ -122,11 +114,7 @@ This functionality is designed to make the management of classes and sections st
 
 ## <a id="TDF-Assignment-Edit"></a>TDF Assignment Edit
 
-The TDF Assignment Edit functionality is a part of the MoFacts system, specifically designed for users with 'admin' or 'teacher' roles. It provides these users with the ability to manage TDF (Tutor Description Format) assignments within the system.
-
-### Features
-
-The TDF Assignment Edit functionality provides the following features:
+The TDF Assignment Edit functionality is a part of the MoFacts system, specifically designed for users with 'admin' or 'teacher' roles. It provides these users with the ability to manage TDF (Tutor Description Format) assignments within the system. The TDF Assignment Edit functionality provides the following features:
 
 1. **Class Selection**: Teachers and admins can select a class from a dropdown menu. The TDF assignments for the selected class are loaded for editing.
 
@@ -151,11 +139,7 @@ The Instructor Reporting function provides a detailed report of student performa
 
 ## <a id="Admin-Controls"></a>Admin Controls
 
-The Admin Control Panel functionality is a part of the MoFacts system, specifically designed for users with 'admin' roles. It provides these users with the ability to manage the verbosity level of the system logs.
-
-### Features
-
-The Admin Control Panel functionality provides the following features:
+The Admin Control Panel functionality is a part of the MoFacts system, specifically designed for users with 'admin' roles. It provides these users with the ability to manage the verbosity level of the system logs. The Admin Control Panel functionality provides the following features:
 
 1. **Log Verbosity Control**: On the Admin Controls page, users can control the verbosity level of the system logs. The verbosity level determines the amount of detail included in the logs. Users can select the verbosity level from the following options:
 
@@ -169,11 +153,7 @@ The Admin Control Panel functionality provides the following features:
 
 ## <a id="Content-Generation"></a>Content Generation
 
-The Content Generation functionality is a part of the MoFacts system, specifically designed for users with 'admin' roles. It provides these users with the ability to generate content based on the input text and a specified compression level.
-
-### Features
-
-The Content Generation functionality provides the following features:
+The Content Generation functionality is a part of the MoFacts system, specifically designed for users with 'admin' roles. It provides these users with the ability to generate content based on the input text and a specified compression level. The Content Generation functionality provides the following features:
 
 1. **Input Text**: Users can input text into a provided text box. The text should be divided into sections by inserting '###' between each section.
 
