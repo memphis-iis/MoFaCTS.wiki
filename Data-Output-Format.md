@@ -52,5 +52,10 @@
  |**CF (Note)**|d(note, '')| Error logging notes|
  |* **Feedback Text**||The text or filename (e.g. image or sound location) of the feedback|
 
+
+ - CF_Self_Paced_Pretrial: the time between start of a trial and the user clicking to begin audio playback
+ - CF_Self_Paced_Posttrial: the time between answering a question and the user clicking to begin second audio playback (defaults to -1 on correct answer or in assessment sessions or if `allowuserdelayaudioplayback` is false)
+
+
 ---
 
