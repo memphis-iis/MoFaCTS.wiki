@@ -16,14 +16,14 @@ All TDFs contain a setspec tag defining the setup for the module, which applies 
 | lfparameter | 1  | set from 0 to 1 which indicates the percentage of the response characters for string responses that need to be correct. For example if the response is feemure and the answer is femur, the edit distance is 2, and the max length is 7 for the 2 words, so that mean score is 5/7 correct, and the item will be marked wrong if the lfparameter is grater than .714. The logic is that the lf parameter is the % of the word you must get correct to be marked close enough.
 | simTimeout | integer >0 | How many milliseconds simulation takes per simulated test
 | simCorrectProb | range from 0 to 1 | Chance that each simulated trial is correctly responded to
-| speechAPIKey | n/a | Google SR API key
+| speechAPIKey | n/a | Google SR API key, only applicable for experiments and classes, for other logins, key must be entered
 | audioInputEnabled | False | Whether SR is available |no
 | audioInputSensitivity |  | Setting for microphone gain. Has a default value of 20. Varying it could potentially improve speech-to-text accuracy. Its value can vary between 0 and 60. | no
 | speechIgnoreOutOf GrammarResponses | True | Boolean, whether to ignore and force users to try again if we transcribe a response not within the answer set of a tdf while using speech to text. autostopTranscriptionAttemptLimit controls how many times this is attempted for unit in delivery params.
 | speechOutOf GrammarFeedback | "Not a possible response." | Message to display if an answer not in the answer set is transcribed from speech recognition in the case that speechIgnoreOutOfGrammarResponses is set to true
 | enableAudio PromptAndFeedback |False| Boolean to enable/disable text to speech | no
 | audioPrompt SpeakingRate | 1 |Value from 0.1 to 2 for the speed of text to speech. Acts as percentage relative to 1
-| textToSpeechAPIKey |n/a  | Google TTS API key
+| textToSpeechAPIKey |n/a  | Google TTS API key, only applicable for experiments and classes, for other logins, key must be entered
 | shuffleclusters |n/a  | Allows shuffling within groups of n clusters, specified as x-y, each of which is shuffled as a unit, and replaced in the sequence. ranges may overlap as process is 1 by 1
 | experimentTarget |n/a  | location of no login link for tdf directly for experiments. Format is mofacts.optimallearning.org/experiment/experimentTarget 
 | swapclusters | n/a | Allows shuffling of groups of clusters, the n groups are shuffled, as specified by non-overlapping ranges. Shuffling the n groups occurs simultaneously. e.g. 0-3 4-6 7-9 indicates  3 groups and can result in 6 possible orders, groups 1,2,3; groups 1,3,2; 2,1,3; 2,3,1; 3,1,2; 3,2,1
