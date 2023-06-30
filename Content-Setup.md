@@ -30,7 +30,7 @@ To build a tdf it is recommended to start with an example, which can be download
 | prestimulusDisplay |n/a | String for the intertrial prompt before each trial (duration specificied in delivery params) 
 | progressReporterparams | Array [0.7,30,60,30,90,60] | OptimumDifficulty, amount of trials to use as history for difficulty, minimum trials to display mastery rate, amount of trials to use as history for mastery rate, minimum trials to display estimated mastery duration, amount of trials to use as history for mastery time estimate. The Items Mastered Graph will display total items introduced over all trials, not limited to trials in history. | no |
      
-## A TDF is a sequence of "units" following the setspec. Units have the following fields
+### A TDF is a sequence of "units" following the setspec. Units have the following fields
         
 | Fields | Default | Explanation |
 |--------|---------|------------|
@@ -49,7 +49,7 @@ To build a tdf it is recommended to start with an example, which can be download
 | turkbonus |n/a  | Amount of the Amazon Turk bonus triggered if unit is reached
 | picture |n/a  | image presented with the unit instructions
      
-## "deliveryparams" is designated within each unit if it gives practices or quiz items of some type.
+### "deliveryparams" is designated within each unit if it gives practices or quiz items of some type.
         
 | Fields | Default | Explanation |
 |--------|---------|------------|
@@ -85,7 +85,7 @@ add deliveryParam resetStudentPerformance to any unit where you want the user's 
 -allowuserdelayaudioplayback: default false allows user to select when they want to hear the audio file for a trial pre and post trial. 
 
 
-4. Learning unit creation
+### Learning unit creation
 
 Some units are learning sessions and have practice described in the "learningsession" tag:
 
@@ -183,7 +183,7 @@ Also: allow prob function to disable stim item in the probability function set p
 
 Stimulus files should be generated using the format of one of the example files. "stims" field indicates a cluster of related stimuli (1 or more). A selection of clusters of items are specified as the "clusterlist", e.g., 0-5 to specify the first 6 groups. All items of each cluster are used for learningsessions and may be specified in the sequence for assessment sessions.
 
-## Using the content generation
+### Using the content generation
 
 For content generation, our cloze generation algorithm can be used to make content from text. Enter the text, indicate the compression level (amount of sentences chosen for cloze items), and you will be emailed when the content is generated. This is another way to produce example files, but only produces examples of the cloze type.
 
