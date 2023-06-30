@@ -161,9 +161,9 @@ If a calculateProbability is used, you can rely on these values to compute the f
 
 Also: allow prob function to disable stim item in the probability function set p.available to false to disable it.
 
-* And the following optional tags are specified for the learningsession>:
-  * displayminseconds ) 0 is default (which implies no minimum) This is the mininmum time the student may may use the learning session for before they may skip to the next unit by pressign continue (to ensure some practice)
-  * displaymaxseconds 0 is default (which implies no maximuum) This is the maximuum time the student may use the practice (to standardize practice amount for the unit)
+And the following optional tags are specified for the learningsession>:
+- displayminseconds ) 0 is default (which implies no minimum) This is the mininmum time the student may may use the learning session for before they may skip to the next unit by pressign continue (to ensure some practice)
+- displaymaxseconds 0 is default (which implies no maximuum) This is the maximuum time the student may use the practice (to standardize practice amount for the unit)
 
 *** assessmentsession
 
