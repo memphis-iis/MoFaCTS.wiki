@@ -165,7 +165,7 @@ And the following optional tags are specified for the learningsession>:
 - displayminseconds ) 0 is default (which implies no minimum) This is the mininmum time the student may may use the learning session for before they may skip to the next unit by pressign continue (to ensure some practice)
 - displaymaxseconds 0 is default (which implies no maximuum) This is the maximuum time the student may use the practice (to standardize practice amount for the unit)
 
-*** assessmentsession
+### assessmentsession
 
 Assessment, factorials designs, and survey unit creation is done with the "assessmentsession" field which is the alternative to the "learningsession" field.       
 And the following required fields are specified for assessmentsession:
