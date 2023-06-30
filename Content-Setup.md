@@ -169,6 +169,7 @@ And the following optional tags are specified for the learningsession>:
 
 Assessment, factorials designs, and survey unit creation is done with the "assessmentsession" field which is the alternative to the "learningsession" field.       
 And the following required fields are specified for assessmentsession:
+
 - conditiontemplatesbygroup see below
 - initialpositions a list of the positions of the stimuli repetitions after the templating is applied.  The key information here is the start location of each of the template repetitions. the template itself allow inference of the other positions, but the software requires them (it serves as a logic checksum for the schedule)
 - randomizegroups not used in recent memory (could be removed)
@@ -177,12 +178,14 @@ And the following required fields are specified for assessmentsession:
 - assignrandomclusters this causes the assessment session, as a first step in making the schedule, to rerandomize the clusters (typically they are first randomized globally in the setspec which makes them random during the initial unit). To do random assignment for subsequent units this is needed because often subsequent units need to be randomized relative to initial units. for example in a pretest,learning, posttest design, you might need 3 randomization of the order
 
 And the following required tags are specified for conditiontemplatesbygroup>:
+
 - groupnames letters to indicate the names of conditions of practice applying to sequences of item or cluster practices
 - clustersrepeated this is how many time each cluster is repeated, it is the template length for each of the groupnames
 - templatesrepeated this is how many templates there are for each groupname (each containing )
 - groups this is a list for each group of a,b,c,d (4 csv values) for each trial within each repetition of each groupname. The first value is the stimulus item within the cluster (0 indexed) with r indicated a random index. The second value is the dispay mode, e.g. f is standard text responses, b is a button trial. The third value is the whether t, d, or s for a test without feedback, test with feedback, or feedback only. The 4th value is the 0 index location of this trial within the "template" for example 2,f,d,0 2,f,d,18 2,f,d,36 indicates 3 fill in trials for the 3rd stimulus in the cluster with the second trial 18 trials after the first and the third 18 trials after the second 
 
 And the following optional tags are specified for assessmentsession>:
+
 - randomchoices the random index mentioned in groups above
 
 ## Stimulus files
