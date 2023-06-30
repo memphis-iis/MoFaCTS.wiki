@@ -4,7 +4,7 @@ To setup some content for students, yourself, or someone else, you must create 2
 
 To build a tdf it is recommended to start with an example, which can be downloaded from the content page. The file has a JSON structure, the first grouping is the "setspec":
 
-1. All TDFs contain a setspec tag defining the setup for the module, which applies to all units.
+### All TDFs contain a setspec tag defining the setup for the module, which applies to all units.
        
 | Fields | Default | Explanation | Reqd |
 |--------|---------|------------|----------|
@@ -30,7 +30,7 @@ To build a tdf it is recommended to start with an example, which can be download
 | prestimulusDisplay |n/a | String for the intertrial prompt before each trial (duration specificied in delivery params) 
 | progressReporterparams | Array [0.7,30,60,30,90,60] | OptimumDifficulty, amount of trials to use as history for difficulty, minimum trials to display mastery rate, amount of trials to use as history for mastery rate, minimum trials to display estimated mastery duration, amount of trials to use as history for mastery time estimate. The Items Mastered Graph will display total items introduced over all trials, not limited to trials in history. | no |
      
-2. A TDF is a sequence of "units" following the setspec. Units have the following fields
+## A TDF is a sequence of "units" following the setspec. Units have the following fields
         
 | Fields | Default | Explanation |
 |--------|---------|------------|
@@ -49,7 +49,7 @@ To build a tdf it is recommended to start with an example, which can be download
 | turkbonus |n/a  | Amount of the Amazon Turk bonus triggered if unit is reached
 | picture |n/a  | image presented with the unit instructions
      
-3. "deliveryparams" is designated within each unit if it gives practices or quiz items of some type.
+## "deliveryparams" is designated within each unit if it gives practices or quiz items of some type.
         
 | Fields | Default | Explanation |
 |--------|---------|------------|
@@ -81,6 +81,9 @@ To build a tdf it is recommended to start with an example, which can be download
 | allowFeedbackTypeSelect | false| This allows users to set the feedbackType above by selecting an option on profile (note they could still choose one and it would be ignored if not set to true)
 | falseAnswerLimit | 9999999     | The number of incorrect responses provided for each button trial from incorrectResponses array in [**item**](#itemDef)s or buttonOptions in unit declaration.  This can be used to select a subset of button options basically.  
 add deliveryParam resetStudentPerformance to any unit where you want the user's displayed progress to be reset.historical data is preserved.
+
+-allowuserdelayaudioplayback: default false allows user to select when they want to hear the audio file for a trial pre and post trial. 
+
 
 4. Learning unit creation
 
