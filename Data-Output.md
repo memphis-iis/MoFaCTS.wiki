@@ -1,3 +1,6 @@
+## Data Output
+Content owners can download detailed information on their students as indicated below. This is used mostly for experiments, as teachers have access to summary reports for grading.
+
 ## Output of student data in DataShop format
   \* indicates fields are outputted for instruction screen trials and instruction units, while assessment sessions and learning session trials (after the instructions) produce the whole list of values.  "CF" in a name is the DataShop standardized method for adding new fields not in DataShop format already, but old fields should be used in preference in consulation with Pavlik on a case by case basis. DataShop format is specified here: https://pslcdatashop.web.cmu.edu/help?page=importFormatTd
 
