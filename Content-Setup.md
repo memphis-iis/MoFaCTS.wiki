@@ -199,4 +199,132 @@ Stimulus files should be generated using the format of one of the example files.
 
 For content generation, our cloze generation algorithm can be used to make content from text. Enter the text, indicate the compression level (amount of sentences chosen for cloze items), and you will be emailed when the content is generated. This is another way to produce example files, but only produces examples of the cloze type.
 
+
+## Features
+
+
+### Impersonating Students
+To impersonate a student without affecting the probability calculations, an Administrator or Teacher can select the Impersonate button next to the student’s email address in the User Admin page. To stop impersonating, one must log out of MoFACTs.
+
+## autostopTranscriptionAttemptLimit
+
+Positive integer indicating the max number of times to attempt a speech to text transcription before forcing the experiment to move on (with a wrong answer).
+
+## allowstimulusdropping
+One of “true”, “false”.  Enables/disables user reporting question as incorrect. If “true” button appears in trial allowing the user to report a question. Defaults to “false” if not specified.
+
+Button Trials
+
+Unit -> buttontrial
+One of “true”, “false”.  Turns on button trials
+
+Unit -> buttonorder
+One of “fixed”, “random”.  Randomizes button order if set to random.
+
+Unit -> buttonoptions
+Comprehensive list of all potential button options (comma separated) for this unit, overrides whatever is in actual stim file.
+
+deliveryParams -> falseAnswerLimit
+Max number of wrong answers to display as options.
+
+Images
+In button trials where responseType == "image" the responses are interpreted as image paths and feedback is presented as an image.
+
+## maxTrials 
+Integer from 1 - infinity.  After the given number of trials have been completed, the unit will count as finished.  This is in addition to timed limits on learning sessions.
+Note: currently only in mofacts3 branch
+
+## setspec: disableProgressReport
+This paramenter when set to true disables the student progress report
+
+# Stimulus Files
+An example stimulus file can be found [here](https://github.com/memphis-iis/mofacts-ies/blob/b3c6634e1d7a5cc88f0c71ea45a8c184e2a79ee0/mofacts/private/stims/exampleStim.json)
+
+# Learning Sessions
+
+# Assessment Sessions
+An Assessment Session portion of a TDF is a uniquely tailored set of unit “rules” that defines the encoding of the schedule creation process.  Each tag in the document binds a value to be sequentially processed by the Assessment Session’s corresponding Java class.  TDF documents made before the writing of this manual will need to have some tag names updated to match those found here.  Previous tag names can be found in the example under each entry.
+
+## Group Names                                        
+
+Contains single-character group names for each set of templates A to K (e.g. A, B, C, … K).
+
+ex. <groupnames>A B C</groupnames>
+Three groups labeled A, B, and C.
+
+## Clusters Repeated    
+
+Contained integers determine the number of times a cluster will repeat in a template.                                    
+ex. <clustersrepeated>1 3 3</clustersrepeated> *Previously <grouptemplatesizes>
+Clusters will be displayed once in group A, repeated three times in both groups B and C
+
+## Templates Repeated
+
+Contained integers determine the number of times a template will repeat.
+
+ex. <templatesrepeated>2 2 2</templatesrepeated> *Previously <grouptemplatenum>
+Groups A, B, and C will all be presented twice.
+
+## Group
+
+Used to edit individual templates, to configure which stimulus will be used (or whether the stimulus selected will be random), forwards or backwards processing (recently deprecated), the type of session (assessment, test, etc.) and the position of the group in a schedule.  The arrangement of group options correspond directly to the initial positions, like so:
+
+( a )     ( b )    ( c )   ( d )    ( e )    ( f )
+0,f,t,0 0,f,t,0 0,f,t,0 0,f,t,1 0,f,t,1 0,f,t,1
+
+( a )  ( b )  ( c )  ( d )( e ) ( f )
+A_1  A_2  A_3  A_1 A_2 A_3
+
+Note that when A_1 occurs a second time in the initial positions, the 4th parameter of the corresponding group is 1.  The following B_1 and C_1 groups are also in the “first” position (since the positions are indexed beginning at zero).  
+
+ex. 0,f,t,8
+Stimulus in the 0th position of the cluster will be used, test session, 8th position in group arrangement (remember that the index begins at 0, so visually the group will be in the 9th position)
+
+## Initial Positions
+
+An initial, visual arrangement of each group index.
+
+ex.
+<initialpositions> *Previously <conditionpositionsbygroup>
+    A_1 A_2 A_1
+    B_1 B_2 B_1
+    C_1 C_2 C_1
+</initialpositions>
+
+Each template of a new index is in the 0th position.  In this example, the second A_1, B_1, and C_1 are all indexed at position 2 of 0-2.  A_2, B_2, and C_2 are in the 0th position, since they occur for a first and only one time.
+
+## Randomize Groups
+
+Boolean value that determines randomization within a group name.
+
+ex. <randomizegroups>true</randomizegroups> *Previously <randomizeconditionsbygroup>
+
+## Cluster List
+
+Clusters to be used by groups.
+
+ex. <clusterlist>0-7</clusterlist> 
+If there are 10 clusters, only 0-7 will be used
+
+## Assign Random Clusters
+
+Boolean value that determines if clusters are to be randomly assigned to groups.
+
+ex. <assignrandomclusters>false</assignrandomclusters>
+
+Permute Final Result
+
+ex. <permutefinalresult>0-10</permutefinalresult>
+or
+<permutefinalresult>0-3 4-7 8-10</permutefinalresult>
+Both of the above are acceptable forms, the latter being the format for partitioned permutations
+
+## Multiple Choice Coding 
+
+Using HTML in Stimuli
+
+    MoFaCTS runs in HTML5, which gives the system a wide array of capabilities. The HTML coding can be used to alter the appearance of trials by bolding or italicizing text as well as to add images to the trials. This specific function of MoFaCTS allows the system to adapt to multimedia trials containing both images and text. 
+
+
+
 ---
