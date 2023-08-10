@@ -3,7 +3,7 @@
 * **[Content Creation and Posting](https://github.com/memphis-iis/mofacts-ies/wiki/Content-Creation-and-Posting)**
      * **[Data Output](https://github.com/memphis-iis/mofacts-ies/wiki/Data-Output)**
 
-Deploy docker images to local machine (for development)
-Deploy docker images to server (to host content)
-Build MoFaCTS docker images from code (if you modified the code)
+[Deploy docker images to local machine]() (for development)
+[Deploy docker images to server]() (to host content)
+[Build MoFaCTS docker images](https://github.com/memphis-iis/mofacts-ies/wiki/Building-Mofacts-using-Docker-Compose) from code (if you modified the code)
 
