@@ -5,4 +5,4 @@
 * **[Deploy docker images to local machine]() (for development)**
 * **[Deploy docker images to server]() (to host content)**
 * **[Build MoFaCTS docker images](https://github.com/memphis-iis/mofacts-ies/wiki/Building-Mofacts-using-Docker-Compose) from code (if you modified the code)**
-
+* **[Cost analysis](https://github.com/memphis-iis/mofacts-ies/wiki/Cost-analysis)**
