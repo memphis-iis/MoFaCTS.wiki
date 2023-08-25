@@ -3,6 +3,6 @@
 * **[Content Creation and Posting](https://github.com/memphis-iis/mofacts-ies/wiki/Content-Creation-and-Posting)**
      * **[Data Output](https://github.com/memphis-iis/mofacts-ies/wiki/Data-Output)**
 * **[Deploy docker images to local machine](https://github.com/memphis-iis/mofacts-ies/wiki/Local-Install) (for development)**
-* **[Deploy docker images to server]() (to host content)**
+* **[Deploy docker images to server](https://github.com/memphis-iis/mofacts-ies/wiki/Remote-Install) (to host content)**
 * **[Build MoFaCTS docker images](https://github.com/memphis-iis/mofacts-ies/wiki/Building-Mofacts-using-Docker-Compose) from code (if you modified the code)**
 * **[Cost analysis](https://github.com/memphis-iis/mofacts-ies/wiki/Cost-analysis)**
