@@ -25,6 +25,9 @@
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
 
+- maxTrials 
+Integer from 1 - infinity.  After the given number of trials have been completed, the unit will count as finished.  This is in addition to timed limits on learning sessions.
+Note: currently only in mofacts3 branch
 
 To setup some content for students, yourself, or someone else, you must create 2 files, a TDF and a stimulus file. It is usually best to download an example from the server (all demo files are free to download) and build from there. 
 
@@ -359,9 +362,6 @@ Both of the above are acceptable forms, the latter being the format for partitio
 
 ## Misc
 
-### autostopTranscriptionAttemptLimit
-
-Positive integer indicating the max number of times to attempt a speech to text transcription before forcing the experiment to move on (with a wrong answer).
 
 
 Button Trials
@@ -381,9 +381,6 @@ Max number of wrong answers to display as options.
 Images
 In button trials where responseType == "image" the responses are interpreted as image paths and feedback is presented as an image.
 
-### maxTrials 
-Integer from 1 - infinity.  After the given number of trials have been completed, the unit will count as finished.  This is in addition to timed limits on learning sessions.
-Note: currently only in mofacts3 branch
 
 # Stimulus Files
 An example stimulus file can be found [here](https://github.com/memphis-iis/mofacts-ies/blob/b3c6634e1d7a5cc88f0c71ea45a8c184e2a79ee0/mofacts/private/stims/exampleStim.json)
