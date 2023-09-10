@@ -31,6 +31,34 @@ All TDFs contain a setspec tag defining the setup for the module, which applies 
 | prestimulusDisplay |n/a | String for the intertrial prompt before each trial (duration specificied in delivery params) 
 | progressReporterparams | Array [0.7,30,60,30,90,60] | OptimumDifficulty, amount of trials to use as history for difficulty, minimum trials to display mastery rate, amount of trials to use as history for mastery rate, minimum trials to display estimated mastery duration, amount of trials to use as history for mastery time estimate. The Items Mastered Graph will display total items introduced over all trials, not limited to trials in history. | no |
      
+
+
+Example:
+`		"setspec": {
+			"lessonname": "Chapter 9",
+			"userselect": "true",
+			"stimulusfile": "ch9.10.selected-cloze.json",
+			"lfparameter": ".85",
+			"audioInputEnabled": "true",
+			"audioInputSensitivity": "15",
+			"speechIgnoreOutOfGrammarResponses": "false",
+			"speechOutOfGrammarFeedback": "Please try again",
+			"enableAudioPromptAndFeedback": "true",
+			"audioPromptSpeakingRate": "1",
+			"textToSpeechAPIKey": "AIzaSyAjxoQ8qRAw88SI2H3F97TT7bPyOhxz-B0",
+			"speechAPIKey": "AIzaSyAjxoQ8qRAw88SI2H3F97TT7bPyOhxz-B0",
+			"alternateImageFiltering": "true",
+			"tags" : ["Anatomy and Physiology","A & P","Holes"],
+			"progressReporterParams": [0.8,30,60,30,90,60],
+			"tips": [
+				"<ul>\r\n Sometimes, you will be given the first part of the keyword as a hint; you may type either&nbsp;the entire keyword or the remaining part of the keyword as your answer.\r\n </ul>\r\n <p><img title=\"\" src=\"cropped 4.png\" alt=\"\" /><img title=\"\" src=\"cropped 3.png\" alt=\"\" /></p>",
+				"<ul>\r\n You can change the settings so that the computer reads the question out loud to you; you can adjust the speed of the computer reading out loud by changing the speed from Normal to 1.25 or higher (faster)&nbsp;or to 0.75 or lower (slower)\r\n </ul>\r\n <p><img title=\"\" src=\"cropped 2.png\" alt=\"\" /></p>",
+				"<ul>\r\n Click on the Progress button to see how completely you have covered the material.\r\n </ul>\r\n <p><img title=\"\" src=\"cropped 5.png\" alt=\"\" /></p>\r\n <p><img title=\"\" src=\"cropped 6.png\" alt=\"\" /></p>",
+				"<ul>\r\n There is a timer on each question; this timer is for your benefit so you don't waste time if you can't recall. Remember that this is not a test, and it is okay to get questions wrong! When your answer is wrong, the system will wait before it gives you a new question, so you can read the feedback before continuing. \r\n </ul>\r\n <p><img title=\"\" src=\"cropped 1.png\" alt=\"\" /></p>",
+				"<ul>\r\n If you have any problems, click on the Report Error&nbsp;button; this will automatically send the programmers and project lead an email about your issue\r\n </ul>\r\n <p><img title=\"\" src=\"cropped 7.png\" alt=\"\" /></p>"
+			]
+		},`
+ 
 ### units
 
 A TDF is a sequence of "units" following the setspec. Units have the following fields
