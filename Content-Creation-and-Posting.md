@@ -277,62 +277,7 @@ And the following required tags are specified for conditiontemplatesbygroup>:
 - clustersrepeated this is how many time each cluster is repeated, it is the template length for each of the groupnames
 - templatesrepeated this is how many templates there are for each groupname (each containing )
 - groups this is a list for each group of a,b,c,d (4 csv values) for each trial within each repetition of each groupname. The first value is the stimulus item within the cluster (0 indexed) with r indicated a random index. The second value is the dispay mode, e.g. f is standard text responses, b is a button trial. The third value is the whether t, d, or s for a test without feedback, test with feedback, or feedback only. The 4th value is the 0 index location of this trial within the "template" for example 2,f,d,0 2,f,d,18 2,f,d,36 indicates 3 fill in trials for the 3rd stimulus in the cluster with the second trial 18 trials after the first and the third 18 trials after the second 
-
-And the following optional tags are specified for assessmentsession>:
-
 - randomchoices the random index mentioned in groups above
-
-## Stimulus files
-
-Stimulus files should be generated using the format of one of the example files. "stims" field indicates a cluster of related stimuli (1 or more). A selection of clusters of items are specified as the "clusterlist", e.g., 0-5 to specify the first 6 groups. All items of each cluster are used for learningsessions and may be specified in the sequence for assessment sessions.
-
-### Using the content generation
-
-For content generation, our cloze generation algorithm can be used to make content from text. Enter the text, indicate the compression level (amount of sentences chosen for cloze items), and you will be emailed when the content is generated. This is another way to produce example files, but only produces examples of the cloze type.
-
-
-## Features
-
-
-### Impersonating Students
-To impersonate a student without affecting the probability calculations, an Administrator or Teacher can select the Impersonate button next to the student’s email address in the User Admin page. To stop impersonating, one must log out of MoFACTs.
-
-## autostopTranscriptionAttemptLimit
-
-Positive integer indicating the max number of times to attempt a speech to text transcription before forcing the experiment to move on (with a wrong answer).
-
-## allowstimulusdropping
-One of “true”, “false”.  Enables/disables user reporting question as incorrect. If “true” button appears in trial allowing the user to report a question. Defaults to “false” if not specified.
-
-Button Trials
-
-Unit -> buttontrial
-One of “true”, “false”.  Turns on button trials
-
-Unit -> buttonorder
-One of “fixed”, “random”.  Randomizes button order if set to random.
-
-Unit -> buttonoptions
-Comprehensive list of all potential button options (comma separated) for this unit, overrides whatever is in actual stim file.
-
-deliveryParams -> falseAnswerLimit
-Max number of wrong answers to display as options.
-
-Images
-In button trials where responseType == "image" the responses are interpreted as image paths and feedback is presented as an image.
-
-## maxTrials 
-Integer from 1 - infinity.  After the given number of trials have been completed, the unit will count as finished.  This is in addition to timed limits on learning sessions.
-Note: currently only in mofacts3 branch
-
-## setspec: disableProgressReport
-This paramenter when set to true disables the student progress report
-
-# Stimulus Files
-An example stimulus file can be found [here](https://github.com/memphis-iis/mofacts-ies/blob/b3c6634e1d7a5cc88f0c71ea45a8c184e2a79ee0/mofacts/private/stims/exampleStim.json)
-
-# Learning Sessions
-
 # Assessment Sessions
 An Assessment Session portion of a TDF is a uniquely tailored set of unit “rules” that defines the encoding of the schedule creation process.  Each tag in the document binds a value to be sequentially processed by the Assessment Session’s corresponding Java class.  TDF documents made before the writing of this manual will need to have some tag names updated to match those found here.  Previous tag names can be found in the example under each entry.
 
@@ -412,9 +357,50 @@ Both of the above are acceptable forms, the latter being the format for partitio
 
 ## Multiple Choice Coding 
 
-Using HTML in Stimuli
 
-    MoFaCTS runs in HTML5, which gives the system a wide array of capabilities. The HTML coding can be used to alter the appearance of trials by bolding or italicizing text as well as to add images to the trials. This specific function of MoFaCTS allows the system to adapt to multimedia trials containing both images and text. 
+
+## autostopTranscriptionAttemptLimit
+
+Positive integer indicating the max number of times to attempt a speech to text transcription before forcing the experiment to move on (with a wrong answer).
+
+## allowstimulusdropping
+One of “true”, “false”.  Enables/disables user reporting question as incorrect. If “true” button appears in trial allowing the user to report a question. Defaults to “false” if not specified.
+
+Button Trials
+
+Unit -> buttontrial
+One of “true”, “false”.  Turns on button trials
+
+Unit -> buttonorder
+One of “fixed”, “random”.  Randomizes button order if set to random.
+
+Unit -> buttonoptions
+Comprehensive list of all potential button options (comma separated) for this unit, overrides whatever is in actual stim file.
+
+deliveryParams -> falseAnswerLimit
+Max number of wrong answers to display as options.
+
+Images
+In button trials where responseType == "image" the responses are interpreted as image paths and feedback is presented as an image.
+
+## maxTrials 
+Integer from 1 - infinity.  After the given number of trials have been completed, the unit will count as finished.  This is in addition to timed limits on learning sessions.
+Note: currently only in mofacts3 branch
+
+## setspec: disableProgressReport
+This paramenter when set to true disables the student progress report
+
+# Stimulus Files
+An example stimulus file can be found [here](https://github.com/memphis-iis/mofacts-ies/blob/b3c6634e1d7a5cc88f0c71ea45a8c184e2a79ee0/mofacts/private/stims/exampleStim.json)
+
+
+## Stimulus files
+
+Stimulus files should be generated using the format of one of the example files. "stims" field indicates a cluster of related stimuli (1 or more). A selection of clusters of items are specified as the "clusterlist", e.g., 0-5 to specify the first 6 groups. All items of each cluster are used for learningsessions and may be specified in the sequence for assessment sessions.
+
+### Using the content generation
+
+For content generation, our cloze generation algorithm can be used to make content from text. Enter the text, indicate the compression level (amount of sentences chosen for cloze items), and you will be emailed when the content is generated. This is another way to produce example files, but only produces examples of the cloze type.
 
 
 
