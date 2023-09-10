@@ -34,7 +34,8 @@ All TDFs contain a setspec tag defining the setup for the module, which applies 
 
 
 Example:
-`		"setspec": {
+```json
+		"setspec": {
 			"lessonname": "Chapter 9",
 			"userselect": "true",
 			"stimulusfile": "ch9.10.selected-cloze.json",
@@ -57,7 +58,8 @@ Example:
 				"<ul>\r\n There is a timer on each question; this timer is for your benefit so you don't waste time if you can't recall. Remember that this is not a test, and it is okay to get questions wrong! When your answer is wrong, the system will wait before it gives you a new question, so you can read the feedback before continuing. \r\n </ul>\r\n <p><img title=\"\" src=\"cropped 1.png\" alt=\"\" /></p>",
 				"<ul>\r\n If you have any problems, click on the Report Error&nbsp;button; this will automatically send the programmers and project lead an email about your issue\r\n </ul>\r\n <p><img title=\"\" src=\"cropped 7.png\" alt=\"\" /></p>"
 			]
-		},`
+		},
+```
  
 ### units
 
