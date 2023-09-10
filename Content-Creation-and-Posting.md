@@ -1,28 +1,3 @@
-- [Training/Tutor Definition File (TDF)](#training-tutor-definition-file--tdf-)
-  * [setspec](#setspec)
-  * [units](#units)
-  * [deliveryparams](#deliveryparams)
-  * [learningsession](#learningsession)
-  * [Assessment Sessions](#assessment-sessions)
-    + [Group Names](#group-names)
-    + [Clusters Repeated](#clusters-repeated)
-    + [Templates Repeated](#templates-repeated)
-    + [Group](#group)
-    + [Initial Positions](#initial-positions)
-    + [Randomize Groups](#randomize-groups)
-    + [Cluster List](#cluster-list)
-    + [Assign Random Clusters](#assign-random-clusters)
-    + [Multiple Choice Coding](#multiple-choice-coding)
-  * [Misc](#misc)
-    + [autostopTranscriptionAttemptLimit](#autostoptranscriptionattemptlimit)
-    + [allowstimulusdropping](#allowstimulusdropping)
-    + [maxTrials](#maxtrials)
-    + [setspec: disableProgressReport](#setspec--disableprogressreport)
-- [Stimulus Files](#stimulus-files)
-  * [Stimulus file srructure](#stimulus-file-srructure)
-    + [Using the content generation](#using-the-content-generation)
-
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
 
 - maxTrials 
@@ -306,7 +281,7 @@ Groups A, B, and C will all be presented twice.
 
 ### Group
 
-Used to edit individual templates, to configure which stimulus will be used (or whether the stimulus selected will be random), forwards or backwards processing (recently deprecated), the type of session (assessment, test, etc.) and the position of the group in a schedule.  The arrangement of group options correspond directly to the initial positions, like so:
+Used to edit individual templates, to configure which stimulus will be used (or whether the stimulus selected will be random), fill-in or button (Multiple choice), the type of trial (assessment, test, etc.), and the position of the group in a schedule.  The arrangement of group options corresponds directly to the initial positions, like so:
 
 ( a )     ( b )    ( c )   ( d )    ( e )    ( f )
 0,f,t,0 0,f,t,0 0,f,t,0 0,f,t,1 0,f,t,1 0,f,t,1
@@ -360,26 +335,7 @@ Both of the above are acceptable forms, the latter being the format for partitio
 
 ### Multiple Choice Coding 
 
-## Misc
 
-
-
-Button Trials
-
-Unit -> buttontrial
-One of “true”, “false”.  Turns on button trials
-
-Unit -> buttonorder
-One of “fixed”, “random”.  Randomizes button order if set to random.
-
-Unit -> buttonoptions
-Comprehensive list of all potential button options (comma separated) for this unit, overrides whatever is in actual stim file.
-
-deliveryParams -> falseAnswerLimit
-Max number of wrong answers to display as options.
-
-Images
-In button trials where responseType == "image" the responses are interpreted as image paths and feedback is presented as an image.
 
 
 # Stimulus Files
@@ -394,6 +350,9 @@ Stimulus files should be generated using the format of one of the example files.
 
 For content generation, our cloze generation algorithm can be used to make content from text. Enter the text, indicate the compression level (amount of sentences chosen for cloze items), and you will be emailed when the content is generated. This is another way to produce example files, but only produces examples of the cloze type.
 
+
+Images
+In button trials where responseType == "image" the responses are interpreted as image paths and feedback is presented as an image.
 
 
 ---
