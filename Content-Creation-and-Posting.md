@@ -57,8 +57,9 @@ All TDFs contain a setspec tag defining the setup for the module, which applies 
 | swapclusters | n/a | Allows shuffling of groups of clusters, the n groups are shuffled, as specified by non-overlapping ranges. Shuffling the n groups occurs simultaneously. e.g. 0-3 4-6 7-9 indicates  3 groups and can result in 6 possible orders, groups 1,2,3; groups 1,3,2; 2,1,3; 2,3,1; 3,1,2; 3,2,1
 | randomizedDelivery |n/a  | This is the count for how many retention interval conditions the tdf contains. It requires a unit of the tdf to have retention interval marks equal to the count in a unit as follows: <br>deliveryparams><br>&nbsp;&nbsp;lockoutminutes># of minutes here</lockoutminutes><br></deliveryparams>
 | prestimulusDisplay |n/a | String for the intertrial prompt before each trial (duration specificied in delivery params) 
-| progressReporterparams | Array [0.7,30,60,30,90,60] | OptimumDifficulty, amount of trials to use as history for difficulty, minimum trials to display mastery rate, amount of trials to use as history for mastery rate, minimum trials to display estimated mastery duration, amount of trials to use as history for mastery time estimate. The Items Mastered Graph will display total items introduced over all trials, not limited to trials in history. | no |
-     
+| progressReporterparams | Array [0.7,30,60,30,90,60] | OptimumDifficulty, amount of trials to use as history for difficulty, minimum trials to display mastery rate, amount of trials to use as history for mastery rate, minimum trials to display estimated mastery duration, amount of trials to use as history for mastery time estimate. The Items Mastered Graph will display total items introduced over all trials, not limited to trials in history. | no |     
+| disableProgressReport | false | This paramenter when set to true disables the student progress report | no|
+
 
 
 Example:
@@ -384,9 +385,6 @@ In button trials where responseType == "image" the responses are interpreted as 
 ### maxTrials 
 Integer from 1 - infinity.  After the given number of trials have been completed, the unit will count as finished.  This is in addition to timed limits on learning sessions.
 Note: currently only in mofacts3 branch
-
-### setspec: disableProgressReport
-This paramenter when set to true disables the student progress report
 
 # Stimulus Files
 An example stimulus file can be found [here](https://github.com/memphis-iis/mofacts-ies/blob/b3c6634e1d7a5cc88f0c71ea45a8c184e2a79ee0/mofacts/private/stims/exampleStim.json)
