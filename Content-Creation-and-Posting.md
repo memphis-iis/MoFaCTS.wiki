@@ -1,28 +1,4 @@
-  * [Training/Tutor Definition File (TDF)](#training-tutor-definition-file--tdf-)
-    + [setspec](#setspec)
-    + [units](#units)
-    + [deliveryparams](#deliveryparams)
-    + [learningsession](#learningsession)
-    + [assessmentsession](#assessmentsession)
-- [Assessment Sessions](#assessment-sessions)
-  * [Group Names](#group-names)
-  * [Clusters Repeated](#clusters-repeated)
-  * [Templates Repeated](#templates-repeated)
-  * [Group](#group)
-  * [Initial Positions](#initial-positions)
-  * [Randomize Groups](#randomize-groups)
-  * [Cluster List](#cluster-list)
-  * [Assign Random Clusters](#assign-random-clusters)
-  * [Multiple Choice Coding](#multiple-choice-coding)
-  * [autostopTranscriptionAttemptLimit](#autostoptranscriptionattemptlimit)
-  * [allowstimulusdropping](#allowstimulusdropping)
-  * [maxTrials](#maxtrials)
-  * [setspec: disableProgressReport](#setspec--disableprogressreport)
-- [Stimulus Files](#stimulus-files)
-  * [Stimulus files](#stimulus-files)
-    + [Using the content generation](#using-the-content-generation)
 
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
 
 To setup some content for students, yourself, or someone else, you must create 2 files, a TDF and a stimulus file. 
@@ -257,7 +233,7 @@ Example of Learning session unit:
 
 
 
-### assessmentsession
+# assessmentsession
 
 Assessment, factorials designs, and survey unit creation is done with the "assessmentsession" field which is the alternative to the "learningsession" field.       
 And the following required fields are specified for assessmentsession:
@@ -355,7 +331,7 @@ Both of the above are acceptable forms, the latter being the format for partitio
 
 ## Multiple Choice Coding 
 
-
+#Misc
 
 ## autostopTranscriptionAttemptLimit
 
