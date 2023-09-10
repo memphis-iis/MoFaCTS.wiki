@@ -1,3 +1,32 @@
+  * [Training/Tutor Definition File (TDF)](#training-tutor-definition-file--tdf-)
+    + [setspec](#setspec)
+    + [units](#units)
+    + [deliveryparams](#deliveryparams)
+    + [learningsession](#learningsession)
+    + [assessmentsession](#assessmentsession)
+  * [Stimulus files](#stimulus-files)
+    + [Using the content generation](#using-the-content-generation)
+  * [Features](#features)
+    + [Impersonating Students](#impersonating-students)
+  * [autostopTranscriptionAttemptLimit](#autostoptranscriptionattemptlimit)
+  * [allowstimulusdropping](#allowstimulusdropping)
+  * [maxTrials](#maxtrials)
+  * [setspec: disableProgressReport](#setspec--disableprogressreport)
+- [Stimulus Files](#stimulus-files)
+- [Learning Sessions](#learning-sessions)
+- [Assessment Sessions](#assessment-sessions)
+  * [Group Names](#group-names)
+  * [Clusters Repeated](#clusters-repeated)
+  * [Templates Repeated](#templates-repeated)
+  * [Group](#group)
+  * [Initial Positions](#initial-positions)
+  * [Randomize Groups](#randomize-groups)
+  * [Cluster List](#cluster-list)
+  * [Assign Random Clusters](#assign-random-clusters)
+  * [Multiple Choice Coding](#multiple-choice-coding)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 To setup some content for students, yourself, or someone else, you must create 2 files, a TDF and a stimulus file. 
 
 ## Training/Tutor Definition File (TDF)
