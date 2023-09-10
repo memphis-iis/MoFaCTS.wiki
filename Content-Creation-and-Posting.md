@@ -232,8 +232,8 @@ Example of Learning session unit:
 ```
 
 
-
-# assessmentsession
+# Assessment Sessions
+An Assessment Session portion of a TDF is a uniquely tailored set of unit “rules” that defines the encoding of the schedule creation process.  Each tag in the document binds a value to be sequentially processed by the Assessment Session’s corresponding Java class.  TDF documents made before the writing of this manual will need to have some tag names updated to match those found here.  Previous tag names can be found in the example under each entry.
 
 Assessment, factorials designs, and survey unit creation is done with the "assessmentsession" field which is the alternative to the "learningsession" field.       
 And the following required fields are specified for assessmentsession:
@@ -252,8 +252,7 @@ And the following required tags are specified for conditiontemplatesbygroup>:
 - templatesrepeated this is how many templates there are for each groupname (each containing )
 - groups this is a list for each group of a,b,c,d (4 csv values) for each trial within each repetition of each groupname. The first value is the stimulus item within the cluster (0 indexed) with r indicated a random index. The second value is the dispay mode, e.g. f is standard text responses, b is a button trial. The third value is the whether t, d, or s for a test without feedback, test with feedback, or feedback only. The 4th value is the 0 index location of this trial within the "template" for example 2,f,d,0 2,f,d,18 2,f,d,36 indicates 3 fill in trials for the 3rd stimulus in the cluster with the second trial 18 trials after the first and the third 18 trials after the second 
 - randomchoices the random index mentioned in groups above
-# Assessment Sessions
-An Assessment Session portion of a TDF is a uniquely tailored set of unit “rules” that defines the encoding of the schedule creation process.  Each tag in the document binds a value to be sequentially processed by the Assessment Session’s corresponding Java class.  TDF documents made before the writing of this manual will need to have some tag names updated to match those found here.  Previous tag names can be found in the example under each entry.
+
 
 ## Group Names                                        
 
