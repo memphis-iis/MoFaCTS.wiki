@@ -1,3 +1,23 @@
+- [Training/Tutor Definition File (TDF)](#training-tutor-definition-file--tdf-)
+  * [setspec](#setspec)
+  * [units](#units)
+  * [deliveryparams](#deliveryparams)
+  * [learningsession](#learningsession)
+  * [Assessment Sessions](#assessment-sessions)
+    + [Group Names](#group-names)
+    + [Clusters Repeated](#clusters-repeated)
+    + [Templates Repeated](#templates-repeated)
+    + [Group](#group)
+    + [Initial Positions](#initial-positions)
+    + [Randomize Groups](#randomize-groups)
+    + [Cluster List](#cluster-list)
+    + [Assign Random Clusters](#assign-random-clusters)
+- [Stimulus Files](#stimulus-files)
+  * [Stimulus file srructure](#stimulus-file-srructure)
+    + [Using the content generation](#using-the-content-generation)
+    + [Images](#images)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
 
 - maxTrials 
@@ -332,10 +352,6 @@ ex. <permutefinalresult>0-10</permutefinalresult>
 or
 <permutefinalresult>0-3 4-7 8-10</permutefinalresult>
 Both of the above are acceptable forms, the latter being the format for partitioned permutations
-
-### Multiple Choice Coding 
-
-
 
 
 # Stimulus Files
