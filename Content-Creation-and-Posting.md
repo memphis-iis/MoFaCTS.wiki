@@ -3,11 +3,11 @@
 
 To setup some content for students, yourself, or someone else, you must create 2 files, a TDF and a stimulus file. 
 
-## Training/Tutor Definition File (TDF)
+# Training/Tutor Definition File (TDF)
 
 To build a TDF it is recommended to start with an example, which can be downloaded from the _URL to be added_. The file has a JSON structure, the first grouping is the "setspec":
 
-### setspec
+## setspec
 All TDFs contain a setspec tag defining the setup for the module, which applies to all units.
        
 | Fields | Default | Explanation | Reqd |
@@ -64,7 +64,7 @@ Example:
 		}}
 ```
  
-### units
+## units
 
 A TDF is a sequence of "units" following the setspec. Units have the following fields
         
@@ -85,7 +85,7 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 | turkbonus |n/a  | Amount of the Amazon Turk bonus triggered if unit is reached
 | picture |n/a  | image presented with the unit instructions
      
-### deliveryparams
+## deliveryparams
 "deliveryparams" is designated within each unit if it gives practices or quiz items of some type.
         
 | Fields | Default | Explanation |
@@ -124,7 +124,7 @@ add deliveryParam resetStudentPerformance to any unit where you want the user's 
 
 
 
-### learningsession
+## learningsession
 
 Some units are learning sessions and have practice described in the "learningsession" tag:
 
@@ -232,7 +232,7 @@ Example of Learning session unit:
 ```
 
 
-# Assessment Sessions
+## Assessment Sessions
 An Assessment Session portion of a TDF is a uniquely tailored set of unit “rules” that defines the encoding of the schedule creation process.  Each tag in the document binds a value to be sequentially processed by the Assessment Session’s corresponding Java class.  TDF documents made before the writing of this manual will need to have some tag names updated to match those found here.  Previous tag names can be found in the example under each entry.
 
 Assessment, factorials designs, and survey unit creation is done with the "assessmentsession" field which is the alternative to the "learningsession" field.       
@@ -254,27 +254,27 @@ And the following required tags are specified for conditiontemplatesbygroup>:
 - randomchoices the random index mentioned in groups above
 
 
-## Group Names                                        
+### Group Names                                        
 
 Contains single-character group names for each set of templates A to K (e.g. A, B, C, … K).
 
 ex. <groupnames>A B C</groupnames>
 Three groups labeled A, B, and C.
 
-## Clusters Repeated    
+### Clusters Repeated    
 
 Contained integers determine the number of times a cluster will repeat in a template.                                    
 ex. <clustersrepeated>1 3 3</clustersrepeated> *Previously <grouptemplatesizes>
 Clusters will be displayed once in group A, repeated three times in both groups B and C
 
-## Templates Repeated
+### Templates Repeated
 
 Contained integers determine the number of times a template will repeat.
 
 ex. <templatesrepeated>2 2 2</templatesrepeated> *Previously <grouptemplatenum>
 Groups A, B, and C will all be presented twice.
 
-## Group
+### Group
 
 Used to edit individual templates, to configure which stimulus will be used (or whether the stimulus selected will be random), forwards or backwards processing (recently deprecated), the type of session (assessment, test, etc.) and the position of the group in a schedule.  The arrangement of group options correspond directly to the initial positions, like so:
 
@@ -289,7 +289,7 @@ Note that when A_1 occurs a second time in the initial positions, the 4th parame
 ex. 0,f,t,8
 Stimulus in the 0th position of the cluster will be used, test session, 8th position in group arrangement (remember that the index begins at 0, so visually the group will be in the 9th position)
 
-## Initial Positions
+### Initial Positions
 
 An initial, visual arrangement of each group index.
 
@@ -302,20 +302,20 @@ ex.
 
 Each template of a new index is in the 0th position.  In this example, the second A_1, B_1, and C_1 are all indexed at position 2 of 0-2.  A_2, B_2, and C_2 are in the 0th position, since they occur for a first and only one time.
 
-## Randomize Groups
+### Randomize Groups
 
 Boolean value that determines randomization within a group name.
 
 ex. <randomizegroups>true</randomizegroups> *Previously <randomizeconditionsbygroup>
 
-## Cluster List
+### Cluster List
 
 Clusters to be used by groups.
 
 ex. <clusterlist>0-7</clusterlist> 
 If there are 10 clusters, only 0-7 will be used
 
-## Assign Random Clusters
+### Assign Random Clusters
 
 Boolean value that determines if clusters are to be randomly assigned to groups.
 
@@ -328,15 +328,15 @@ or
 <permutefinalresult>0-3 4-7 8-10</permutefinalresult>
 Both of the above are acceptable forms, the latter being the format for partitioned permutations
 
-## Multiple Choice Coding 
+### Multiple Choice Coding 
 
-# Misc
+## Misc
 
-## autostopTranscriptionAttemptLimit
+### autostopTranscriptionAttemptLimit
 
 Positive integer indicating the max number of times to attempt a speech to text transcription before forcing the experiment to move on (with a wrong answer).
 
-## allowstimulusdropping
+### allowstimulusdropping
 One of “true”, “false”.  Enables/disables user reporting question as incorrect. If “true” button appears in trial allowing the user to report a question. Defaults to “false” if not specified.
 
 Button Trials
@@ -356,18 +356,18 @@ Max number of wrong answers to display as options.
 Images
 In button trials where responseType == "image" the responses are interpreted as image paths and feedback is presented as an image.
 
-## maxTrials 
+### maxTrials 
 Integer from 1 - infinity.  After the given number of trials have been completed, the unit will count as finished.  This is in addition to timed limits on learning sessions.
 Note: currently only in mofacts3 branch
 
-## setspec: disableProgressReport
+### setspec: disableProgressReport
 This paramenter when set to true disables the student progress report
 
 # Stimulus Files
 An example stimulus file can be found [here](https://github.com/memphis-iis/mofacts-ies/blob/b3c6634e1d7a5cc88f0c71ea45a8c184e2a79ee0/mofacts/private/stims/exampleStim.json)
 
 
-## Stimulus files
+## Stimulus file srructure
 
 Stimulus files should be generated using the format of one of the example files. "stims" field indicates a cluster of related stimuli (1 or more). A selection of clusters of items are specified as the "clusterlist", e.g., 0-5 to specify the first 6 groups. All items of each cluster are used for learningsessions and may be specified in the sequence for assessment sessions.
 
