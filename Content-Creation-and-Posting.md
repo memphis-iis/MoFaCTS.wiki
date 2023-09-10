@@ -198,6 +198,38 @@ And the following optional tags are specified for the learningsession>:
 - displayminseconds ) 0 is default (which implies no minimum) This is the mininmum time the student may may use the learning session for before they may skip to the next unit by pressign continue (to ensure some practice)
 - displaymaxseconds 0 is default (which implies no maximuum) This is the maximuum time the student may use the practice (to standardize practice amount for the unit)
 
+Example of Learning session unit:
+```json
+{{
+				"unitinstructions": "<p>Welcome to MoFaCTS! </p>\n <p>How it Works: fill-in-the-blank to complete each sentence from your textbook. MoFaCTS helps you practice - you are not graded on your performance, and it expects you to get answers wrong. MoFaCTS automatically moves on to the next flashcard so you can keep practicing at a good pace, and come back to difficult ones later.</p>\n <p>Progress: The Progress page shows how much practice you have done and how well you have learned the material to help you decide if you should keep practicing.</p>\n <p>Audio Settings: You can silently read and type your answers, or the system can read the questions out loud and detect your spoken answers.</p>\n <p>Practice Tips</p>\n <ul>\n <li>Read your textbook before using MoFaCTS</li>\n </ul>\n <ul>\n <li>Use the Refutation and Dialogue Feedback if you need help learning why you got an answer wrong</li>\n <li>This is not a test! It&rsquo;s ok to get answers wrong. The system will help you practice those items.</li>\n <li>If you have any technical problems, use the &ldquo;Report Error&rdquo; button to automatically alert the programmers about your issue.</li>\n </ul>",
+				"unitname": "Learning unit",
+				"learningsession": {
+					"clusterlist": "0-77",
+					"unitMode": "distance",
+					"calculateProbability": "function arrSum(arr){return arr.reduce(function(a,b){return a + b}, 0)}  \n      function errlist(seq) {  return seq.map(function(value) {return Math.abs(value - 1)})}\n var intercept;\n if (p.hintLevel==0) {intercept=.65} else if (p.hintLevel==1) {intercept=1.27} else {intercept=1.81}\n var clozeProbability =p.stim.tags ? (p.stim.tags.clozeProbability || 0) : 0;\n var sentenceWeight =p.stim.tags ? (p.stim.tags.sentenceWeight || 0) : 0;\n p.y = intercept +\n .867 * pFunc.logitdec(\n p.overallOutcomeHistory.slice(Math.max(p.overallOutcomeHistory.length-60,1),\n p.overallOutcomeHistory.length), .9476214) +\n 3.1 * pFunc.recency(p.stimSecsSinceLastShown, .2397691) +\n 1.64 * pFunc.recency(p.responseSecsSinceLastShown, .01779432) +\n .0823*Math.log(parseFloat(clozeProbability))+\n -.0722*Math.log(parseFloat(sentenceWeight))+\n -.50* Math.log(p.answerText.length)+.14 * arrSum(p.stimOutcomeHistory) -.19 * arrSum(errlist(p.stimOutcomeHistory));\n p.probability = 1.0 / (1.0 + Math.exp(-p.y)); \n return p\n"
+				},
+				"deliveryparams": {
+					"useSpellingCorrection": "false",
+					"allowPhoneticMatching": "true",
+					"autostopTimeoutThreshold": "2",
+					"allowFeedbackTypeSelect": "true",
+					"feedbackType": "refutational",
+					"refutationstudy": "25000",
+					"drill": "30000",
+					"purestudy": "16000",
+					"skipstudy": "false",
+					"reviewstudy": "6000",
+					"correctprompt": "750",
+					"fontsize": "3",
+					"correctscore": "1",
+					"incorrectscore": "0",
+					"allowstimulusdropping": "true"
+				}
+			}}
+```
+
+
+
 ### assessmentsession
 
 Assessment, factorials designs, and survey unit creation is done with the "assessmentsession" field which is the alternative to the "learningsession" field.       
