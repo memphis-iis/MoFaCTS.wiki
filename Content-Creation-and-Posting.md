@@ -1,11 +1,36 @@
+- [Training/Tutor Definition File (TDF)](#training-tutor-definition-file--tdf-)
+  * [setspec](#setspec)
+  * [units](#units)
+  * [deliveryparams](#deliveryparams)
+  * [learningsession](#learningsession)
+  * [Assessment Sessions](#assessment-sessions)
+    + [Group Names](#group-names)
+    + [Clusters Repeated](#clusters-repeated)
+    + [Templates Repeated](#templates-repeated)
+    + [Group](#group)
+    + [Initial Positions](#initial-positions)
+    + [Randomize Groups](#randomize-groups)
+    + [Cluster List](#cluster-list)
+    + [Assign Random Clusters](#assign-random-clusters)
+    + [Multiple Choice Coding](#multiple-choice-coding)
+  * [Misc](#misc)
+    + [autostopTranscriptionAttemptLimit](#autostoptranscriptionattemptlimit)
+    + [allowstimulusdropping](#allowstimulusdropping)
+    + [maxTrials](#maxtrials)
+    + [setspec: disableProgressReport](#setspec--disableprogressreport)
+- [Stimulus Files](#stimulus-files)
+  * [Stimulus file srructure](#stimulus-file-srructure)
+    + [Using the content generation](#using-the-content-generation)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
 
 
-To setup some content for students, yourself, or someone else, you must create 2 files, a TDF and a stimulus file. 
+To setup some content for students, yourself, or someone else, you must create 2 files, a TDF and a stimulus file. It is usually best to download an example from the server (all demo files are free to download) and build from there. 
 
 # Training/Tutor Definition File (TDF)
 
-To build a TDF it is recommended to start with an example, which can be downloaded from the _URL to be added_. The file has a JSON structure, the first grouping is the "setspec":
+The file has a JSON structure and the required first grouping is the "setspec":
 
 ## setspec
 All TDFs contain a setspec tag defining the setup for the module, which applies to all units.
