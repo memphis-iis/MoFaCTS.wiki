@@ -331,7 +331,7 @@ Both of the above are acceptable forms, the latter being the format for partitio
 
 ## Multiple Choice Coding 
 
-#Misc
+# Misc
 
 ## autostopTranscriptionAttemptLimit
 
