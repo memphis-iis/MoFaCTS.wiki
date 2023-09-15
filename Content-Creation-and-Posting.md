@@ -160,6 +160,11 @@ Some units are learning sessions and have practice described in the "learningses
 | unitMode            | unspecified    | This is one of several possible stimulus selection algorithms that specifies a method to select the next item to display for the learning session. Threshold, ceiling, distance, highest, and unspecified (default) are current options.                                                                                                 |
 | calculateProbability| not specified | This is a JavaScript code block that may define functions, but must ultimately return a value, typically a probability (p), that may be used in the selection algorithms. The code block will have access to a variety of state and history information for the user. The list of variables available is listed in the calculateSingleProb function in unitEngine.js file. |
 
+And the following optional tags are specified for the learningsession>:
+- displayminseconds ) 0 is default (which implies no minimum) This is the mininmum time the student may may use the learning session for before they may skip to the next unit by pressign continue (to ensure some practice)
+- displaymaxseconds 0 is default (which implies no maximuum) This is the maximuum time the student may use the practice (to standardize practice amount for the unit)
+
+
 If a calculateProbability is used, you can rely on these values to compute the final probability used for selection.
 
 | Description | Variable | Assignment | Explanation |
@@ -193,39 +198,15 @@ If a calculateProbability is used, you can rely on these values to compute the f
 | | p.responseOutcomeHistory | JSON.parse(JSON.stringify (p.resp.outcomeStack)) | The outcome history of the response, deep-copied. |
 | | p.responseSecsSinceLastShown | elapsed (p.resp.lastSeen) | Seconds since the response was last shown. |
 | | p.responseStudyTrialCount | p.resp.priorStudy | The count of study trials for the response. |
-| Cluster metrics | p.clusterPreviousCalculatedProbabilities | JSON.parse(JSON.stringify (card.previousCalculatedProbabilities
-
-
-      if (probFunctionHasHintSylls) {
-        if (!stimCluster.stims[stimIndex].syllables) {
-          console.log('no cached syllables for: ' + currentStimuliSetId + '|' + answerText);
-          throw new Error('can\'t find syllable data in database');
-        } else {
-          const stimSyllableData = stimCluster.stims[stimIndex].syllables;
-          p.syllables = stimSyllableData.length;
-          p.syllablesArray = stimSyllableData.syllables;
-        }
-      }
-     
-      p.stimParameters = stimCluster.stims[stimIndex].params.split(',').map((x) = _.floatval(x));
-
-      p.clusterPreviousCalculatedProbabilities = JSON.parse(JSON.stringify(card.previousCalculatedProbabilities));
-      p.clusterOutcomeHistory = JSON.parse(JSON.stringify(card.outcomeStack));
-
-      
-      p.stimOutcomeHistory = JSON.parse(JSON.stringify(stim.outcomeStack));
-      console.log('stimOutcomeHistory', typeof p.stimOutcomeHistory, p.stimOutcomeHistory)
-      if(typeof p.stimOutcomeHistory === 'string') {
-        p.stimOutcomeHistory = p.stimOutcomeHistory.split(',');
-      }
-
-      p.overallOutcomeHistory = Session.get('overallOutcomeHistory');
+| Cluster metrics | p.clusterPreviousCalculatedProbabilities | JSON.parse(JSON.stringify (card.previousCalculatedProbabilities))
+ p.clusterOutcomeHistory = JSON.parse(JSON.stringify(card.outcomeStack));
+p.syllables = stimSyllableData.length;
+p.syllablesArray = stimSyllableData.syllables;
+p.stimParameters = stimCluster.stims[stimIndex].params.split(',').map((x) = _.floatval(x));
+p.stimOutcomeHistory = JSON.parse(JSON.stringify(stim.outcomeStack));
+p.overallOutcomeHistory = Session.get('overallOutcomeHistory');
 
 Also: allow prob function to disable stim item in the probability function set p.available to false to disable it.
-
-And the following optional tags are specified for the learningsession>:
-- displayminseconds ) 0 is default (which implies no minimum) This is the mininmum time the student may may use the learning session for before they may skip to the next unit by pressign continue (to ensure some practice)
-- displaymaxseconds 0 is default (which implies no maximuum) This is the maximuum time the student may use the practice (to standardize practice amount for the unit)
 
 Example of Learning session unit:
 ```json
