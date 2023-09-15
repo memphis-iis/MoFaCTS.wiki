@@ -19,6 +19,7 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
+-intertrialmessage needs doc
 
 - maxTrials 
 Integer from 1 - infinity.  After the given number of trials have been completed, the unit will count as finished.  This is in addition to timed limits on learning sessions.
