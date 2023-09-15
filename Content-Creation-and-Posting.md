@@ -410,10 +410,10 @@ Example of 2 stimuli clusters, one cloze (but essentially just text) and one ima
               "correctResponse": "Vada"
             }
           }
-       
+       ]}
     ]
   }
-}
+}}
 ```
 
 ### Using the content generation
