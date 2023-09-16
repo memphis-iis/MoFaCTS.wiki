@@ -192,11 +192,11 @@ If a calculateProbability is used, you can rely on these values to compute the f
 | | p.responseSecsSinceLastShown | elapsed (p.resp.lastSeen) | Seconds since the response was last shown. |
 | | p.responseStudyTrialCount | p.resp.priorStudy | The count of study trials for the response. |
 | Cluster metrics | p.clusterPrevious CalculatedProbabilities | JSON.parse(JSON.stringify (card.previousCalculatedProbabilities))||
-||p.clusterOutcomeHistory|JSON.parse(JSON.stringify(card.outcomeStack));||
+||p.clusterOutcomeHistory|JSON.parse (JSON.stringify(card.outcomeStack));||
 ||p.syllables|stimSyllableData.length||
 ||p.syllablesArray|stimSyllableData.syllables||
-||p.stimParameters|stimCluster.stims[stimIndex].params.split(',').map((x) => _.floatval(x))||
-||p.stimOutcomeHistory|JSON.parse(JSON.stringify(stim.outcomeStack))||
+||p.stimParameters|stimCluster.stims[stimIndex].params. split(',').map((x) => _.floatval(x))||
+||p.stimOutcomeHistory|JSON.parse (JSON.stringify(stim.outcomeStack))||
 ||p.overallOutcomeHistory|Session.get('overallOutcomeHistory')||
 
 Also: allow prob function to disable stim item in the probability function set p.available to false to disable it.
