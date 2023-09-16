@@ -166,7 +166,7 @@ If a calculateProbability is used, you can rely on these values to compute the f
 | | p.stimIndex | stimIndex | The current index of the stimulus. |
 | | p.hintLevel | hintLevel | The current hint level. |
 | | p.pFunc | pFunc | The current probability function. |
-| Top-level metrics | p.userTotalResponses | cardProbabilities.numQuestionsAnswered | The total number of questions answered by the user. |
+| Top-level metrics | p.userTotalResponses | cardProbabilities. numQuestionsAnswered | The total number of questions answered by the user. |
 | | p.userCorrectResponses | cardProbabilities.numCorrectAnswers | The total number of correct answers given by the user. |
 | Instruction metrics | p.instructionQuestionResult | card.instructionQuestionResult | The result of the instruction question. |
 | Card/cluster metrics | p.questionSuccessCount | card.priorCorrect | The count of successful questions. |
