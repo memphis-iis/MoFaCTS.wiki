@@ -411,7 +411,7 @@ Example of 2 stimuli clusters, one cloze (but essentially just text) and one ima
 
 ## Using the content generation
 
-For content generation, our cloze generation algorithm can be used to make content from text. Enter the text, indicate the compression level (amount of sentences chosen for cloze items), and you will be emailed when the content is generated. This is another way to produce example files, but only produces examples of the cloze type.
+For content generation, our cloze generation algorithm can be used to make content from text. Enter the text, indicate the compression level (amount of sentences chosen for cloze items), and you will be emailed when the content is generated. This is another way to produce example files, but only produces examples of the cloze type. Described here https://github.com/memphis-iis/mofacts-ies/wiki#Content-Generation
 
 ## Images
 In button trials where responseType == "image" the responses are interpreted as image paths and feedback is presented as an image.
