@@ -4,20 +4,13 @@
   * [deliveryparams](#deliveryparams)
   * [learningsession](#learningsession)
   * [Assessment Sessions](#assessment-sessions)
-    + [Group Names](#group-names)
-    + [Clusters Repeated](#clusters-repeated)
-    + [Templates Repeated](#templates-repeated)
-    + [Group](#group)
-    + [Initial Positions](#initial-positions)
-    + [Randomize Groups](#randomize-groups)
-    + [Cluster List](#cluster-list)
-    + [Assign Random Clusters](#assign-random-clusters)
 - [Stimulus Files](#stimulus-files)
-  * [Stimulus file srructure](#stimulus-file-srructure)
+  * [Stimulus file structure](#stimulus-file-structure)
     + [Using the content generation](#using-the-content-generation)
     + [Images](#images)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 
 -intertrialmessage needs doc
 
