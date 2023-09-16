@@ -191,7 +191,7 @@ If a calculateProbability is used, you can rely on these values to compute the f
 | | p.responseOutcomeHistory | JSON.parse(JSON.stringify (p.resp.outcomeStack)) | The outcome history of the response, deep-copied. |
 | | p.responseSecsSinceLastShown | elapsed (p.resp.lastSeen) | Seconds since the response was last shown. |
 | | p.responseStudyTrialCount | p.resp.priorStudy | The count of study trials for the response. |
-| Cluster metrics | p.clusterPreviousCalculatedProbabilities | JSON.parse(JSON.stringify (card.previousCalculatedProbabilities))||
+| Cluster metrics | p.clusterPrevious CalculatedProbabilities | JSON.parse(JSON.stringify (card.previousCalculatedProbabilities))||
 ||p.clusterOutcomeHistory|JSON.parse(JSON.stringify(card.outcomeStack));||
 ||p.syllables|stimSyllableData.length||
 ||p.syllablesArray|stimSyllableData.syllables||
