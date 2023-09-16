@@ -82,7 +82,7 @@ Example:
 		}}
 ```
  
-## units
+## unit
 
 A TDF is a sequence of "units" following the setspec. Units have the following fields
         
@@ -232,7 +232,7 @@ Example of Learning session unit:
 ```
 
 
-## Assessment Sessions
+## assessmentsession
 An Assessment Session portion of a TDF is a uniquely tailored set of unit “rules” that defines the encoding of the schedule creation process.  Each tag in the document binds a value to be sequentially processed by the Assessment Session’s corresponding Java class.  TDF documents made before the writing of this manual will need to have some tag names updated to match those found here.  Previous tag names can be found in the example under each entry.
 
 Assessment, factorials designs, and survey unit creation is done with the "assessmentsession" field which is the alternative to the "learningsession" field.       
@@ -335,7 +335,7 @@ Example of assessment session unit:
 An example stimulus file can be found [here](https://github.com/memphis-iis/mofacts-ies/blob/b3c6634e1d7a5cc88f0c71ea45a8c184e2a79ee0/mofacts/private/stims/exampleStim.json)
 
 
-## Stimulus file structure
+## setspec
 
 Stimulus files should be generated using the format of one of the example files. "stims" field indicates a cluster of related stimuli (1 or more). A selection of clusters of items are specified as the "clusterlist", e.g., 0-5 to specify the first 6 groups. All items of each cluster are used for learningsessions and may be specified in the sequence for assessment sessions.
 
@@ -409,11 +409,11 @@ Example of 2 stimuli clusters, one cloze (but essentially just text) and one ima
 }}
 ```
 
-### Using the content generation
+## Using the content generation
 
 For content generation, our cloze generation algorithm can be used to make content from text. Enter the text, indicate the compression level (amount of sentences chosen for cloze items), and you will be emailed when the content is generated. This is another way to produce example files, but only produces examples of the cloze type.
 
-### Images
+## Images
 In button trials where responseType == "image" the responses are interpreted as image paths and feedback is presented as an image.
 
 
