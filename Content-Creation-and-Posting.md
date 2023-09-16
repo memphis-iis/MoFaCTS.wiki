@@ -1,13 +1,13 @@
 - [Training/Tutor Definition File (TDF)](#training-tutor-definition-file--tdf-)
   * [setspec](#setspec)
-  * [units](#units)
+  * [unit](#unit)
   * [deliveryparams](#deliveryparams)
   * [learningsession](#learningsession)
-  * [Assessment Sessions](#assessment-sessions)
+  * [assessmentsession](#assessmentsession)
 - [Stimulus Files](#stimulus-files)
-  * [Stimulus file structure](#stimulus-file-structure)
-    + [Using the content generation](#using-the-content-generation)
-    + [Images](#images)
+  * [setspec](#setspec-1)
+  * [Using the content generation](#using-the-content-generation)
+  * [Images](#images)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
