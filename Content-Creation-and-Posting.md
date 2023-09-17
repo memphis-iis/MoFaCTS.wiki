@@ -11,13 +11,6 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
-
--intertrialmessage needs doc
-
-- maxTrials 
-Integer from 1 - infinity.  After the given number of trials have been completed, the unit will count as finished.  This is in addition to timed limits on learning sessions.
-Note: currently only in mofacts3 branch
-
 To setup some content for students, yourself, or someone else, you must create 2 files, a TDF and a stimulus file. It is usually best to download an example from the server (all demo files are free to download) and build from there. 
 
 # Training/Tutor Definition File (TDF)
@@ -140,8 +133,7 @@ add deliveryParam resetStudentPerformance to any unit where you want the user's 
 |intertrialmessage||
 allowuserdelayaudioplayback| false | allows user to select when they want to hear the audio file for a trial pre and post trial. 
 |practicetimer|? |for practice time check in learningsessions default is to use the data logs to query for the time practicing setting it to clock-based will use the same timer as displayminseconds for if practice has completed. 
-
-
+|maxTrials| |Integer from 1 - infinity.  After the given number of trials have been completed, the unit will count as finished.  This is in addition to timed limits on learning sessions. ? Note: currently only in mofacts3 branch
 
 ## learningsession
 
