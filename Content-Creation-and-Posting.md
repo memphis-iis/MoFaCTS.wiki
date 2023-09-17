@@ -152,13 +152,10 @@ Some units are learning sessions and have practice described in the "learningses
 | clusterlist         | not specified | This is a consecutive list of x-y pairs indicating the sequential chunks of clusters. All stimuli in each cluster are always used in learning sessions. For example, 0-6 12-17 would indicate the first 7 items, followed by items 13 to item 18. The example 12-17 0-6 is invalid, since it is nonsequential.                              |
 | unitMode            | unspecified    | This is one of several possible stimulus selection algorithms that specifies a method to select the next item to display for the learning session. Threshold, ceiling, distance, highest, and unspecified (default) are current options.                                                                                                 |
 | calculateProbability| not specified | This is a JavaScript code block that may define functions, but must ultimately return a value, typically a probability (p), that may be used in the selection algorithms. The code block will have access to a variety of state and history information for the user. The list of variables available is listed in the calculateSingleProb function in unitEngine.js file. |
+|displayminseconds |0 (which implies no minimum)| This is the mininmum time the student may may use the learning session for before they may skip to the next unit by pressign continue (to ensure some practice)
+|displaymaxseconds| 0 (which implies no maximuum)| This is the maximuum time the student may use the practice (to standardize practice amount for the unit)
 
-And the following optional tags are specified for the learningsession>:
-- displayminseconds ) 0 is default (which implies no minimum) This is the mininmum time the student may may use the learning session for before they may skip to the next unit by pressign continue (to ensure some practice)
-- displaymaxseconds 0 is default (which implies no maximuum) This is the maximuum time the student may use the practice (to standardize practice amount for the unit)
-
-
-If a calculateProbability is used, you can rely on these values to compute the final probability used for selection.
+- If a calculateProbability is used, you can rely on these values to compute the final probability used for selection.
 
 | Description | Variable | Assignment | Explanation |
 | --- | --- | --- | --- |
