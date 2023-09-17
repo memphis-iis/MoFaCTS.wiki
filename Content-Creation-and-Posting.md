@@ -222,50 +222,15 @@ Example of Learning session unit:
 
 
 ## assessmentsession
-An Assessment Session portion of a TDF is a uniquely tailored set of unit “rules” that defines the encoding of the schedule creation process.  Each tag in the document binds a value to be sequentially processed by the Assessment Session’s corresponding Java class.  TDF documents made before the writing of this manual will need to have some tag names updated to match those found here.  Previous tag names can be found in the example under each entry.
+An Assessment Session portion of a TDF is a uniquely tailored set of unit “rules” that defines the schedule creation process. Assessment, factorial designs, and survey unit creation is done with the "assessmentsession" field which is the alternative to the "learningsession" field.       
+The following required fields are specified for assessmentsession:
 
-Assessment, factorials designs, and survey unit creation is done with the "assessmentsession" field which is the alternative to the "learningsession" field.       
-And the following required fields are specified for assessmentsession:
+- conditiontemplatesbygroup This is where the sequence is setup. It has several necessary components to lay out a schedule. this layout is rather trivial for simple randomized or unrandomized blocks of items, but becomes more complex as spacing and repetition of items are interleaved together. The system this allows randomized assignment of items to complex fixed schedules that may also include further sequence randomization.
 
-- conditiontemplatesbygroup see below
-- initialpositions a list of the positions of the stimuli repetitions after the templating is applied.  The key information here is the start location of each of the template repetitions. the template itself allow inference of the other positions, but the software requires them (it serves as a logic checksum for the schedule)
-
-
-An initial, visual arrangement of each group index.
-
-ex.
-<initialpositions> *Previously <conditionpositionsbygroup>
-    A_1 A_2 A_1
-    B_1 B_2 B_1
-    C_1 C_2 C_1
-</initialpositions>
-
-Each template of a new index is in the 0th position.  In this example, the second A_1, B_1, and C_1 are all indexed at position 2 of 0-2.  A_2, B_2, and C_2 are in the 0th position, since they occur for a first and only one time.
-
-- randomizegroups not used in recent memory (could be removed)
-Boolean value that determines randomization within a group name.
-ex. <randomizegroups>true</randomizegroups> *Previously <randomizeconditionsbygroup>
-- clusterlist this is a consecutive list of x-y pairs indicating the sequential chunks of clusters, e.g. 0-6 12-17 would indicate the first 7 items, followed by items 13 to item 18. The example 12-17 0-6 is invalid, since it is nonsequntial
-Clusters to be used by groups.
-ex. <clusterlist>0-7</clusterlist> 
-If there are 10 clusters, only 0-7 will be used
-- permutefinalresult this has identical structure, but it means that as a last step in creating the sequence (which is saved to the unitstate for that tdf for that user) each of these regions is randomly ordered individually, then the regions (chunks) are pasted back in order. Again, then chunk sequence can't be reordered, only the sequence within chunks is randomized to complete the schedule for the unit
-
-ex. <permutefinalresult>0-10</permutefinalresult>
-or
-<permutefinalresult>0-3 4-7 8-10</permutefinalresult>
-Both of the above are acceptable forms, the latter being the format for partitioned permutations
-- assignrandomclusters this causes the assessment session, as a first step in making the schedule, to rerandomize the clusters (typically they are first randomized globally in the setspec which makes them random during the initial unit). To do random assignment for subsequent units this is needed because often subsequent units need to be randomized relative to initial units. for example in a pretest,learning, posttest design, you might need 3 randomization of the order
-Boolean value that determines if clusters are to be randomly assigned to groups.
-ex. <assignrandomclusters>false</assignrandomclusters>
-- randomchoices the random index mentioned in groups below
-
-And the following required tags are specified for conditiontemplatesbygroup>:
-
-- groupnames letters to indicate the names of conditions of practice applying to sequences of item or cluster practices. 
+-- groupnames letters to indicate the names of conditions of practice applying to sequences of item or cluster practices. 
 Contains single-character group names for each set of templates A to K (e.g. A, B, C, … K).
-- clustersrepeated this is how many time each cluster is repeated, it is the template length for each of the groupnames. Contained integers determine the number of times a cluster will repeat in a template. ex. <clustersrepeated>1 3 3</clustersrepeated> Clusters will be displayed once in group A, repeated three times in both groups B and C
-- templatesrepeated this is how many templates there are for each groupname. Contained integers determine the number of times a template will repeat. ex. <templatesrepeated>2 2 2</templatesrepeated> *Previously <grouptemplatenum> Groups A, B, and C will all be presented twice.
+-- clustersrepeated this is how many time each cluster is repeated, it is the template length for each of the groupnames. Contained integers determine the number of times a cluster will repeat in a template. ex. <clustersrepeated>1 3 3</clustersrepeated> Clusters will be displayed once in group A, repeated three times in both groups B and C
+-- templatesrepeated this is how many templates there are for each groupname. Contained integers determine the number of times a template will repeat. ex. <templatesrepeated>2 2 2</templatesrepeated> *Previously <grouptemplatenum> Groups A, B, and C will all be presented twice.
 - group this is a list for each group of a,b,c,d (4 csv values) for each trial within each repetition of each groupname. The first value is the stimulus item within the cluster (0 indexed) with r indicated a random index. The second value is the dispay mode, e.g. f is standard text responses, b is a button trial. The third value is the whether t, d, or s for a test without feedback, test with feedback, or feedback only. The 4th value is the 0 index location of this trial within the "template" for example 2,f,d,0 2,f,d,18 2,f,d,36 indicates 3 fill in trials for the 3rd stimulus in the cluster with the second trial 18 trials after the first and the third 18 trials after the second. 
 
 Used to edit individual templates, to configure which stimulus will be used (or whether the stimulus selected will be random), fill-in or button (Multiple choice), the type of trial (assessment, test, etc.), and the position of the group in a schedule.  The arrangement of group options corresponds directly to the initial positions, like so:
@@ -280,6 +245,25 @@ Note that when A_1 occurs a second time in the initial positions, the 4th parame
 
 ex. 0,f,t,8
 Stimulus in the 0th position of the cluster will be used, test session, 8th position in group arrangement (remember that the index begins at 0, so visually the group will be in the 9th position)
+
+Once the base units of the schedule are laid out as above, the subsequent components interleave these patterns and allow various types of additional randomization. Keep in mind (and it can be important in multiunit designs) the setspec has shuffles and swapclusters tags which do randomization that applies the same to all units, while these tags below only randomize within the the unit. Thus they (e.g. assignrandomclusters) will not produce the same assignments across units. In some complex cases this is needed.
+
+- initialpositions a list of the positions of the stimuli repetitions for the groups.  The key information here is the start location of each of the template repetitions. the template itself allow inference of the other positions, but the software requires them (it also serves as a logic checksum for the schedule). It is best to inspect examples to see how this works. In the example below, there are 3 groups, with 39 items per group, but since each is only given once, it appears only once in this list that places the 117 repetitions for the items assigned to each group. Group A (39 entries) is completed first, then group B, then group C.
+- randomizegroups not used in recent memory (could be removed)
+Boolean value that determines randomization within a group name.
+ex. <randomizegroups>true</randomizegroups> *Previously <randomizeconditionsbygroup>
+- clusterlist this is a consecutive list of x-y pairs indicating the sequential chunks of clusters, e.g. 0-6 12-17 would indicate the first 7 items, followed by items 13 to item 18. The example 12-17 0-6 is invalid, since it is inconsequential. ex. <clusterlist>0-7</clusterlist> If there are 10 clusters, only 0-7 will be used
+- permutefinalresult this has identical structure, but it means that as a last step in creating the sequence (which is saved to the unitstate for that tdf for that user) each of these regions is randomly ordered individually, then the regions (chunks) are pasted back in order. Again, then chunk sequence can't be reordered, only the sequence within chunks is randomized to complete the schedule for the unit
+
+ex. <permutefinalresult>0-10</permutefinalresult>
+or
+<permutefinalresult>0-3 4-7 8-10</permutefinalresult>
+Both of the above are acceptable forms, the latter being the format for partitioned permutations
+- assignrandomclusters this causes the assessment session, as a first step in making the schedule, to rerandomize the clusters (typically they are first randomized globally in the setspec which makes them random during the initial unit). To do random assignment for subsequent units this is needed because often subsequent units need to be randomized relative to initial units. for example in a pretest,learning, posttest design, you might need 3 randomization of the order
+Boolean value that determines if clusters are to be randomly assigned to groups.
+ex. <assignrandomclusters>false</assignrandomclusters>
+- randomchoices the random index mentioned in groups below
+
 
 
 
