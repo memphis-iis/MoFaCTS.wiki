@@ -222,29 +222,16 @@ Example of Learning session unit:
 
 
 ## assessmentsession
-An Assessment Session portion of a TDF is a uniquely tailored set of unit “rules” that defines the schedule creation process. Assessment, factorial designs, and survey unit creation is done with the "assessmentsession" field which is the alternative to the "learningsession" field.       
+An Assessment Session portion of a TDF is a uniquely tailored set of unit “rules” that defines the schedule creation process. Assessment, factorial designs, and survey unit creation is done with the "assessmentsession" field which is the alternative to the "learningsession" field. 
+      
 The following required fields are specified for assessmentsession:
 
 - conditiontemplatesbygroup This is where the sequence is setup. It has several necessary components to lay out a schedule. this layout is rather trivial for simple randomized or unrandomized blocks of items, but becomes more complex as spacing and repetition of items are interleaved together. The system this allows randomized assignment of items to complex fixed schedules that may also include further sequence randomization.
-
   - groupnames letters to indicate the names of conditions of practice applying to sequences of item or cluster practices. 
 Contains single-character group names for each set of templates A to K (e.g. A, B, C, … K).
   - clustersrepeated this is how many time each cluster is repeated, it is the template length for each of the groupnames. Contained integers determine the number of times a cluster will repeat in a template. ex. <clustersrepeated>1 3 3</clustersrepeated> Clusters will be displayed once in group A, repeated three times in both groups B and C
   - templatesrepeated this is how many templates there are for each groupname. Contained integers determine the number of times a template will repeat. ex. <templatesrepeated>2 2 2</templatesrepeated> *Previously <grouptemplatenum> Groups A, B, and C will all be presented twice.
-  - group this is a list for each group of a,b,c,d (4 csv values) for each trial within each repetition of each groupname. The first value is the stimulus item within the cluster (0 indexed) with r indicated a random index. The second value is the dispay mode, e.g. f is standard text responses, b is a button trial. The third value is the whether t, d, or s for a test without feedback, test with feedback, or feedback only. The 4th value is the 0 index location of this trial within the "template" for example 2,f,d,0 2,f,d,18 2,f,d,36 indicates 3 fill in trials for the 3rd stimulus in the cluster with the second trial 18 trials after the first and the third 18 trials after the second. 
-
-Used to edit individual templates, to configure which stimulus will be used (or whether the stimulus selected will be random), fill-in or button (Multiple choice), the type of trial (assessment, test, etc.), and the position of the group in a schedule.  The arrangement of group options corresponds directly to the initial positions, like so:
-
-( a )     ( b )    ( c )   ( d )    ( e )    ( f )
-0,f,t,0 0,f,t,0 0,f,t,0 0,f,t,1 0,f,t,1 0,f,t,1
-
-( a )  ( b )  ( c )  ( d )( e ) ( f )
-A_1  A_2  A_3  A_1 A_2 A_3
-
-Note that when A_1 occurs a second time in the initial positions, the 4th parameter of the corresponding group is 1.  The following B_1 and C_1 groups are also in the “first” position (since the positions are indexed beginning at zero).  
-
-ex. 0,f,t,8
-Stimulus in the 0th position of the cluster will be used, test session, 8th position in group arrangement (remember that the index begins at 0, so visually the group will be in the 9th position)
+  - group this is a list for each group of a,b,c,d (4 csv values) for each trial within each repetition of each groupname. The first value, a, is the stimulus item within the cluster (0 indexed) with r indicating a random index (see randomchoices below). The second value, b, is the dispay mode, e.g. f is standard text responses, b is a button trial. The third value, c,  is the type a test without feedback (t), test with feedback (d), or feedback only (s). The 4th value is the 0 index location of this trial within the "template" for example 2,f,d,0 2,f,d,18 2,f,d,36 indicates 3 fill-in trials for the 3rd stimulus in the cluster with the second trial 18 trials after the first and the third 18 trials after the second. This would require 3 positions in the initialpositions list, X_1 X_2 X_3
 
 Once the base units of the schedule are laid out as above, the subsequent components interleave these patterns and allow various types of additional randomization. Keep in mind (and it can be important in multiunit designs) the setspec has shuffles and swapclusters tags which do randomization that applies the same to all units, while these tags below only randomize within the the unit. Thus they (e.g. assignrandomclusters) will not produce the same assignments across units. In some complex cases this is needed.
 
@@ -253,16 +240,11 @@ Once the base units of the schedule are laid out as above, the subsequent compon
 Boolean value that determines randomization within a group name.
 ex. <randomizegroups>true</randomizegroups> *Previously <randomizeconditionsbygroup>
 - clusterlist this is a consecutive list of x-y pairs indicating the sequential chunks of clusters, e.g. 0-6 12-17 would indicate the first 7 items, followed by items 13 to item 18. The example 12-17 0-6 is invalid, since it is inconsequential. ex. <clusterlist>0-7</clusterlist> If there are 10 clusters, only 0-7 will be used
-- permutefinalresult this has identical structure, but it means that as a last step in creating the sequence (which is saved to the unitstate for that tdf for that user) each of these regions is randomly ordered individually, then the regions (chunks) are pasted back in order. Again, then chunk sequence can't be reordered, only the sequence within chunks is randomized to complete the schedule for the unit
-
-ex. <permutefinalresult>0-10</permutefinalresult>
-or
-<permutefinalresult>0-3 4-7 8-10</permutefinalresult>
-Both of the above are acceptable forms, the latter being the format for partitioned permutations
+- permutefinalresult is the last step in creating the sequence (which is saved to the unitstate ? for that tdf for that user) each of these regions o the schedule is randomly ordered individually, then the regions (chunks) are pasted back in the same order. ex. <permutefinalresult>0-10</permutefinalresult> or <permutefinalresult>0-3 4-7 8-10</permutefinalresult> Both of the above are acceptable forms, the latter being the format for partitioned permutations.
 - assignrandomclusters this causes the assessment session, as a first step in making the schedule, to rerandomize the clusters (typically they are first randomized globally in the setspec which makes them random during the initial unit). To do random assignment for subsequent units this is needed because often subsequent units need to be randomized relative to initial units. for example in a pretest,learning, posttest design, you might need 3 randomization of the order
 Boolean value that determines if clusters are to be randomly assigned to groups.
 ex. <assignrandomclusters>false</assignrandomclusters>
-- randomchoices the random index mentioned in groups below
+- randomchoices is the number of choice if the stimuli is selected randomly
 
 
 
