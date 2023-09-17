@@ -137,9 +137,9 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 | falseAnswerLimit | 9999999     | The number of incorrect responses provided for each button trial from incorrectResponses array in [**item**](#itemDef)s or buttonOptions in unit declaration.  This can be used to select a subset of button options basically.  
 add deliveryParam resetStudentPerformance to any unit where you want the user's displayed progress to be reset.historical data is preserved.
 | allowstimulusdropping | "false" | One of “true”, “false”.  Enables/disables user reporting question as incorrect. If “true” button appears in trial allowing the user to report a question.
-
-- allowuserdelayaudioplayback: default false allows user to select when they want to hear the audio file for a trial pre and post trial. 
-- added practicetimer for practice time check in learningsessions default is to use the data logs to query for the time practicing setting it to clock-based will use the same timer as displayminseconds for if practice has completed. 
+|intertrialmessage||
+allowuserdelayaudioplayback| false | allows user to select when they want to hear the audio file for a trial pre and post trial. 
+|practicetimer|? |for practice time check in learningsessions default is to use the data logs to query for the time practicing setting it to clock-based will use the same timer as displayminseconds for if practice has completed. 
 
 
 
