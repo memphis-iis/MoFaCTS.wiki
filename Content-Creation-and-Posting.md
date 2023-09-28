@@ -220,7 +220,7 @@ Example of Learning session unit:
 			}}
 ```
 
-### Functions and Corresponding Keys
+### unitMode Functions and Corresponding Keys
 
 | Old Name                                  | New Name                                       | Keyword          |
 | ----------------------------------------- | ---------------------------------------------- | ---------------- |
@@ -230,7 +230,7 @@ Example of Learning session unit:
 | `findMaxProbCardThresholdCeilingPerCard`   | `selectCardAndHintBelowOptimalProbability`     | ThresholdCeiling |
 
 
-### Detailed Algorithmic Analysis of Each Function
+### unitModes 
 
 ### 1. `selectCardAndHintWithLowestProbability` (Old: `findMinProbCardAndHintLevel`)
 
