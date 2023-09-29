@@ -190,6 +190,19 @@ Some units are learning sessions and have practice described in the "learningses
 
 Also: allow prob function to disable stim item in the probability function set p.available to false to disable it.
 
+
+And these functions:
+pFunc.testFunction: A function that logs a test message to a client console.
+pFunc.mul(m1, m2): Calculates the dot product of two arrays m1 and m2.
+pFunc.logitdec(outcomes, decay): Computes the log-odds of success given outcomes and a decay factor, useful in probability calculations.
+pFunc.recency(age, d): Computes a recency value based on age and a decay parameter d.
+pFunc.quaddiffcor(seq, probs): Calculates the quadratic difference correlation between two arrays seq and probs.
+pFunc.quaddiffincor(seq, probs): Calculates the quadratic difference inverse correlation between two arrays seq and probs.
+pFunc.linediffcor(seq, probs): Calculates the linear difference correlation between two arrays seq and probs.
+pFunc.linediffincor(seq, probs): Calculates the linear difference inverse correlation between two arrays seq and probs.
+pFunc.arrSum(arr): Computes the sum of all elements in an array arr.
+pFunc.errlist(seq): Generates a list of absolute errors for each element in an array seq.
+
 Example of Learning session unit:
 ```json
 {{
