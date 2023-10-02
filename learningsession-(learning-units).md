@@ -118,7 +118,9 @@ Example of Learning session unit:
 2. **Card Filtering**: Iterates through an array of cards (`cards`), skipping those that are not usable (`!card.canUse`) or have been recently seen (`card.trialsSinceLastSeen <= 1`).
 3. **Stimulus and Optimal Probability**: For each valid card, it iterates through its associated stimuli (`card.stims`). For each stimulus, an `optimalProb` is calculated based on certain yet-to-be-determined parameters.
 4. **Distance Calculation**: It then computes the distance (`dist`) as the absolute difference between the logarithm of the stimulus's `probabilityEstimate` and `optimalProb`.
-5. **Minimum Distance and Probability**: Updates `currentMin` and the respective indices if the calculated distance (`dist`) is less than `currentMin`.### 4. `selectCardAndHintBelowOptimalProbability` (Old: `findMaxProbCardThresholdCeilingPerCard`)
+5. **Minimum Distance and Probability**: Updates `currentMin` and the respective indices if the calculated distance (`dist`) is less than `currentMin`.
+
+### 4. `selectCardAndHintBelowOptimalProbability` (Old: `findMaxProbCardThresholdCeilingPerCard`)
 
 #### Logic:
 1. **Initialization**: Initializes `currentMax` to 0 and sets indices for the cluster, stimulus, and hint level to -1.
