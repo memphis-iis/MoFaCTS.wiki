@@ -1,16 +1,3 @@
-- [Training/Tutor Definition File (TDF)](#training-tutor-definition-file--tdf-)
-  * [setspec](#setspec)
-  * [unit](#unit)
-  * [deliveryparams](#deliveryparams)
-  * [learningsession](#learningsession)
-  * [assessmentsession](#assessmentsession)
-- [Stimulus Files](#stimulus-files)
-  * [setspec](#setspec-1)
-  * [Using the content generation](#using-the-content-generation)
-  * [Images](#images)
-
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
 To setup some content for students, yourself, or someone else, you must create 2 files, a TDF and a stimulus file. It is usually best to download an example from the server (all demo files are free to download) and build from there. 
 
 # Training/Tutor Definition File (TDF)
