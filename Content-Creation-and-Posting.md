@@ -122,3 +122,31 @@ allowuserdelayaudioplayback| false | allows user to select when they want to hea
 |practicetimer|? |for practice time check in learningsessions default is to use the data logs to query for the time practicing setting it to clock-based will use the same timer as displayminseconds for if practice has completed. 
 |maxTrials| |Integer from 1 - infinity.  After the given number of trials have been completed, the unit will count as finished.  This is in addition to timed limits on learning sessions. ? Note: currently only in mofacts3 branch
 
+## uiSettings
+"uiSettings" is designated within each unit or setespec for giving practices or quiz items of some type.
+
+uiSettings goes in setspec:
+
+tutor.setspec.uiSettings
+
+or in the unit:
+
+tutor.unit[unit number].uiSettigns
+
+
+Here is an example
+
+These are correct and will show a text countdown ("Continuing in 3s...") for study, review, and card timeout with no ready prompt timeout display. The user answer will be displayed at the top of the screen, underneath the green performance bar. The performance bar will appear during study. The correct answer from the TDF will display prominently in the center of the screen during feedback.
+
+```json
+          "displayReviewTimeoutAsBarOrText": "text",
+          "displayReadyPromptTimeoutAsBarOrText": false,
+          "displayCardTimeoutAsBarOrText": "text",
+          "displayTimeOutDuringStudy": true,
+          "displayUserAnswerAtTop": true,
+          "displayPerformanceDuringStudy": true,
+          "displayCorrectAnswerInCenter": false,
+          "onlyShowSimpleFeedback": true | false
+          "incorrectColor": "darkorange",
+          "correctColor": "green"
+```
