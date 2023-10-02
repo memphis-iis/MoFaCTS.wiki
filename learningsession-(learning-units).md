@@ -54,17 +54,6 @@ Some units are learning sessions and have practice described in the "learningses
 Also: allow prob function to disable stim item in the probability function set p.available to false to disable it.
 
 
-And these functions:
-pFunc.testFunction: A function that logs a test message to a client console.
-pFunc.mul(m1, m2): Calculates the dot product of two arrays m1 and m2.
-pFunc.logitdec(outcomes, decay): Computes the log-odds of success given outcomes and a decay factor, useful in probability calculations.
-pFunc.recency(age, d): Computes a recency value based on age and a decay parameter d.
-pFunc.quaddiffcor(seq, probs): Calculates the quadratic difference correlation between two arrays seq and probs.
-pFunc.quaddiffincor(seq, probs): Calculates the quadratic difference inverse correlation between two arrays seq and probs.
-pFunc.linediffcor(seq, probs): Calculates the linear difference correlation between two arrays seq and probs.
-pFunc.linediffincor(seq, probs): Calculates the linear difference inverse correlation between two arrays seq and probs.
-pFunc.arrSum(arr): Computes the sum of all elements in an array arr.
-pFunc.errlist(seq): Generates a list of absolute errors for each element in an array seq.
 
 Example of Learning session unit:
 ```json
@@ -138,4 +127,85 @@ Example of Learning session unit:
 4. **Maximum Probability within Bounds**: If the `probabilityEstimate` for a stimulus is higher than `currentMax` but within the defined bounds (threshold and ceiling), `currentMax` and the respective indices are updated.Also, initializes a `threshold` and `ceiling`.
 2. **Card Filtering**: Filters cards based on usability and recent exposure.
 3. **Probability, Threshold, and Ceiling Comparison**: Compares `probabilityEstimate` of each filtered stimulus to `currentMax`, but also checks against a predefined `threshold` and `ceiling`. Updates `currentMax` and indices if conditions are met.
+
+## Available calculateProbability functions
+
+### `pFunc.mul(m1, m2)`
+
+- Initializes a variable to 0 for storing the sum.
+- Determines the length of the first array.
+- Loops through each element in both arrays.
+  - Multiplies the corresponding elements from each array.
+  - Adds the product to the sum.
+- Returns the sum.
+
+---
+
+### `pFunc.logitdec(outcomes, decay)`
+
+- Checks if an array of `outcomes` exists.
+- Inverts the `outcomes` array so that incorrect responses are marked with 1s and correct responses with 0s.
+- Adds a '1' to the beginning of both arrays.
+- Performs specialized multiplication operations on both arrays, factoring in the decay value.
+- Calculates the natural logarithm of the ratio of these specialized multiplications.
+- Returns the calculated value.
+
+---
+
+### `pFunc.recency(age, d)`
+
+- Checks if `age` is zero.
+  - If yes, returns 0.
+  - Otherwise, raises \(1 + \text{age}\) to the power of \(-d\).
+- Returns the calculated value.
+
+---
+
+### `pFunc.quaddiffcor(seq, probs)`
+
+- Multiplies each element in the sequence array (`seq`) by the square of the corresponding element in the probabilities array (`probs`).
+- Adds up these products.
+- Returns the sum.
+
+---
+
+### `pFunc.quaddiffincor(seq, probs)`
+
+- Inverts the sequence array (`seq`) so that incorrect responses are marked with 1s and correct responses with 0s.
+- Multiplies each resulting element by the square of the corresponding element in the probabilities array (`probs`).
+- Adds up these products.
+- Returns the sum.
+
+---
+
+### `pFunc.linediffcor(seq, probs)`
+
+- Multiplies each element in the sequence array (`seq`) by the corresponding element in the probabilities array (`probs`).
+- Adds up these products.
+- Returns the sum.
+
+---
+
+### `pFunc.linediffincor(seq, probs)`
+
+- Inverts the sequence array (`seq`) so that incorrect responses are marked with 1s and correct responses with 0s.
+- Multiplies each resulting element by the corresponding element in the probabilities array (`probs`).
+- Adds up these products.
+- Returns the sum.
+
+---
+
+### `pFunc.arrSum(arr)`
+
+- Initializes a variable to 0 for storing the sum.
+- Loops through each element in the array.
+  - Adds each element to the sum.
+- Returns the sum.
+
+---
+
+### `pFunc.errlist(seq)`
+
+- Inverts the sequence array (`seq`) so that incorrect responses are marked with 1s and correct responses with 0s.
+- Returns a new array with these inverted values.
 
