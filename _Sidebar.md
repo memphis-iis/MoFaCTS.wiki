@@ -3,7 +3,7 @@
 * **[Content Creation and Posting](https://github.com/memphis-iis/mofacts-ies/wiki/Content-Creation-and-Posting)**
      * **[Learning Units](https://github.com/memphis-iis/mofacts-ies/wiki/learningsession-(learning-units))**
      * **[Assessment Units](https://github.com/memphis-iis/mofacts-ies/wiki/assessmentsession-(assessment-units))**
-     * **[Content](https://github.com/memphis-iis/mofacts-ies/wiki/Stimulus-files-(content))**
+     * **[Content (stimulus files)](https://github.com/memphis-iis/mofacts-ies/wiki/Stimulus-files-(content))**
      * **[Data Output](https://github.com/memphis-iis/mofacts-ies/wiki/Data-Output)**
 * **[Deploy docker images to local machine](https://github.com/memphis-iis/mofacts-ies/wiki/Local-Install) (for development)**
 * **[Deploy docker images to server](https://github.com/memphis-iis/mofacts-ies/wiki/Remote-Install) (to host content)**
