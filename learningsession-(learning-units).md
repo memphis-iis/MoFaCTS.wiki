@@ -95,40 +95,13 @@ Example of Learning session unit:
 | `findMaxProbCardThresholdCeilingPerCard`   | `selectCardAndHintBelowOptimalProbability`     | ThresholdCeiling |
 
 
-### unitModes 
+## unitModes 
 
-### 1. `selectCardAndHintWithLowestProbability` (Old: `findMinProbCardAndHintLevel`)
+### 'distance' using function `selectCardAndHintClosestToOptimalProbability`
+Pick the item closest to optimal probability, where distance is measured in logit units (which solves problems with probability having a cieling).
 
-#### Logic:
-1. **Initialization**: Initializes `currentMin` to 1.00001 and indices for cluster, stimulus, and hint level to -1.
-2. **Card Filtering**: Iterates through an array of cards, filtering out those that cannot be used or have been recently seen.
-3. **Probability Comparison**: Compares `probabilityEstimate` of each filtered stimulus and its associated hint levels to `currentMin`. Updates `currentMin` and indices if a lower probability is found.
-
-### 2. `selectCardAndHintWithHighestProbability` (Old: `findMaxProbCardAndHintLevel`)
-
-#### Logic:
-1. **Initialization**: Similar to `selectCardAndHintWithLowestProbability`, initializes `currentMax` but sets it to a low value (e.g., -1) and sets indices to -1.
-2. **Card Filtering**: Uses the same filtering criteria as `selectCardAndHintWithLowestProbability`.
-3. **Probability Comparison**: Searches for the highest `probabilityEstimate` among the filtered stimuli and their hint levels, updating `currentMax` and the indices accordingly.
-
-### 3. `selectCardAndHintClosestToOptimalProbability` (Old: `findMinProbDistCard`)
-
-#### Logic:
-1. **Initialization**: Initializes a variable `currentMin` to 50.0 and indices for the cluster, stimulus, and hint level to -1. An additional variable `optimalProb` is also initialized but not assigned a value at this point.
-2. **Card Filtering**: Iterates through an array of cards (`cards`), skipping those that are not usable (`!card.canUse`) or have been recently seen (`card.trialsSinceLastSeen <= 1`).
-3. **Stimulus and Optimal Probability**: For each valid card, it iterates through its associated stimuli (`card.stims`). For each stimulus, an `optimalProb` is calculated based on certain yet-to-be-determined parameters.
-4. **Distance Calculation**: It then computes the distance (`dist`) as the absolute difference between the logarithm of the stimulus's `probabilityEstimate` and `optimalProb`.
-5. **Minimum Distance and Probability**: Updates `currentMin` and the respective indices if the calculated distance (`dist`) is less than `currentMin`.
-
-### 4. `selectCardAndHintBelowOptimalProbability` (Old: `findMaxProbCardThresholdCeilingPerCard`)
-
-#### Logic:
-1. **Initialization**: Initializes `currentMax` to 0 and sets indices for the cluster, stimulus, and hint level to -1.
-2. **Card Filtering**: Similar to the other functions, it filters out cards that are either not usable or have been recently seen.
-3. **Stimulus and Threshold/Ceiling**: For each valid card, the function iterates through its stimuli (`card.stims`). For each stimulus, it checks whether its `probabilityEstimate` falls between a lower threshold and an upper ceiling, the values of which could be dynamically determined or statically set.
-4. **Maximum Probability within Bounds**: If the `probabilityEstimate` for a stimulus is higher than `currentMax` but within the defined bounds (threshold and ceiling), `currentMax` and the respective indices are updated.Also, initializes a `threshold` and `ceiling`.
-2. **Card Filtering**: Filters cards based on usability and recent exposure.
-3. **Probability, Threshold, and Ceiling Comparison**: Compares `probabilityEstimate` of each filtered stimulus to `currentMax`, but also checks against a predefined `threshold` and `ceiling`. Updates `currentMax` and indices if conditions are met.
+### 'thresholdcieling' using function `selectCardAndHintBelowOptimalProbability` 
+Pick the item closest to the optimal probability, but below
 
 ## Available calculateProbability functions
 
