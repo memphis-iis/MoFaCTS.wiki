@@ -117,15 +117,23 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 | falseAnswerLimit | 9999999     | The number of incorrect responses provided for each button trial from incorrectResponses array in [**item**](#itemDef)s or buttonOptions in unit declaration.  This can be used to select a subset of button options basically.  
 add deliveryParam resetStudentPerformance to any unit where you want the user's displayed progress to be reset.historical data is preserved.
 | allowstimulusdropping | "false" | One of “true”, “false”.  Enables/disables user reporting question as incorrect. If “true” button appears in trial allowing the user to report a question.
-|intertrialmessage||
 allowuserdelayaudioplayback| false | allows user to select when they want to hear the audio file for a trial pre and post trial. 
 |practicetimer|? |for practice time check in learningsessions default is to use the data logs to query for the time practicing setting it to clock-based will use the same timer as displayminseconds for if practice has completed. 
 |maxTrials| |Integer from 1 - infinity.  After the given number of trials have been completed, the unit will count as finished.  This is in addition to timed limits on learning sessions. ? Note: currently only in mofacts3 branch
 
-## uiSettings
-"uiSettings" is designated within each unit or setespec for giving practices or quiz items of some type.
+### SymSpell works as a different option from the lfparameter.
+* to enable: set useSpellingCorrection to true in the delivery params
+* requires a frequency dictionary (used [this frequency dict](https://raw.githubusercontent.com/wolfgarbe/SymSpell/master/SymSpell/frequency_dictionary_en_82_765.txt) for testing)
+* Frequency dict location is defined in the settings.json file. Might want to investigate the ability to allow custom freq dicts defined by a tdf
 
-uiSettings goes in setspec:
+### Double Metaphone works as an addition to either lfparameter or SymSpell.
+* to enable: set allowPhoneticMatching to true in the delivery params
+* user feedback is different for phonetic matching: preliminarily set to: 'That sounds like the answer but you're writing it the wrong way'.
+* phonetic matches are counted as correct.
+* ## uiSettings
+* "uiSettings" is designated within each unit or setespec for giving practices or quiz items of some type.
+
+## uiSettings goes in setspec:
 
 tutor.setspec.uiSettings
 
