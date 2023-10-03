@@ -130,21 +130,15 @@ allowuserdelayaudioplayback| false | allows user to select when they want to hea
 * to enable: set allowPhoneticMatching to true in the delivery params
 * user feedback is different for phonetic matching: preliminarily set to: 'That sounds like the answer but you're writing it the wrong way'.
 * phonetic matches are counted as correct.
-* ## uiSettings
-* "uiSettings" is designated within each unit or setespec for giving practices or quiz items of some type.
 
-## uiSettings goes in setspec:
+## uiSettings
+"uiSettings" is designated within each unit or setespec for giving practices or quiz items of some type.
 
-tutor.setspec.uiSettings
-
-or in the unit:
-
-tutor.unit[unit number].uiSettigns
-
+uiSettings goes in setspec tutor.setspec.uiSettings or in the unit tutor.unit.uiSettigns
 
 Here is an example
 
-These are correct and will show a text countdown ("Continuing in 3s...") for study, review, and card timeout with no ready prompt timeout display. The user answer will be displayed at the top of the screen, underneath the green performance bar. The performance bar will appear during study. The correct answer from the TDF will display prominently in the center of the screen during feedback.
+These will show a text countdown ("Continuing in 3s...") for study, review, and card timeout with no ready prompt timeout display. The user answer will be displayed at the top of the screen, underneath the green performance bar. The performance bar will appear during study. The correct answer from the TDF will display prominently in the center of the screen during feedback.
 
 ```json
           "displayReviewTimeoutAsBarOrText": "text",
