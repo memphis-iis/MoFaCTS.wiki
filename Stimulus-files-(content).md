@@ -8,11 +8,11 @@ An example stimulus file can be found [here](https://github.com/memphis-iis/mofa
 Stimulus files should be generated using the format of one of the example files. "stims" field indicates a cluster of related stimuli (1 or more). A selection of clusters of items are specified as the "clusterlist", e.g., 0-5 to specify the first 6 groups. All items of each cluster are used for learningsessions and may be specified in the sequence for assessment sessions.
 
 ### Supported display tags are
-clozeText
-text
-audioSrc
-imgSrc
-videoSrc
+* clozeText
+* text
+* audioSrc
+* imgSrc
+* videoSrc
 
 Example of 2 stimuli clusters, one cloze (but essentially just text) and one image based.
 ```json
