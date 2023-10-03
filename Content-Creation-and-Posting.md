@@ -86,50 +86,43 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 ## deliveryparams
 "deliveryparams" is designated within each unit if it gives practices or quiz items of some type.
         
-| Fields | Default | Explanation |
-|--------|---------|------------|
-| showhistory | false| enables scrolling history during practice
-| forceCorrection | false| forces the student to type the correct response after feedback
-| scoringEnabled | isLearningSession| enables or disables scoring in learningsession>
-| purestudy | 0| time in ms the system presents the [**item**](#itemDef) when it is a study only trial
-| initialview | 0| see TwoPartStim.json and TwoPartOptim.xml, allows 2 stimuli parts for an [**item**](#itemDef), the first of which is shown for initialview ms
-| drill | 0| time in ms the system waits before timeout, resets for each keypress to prevent timeouts during responding
-| reviewstudy | 0| time in ms the system presents the [**item**](#itemDef) after failure in a drill
-| correctprompt | 0| time in ms the system presents the "you got it right" message for the correct response, this is the delay after a correct response before the next trial begins
-| skipstudy | false| if true study trials can be skipped by pressing the spacebar
-| lockoutminutes | 0| the number of minutes that must be waited before the system allows the student to proceed, at which point the turkemail is triggered if present; may occur multiple times as triggered by randomizedDelivery option in setspec>
-| fontsize | 3| CSS font size (second part of a tag that is one of h1-h6)
-| numButtonListImageColumns | 2| if using buttonimages, this is how many columns to display
-| correctscore | 1| amount score increases for correct response
-| incorrectscore | 0| amount score decreases for incorrect response
-| practiceseconds | 0| the duration of practice for a learningsession>, the time after instructions during the unit
-| autostopTimeoutThreshold | 0| number of sequential trials that have timed out that triggers return to module select screen
-| autostopTranscriptionAttemptLimit | 3| try to transcribe a response this many times before giving up and forcing a default answer (first button in button trial or FORCEDINCORRECT for text input)
-| timeuntilaudio | 0| pause before audio plays before study, drill, or test trials
-| timeuntilaudiofeedback | 0| pause before feedback (review study) audio plays
-| prestimulusdisplaytime | 0| duration of the prestimulusDisplay that is defined in the setspec in ms
-| forcecorrectprompt | ''| if forceCorrection>==true then this is the prompt given to the student
-| forcecorrecttimeout | 0| If forceCorrection>==true then this is the duration before timeout (works like drill timer)
-| studyFirst | false| if in learningsession give a study trial instead of drill the first time for each [**item**](#itemDef)
-| checkOtherAnswers | false| when true this will cause it to do check if the response exactly matches other in set resposes (in case responses are similar you need this), and mark it incorrect even if it close match to the orginal (within lfparameter threshold)
-| feedbackType | simple | Simple (feeedback that presents just the correct response the student was expected to type) is available for all practice, and refutational (feedback that disambiguates the student incorrect response from the correct response, pregenerated with Andrew Olney's plugin) and dialogue (a short chat about the confusion shown by the student's incorrect response, also from Olney subsystems) are possible for cloze.
-| allowFeedbackTypeSelect | false| This allows users to set the feedbackType above by selecting an option on profile (note they could still choose one and it would be ignored if not set to true)
-| falseAnswerLimit | 9999999     | The number of incorrect responses provided for each button trial from incorrectResponses array in [**item**](#itemDef)s or buttonOptions in unit declaration.  This can be used to select a subset of button options basically.  
-add deliveryParam resetStudentPerformance to any unit where you want the user's displayed progress to be reset.historical data is preserved.
-| allowstimulusdropping | "false" | One of “true”, “false”.  Enables/disables user reporting question as incorrect. If “true” button appears in trial allowing the user to report a question.
-allowuserdelayaudioplayback| false | allows user to select when they want to hear the audio file for a trial pre and post trial. 
-|practicetimer|? |for practice time check in learningsessions default is to use the data logs to query for the time practicing setting it to clock-based will use the same timer as displayminseconds for if practice has completed. 
-|maxTrials| |Integer from 1 - infinity.  After the given number of trials have been completed, the unit will count as finished.  This is in addition to timed limits on learning sessions. ? Note: currently only in mofacts3 branch
+### Delivery Parameters Table
 
-### SymSpell works as a different option from the lfparameter.
-* to enable: set useSpellingCorrection to true in the delivery params
-* requires a frequency dictionary (used [this frequency dict](https://raw.githubusercontent.com/wolfgarbe/SymSpell/master/SymSpell/frequency_dictionary_en_82_765.txt) for testing)
-* Frequency dict location is defined in the settings.json file. Might want to investigate the ability to allow custom freq dicts defined by a tdf
+### Delivery Parameters Table
 
-### Double Metaphone works as an addition to either lfparameter or SymSpell.
-* to enable: set allowPhoneticMatching to true in the delivery params
-* user feedback is different for phonetic matching: preliminarily set to: 'That sounds like the answer but you're writing it the wrong way'.
-* phonetic matches are counted as correct.
+|Fields|Default|Explanation|
+|---|---|---|
+|showhistory|false|Enables scrolling history during practice|
+|forceCorrection|false|Forces the student to type the correct response after feedback|
+|scoringEnabled|isLearningSession|Enables or disables scoring in learning session|
+|purestudy|0|Time in ms the system presents the item when it is a study-only trial|
+|initialview|0|Allows 2 stimuli parts for an item; the first of which is shown for initialview ms|
+|drill|0|Time in ms the system waits before timeout, resets for each keypress|
+|reviewstudy|0|Time in ms the system presents the item after failure in a drill|
+|correctprompt|0|Time in ms the system presents the "you got it right" message|
+|skipstudy|false|If true, study trials can be skipped by pressing the spacebar|
+|lockoutminutes|0|The number of minutes waited before the system allows the student to proceed|
+|fontsize|3|CSS font size|
+|numButtonListImageColumns|2|Number of columns to display if using button images|
+|correctscore|1|Amount score increases for correct response|
+|incorrectscore|0|Amount score decreases for incorrect response|
+|practiceseconds|0|The duration of practice for a learning session|
+|autostopTimeoutThreshold|0|Number of sequential trials that have timed out triggering return to module select screen|
+|autostopTranscriptionAttemptLimit|3|Try to transcribe a response this many times before giving up|
+|timeuntilaudio|0|Pause before audio plays before study, drill, or test trials|
+|timeuntilaudiofeedback|0|Pause before feedback (review study) audio plays|
+|prestimulusdisplaytime|0|Duration of the prestimulus display|
+|forcecorrectprompt|''|If forceCorrection is true, this is the prompt given|
+|forcecorrecttimeout|0|Duration before timeout if forceCorrection is true|
+|studyFirst|false|Give a study trial instead of drill the first time for each item|
+|checkOtherAnswers|false|Check if the response exactly matches other in set responses|
+|feedbackType|simple|Type of feedback given|
+|allowFeedbackTypeSelect|false|Allows users to set the feedbackType|
+|falseAnswerLimit|9999999|The number of incorrect responses provided for each button trial|
+|useSpellingCorrection|false|Enables SymSpell spelling correction|
+|allowPhoneticMatching|false|Enables Double Metaphone phonetic matching|
+|readyPromptString||Display string between trials|
+|readyPromptStringDisplayTime||Display time for the ready prompt string in ms|
 
 ## uiSettings
 "uiSettings" is designated within each unit or setespec for giving practices or quiz items of some type.
