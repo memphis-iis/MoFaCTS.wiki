@@ -88,41 +88,38 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
         
 ### Delivery Parameters Table
 
-### Delivery Parameters Table
-
+#### General and Display Settings
 |Fields|Default|Explanation|
 |---|---|---|
 |showhistory|false|Enables scrolling history during practice|
+|fontsize|3|CSS font size|
+|initialview|0|Allows 2 stimuli parts for an item; the first of which is shown for initialview ms|
+|readyPromptString||Display string between trials|
+|readyPromptStringDisplayTime||Display time for the ready prompt string in ms|
+
+#### Feedback, Timing, and Scoring
+|Fields|Default|Explanation|
+|---|---|---|
 |forceCorrection|false|Forces the student to type the correct response after feedback|
 |scoringEnabled|isLearningSession|Enables or disables scoring in learning session|
+|correctprompt|0|Time in ms the system presents the "you got it right" message|
+|feedbackType|simple|Type of feedback given|
 |purestudy|0|Time in ms the system presents the item when it is a study-only trial|
-|initialview|0|Allows 2 stimuli parts for an item; the first of which is shown for initialview ms|
 |drill|0|Time in ms the system waits before timeout, resets for each keypress|
 |reviewstudy|0|Time in ms the system presents the item after failure in a drill|
-|correctprompt|0|Time in ms the system presents the "you got it right" message|
-|skipstudy|false|If true, study trials can be skipped by pressing the spacebar|
-|lockoutminutes|0|The number of minutes waited before the system allows the student to proceed|
-|fontsize|3|CSS font size|
-|numButtonListImageColumns|2|Number of columns to display if using button images|
+|practiceseconds|0|The duration of practice for a learning session|
 |correctscore|1|Amount score increases for correct response|
 |incorrectscore|0|Amount score decreases for incorrect response|
-|practiceseconds|0|The duration of practice for a learning session|
-|autostopTimeoutThreshold|0|Number of sequential trials that have timed out triggering return to module select screen|
-|autostopTranscriptionAttemptLimit|3|Try to transcribe a response this many times before giving up|
-|timeuntilaudio|0|Pause before audio plays before study, drill, or test trials|
-|timeuntilaudiofeedback|0|Pause before feedback (review study) audio plays|
-|prestimulusdisplaytime|0|Duration of the prestimulus display|
-|forcecorrectprompt|''|If forceCorrection is true, this is the prompt given|
-|forcecorrecttimeout|0|Duration before timeout if forceCorrection is true|
-|studyFirst|false|Give a study trial instead of drill the first time for each item|
-|checkOtherAnswers|false|Check if the response exactly matches other in set responses|
-|feedbackType|simple|Type of feedback given|
-|allowFeedbackTypeSelect|false|Allows users to set the feedbackType|
+
+#### User Control and Advanced Features
+|Fields|Default|Explanation|
+|---|---|---|
+|skipstudy|false|If true, study trials can be skipped by pressing the spacebar|
+|lockoutminutes|0|The number of minutes waited before the system allows the student to proceed|
 |falseAnswerLimit|9999999|The number of incorrect responses provided for each button trial|
 |useSpellingCorrection|false|Enables SymSpell spelling correction|
 |allowPhoneticMatching|false|Enables Double Metaphone phonetic matching|
-|readyPromptString||Display string between trials|
-|readyPromptStringDisplayTime||Display time for the ready prompt string in ms|
+
 
 ## uiSettings
 "uiSettings" is designated within each unit or setespec for giving practices or quiz items of some type.
