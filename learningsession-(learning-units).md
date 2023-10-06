@@ -87,13 +87,10 @@ Example of Learning session unit:
 
 ### unitMode Functions and Corresponding Keys
 
-| Old Name                                  | New Name                                       | Keyword          |
-| ----------------------------------------- | ---------------------------------------------- | ---------------- |
-| `findMinProbCardAndHintLevel`              | `selectCardAndHintWithLowestProbability`       | Fallback Mechanism|
-| `findMaxProbCardAndHintLevel`              | `selectCardAndHintWithHighestProbability`      | Highest          |
-| `findMinProbDistCard`                      | `selectCardAndHintClosestToOptimalProbability` | Distance         |
-| `findMaxProbCardThresholdCeilingPerCard`   | `selectCardAndHintBelowOptimalProbability`     | ThresholdCeiling |
-
+| Javscript function name (for reference to code)| Keyword          |
+| ---------------------------------------------- | ---------------- |
+| `selectCardAndHintClosestToOptimalProbability` | Distance         |
+| `selectCardAndHintBelowOptimalProbability`     | ThresholdCeiling |
 
 ## unitModes 
 
