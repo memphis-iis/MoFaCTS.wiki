@@ -96,7 +96,7 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 |initialview|0|Allows 2 stimuli parts for an item; the first of which is shown for initialview ms|
 |readyPromptString||Display string between trials|
 |readyPromptStringDisplayTime||Display time for the ready prompt string in ms|
-
+|forceSpacing| |Ensures a spacing of 2 in learningsessions, regardless of model|
 #### Feedback, Timing, and Scoring
 |Fields|Default|Explanation|
 |---|---|---|
