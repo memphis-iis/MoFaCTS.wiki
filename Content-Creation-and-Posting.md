@@ -103,7 +103,7 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 |forceCorrection|false|Forces the student to type the correct response after feedback|
 |scoringEnabled|isLearningSession|Enables or disables scoring in learning session|
 |correctprompt|0|Time in ms the system presents the "you got it right" message|
-|feedbackType|simple|Type of feedback given|
+|feedbackType|default| defaults to unelaborated feedback, also refutational and dialog modes if setup with full MoFaCTS|
 |purestudy|0|Time in ms the system presents the item when it is a study-only trial|
 |drill|0|Time in ms the system waits before timeout, resets for each keypress|
 |reviewstudy|0|Time in ms the system presents the item after failure in a drill|
