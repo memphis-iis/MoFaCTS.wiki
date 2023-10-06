@@ -63,7 +63,7 @@ Example of Learning session unit:
 				"learningsession": {
 					"clusterlist": "0-77",
 					"unitMode": "distance",
-					"calculateProbability": "function arrSum(arr){return arr.reduce(function(a,b){return a + b}, 0)}  \n      function errlist(seq) {  return seq.map(function(value) {return Math.abs(value - 1)})}\n var intercept;\n if (p.hintLevel==0) {intercept=.65} else if (p.hintLevel==1) {intercept=1.27} else {intercept=1.81}\n var clozeProbability =p.stim.tags ? (p.stim.tags.clozeProbability || 0) : 0;\n var sentenceWeight =p.stim.tags ? (p.stim.tags.sentenceWeight || 0) : 0;\n p.y = intercept +\n .867 * pFunc.logitdec(\n p.overallOutcomeHistory.slice(Math.max(p.overallOutcomeHistory.length-60,1),\n p.overallOutcomeHistory.length), .9476214) +\n 3.1 * pFunc.recency(p.stimSecsSinceLastShown, .2397691) +\n 1.64 * pFunc.recency(p.responseSecsSinceLastShown, .01779432) +\n .0823*Math.log(parseFloat(clozeProbability))+\n -.0722*Math.log(parseFloat(sentenceWeight))+\n -.50* Math.log(p.answerText.length)+.14 * arrSum(p.stimOutcomeHistory) -.19 * arrSum(errlist(p.stimOutcomeHistory));\n p.probability = 1.0 / (1.0 + Math.exp(-p.y)); \n return p\n"
+					"calculateProbability": "var intercept;\n if (p.hintLevel==0) {intercept=.65} else if (p.hintLevel==1) {intercept=1.27} else {intercept=1.81}\n var clozeProbability =p.stim.tags ? (p.stim.tags.clozeProbability || 0) : 0;\n var sentenceWeight =p.stim.tags ? (p.stim.tags.sentenceWeight || 0) : 0;\n p.y = intercept +\n .867 * pFunc.logitdec(\n p.overallOutcomeHistory.slice(Math.max(p.overallOutcomeHistory.length-60,1),\n p.overallOutcomeHistory.length), .9476214) +\n 3.1 * pFunc.recency(p.stimSecsSinceLastShown, .2397691) +\n 1.64 * pFunc.recency(p.responseSecsSinceLastShown, .01779432) +\n .0823*Math.log(parseFloat(clozeProbability))+\n -.0722*Math.log(parseFloat(sentenceWeight))+\n -.50* Math.log(p.answerText.length)+.14 * arrSum(p.stimOutcomeHistory) -.19 * arrSum(errlist(p.stimOutcomeHistory));\n p.probability = 1.0 / (1.0 + Math.exp(-p.y)); \n return p\n"
 				},
 				"deliveryparams": {
 					"useSpellingCorrection": "false",
@@ -85,12 +85,6 @@ Example of Learning session unit:
 			}}
 ```
 
-### unitMode Functions and Corresponding Keys
-
-| Javscript function name (for reference to code)| Keyword          |
-| ---------------------------------------------- | ---------------- |
-| `selectCardAndHintClosestToOptimalProbability` | Distance         |
-| `selectCardAndHintBelowOptimalProbability`     | ThresholdCeiling |
 
 ## unitModes 
 
