@@ -119,7 +119,7 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 |falseAnswerLimit|9999999|The number of incorrect responses provided for each button trial|
 |useSpellingCorrection|false|Enables SymSpell spelling correction|
 |allowPhoneticMatching|false|Enables Double Metaphone phonetic matching|
-
+|autostopTimeoutThreshold|0|count the number of timeouts in a row. If we have seen that many (or more) timeouts in a row, then we leave the page.|
 
 ## uiSettings
 "uiSettings" is designated within each unit or setespec for giving practices or quiz items of some type.
