@@ -8,4 +8,4 @@
 * **[Deploy docker images to local machine](https://github.com/memphis-iis/mofacts-ies/wiki/Local-Install) (for development)**
 * **[Deploy docker images to server](https://github.com/memphis-iis/mofacts-ies/wiki/Remote-Install) (to host content)**
 * **[Build MoFaCTS docker images](https://github.com/memphis-iis/mofacts-ies/wiki/Building-Mofacts-using-Docker-Compose) from code (if you modified the code)**
-* **[MoFaCTS Cost analysis](https://github.com/memphis-iis/mofacts-ies/wiki/MoFaCTS-Cost-analysis)**
+* **[MoFaCTS Cost analysis](https://github.com/memphis-iis/mofacts-ies/wiki/MoFaCTS-Implementation-Cost-analysis)**
