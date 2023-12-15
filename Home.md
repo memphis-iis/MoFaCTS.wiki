@@ -142,6 +142,8 @@ The Instructor Reporting function provides a detailed report of student performa
 ## <a id="Admin-Controls"></a>Admin Controls
 
 The Admin Control Panel functionality is a part of the MoFacts system, specifically designed for users with 'admin' roles. It provides these users with the ability to manage the verbosity level of the system logs. The Admin Control Panel functionality provides the following features:
+1. **Server Status**
+2. **Themer**
 
 1. **Log Verbosity Control**: On the Admin Controls page, users can control the verbosity level of the system logs. The verbosity level determines the amount of detail included in the logs. Users can select the verbosity level from the following options:
 
