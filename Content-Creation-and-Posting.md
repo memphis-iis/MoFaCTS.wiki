@@ -127,10 +127,41 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 
 uiSettings goes in setspec tutor.setspec.uiSettings or in the unit tutor.unit.uiSettigns
 
-Here is an example
+Here is an example from a flashcard-like Chinese radical learning experiment.
 
-These will show a text countdown ("Continuing in 3s...") for study, review, and card timeout with no ready prompt timeout display. The user answer will be displayed at the top of the screen, underneath the green performance bar. The performance bar will appear during study. The correct answer from the TDF will display prominently in the center of the screen during feedback.
+"uiSettings": {
+          "displayReviewTimeoutAsBarOrText": "false",
+          "displayReadyPromptTimeoutAsBarOrText": "false",
+          "displayCardTimeoutAsBarOrText": false,
+          "displayTimeOutDuringStudy": false,
+          "displayUserAnswerAtTop": true,
+          "displayPerformanceDuringStudy": true,
+          "displayCorrectAnswerInCenter": true,
+          "onlyShowSimpleFeedback": true,
+          "singleLineFeedback" : true,
+          "feedbackDisplayPosition": "top",
+          "incorrectColor": "darkorange",
+          "correctColor": "green",
+      "stimuliPosition" : "top"
+        }
 
-## Latest Defaults
-
-(https://github.com/memphis-iis/mofacts/blob/782e74df0255c96cb249820c2180bfbb21eb212a/mofacts/client/views/experiment/card.js#L3124C1-L3141C7)
+## Latest Defaults 12/16/23
+  const displayPresets = {
+    default:{
+      "displayReviewTimeoutAsBarOrText": "both",
+      "displayReadyPromptTimeoutAsBarOrText": "both",
+      "displayCardTimeoutAsBarOrText": "both",
+      "displayTimeOutDuringStudy": true,
+      "displayUserAnswerInFeedback": true,
+      "displayPerformanceDuringStudy": false,
+      "displayPerformanceDuringTrial": true,
+      "displayCorrectAnswerInCenter": false,
+      "singleLineFeedback" : false,
+      "feedbackDisplayPosition" : "middle",
+      "stimuliPosition" : "top",
+      "choiceButtonCols": 1,
+      "onlyShowSimpleFeedback": false,
+      "incorrectColor": "darkorange",
+      "correctColor": "green"
+    },
+[Defaults](https://github.com/memphis-iis/mofacts/blob/782e74df0255c96cb249820c2180bfbb21eb212a/mofacts/client/views/experiment/card.js#L3124C1-L3141C7)
