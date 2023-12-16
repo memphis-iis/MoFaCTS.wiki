@@ -143,5 +143,7 @@ These will show a text countdown ("Continuing in 3s...") for study, review, and 
           "incorrectColor": "darkorange",
           "correctColor": "green"
 ```]
-**Latest Defaults**
+
+##Latest Defaults
+
 (https://github.com/memphis-iis/mofacts/blob/782e74df0255c96cb249820c2180bfbb21eb212a/mofacts/client/views/experiment/card.js#L3124C1-L3141C7)
