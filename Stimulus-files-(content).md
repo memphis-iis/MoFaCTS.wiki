@@ -2,6 +2,7 @@
 # Stimulus Files
 An example stimulus file can be found [here](https://github.com/memphis-iis/mofacts-ies/blob/b3c6634e1d7a5cc88f0c71ea45a8c184e2a79ee0/mofacts/private/stims/exampleStim.json)
 
+As can be seen in this example, there is an array of parameters associated with each stimulus. The second value is reserved as an item individualized optimal difficulty threshold. optimalThreshold in deliveryparams overrides this.
 
 ## setspec
 
