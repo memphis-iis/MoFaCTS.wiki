@@ -50,6 +50,7 @@ Some units are learning sessions and have practice described in the "learningses
 ||p.stimParameters|stimCluster.stims[stimIndex].params. split(',').map((x) => _.floatval(x))||
 ||p.stimOutcomeHistory|JSON.parse (JSON.stringify(stim.outcomeStack))||
 ||p.overallOutcomeHistory|Session.get('overallOutcomeHistory')||
+||p.overallStudyHistory|Session.get('overallStudyHistory');| practice order array with 1 for studies and 0 for drills |
 
 Also: allow prob function to disable stim item in the probability function set p.available to false to disable it.
 
