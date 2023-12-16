@@ -131,19 +131,6 @@ Here is an example
 
 These will show a text countdown ("Continuing in 3s...") for study, review, and card timeout with no ready prompt timeout display. The user answer will be displayed at the top of the screen, underneath the green performance bar. The performance bar will appear during study. The correct answer from the TDF will display prominently in the center of the screen during feedback.
 
-[```json
-          "displayReviewTimeoutAsBarOrText": "text",
-          "displayReadyPromptTimeoutAsBarOrText": false,
-          "displayCardTimeoutAsBarOrText": "text",
-          "displayTimeOutDuringStudy": true,
-          "displayUserAnswerAtTop": true,
-          "displayPerformanceDuringStudy": true,
-          "displayCorrectAnswerInCenter": false,
-          "onlyShowSimpleFeedback": true | false
-          "incorrectColor": "darkorange",
-          "correctColor": "green"
-```]
-
-##Latest Defaults
+## Latest Defaults
 
 (https://github.com/memphis-iis/mofacts/blob/782e74df0255c96cb249820c2180bfbb21eb212a/mofacts/client/views/experiment/card.js#L3124C1-L3141C7)
