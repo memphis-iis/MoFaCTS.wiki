@@ -31,7 +31,7 @@ All TDFs contain a setspec tag defining the setup for the module, which applies 
 | prestimulusDisplay |n/a | String for the intertrial prompt before each trial (duration specificied in delivery params) 
 | progressReporterparams | Array [0.7,30,60,30,90,60] | OptimumDifficulty, amount of trials to use as history for difficulty, minimum trials to display mastery rate, amount of trials to use as history for mastery rate, minimum trials to display estimated mastery duration, amount of trials to use as history for mastery time estimate. The Items Mastered Graph will display total items introduced over all trials, not limited to trials in history. | no |     
 | disableProgressReport | false | This paramenter when set to true disables the student progress report | no|
-|hintEnabled| true | on upload hints are generated for 3 or more syllable words which provide 1 or 2 syllables of support. The hint levels (0, 1, or 2) produce different predicitions in the computeProbaiblity function for a learning session| no|
+|hintsEnabled| true | on upload hints are generated for 3 or more syllable words which provide 1 or 2 syllables of support. The hint levels (0, 1, or 2) produce different predicitions in the computeProbaiblity function for a learning session| no|
 
 
 
