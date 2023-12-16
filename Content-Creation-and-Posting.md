@@ -121,7 +121,7 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 |useSpellingCorrection|false|Enables SymSpell spelling correction|
 |allowPhoneticMatching|false|Enables Double Metaphone phonetic matching|
 |autostopTimeoutThreshold|0|count the number of timeouts in a row. If we have seen that many (or more) timeouts in a row, then we leave the page.|
-|optimalThreshold|none| Overrides any stimulus file optimum values (stimparameter[1]) with a probability to be used in learningsession selections|
+|optimalThreshold|none| Overrides any stimulus file optimum values (p.stimParameters[1]) with a probability to be used in learningsession selections|
 
 ## uiSettings
 "uiSettings" is designated within each unit or setespec for giving practices or quiz items of some type.
