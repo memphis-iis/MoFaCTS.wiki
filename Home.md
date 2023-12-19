@@ -60,17 +60,9 @@ Content Modules also include several functions for admins:
 
 The "Content Upload" feature in the MoFaCTS system allows users with the roles of 'admin' and 'teacher' to upload various types of files for use in experiments. Here's a more detailed breakdown of the functionality:
 
-- **Upload Stimulus File(s)**: This feature allows users to upload one or more stimulus files. These files are typically used to present stimuli to the students during the experiment. The files can be selected using a file browser and uploaded by clicking the "Upload Stimulus File(s)" button. Once uploaded, these files can be downloaded or deleted.
+- **Assets**: Shows the packages your account has access to. Root tdfs control multiple randomized conditions called subtdfs. Subtdfs will no longer appear in the content manager. We will now only display the root tdf and list the conditions and their counts. Root tdfs now have a button to reset participant condition counts. It looks like a refresh button.
 
-- **Upload TDF File(s)**: This feature allows users to upload one or more Task Description Files (TDFs). TDFs are used to define the structure and content of an experiment. The files can be selected using a file browser and uploaded by clicking the "Upload TDF File(s)" button. Once uploaded, these files can be downloaded or deleted.
-
-- **Upload Package**: This feature allows users to upload a packaged zip file that contains a combination of TDFs, stimulus files, and other assets. This is useful for uploading multiple related files at once. The package can be selected using a file browser and uploaded by clicking the "Upload Package" button. Once uploaded, these files can be downloaded or deleted.
-
-- **Your Uploaded Files**: This section displays a table of all the files that the user has uploaded. For each file, the table shows the type of the file (TDF, Stim, or other), the name of the file, and options to download or delete the file. Note that deleting a stimulus file will also delete the corresponding TDF and all related history, and this action is not recoverable.
-
-In addition to TDFs and stimulus files, the system also supports the upload of other types of assets. These assets are stored in a MongoDB collection and can be accessed through the `assetLink` helper. The exact types of assets that can be uploaded are not specified in the provided files, but they could include things like images, audio files, or other types of multimedia that might be used in an experiment.
-
-The actual processing of the uploaded files is handled in the `contentUpload.js` file. This includes functions for handling the file upload events, processing the uploaded files, and updating the list of uploaded files. The uploaded files are stored in a MongoDB collection, and the list of uploaded files is updated reactively based on this collection.
+- **Upload Package**: This feature allows users to upload a packaged zip file that contains a combination of TDFs, stimulus files, and other assets, such as images. This is useful for uploading multiple related files at once. The package can be selected using a file browser and uploaded by clicking the "Upload Package" button. Once uploaded, these files can be downloaded or deleted.
 
 ## <a id="Data-Download"></a>Data Download
 
