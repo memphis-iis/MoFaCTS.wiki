@@ -32,6 +32,8 @@ All TDFs contain a setspec tag defining the setup for the module, which applies 
 | progressReporterparams | Array [0.7,30,60,30,90,60] | OptimumDifficulty, amount of trials to use as history for difficulty, minimum trials to display mastery rate, amount of trials to use as history for mastery rate, minimum trials to display estimated mastery duration, amount of trials to use as history for mastery time estimate. The Items Mastered Graph will display total items introduced over all trials, not limited to trials in history. | no |     
 | disableProgressReport | false | This paramenter when set to true disables the student progress report | no|
 |hintsEnabled| true | on upload hints are generated for 3 or more syllable words which provide 1 or 2 syllables of support. The hint levels (0, 1, or 2) produce different predicitions in the computeProbaiblity function for a learning session| no|
+| loadbalancing      | false   | Enables load balancing between experiment conditions. `max` selects the condition from any condition with participant counts lower than the condition with the largest participant count. `min` selects the condition that has the least participant count.    |      |
+|countcompletion| n/a   | Sets where the participant count iterates. `beginning` increments the participant count when the condition is selected. `end` increments when the participant has finished all units in a root TDF. An integer unit number increments when the specified unit is started. Requires `setspec.loadbalancing` to be true. |      |
 
 
 
@@ -83,7 +85,8 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 | turkemail |n/a  | Contents of email
 | turkbonus |n/a  | Amount of the Amazon Turk bonus triggered if unit is reached
 | picture |n/a  | image presented with the unit instructions
-     
+| countcompletion     | n/a | Sets where the participant count iterates at the unit level. Any unit with this tag will increment the participant count for the root TDF. Requires `setspec.loadbalancing` to be true and `setspec.countcompletion` to be unset or false.                           |  
+   
 ## deliveryparams
 "deliveryparams" is designated within each unit if it gives practices or quiz items of some type.
         
