@@ -169,4 +169,9 @@ Here is an example from a flashcard-like Chinese radical learning experiment.
       "correctColor": "green"
     }
 
+onlyShowSimpleFeedback ("onCorrect" | "onIncorrect" | true | false, default: onCorrect): Reduces feedback to just the word "Correct" or "Incorrect". This is controllable to trigger during correct response feedback using the "onCorrect" setting. Inversely, this can be set to "onIncorrect" to trigger only during incorrect response feedback. True enables both, and false enables neither setting.
+
+displayUserAnswerInFeedback ("onCorrect" | "onIncorrect" | true | false, default: onIncorrect): This prepends the user answer in the feedback. This is controllable to trigger during correct response feedback using the "onCorrect" setting. Inversely, this can be set to "onIncorrect" to trigger only during incorrect response feedback. True enables both, and false enables neither setting.
+
+
 [Defaults](https://github.com/memphis-iis/mofacts/blob/782e74df0255c96cb249820c2180bfbb21eb212a/mofacts/client/views/experiment/card.js#L3124C1-L3141C7)
