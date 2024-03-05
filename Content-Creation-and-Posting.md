@@ -101,6 +101,8 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 |readyPromptString||Display string between trials|
 |readyPromptStringDisplayTime||Display time for the ready prompt string in ms|
 |forceSpacing| True |Ensures a spacing of 2 in learningsessions, regardless of model, False: allows the unit to gracefully end when there are no available stimuli.|
+|resetStudentPerformance | False | the user's displayed progress will be reset.
+historical data is preserved.|
 #### Feedback, Timing, and Scoring
 |Fields|Default|Explanation|
 |---|---|---|
