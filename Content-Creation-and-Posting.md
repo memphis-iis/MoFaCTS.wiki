@@ -156,5 +156,4 @@ Here is a draft of the uiSettings documentation in a markdown table format. I've
 
 Questions:
 1. For `displayUserAnswerInFeedback`, the code suggests the default is "onIncorrect", but the issue description says the default is "onCorrect". Which is correct?
-2. Are there any additional details or context needed for the `experimentLoginText` setting?
-3. The issue mentions a `stackChoiceButtons` setting, but it's not present in the code. Should this be included in the documentation?
+2. An issue mentions a `stackChoiceButtons` setting, but it's not present in the code. Should this be included in the documentation?
