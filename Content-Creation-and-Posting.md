@@ -132,47 +132,29 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 
 uiSettings goes in setspec tutor.setspec.uiSettings or in the unit tutor.unit.uiSettigns
 
-Here is an example from a flashcard-like Chinese radical learning experiment.
-```JSON
-"uiSettings": {
-          "displayReviewTimeoutAsBarOrText": "false",
-          "displayReadyPromptTimeoutAsBarOrText": "false",
-          "displayCardTimeoutAsBarOrText": false,
-          "displayTimeOutDuringStudy": false,
-          "displayUserAnswerAtTop": true,
-          "displayPerformanceDuringStudy": true,
-          "displayCorrectAnswerInCenter": true,
-          "onlyShowSimpleFeedback": true,
-          "singleLineFeedback" : true,
-          "feedbackDisplayPosition": "top",
-          "incorrectColor": "darkorange",
-          "correctColor": "green",
-      "stimuliPosition" : "top"
-        }
-```
-## Latest Defaults 12/16/23
-  const displayPresets = {
-    default:{
-      "displayReviewTimeoutAsBarOrText": "both",
-      "displayReadyPromptTimeoutAsBarOrText": "both",
-      "displayCardTimeoutAsBarOrText": "both",
-      "displayTimeOutDuringStudy": true,
-      "displayUserAnswerInFeedback": true,
-      "displayPerformanceDuringStudy": false,
-      "displayPerformanceDuringTrial": true,
-      "displayCorrectAnswerInCenter": false,
-      "singleLineFeedback" : false,
-      "feedbackDisplayPosition" : "middle",
-      "stimuliPosition" : "top",
-      "choiceButtonCols": 1,
-      "onlyShowSimpleFeedback": false,
-      "incorrectColor": "darkorange",
-      "correctColor": "green"
-    }
+Here is a draft of the uiSettings documentation in a markdown table format. I've included descriptions based on the information provided in the code and issues. Please review and let me know if any changes or clarifications are needed.
 
-onlyShowSimpleFeedback ("onCorrect" | "onIncorrect" | true | false, default: onCorrect): Reduces feedback to just the word "Correct" or "Incorrect". This is controllable to trigger during correct response feedback using the "onCorrect" setting. Inversely, this can be set to "onIncorrect" to trigger only during incorrect response feedback. True enables both, and false enables neither setting.
+| uiSetting Name | Options | Default | Description |
+|----------------|---------|---------|-------------|
+| displayReviewTimeoutAsBarOrText | "both" \| "bar" \| "text" \| "false" | "both" | Controls how the review timeout is displayed. "both" shows a progress bar and text countdown, "bar" shows only the progress bar, "text" shows only the text countdown, and "false" hides both. |
+| displayReadyPromptTimeoutAsBarOrText | "both" \| "bar" \| "text" \| "false" | "both" | Controls how the ready prompt timeout is displayed. "both" shows a progress bar and text countdown, "bar" shows only the progress bar, "text" shows only the text countdown, and "false" hides both. |
+| displayCardTimeoutAsBarOrText | "both" \| "bar" \| "text" \| "false" | "both" | Controls how the card timeout is displayed. "both" shows a progress bar and text countdown, "bar" shows only the progress bar, "text" shows only the text countdown, and "false" hides both. |
+| displayTimeOutDuringStudy | true \| false | true | Determines whether timeouts are displayed during study trials. |
+| displayUserAnswerInFeedback | "onCorrect" \| "onIncorrect" \| true \| false | "onIncorrect" | Controls when the user's answer is displayed in the feedback. "onCorrect" shows the answer only for correct responses, "onIncorrect" shows the answer only for incorrect responses, true shows the answer for both, and false never shows the answer. |
+| displayPerformanceDuringStudy | true \| false | false | Determines whether performance information is displayed during study trials. |
+| displayPerformanceDuringTrial | true \| false | true | Determines whether performance information is displayed during drill/test trials. |
+| displayCorrectAnswerInCenter | true \| false | false | Controls whether the correct answer is displayed in the center of the screen during feedback. |
+| singleLineFeedback | true \| false | false | Determines whether feedback is displayed on a single line or multiple lines. |
+| feedbackDisplayPosition | "top" \| "middle" \| "bottom" | "middle" | Controls the position of the feedback display on the screen. |
+| stimuliPosition | "top" \| "left" | "top" | Controls the position of the stimuli on the screen. |
+| choiceButtonCols | number | 1 | Sets the number of columns for displaying multiple choice buttons. |
+| onlyShowSimpleFeedback | "onCorrect" \| "onIncorrect" \| true \| false | "onCorrect" | Reduces feedback to just the word "Correct" or "Incorrect". "onCorrect" triggers this during correct responses, "onIncorrect" triggers this during incorrect responses, true enables both, and false disables this setting. |
+| incorrectColor | HTML color | "darkorange" | Sets the color used for displaying incorrect feedback. |
+| correctColor | HTML color | "green" | Sets the color used for displaying correct feedback. |
+| instructionsTitleDisplay | "headerOnly" \| true \| false | "headerOnly" | Controls the display of the instructions page header. "headerOnly" shows only the word "Instructions", true shows the instructions header and lesson name, and false removes the header entirely. |
+| experimentLoginText | string | "Amazon Turk ID" | Sets the placeholder text for the sign-in box where participants log in to experiments. |
 
-displayUserAnswerInFeedback ("onCorrect" | "onIncorrect" | true | false, default: onIncorrect): This prepends the user answer in the feedback. This is controllable to trigger during correct response feedback using the "onCorrect" setting. Inversely, this can be set to "onIncorrect" to trigger only during incorrect response feedback. True enables both, and false enables neither setting.
-
-
-[Defaults](https://github.com/memphis-iis/mofacts/blob/782e74df0255c96cb249820c2180bfbb21eb212a/mofacts/client/views/experiment/card.js#L3124C1-L3141C7)
+Questions:
+1. For `displayUserAnswerInFeedback`, the code suggests the default is "onIncorrect", but the issue description says the default is "onCorrect". Which is correct?
+2. Are there any additional details or context needed for the `experimentLoginText` setting?
+3. The issue mentions a `stackChoiceButtons` setting, but it's not present in the code. Should this be included in the documentation?
