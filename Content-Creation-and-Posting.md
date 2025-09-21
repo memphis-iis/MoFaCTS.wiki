@@ -127,33 +127,50 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 |autostopTimeoutThreshold|0|count the number of timeouts in a row. If we have seen that many (or more) timeouts in a row, then we leave the page.|
 |optimalThreshold|none| Overrides any stimulus file optimum values (p.stimParameters[1]) with a probability to be used in learningsession selections|
 
-## uiSettings
-"uiSettings" is designated within each unit or setespec for giving practices or quiz items of some type.
+# MoFaCTS UI Settings
 
-uiSettings goes in setspec tutor.setspec.uiSettings or in the unit tutor.unit.uiSettigns
+MoFaCTS reads `uiSettings` from the tutor definition file. Most options can be supplied globally in `setspec.uiSettings` and overridden per unit; the login prompt text is lesson-only and comes strictly from `setspec`.
 
-Here is a draft of the uiSettings documentation in a markdown table format. I've included descriptions based on the information provided in the code and issues. Please review and let me know if any changes or clarifications are needed.
-
+## Lesson-Level Only (setspec.uiSettings)
 | uiSetting Name | Options | Default | Description |
 |----------------|---------|---------|-------------|
-| displayReviewTimeoutAsBarOrText | "both" \| "bar" \| "text" \| "false" | "both" | Controls how the review timeout is displayed. "both" shows a progress bar and text countdown, "bar" shows only the progress bar, "text" shows only the text countdown, and "false" hides both. |
-| displayReadyPromptTimeoutAsBarOrText | "both" \| "bar" \| "text" \| "false" | "both" | Controls how the ready prompt timeout is displayed. "both" shows a progress bar and text countdown, "bar" shows only the progress bar, "text" shows only the text countdown, and "false" hides both. |
-| displayCardTimeoutAsBarOrText | "both" \| "bar" \| "text" \| "false" | "both" | Controls how the card timeout is displayed. "both" shows a progress bar and text countdown, "bar" shows only the progress bar, "text" shows only the text countdown, and "false" hides both. |
-| displayTimeOutDuringStudy | true \| false | true | Determines whether timeouts are displayed during study trials. |
-| displayUserAnswerInFeedback | "onCorrect" \| "onIncorrect" \| true \| false | "onIncorrect" | Controls when the user's answer is displayed in the feedback. "onCorrect" shows the answer only for correct responses, "onIncorrect" shows the answer only for incorrect responses, true shows the answer for both, and false never shows the answer. |
-| displayPerformanceDuringStudy | true \| false | false | Determines whether performance information is displayed during study trials. |
-| displayPerformanceDuringTrial | true \| false | true | Determines whether performance information is displayed during drill/test trials. |
-| displayCorrectAnswerInCenter | true \| false | false | Controls whether the correct answer is displayed in the center of the screen during feedback. |
-| singleLineFeedback | true \| false | false | Determines whether feedback is displayed on a single line or multiple lines. |
-| feedbackDisplayPosition | "top" \| "middle" \| "bottom" | "middle" | Controls the position of the feedback display on the screen. |
-| stimuliPosition | "top" \| "left" | "top" | Controls the position of the stimuli on the screen. |
-| choiceButtonCols | number | 1 | Sets the number of columns for displaying multiple choice buttons. |
-| onlyShowSimpleFeedback | "onCorrect" \| "onIncorrect" \| true \| false | "onCorrect" | Reduces feedback to just the word "Correct" or "Incorrect". "onCorrect" triggers this during correct responses, "onIncorrect" triggers this during incorrect responses, true enables both, and false disables this setting. |
-| incorrectColor | HTML color | "darkorange" | Sets the color used for displaying incorrect feedback. |
-| correctColor | HTML color | "green" | Sets the color used for displaying correct feedback. |
-| instructionsTitleDisplay | "headerOnly" \| true \| false | "headerOnly" | Controls the display of the instructions page header. "headerOnly" shows only the word "Instructions", true shows the instructions header and lesson name, and false removes the header entirely. |
-| experimentLoginText | string | "Amazon Turk ID" | Sets the placeholder text for the sign-in box where participants log in to experiments. |
+| experimentLoginText | string | "Amazon Turk ID" | Supplies the prompt text shown on the experiment login screen before any units run. Retrieved exclusively from `setspec.uiSettings`. |
 
-Questions:
-1. For `displayUserAnswerInFeedback`, the code suggests the default is "onIncorrect", but the issue description says the default is "onCorrect". Which is correct?
-2. An issue mentions a `stackChoiceButtons` setting, but it's not present in the code. Should this be included in the documentation?
+## Shared Lesson/Unit Settings
+The following settings can be defined in `setspec.uiSettings` for a lesson-wide default or overridden within individual units via `unit.uiSettings`.
+
+### Main Trial Interface (question on screen)
+| uiSetting Name | Options | Default | Description |
+|----------------|---------|---------|-------------|
+| displayCardTimeoutAsBarOrText | "both" \| "bar" \| "text" \| "false" | "both" | Controls the countdown shown while the main prompt is visible. |
+| displayTimeOutDuringStudy | true \| false | true | Shows or hides the main-prompt timer during study trials. |
+| displayPerformanceDuringStudy | true \| false | false | Toggles live performance indicators during study trials. |
+| displayPerformanceDuringTrial | true \| false | true | Toggles live performance indicators during drill/test trials. |
+| stimuliPosition | "top" \| "left" | "top" | Sets the placement of the prompt relative to the response area. |
+| choiceButtonCols | number | 1 | Sets the number of columns used for multiple-choice options. |
+| showStimuliBox | true \| false | true | Adds or removes the background frame around the prompt. |
+| stimuliBoxColor | CSS color \| Bootstrap class | "alert-bg" | Defines the color/class applied to the prompt frame. |
+| inputPlaceholderText | string | "Type your answer here..." | Sets placeholder text inside open-response inputs. |
+
+### Pre-Trial & Navigation Controls (before advancing)
+| uiSetting Name | Options | Default | Description |
+|----------------|---------|---------|-------------|
+| displayReadyPromptTimeoutAsBarOrText | "both" \| "bar" \| "text" \| "false" | "both" | Chooses how the pre-question ready countdown is displayed. |
+| displayConfirmButton | true \| false | false | Adds a confirm button that must be enabled before moving past the current prompt. |
+| continueButtonText | string | "Continue" | Provides the label used on Continue/Confirm buttons. |
+| skipStudyButtonText | string | "Skip" | Labels the optional Skip Study button when present. |
+| instructionsTitleDisplay | "headerOnly" \| true \| false | "headerOnly" | Controls the header shown on instruction screens preceding units. |
+| lastVideoModalText | string | "This is the last video, do not progress unless finished with this lesson." | Overrides the message that appears in the final video modal before returning to prompts. |
+
+### Feedback & Review Interface (after answering)
+| uiSetting Name | Options | Default | Description |
+|----------------|---------|---------|-------------|
+| displayReviewTimeoutAsBarOrText | "both" \| "bar" \| "text" \| "false" | "both" | Chooses how the review countdown is shown after incorrect answers. |
+| displayUserAnswerInFeedback | "onCorrect" \| "onIncorrect" \| true \| false | "onIncorrect" | Determines when to echo the learners response in post-answer feedback. |
+| displayCorrectAnswerInCenter | true \| false | false | Centers the correct answer within the feedback panel. |
+| singleLineFeedback | true \| false | false | Keeps feedback text to a single line. |
+| feedbackDisplayPosition | "top" \| "middle" \| "bottom" | "middle" | Sets the vertical placement of the feedback container. |
+| onlyShowSimpleFeedback | "onCorrect" \| "onIncorrect" \| true \| false | "onCorrect" | Limits feedback to plain "Correct"/"Incorrect" messages for the selected outcomes. |
+| suppressFeedbackDisplay | true \| false | false | Hides the feedback interface entirely, immediately advancing after an answer. |
+| incorrectColor | HTML color | "darkorange" | Color used for "Incorrect" labels in feedback. |
+| correctColor | HTML color | "green" | Color used for "Correct" labels in feedback. |
