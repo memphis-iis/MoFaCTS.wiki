@@ -1,126 +1,48 @@
 ### What is the MoFaCTS system?
 
-MoFaCTS (Mobile Fact and Concept Training System) is like smart flashcards that adapt to help you learn better and remember longer.
+MoFaCTS (Mobile Fact and Concept Training System) is like smart flashcards that adapt to help you learn better and remember longer. Instead of making individual flashcards, choosing content, and deciding what order to practice them, your teacher creates the lessons and MoFaCTS handles the rest.
 
-**How It's Like Flashcards:**
-- Practice questions repeatedly until you master them
-- Your teacher creates the content - you focus on learning
-- No need to organize or decide what to study next
+The system works in any web browser and supports multiple question types including multiple choice and fill-in-the-blank, with audio, video, or image content. When you answer incorrectly, you get immediate feedback. The system uses AI to learn from your performance and automatically picks the optimal question to show you next, considering your correct and incorrect responses, how long you take to answer, when you last saw each question, and how much you've forgotten over time. Your progress saves automatically between sessions so you can always pick up where you left off.
 
-**How It's Smarter:**
-- **Works anywhere** - runs in your web browser on any device
-- **Multiple question types**: multiple choice, fill-in-the-blank, with audio, video, or images
-- **Instant feedback** when you answer incorrectly
-- **AI-powered** - learns from your performance and picks the optimal question to show you next
-- **Saves your progress** automatically between sessions
-
-**What the AI Tracks:**
-- Your correct and incorrect responses
-- How long you take to answer
-- When you last saw each question
-- How much you've forgotten over time
-
-The system adapts to work for classroom learning, homework assignments, and research experiments.
+Whether you're using MoFaCTS for classroom learning, homework assignments, or research experiments, the system adapts to fit your needs.
 
 ### Learning Dashboard
 
-The Learning Dashboard is your home base for all practice activities. It shows all lessons assigned to you and tracks your progress.
+The Learning Dashboard is your home base for all practice activities. When you open it, you'll see a search bar at the top where you can find lessons quickly by name or tag, and below that, a table listing all your available lessons.
 
-**What You'll See:**
-- **Search bar**: Find lessons quickly by name or tag
-- **Lesson list**: All your available lessons in one table
+For each lesson, the dashboard shows how many questions you've answered (Total Trials), your correctness percentage across all attempts (Overall Accuracy), and your performance on the most recent 10 trials (Last 10 Accuracy). You can also see how many minutes you've spent practicing (helpful for meeting course requirements), how many different concepts you've encountered (Items Practiced), how many separate days you've practiced, and when you last worked on the lesson. Small icons indicate whether text-to-speech (headphones icon) or speech recognition (microphone icon) features are available for that lesson.
 
-**For Each Lesson, You Can Track:**
-- **Total Trials**: How many questions you've answered
-- **Overall Accuracy**: Your correctness percentage across all attempts
-- **Last 10 Accuracy**: Your performance on the most recent 10 trials
-- **Time Spent**: Minutes practicing (helpful for meeting requirements)
-- **Items Practiced**: How many different concepts you've seen
-- **Days with Sessions**: How many separate days you've practiced
-- **Last Practice**: When you last worked on this lesson
-- **Features**: Icons showing if text-to-speech (headphones) or speech recognition (microphone) is available
-
-**Starting vs. Continuing:**
-- Lessons you haven't started show a green **Start** button
-- Lessons in progress show a blue **Continue** button and your statistics
-- Recently practiced lessons appear at the top, making it easy to pick up where you left off
+Lessons you haven't started yet show a green **Start** button. Once you begin, that changes to a blue **Continue** button and all your statistics become visible. The dashboard automatically sorts your recently practiced lessons to the top, making it easy to jump right back in.
 
 ### What is optimal learning?
 
-Optimal learning means the system keeps you at the right difficulty level - not too hard, not too easy - so you learn most effectively.
+Optimal learning means keeping you at the right difficulty level - not too hard, not too easy - so you learn most effectively. The AI predicts which question you should practice next based on your previous correct and incorrect answers for each concept, your overall performance, when you last saw each concept, and how much time has passed.
 
-**How It Works:**
-- The AI predicts which question you should practice next
-- Questions you answer incorrectly appear more frequently
-- Questions you answer correctly appear less often (but still occasionally to ensure you remember)
-- The system balances difficulty to keep you challenged but not frustrated
-
-**What the AI Considers:**
-- Your previous correct and incorrect answers for each concept
-- Your overall performance
-- When you last saw each concept
-- How much time has passed (spacing and forgetting)
-
-**The Sweet Spot:**
-The system aims to keep you at roughly 70-95% accuracy. At this level, the challenge is optimal for learning - you're succeeding often enough to stay motivated, but making enough mistakes to keep improving.
+Questions you answer incorrectly will appear more frequently, while those you answer correctly appear less often (though still occasionally to ensure you remember them). This balances the difficulty to keep you challenged but not frustrated. The system aims to keep you at roughly 70-95% accuracy - the sweet spot where you're succeeding often enough to stay motivated but making enough mistakes to keep improving. The exact optimal level is still under investigation.
 
 ### Testing vs. Studying
 
-**Did You Know?**
-Testing yourself is a more effective study method than simply rereading material.
+Testing yourself is a more effective study method than simply rereading material. Research shows that actively retrieving information from memory (testing) leads to better learning and retention than passively reviewing the same content, especially for text-based learning. This is called the testing effect.
 
-**The Testing Effect:**
-Research shows that actively retrieving information from memory (testing) leads to better learning and retention than passively reviewing the same material. This is especially true for text-based learning.
-
-**How MoFaCTS Uses This:**
 Each question in MoFaCTS is a test of that specific concept. By repeatedly testing yourself, you build stronger, longer-lasting memories than you would by just reading the material over and over.
 
 ### Types of testing
 
-MoFaCTS supports two main question types:
+MoFaCTS supports two main question types: multiple choice and short answer.
 
-**Multiple Choice:**
-- Standard multiple-choice questions with two or more answer options
-- True/false questions
-- Demographic questions (to collect information about you)
-- Answer choices appear in random order
-- If you answer incorrectly, the system shows the correct answer and may provide explanation feedback
+**Multiple choice** questions can appear as standard multiple-choice with two or more answer options, true/false questions, or demographic questions to collect information about you. Answer choices appear in random order. If you answer incorrectly, the system shows the correct answer and may provide explanation feedback. Demographic questions have no correct answer, so no feedback is shown.
 
-**Short Answer (Fill-in-the-Blank):**
-- Also called "cloze" questions
-- You type your answer
-- The system is smart about:
-  - Accepting synonyms
-  - Handling spelling errors
-  - Managing variations in responses
+**Short answer** questions (also called "cloze" or fill-in-the-blank) require you to type your response. The system handles this complexity by accepting synonyms, accounting for spelling errors, and managing variations in how you might phrase your answer.
 
 ### Speech Recognition
 
-MoFaCTS lets you answer questions and navigate using your voice alone.
+MoFaCTS lets you answer questions and navigate using your voice alone. To get started, go to your profile page and toggle on the speech recognition option at the top of your screen.
 
-**Getting Started:**
+**Setting up your API key** (first time only):
 
-1. **Enable Speech Recognition**
-   - Go to your profile page
-   - Toggle on the speech recognition option at the top of your screen
+1. Log in to your Google account and visit your [Google API credentials page](https://console.cloud.google.com/apis/credentials)
+2. Click "Create Credentials" then "API Key"
+3. Copy your API key and return to your MoFaCTS profile page
+4. Click "Set up API Key" and paste your key, then click "Save changes"
 
-2. **Set Up Your API Key** (first time only)
-   - Log in to your Google account
-   - Visit your [Google API credentials page](https://console.cloud.google.com/apis/credentials)
-   - Click "Create Credentials" → "API Key"
-   - Copy your API key
-   - Return to your MoFaCTS profile page
-   - Click "Set up API Key" and paste your key
-   - Click "Save changes"
-
-**Using Speech Recognition:**
-- Select a practice lesson
-- Speak your answer clearly when a question appears
-- The system will process your audio
-- You'll receive feedback on whether your answer was correct
-- The next question will appear automatically
-
-**Tips:**
-- Speak clearly and at a normal pace
-- Make sure your microphone is working and allowed in your browser
-- The system works best in a quiet environment
+Once enabled, select a practice lesson and speak your answer clearly when each question appears. The system will process your audio, tell you whether you were correct, and automatically move to the next question. For best results, speak clearly at a normal pace in a quiet environment, and make sure your microphone is working and allowed in your browser.
