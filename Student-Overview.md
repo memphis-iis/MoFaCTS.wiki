@@ -1,30 +1,126 @@
 ### What is the MoFaCTS system?
 
-MoFaCTS, the Mobile Fact and Concept Training System, is an adaptive instructional system (AIS) that assumes learning chunks of information requires multiple trials. At a basic level, MoFaCTS functions similarly to studying using flashcards. Instead of the student having to make individual flashcards, choose the most important content to put on these flashcards, and decide the order in which to practice the cards, MoFaCTS or the teacher takes care of those processes. The main use of MoFaCTS is to help students learn concepts or facts. MoFaCTS runs in a web browser and is flexible enough for instructors to create the content that best suits their needs. The system is able to present multiple types of trials, such as multiple choice or cloze (fill in the blank), as well as present audio, video, or image stimuli. MoFaCTS can provide immediate feedback on incorrect answers. MoFaCTS uses data from the student’s time in the system to continuously update the algorithm that selects the optimal trial to present next. Data taken into consideration when updating the algorithm includes responses (correct and incorrect), response time, spacing, and forgetting. MoFaCTS also saves progress from previous sessions so that a student can pick up where they left off without having to begin the practice over again. Overall, the system is dynamic and flexible enough to handle both complex and simple circumstances and to fit the needs of experiments and classrooms alike.
+MoFaCTS (Mobile Fact and Concept Training System) is like smart flashcards that adapt to help you learn better and remember longer.
 
-### Student’s progress report
-The progress report shows the student data in real-time about their performance on a specific unit within MoFaCTS. The summary data shown is percentage correct, a count of trials completed, and time spent within the session. If a student has practiced the same trial multiple times, the correctness of those repetitions will also be shown. The graph in the progress report shows an up-to-date correctness estimate of each trial practiced. If the student hovers their mouse over a particular bar on the graph, it will show the name of that trial and the percentage correct estimated for that trial. By looking at the progress report, the student can see how much of the content has been presented already, and which “cards” the system thinks the student has mastered.
+**How It's Like Flashcards:**
+- Practice questions repeatedly until you master them
+- Your teacher creates the content - you focus on learning
+- No need to organize or decide what to study next
 
-### Issue Reporting
-Anytime there is an issue or glitch in the system, the user has the ability to report that issue to the coding team. In the top right-hand corner of the screen, the user will see a button that says “Report Error.” Clicking that button prompts a text box to open where the user can explain the error they experienced. The typed message will be sent to the coding team for further investigation and eventual solution.
+**How It's Smarter:**
+- **Works anywhere** - runs in your web browser on any device
+- **Multiple question types**: multiple choice, fill-in-the-blank, with audio, video, or images
+- **Instant feedback** when you answer incorrectly
+- **AI-powered** - learns from your performance and picks the optimal question to show you next
+- **Saves your progress** automatically between sessions
 
-### What is optimal learning? 
-Optimal learning is the idea that by using a student model we can predict the most advantageous concept for a student to practice next. These algorithms control the order of the questions presented in MoFaCTS and typically act to balance the level of difficulty of the practice session. Users will be presented less frequently with items answered correctly and more frequently with items answered incorrectly in order to maintain an optimal level of difficulty.  MoFaCTS uses artificial intelligence (AI) to decide which “card,” or concept, you should practice next. This decision is made based on a number of factors, such as your previous correct and incorrect answers for that concept, your performance overall, or when you have seen a concept. The system also aims to optimally balance difficulty during a practice session so that practice is neither too hard nor too easy. Students will find that questions or cards answered incorrectly will appear more frequently than those answered correctly. Those answered correctly will appear occasionally to ensure that the student remembers the answer and those answered incorrectly will appear more often until the system decides the student has learned the concept. The goal is to have the student perform at roughly 70-95% accuracy. The exact level of accuracy that is best is under current investigation. Around this level of performance, we expect the challenge to be optimal for learning. 
+**What the AI Tracks:**
+- Your correct and incorrect responses
+- How long you take to answer
+- When you last saw each question
+- How much you've forgotten over time
+
+The system adapts to work for classroom learning, homework assignments, and research experiments.
+
+### Learning Dashboard
+
+The Learning Dashboard is your home base for all practice activities. It shows all lessons assigned to you and tracks your progress.
+
+**What You'll See:**
+- **Search bar**: Find lessons quickly by name or tag
+- **Lesson list**: All your available lessons in one table
+
+**For Each Lesson, You Can Track:**
+- **Total Trials**: How many questions you've answered
+- **Overall Accuracy**: Your correctness percentage across all attempts
+- **Last 10 Accuracy**: Your performance on the most recent 10 trials
+- **Time Spent**: Minutes practicing (helpful for meeting requirements)
+- **Items Practiced**: How many different concepts you've seen
+- **Days with Sessions**: How many separate days you've practiced
+- **Last Practice**: When you last worked on this lesson
+- **Features**: Icons showing if text-to-speech (headphones) or speech recognition (microphone) is available
+
+**Starting vs. Continuing:**
+- Lessons you haven't started show a green **Start** button
+- Lessons in progress show a blue **Continue** button and your statistics
+- Recently practiced lessons appear at the top, making it easy to pick up where you left off
+
+### What is optimal learning?
+
+Optimal learning means the system keeps you at the right difficulty level - not too hard, not too easy - so you learn most effectively.
+
+**How It Works:**
+- The AI predicts which question you should practice next
+- Questions you answer incorrectly appear more frequently
+- Questions you answer correctly appear less often (but still occasionally to ensure you remember)
+- The system balances difficulty to keep you challenged but not frustrated
+
+**What the AI Considers:**
+- Your previous correct and incorrect answers for each concept
+- Your overall performance
+- When you last saw each concept
+- How much time has passed (spacing and forgetting)
+
+**The Sweet Spot:**
+The system aims to keep you at roughly 70-95% accuracy. At this level, the challenge is optimal for learning - you're succeeding often enough to stay motivated, but making enough mistakes to keep improving.
 
 ### Testing vs. Studying
-A common method of studying is rereading the material that will be tested on an assessment (e.g., exam, quiz, practical, etc.). Although common, this method is outperformed by testing oneself as a means of studying. The testing effect refers to the finding that explicit testing of material leads to better learning and retention than rereading the material, especially when looking at text learning. In MoFaCTS, each item is typically a test on that specific concept, increasing retention of the material tested.
+
+**Did You Know?**
+Testing yourself is a more effective study method than simply rereading material.
+
+**The Testing Effect:**
+Research shows that actively retrieving information from memory (testing) leads to better learning and retention than passively reviewing the same material. This is especially true for text-based learning.
+
+**How MoFaCTS Uses This:**
+Each question in MoFaCTS is a test of that specific concept. By repeatedly testing yourself, you build stronger, longer-lasting memories than you would by just reading the material over and over.
 
 ### Types of testing
-MoFaCTS allows for two main types of testing - multiple choice and short answer. Multiple-choice trials can appear as standard multiple-choice questions or true/false questions or can be used to collect demographic information from the user. In multiple-choice trials, the system displays two or more answer choices in a random order. If the question is answered incorrectly, feedback can be provided and the correct answer will be shown for a certain amount of time as specified by the tdf. In the case of multiple choice questions used to collect demographics, no feedback is shown as there is no correct or incorrect answer. Short answer trials are often cloze questions, commonly known as fill-in-the-blank sentences. The process of short answer trials is more complex as the system must now account for synonyms, spelling errors, and an overall greater amount of variability in the responses.
+
+MoFaCTS supports two main question types:
+
+**Multiple Choice:**
+- Standard multiple-choice questions with two or more answer options
+- True/false questions
+- Demographic questions (to collect information about you)
+- Answer choices appear in random order
+- If you answer incorrectly, the system shows the correct answer and may provide explanation feedback
+
+**Short Answer (Fill-in-the-Blank):**
+- Also called "cloze" questions
+- You type your answer
+- The system is smart about:
+  - Accepting synonyms
+  - Handling spelling errors
+  - Managing variations in responses
 
 ### Speech Recognition
-MoFaCTS allows students to answer questions and navigate through chapters using voice alone. To begin, navigate to your MoFACTS profile page. At the top of your screen, you will see an option to turn on/off speech recognition as shown below. 
-If this is your first time using speech recognition, you will first need to set up an API key. To do this login to your Google account and navigate to your Google API credentials page. 
-- Select the “Create Credentials” tab and click on “API Key” as shown below. 
-- Copy your API key and return to your MoFACTS profile page. Make sure that speech recognition is turned on and click on the “Set up API Key” button. 
-- The system will then prompt you to enter your API key as shown below. 
-- Paste in your created API key and click “Save changes”. Once complete, speech recognition is now fully enabled.
-- To use the speech recognition system, select a practice module and audibly say what you think is the correct answer to the given question. 
 
-The system will then inform you that it’s processing your audio input. Once complete, it will tell you whether you were right or wrong and then automatically move to the next question. 
+MoFaCTS lets you answer questions and navigate using your voice alone.
 
+**Getting Started:**
+
+1. **Enable Speech Recognition**
+   - Go to your profile page
+   - Toggle on the speech recognition option at the top of your screen
+
+2. **Set Up Your API Key** (first time only)
+   - Log in to your Google account
+   - Visit your [Google API credentials page](https://console.cloud.google.com/apis/credentials)
+   - Click "Create Credentials" → "API Key"
+   - Copy your API key
+   - Return to your MoFaCTS profile page
+   - Click "Set up API Key" and paste your key
+   - Click "Save changes"
+
+**Using Speech Recognition:**
+- Select a practice lesson
+- Speak your answer clearly when a question appears
+- The system will process your audio
+- You'll receive feedback on whether your answer was correct
+- The next question will appear automatically
+
+**Tips:**
+- Speak clearly and at a normal pace
+- Make sure your microphone is working and allowed in your browser
+- The system works best in a quiet environment
