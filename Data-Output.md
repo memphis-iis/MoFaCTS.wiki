@@ -1,5 +1,16 @@
-## Data Output
+# Data Output & Reports
+
+**Last Updated:** 2025-01-12 | **For:** Teachers, Researchers, Administrators | **Level:** Advanced
+
+---
+
+## 📋 Overview
+
 Content owners can download detailed information on their students as indicated below. This is used mostly for experiments, as teachers have access to summary reports for grading.
+
+**Where to download:** Admin panel → Data Download section (see [Admin Reference](Admin-Reference#data-download))
+
+---
 
 ## Output of student data in DataShop format
   \* indicates fields are outputted for instruction screen trials and instruction units, while assessment sessions and learning session trials (after the instructions) produce the whole list of values.  "CF" in a name is the DataShop standardized method for adding new fields not in DataShop format already, but old fields should be used in preference in consulation with Pavlik on a case by case basis. DataShop format is specified here: https://pslcdatashop.web.cmu.edu/help?page=importFormatTd
@@ -61,3 +72,15 @@ Content owners can download detailed information on their students as indicated 
 
 ---
 
+
+## 📚 See Also
+
+- **[Admin Reference](Admin-Reference)** - Administrative features including data download
+- **[Content Creation Overview](Content-Creation-and-Posting)** - Creating lessons and assessments
+- **[Learning Sessions](learningsession-(learning-units))** - Adaptive learning configuration
+- **[Assessment Sessions](assessmentsession-(assessment-units))** - Tests and quizzes
+- **[FAQ](FAQ)** - Common questions and troubleshooting
+
+---
+
+**Questions?** Check the [FAQ](FAQ) or report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues).

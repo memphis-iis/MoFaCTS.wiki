@@ -1,7 +1,40 @@
+# Assessment Sessions (Assessment Units)
 
+**Last Updated:** 2025-01-12 | **For:** Teachers & Content Creators | **Level:** Advanced
 
-## assessmentsession
-An Assessment Session portion of a TDF is a uniquely tailored set of unit “rules” that defines the schedule creation process. Assessment, factorial designs, and survey unit creation is done with the "assessmentsession" field which is the alternative to the "learningsession" field. 
+---
+
+## 📖 What is an Assessment Session?
+
+An **assessment session** is a unit with a fixed, predetermined sequence of questions. Unlike learning sessions (which adapt to the student), assessment sessions present questions in a controlled order, making them ideal for:
+
+- Pre-tests and post-tests
+- Standardized quizzes and exams
+- Factorial experiment designs
+- Surveys and questionnaires
+- Research studies requiring consistent ordering
+
+---
+
+## 🎯 When to Use Assessment Sessions
+
+✅ **Use assessment sessions for:**
+- Tests and quizzes with specific question order
+- Pre/post assessments
+- Controlled experiments
+- Standardized evaluations
+- Surveys
+
+❌ **Don't use assessment sessions for:**
+- Adaptive practice (use [learning sessions](learningsession-(learning-units)) instead)
+- Long-term spaced repetition
+- Personalized learning paths
+
+---
+
+## 📋 Assessment Session Configuration
+
+An Assessment Session portion of a TDF is a uniquely tailored set of unit "rules" that defines the schedule creation process. Assessment, factorial designs, and survey unit creation is done with the "assessmentsession" field which is the alternative to the "learningsession" field. 
       
 The following required fields are specified for assessmentsession:
 
@@ -64,3 +97,18 @@ Example of assessment session unit:
 				}
 			}}
 ```
+
+---
+
+## 📚 See Also
+
+- **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Beginner-friendly guide
+- **[Content Creation Overview](Content-Creation-and-Posting)** - Complete TDF reference
+- **[Learning Sessions](learningsession-(learning-units))** - Adaptive practice sessions
+- **[Stimulus Files](Stimulus-files-(content))** - Question content and media
+- **[Delivery Parameters](Content-Creation-and-Posting#deliveryparams)** - Timing and feedback settings
+- **[FAQ](FAQ)** - Common questions and troubleshooting
+
+---
+
+**Questions?** Check the [FAQ](FAQ) or report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues).

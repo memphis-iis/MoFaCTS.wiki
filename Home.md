@@ -1,163 +1,82 @@
-Welcome to the wiki for MoFaCTs!  This wiki contains the guides for all aspects of MoFaCTS.  
+# Welcome to MoFaCTS! 🎓
 
-This page outlines all the functions of the running app once installed and a user logs in.
+**Last Updated:** 2025-01-12 | **Version:** Meteor 3.3.2+
 
-Please see the sidebar to the right for the wiki menu.
+## What is MoFaCTS?
 
-| Roles                  | Function             | Description                                       |
-|------------------------|----------------------|---------------------------------------------------|
-| All                    | [Content Modules](#Content-Modules)         | All roles can practice with TDFs.                 |
-| Admin, Teacher         | [Content Upload](#Content-Upload)       | Admins and Teachers can upload new content.       |
-| Admin, Teacher         | [Data Download](#Data-Download)        | Admins and Teachers can download data.            |
-| Admin, Teacher         | [User Admin](#User-Admin)           | Admins and Teachers can manage users.             |
-| Admin, Teacher         | [Class Edit](#Class-Edit)           | Admins and Teachers can edit classes.             |
-| Admin, Teacher         | [TDF Assignment Edit](#TDF-Assignment-Edit)  | Admins and Teachers can edit TDF assignments.     |
-| Admin, Teacher         | [Instructor Reporting](#Instructor-Reporting) | Admins and Teachers can access instructor reports.|
-| Admin                  | [Show TDF admin info](#Show-TDF-admin-info)  | Admins can view additional information about TDFs.|
-| Admin                  | [Disable selected TDFs](#Disable-selected-TDFs)| Admins can disable certain TDFs.                  |
-| Admin                  | [Admin Controls](#Admin-Controls)       | Admins have access to additional administrative controls.|
-| Admin                  | [Content Generation](#Content-Generation)   | Admins can generate content.                      |
+**MoFaCTS** (Mobile Fact and Concept Training System) is an adaptive learning platform that uses spaced repetition and cognitive science principles to help students learn better and remember longer. Think of it as smart flashcards that adapt to your learning pace.
 
+### Key Features
+- ✅ **Adaptive Learning** - AI-powered system that picks the optimal question for you
+- 🎤 **Speech Recognition** - Answer questions by voice
+- 🔊 **Text-to-Speech** - Have questions read aloud to you
+- 📊 **Progress Tracking** - See your learning progress in real-time
+- 📱 **Mobile-Friendly** - Works on any device with a web browser
 
-## <a id="Content-Modules"></a>Content Modules
+---
 
-Content Modules are a key component of the MoFaCTS system. They provide the actual learning and practice experience.
+## 🚀 Quick Start - Choose Your Path
 
-### Overview
+### 🎓 For Students
+**Want to start learning with MoFaCTS?**
 
-Content Modules provide a list of learning materials that the user can practice with. The available materials depend on the user's role and any selections made in the Teacher Select and Class Select sections. The options include:
+- [Student Overview](Student-Overview) - Learn how MoFaCTS works and how to use it effectively
+- [Speech Recognition Setup](Student-Overview#speech-recognition) - Set up voice input for hands-free learning
 
-- Select a content module to practice with.
-- Enable or disable audio output for the selected module.
-- Enable or disable speech input for the selected module.
-- Tag Search for content modules by tag. The tags available depend on the modules that have been uploaded to the system.
+### 👨‍🏫 For Teachers & Content Creators
+**Want to create learning content for your students?**
 
-### Unit Structure of Learning
+- [Quick Start: Content Creation](Quick-Start-Content-Creation) - Begin creating your first lesson
+- [Content Creation Overview](Content-Creation-and-Posting) - Complete guide to TDF files and content
+- [Learning Units](learningsession-(learning-units)) - Create adaptive learning sessions
+- [Assessment Units](assessmentsession-(assessment-units)) - Create tests and quizzes
+- [Stimulus Files](Stimulus-files-(content)) - Add questions, images, and audio
+- [Data Output](Data-Output) - Download and analyze student performance
 
-Content Modules are organized into units. These units include:
+### ⚙️ For Administrators
+**Want to install and manage a MoFaCTS server?**
 
-- **Instructions**: These provide guidance on how to navigate and interact with the learning module.
-- **Learning Sessions**: These are the main content of the module where users engage with the learning material.
-- **Assessment Sessions**: These are evaluations that measure the user's understanding and retention of the learning material.
+- [Installation Guide](Getting-Started-Installation) - Choose the right installation method
+- [Local Development Install](Local-Install) - Set up MoFaCTS for development
+- [Production Server Install](Remote-Install) - Deploy MoFaCTS to a server
+- [Admin Features Reference](Admin-Reference) - Complete guide to administrative functions
+- [Cost Analysis](MoFaCTS-Implementation-Cost-analysis) - Budget planning for your implementation
 
-### Types of Units
+### 🛠️ For Developers
+**Want to modify or build MoFaCTS from source?**
 
-Each unit in a Content Module can contain different types of trials or tasks. These include:
+- [Building from Source](Building-Mofacts-using-Docker-Compose) - Build custom Docker images
+- [Development Setup](Local-Install) - Set up your development environment
+- [Main Repository](https://github.com/memphis-iis/mofacts) - Access the source code
 
-- **Multiple Choice**: Users are presented with a question and multiple answer options, and they must select the correct one.
-- **Cloze**: Users are presented with a sentence with a missing word or phrase, and they must fill in the blank.
-- **Image**: Users are presented with an image and asked a question about it.
-- **Sound**: Users are presented with a sound or piece of audio and asked a question about it.
-- **Short Answer**: Users are asked a question and must provide a short written answer.
+---
 
-Content Modules also include several functions for admins:
+## 📚 Additional Resources
 
-- **Impersonation Mode**: If the user is an admin, they can enable impersonation mode. In this mode, nothing will be logged and the user can simulate the experience of other users.
-- **Show Content Module Admin Info**: If the user is an admin, they can enable this feature to view additional information about the content modules, such as the number of times each module has been practiced and the average score.
-- **Disable selected TDFs**: Allows administrative deactivation of tdfs that have been shared with others (for admin use).
+- **[FAQ](FAQ)** - Frequently asked questions
+- **[GitHub Repository](https://github.com/memphis-iis/mofacts)** - Source code and issue tracking
+- **[Main README](https://github.com/memphis-iis/mofacts#readme)** - Project overview and setup instructions
 
-## <a id="Content-Upload"></a>Content Upload
+---
 
-The "Content Upload" feature in the MoFaCTS system allows users with the roles of 'admin' and 'teacher' to upload various types of files for use in experiments. Here's a more detailed breakdown of the functionality:
+## 💡 Need Help?
 
-- **Assets**: Shows the packages your account has access to. Root tdfs control multiple randomized conditions called subtdfs. Subtdfs will no longer appear in the content manager. We will now only display the root tdf and list the conditions and their counts. Root tdfs now have a button to reset participant condition counts. It looks like a refresh button.
+- Check the **[FAQ](FAQ)** for common questions
+- Review the documentation in the sidebar →
+- Report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues)
+- Contact your system administrator or instructor
 
-- **Upload Package**: This feature allows users to upload a packaged zip file that contains a combination of TDFs, stimulus files, and other assets, such as images. This is useful for uploading multiple related files at once. The package can be selected using a file browser and uploaded by clicking the "Upload Package" button. Once uploaded, these files can be downloaded or deleted.
+---
 
-## <a id="Data-Download"></a>Data Download
+## 🎯 What Makes MoFaCTS Special?
 
-The Data Download function provides several options for downloading data:
+MoFaCTS is built on decades of cognitive science research. It doesn't just present flashcards randomly - it uses sophisticated algorithms to:
 
-1. **Teacher Select**: If the user is an admin, they can select a teacher from a dropdown menu. Once a teacher is selected, they can download all TDF data for the selected teacher.
+1. **Predict when you'll forget** - Shows you material right before you forget it
+2. **Adapt to your performance** - Adjusts difficulty to keep you in the optimal learning zone (70-95% accuracy)
+3. **Optimize spacing** - Spaces out practice sessions for maximum retention
+4. **Track your progress** - Provides detailed analytics on your learning
 
-2. **Class Select**: If a teacher or class is selected, the user can select a class from a dropdown menu. Once a class is selected, they can download all TDF data for the selected class.
+Whether you're a student trying to ace your exams, a teacher creating engaging content, or an administrator deploying a learning system, MoFaCTS has the tools you need.
 
-3. **Data Downloads**: This section provides a list of data downloads available to the user. The options available depend on the user's role and any selections made in the Teacher Select and Class Select sections. The options include:
-    - Download all TDF data for the current user.
-    - Download specific TDF data files. The files available depend on the user's role and any selections made in the Teacher Select and Class Select sections.
-
-## <a id="User-Admin"></a>User Admin
-
-The User Administration functionality is a part of the MoFacts system, designed to provide administrative users with the ability to manage users within the system. This functionality is accessible to users who have been assigned either the 'admin' or 'teacher' role. The User Administration functionality provides the following features:
-
-1. **Upload User File**: This feature allows administrators to upload a file containing user data. The data in the file is processed and used to update the user information in the system.
-
-2. **Reset Teacher Secret Keys**: This feature allows administrators to reset all teacher secret keys. This can be useful in scenarios where a key has been compromised or lost.
-
-3. **User List**: This feature displays a list of all users in the system. The list can be filtered by a specified string to make it easier to find specific users. For each user in the list, the following information and actions are available:
-
-   - **Username**: The username of the user.
-   - **Admin Status**: Indicates whether the user is an admin. Administrators have the option to remove a user from the admin role or add a user to the admin role.
-   - **Teacher Status**: Indicates whether the user is a teacher. Administrators have the option to remove a user from the teacher role or add a user to the teacher role.
-   - **Impersonate**: This action allows an administrator to impersonate the user. This can be useful for troubleshooting user-specific issues.
-
-
-## <a id="Class-Edit"></a>Class Edit
-
-The Class Edit Menu functionality is a part of the MoFacts system, specifically designed for users with 'admin' or 'teacher' roles. It provides these users with the ability to manage class-related information within the system. The Class Edit Menu functionality provides the following features:
-
-1. **Class Selection**: Teachers and admins can select a class from a dropdown menu. If a class is selected, its details are loaded into the form for editing. If no class is selected, the form is cleared for the creation of a new class.
-
-2. **Class Creation and Editing**: Teachers and admins can create a new class or edit an existing class. The form includes fields for the class name and sections. The class name cannot be blank. Section names are entered as a list, with one section name per line. Blank section names are not allowed.
-
-3. **Class Saving**: Teachers and admins can save the changes they have made to a class. If a new class is being created, it is added to the system. If an existing class is being edited, its details are updated in the system. After a class is saved, a message is displayed to confirm that the class was saved successfully.
-
-4. **Class Sections Update**: The system maintains a list of all class sections associated with the current user. This list is updated whenever a class is saved.
-
-This functionality is designed to make the management of classes and sections straightforward and efficient for teachers and administrators.
-
-## <a id="TDF-Assignment-Edit"></a>TDF Assignment Edit
-
-The TDF Assignment Edit functionality is a part of the MoFacts system, specifically designed for users with 'admin' or 'teacher' roles. It provides these users with the ability to manage TDF (Tutor Description Format) assignments within the system. The TDF Assignment Edit functionality provides the following features:
-
-1. **Class Selection**: Teachers and admins can select a class from a dropdown menu. The TDF assignments for the selected class are loaded for editing.
-
-2. **TDF Assignment Editing**: Teachers and admins can edit the TDF assignments for the selected class. They can select TDFs to be assigned to the class from a list of all available TDFs. They can also unselect TDFs that are currently assigned to the class.
-
-3. **TDF Assignment Saving**: Teachers and admins can save the changes they have made to the TDF assignments for the class. The updated TDF assignments are saved to the system.
-
-## <a id="Instructor-Reporting"></a>Instructor Reporting
-
-The Instructor Reporting function provides a detailed report of student performance for instructors:
-
-1. **Class Selection**: If the user is an admin or a teacher, they can select a class from a dropdown menu. Once a class is selected, a report is generated for the selected class.
-
-2. **Select Chapter**: If a class is selected, the user can select a chapter from a dropdown menu. Once a chapter is selected, a report is generated for the selected chapter.
-
-3. **Practice Deadline**: If a chapter is selected, the user can set a practice deadline. The report will then be generated based on this deadline.
-
-4. **Filter By Due Date**: If a chapter has a due date set, the user can enable a filter to separate the report into two sections: one for students who completed before the due date and one for students who completed after the due date. The user can also set an exception date.
-
-5. **Class Data**: This section displays a table of student performance data. For each student, the table shows the student's username, percent correct, count, total time in minutes, and any exceptions. The user can also add or remove exceptions for each student.
-
-
-## <a id="Admin-Controls"></a>Admin Controls
-
-The Admin Control Panel functionality is a part of the MoFacts system, specifically designed for users with 'admin' roles. It provides these users with the ability to manage the verbosity level of the system logs. The Admin Control Panel functionality provides the following features:
-1. **Server Status**: The admin can see how full the server hard drive is.
-2. **Themer**: The admin can set the colors for the CSS and control the name of the system presented on the top banner. A logo URL will be supported.
-
-1. **Log Verbosity Control**: On the Admin Controls page, users can control the verbosity level of the system logs. The verbosity level determines the amount of detail included in the logs. Users can select the verbosity level from the following options:
-
-   - **Server Logs Only**: This option enables logging of server events only.
-   - **Function Times Only**: This option enables logging of function execution times only.
-   - **Server Logs and Function Times**: This option enables logging of both server events and function execution times.
-
-   Users can select the verbosity level by clicking on the corresponding radio button. The selected verbosity level is saved and applied to the system logs.
-
-2. **Client Log Verbosity Control**: On the Admin Controls page, users can also control the verbosity level of the client-side logs. The options for client-side logs are similar to those for server logs.
-
-## <a id="Content-Generation"></a>Content Generation
-
-The Content Generation functionality is a part of the MoFacts system, specifically designed for users with 'admin' roles. It provides these users with the ability to generate content based on the input text and a specified compression level. The Content Generation functionality provides the following features:
-
-1. **Input Text**: Users can input text into a provided text box. The text should be divided into sections by inserting '###' between each section.
-
-2. **Compression Level Selection**: Users can select a compression level between 0.01 and 0.99. The compression level determines the amount of detail included in the generated content.
-
-3. **Email Input**: Users can input an email address where the generated content will be sent.
-
-4. **Content Generation**: Upon clicking the "Generate Content" button, the system begins the content generation process. The input text is split into sections based on the '###' delimiter, and the content generation function is called with the compression level, the sectioned text, and the user's email as parameters. An alert is displayed to inform the user that the content generation process has begun and that an email will be sent to the provided email address with the generated content once it is complete.
-
-This functionality is designed to make the content generation process straightforward and efficient for administrators.
-
+**Ready to get started? Choose your path above!** ⬆️

@@ -1,11 +1,37 @@
-* **[Student Overview](https://github.com/memphis-iis/mofacts-ies/wiki/Student-Overview)**
-* **[Main Functionality](https://github.com/memphis-iis/mofacts-ies/wiki/Home)**
-* **[Content Creation and Posting](https://github.com/memphis-iis/mofacts-ies/wiki/Content-Creation-and-Posting)**
-     * **[Learning Units](https://github.com/memphis-iis/mofacts-ies/wiki/learningsession-(learning-units))**
-     * **[Assessment Units](https://github.com/memphis-iis/mofacts-ies/wiki/assessmentsession-(assessment-units))**
-     * **[Content (stimulus files)](https://github.com/memphis-iis/mofacts-ies/wiki/Stimulus-files-(content))**
-     * **[Data Output](https://github.com/memphis-iis/mofacts-ies/wiki/Data-Output)**
-* **[Deploy docker images to local machine](https://github.com/memphis-iis/mofacts-ies/wiki/Local-Install) (for development)**
-* **[Deploy docker images to server](https://github.com/memphis-iis/mofacts-ies/wiki/Remote-Install) (to host content)**
-* **[Build MoFaCTS docker images](https://github.com/memphis-iis/mofacts-ies/wiki/Building-Mofacts-using-Docker-Compose) from code (if you modified the code)**
-* **[MoFaCTS Cost analysis](https://github.com/memphis-iis/mofacts-ies/wiki/MoFaCTS-Implementation-Cost-analysis)**
+## 🏠 [Home](Home)
+
+---
+
+## 🎓 For Students
+* [Student Overview](Student-Overview)
+
+---
+
+## 👨‍🏫 For Teachers & Content Creators
+* **[Quick Start Guide](Quick-Start-Content-Creation)**
+* [Content Creation Overview](Content-Creation-and-Posting)
+  * [Learning Units](learningsession-(learning-units))
+  * [Assessment Units](assessmentsession-(assessment-units))
+  * [Stimulus Files (Content)](Stimulus-files-(content))
+* [Data Output & Reports](Data-Output)
+
+---
+
+## ⚙️ For Administrators
+* **[Installation Guide](Getting-Started-Installation)**
+* [Admin Features Reference](Admin-Reference)
+* [Local Install (Development)](Local-Install)
+* [Remote Install (Production)](Remote-Install)
+* [Cost Analysis](MoFaCTS-Implementation-Cost-analysis)
+
+---
+
+## 🛠️ For Developers
+* [Build from Source](Building-Mofacts-using-Docker-Compose)
+* [GitHub Repository](https://github.com/memphis-iis/mofacts)
+
+---
+
+## 📚 Resources
+* [FAQ](FAQ)
+* [GitHub Issues](https://github.com/memphis-iis/mofacts/issues)

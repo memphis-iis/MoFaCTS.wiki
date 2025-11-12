@@ -1,4 +1,10 @@
-### What is the MoFaCTS system?
+# Student Overview
+
+**Last Updated:** 2025-01-12 | **For:** Students | **Level:** Beginner
+
+---
+
+## What is the MoFaCTS system?
 
 MoFaCTS (Mobile Fact and Concept Training System) is like smart flashcards that adapt to help you learn better and remember longer. Instead of making individual flashcards, choosing content, and deciding what order to practice them, your teacher creates the lessons and MoFaCTS handles the rest.
 
@@ -46,3 +52,15 @@ MoFaCTS lets you answer questions and navigate using your voice alone. To get st
 4. Click "Set up API Key" and paste your key, then click "Save changes"
 
 Once enabled, select a practice lesson and speak your answer clearly when each question appears. The system will process your audio, tell you whether you were correct, and automatically move to the next question. For best results, speak clearly at a normal pace in a quiet environment, and make sure your microphone is working and allowed in your browser.
+
+---
+
+## 📚 See Also
+
+- **[Home](Home)** - Wiki home page with navigation
+- **[FAQ](FAQ)** - Frequently asked questions
+- **[GitHub Repository](https://github.com/memphis-iis/mofacts)** - Report issues and view source code
+
+---
+
+**Need Help?** Contact your instructor or check the [FAQ](FAQ).

@@ -1,8 +1,22 @@
-Follow [ReadMe](https://github.com/memphis-iis/mofacts-ies#mofacts-readme)
+# Local Install (Development)
 
-# Local Install
+**Last Updated:** 2025-01-12 | **For:** Developers & Local Testing | **Version:** Meteor 3.3.2+
 
-These instructions refer to another repository for this setup. The files mentioned are located here: https://github.com/memphis-iis/mofacts-docker
+> 💡 **New to installation?** Check the [Installation Guide](Getting-Started-Installation) to choose the right installation type.
+
+---
+
+## 📋 Overview
+
+This guide covers installing MoFaCTS on your local machine for **development** and **testing** purposes. For production server deployment, see the [Remote Install guide](Remote-Install).
+
+**Deployment files:** https://github.com/memphis-iis/mofacts-docker
+
+**Main repository:** https://github.com/memphis-iis/mofacts
+
+**Full README:** https://github.com/memphis-iis/mofacts#readme
+
+---
 
 MoFaCTS-Full is the comprehensive version of Dr. Phil Pavlik's MoFACTs system, which includes authoring tools utilizing Machine Learning. It requires additional containers from Dr. Andrew Olney's Docker Hub repositories. Due to its memory-intensive nature, it requires a minimum of 64GB RAM.
 
@@ -78,3 +92,17 @@ A Vagrantfile is provided in this repository along with a provisioning script th
     Details: You can access the application through your web browser by going to `localhost:3000`. This is because the application is set up to run on port 3000 in the virtual machine, and the port is forwarded to your host machine.
 
     Gotcha: If you are running other applications that also use port 3000, you may encounter a conflict. You'll need to either stop the other applications or change the port in the Vagrantfile for the virtual machine.
+---
+
+## 📚 See Also
+
+- **[Installation Guide](Getting-Started-Installation)** - Choose the right installation type
+- **[Remote Install](Remote-Install)** - Production server deployment
+- **[Building from Source](Building-Mofacts-using-Docker-Compose)** - Custom builds
+- **[Admin Reference](Admin-Reference)** - Administrative features
+- **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Create your first lesson
+- **[FAQ](FAQ)** - Common questions and troubleshooting
+
+---
+
+**Need Help?** Check the [FAQ](FAQ) or report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues).

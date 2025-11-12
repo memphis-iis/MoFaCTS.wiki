@@ -1,6 +1,18 @@
-# MoFaCTs Server Install
+# Remote Install (Production Server)
 
-MoFaCTs uses docker containers for easy deployment. The compose scripts, assets, and vagrant setup files are located here: https://github.com/memphis-iis/mofacts-docker
+**Last Updated:** 2025-01-12 | **For:** System Administrators | **Version:** Meteor 3.3.2+
+
+> 💡 **New to installation?** Check the [Installation Guide](Getting-Started-Installation) to choose the right installation type.
+
+---
+
+## 📋 Overview
+
+This guide covers deploying MoFaCTS to a **production server** for live student access. For local development, see the [Local Install guide](Local-Install).
+
+MoFaCTS uses Docker containers for easy deployment. All deployment files are located here: https://github.com/memphis-iis/mofacts-docker
+
+---
 
 ## MoFACTs-Mini and MoFaCTs-Full
 
@@ -35,3 +47,17 @@ A Vagrantfile is provided in this repository along with a provisioning script th
 1. Run the following commands: vagrant up && vagrant ssh
 2. Follow the instructions in the welcome message.
 3. In your host browser, navigate to `localhost:3000`.
+---
+
+## 📚 See Also
+
+- **[Installation Guide](Getting-Started-Installation)** - Choose the right installation type
+- **[Local Install](Local-Install)** - Local development setup
+- **[Building from Source](Building-Mofacts-using-Docker-Compose)** - Custom builds
+- **[Admin Reference](Admin-Reference)** - Administrative features
+- **[Cost Analysis](MoFaCTS-Implementation-Cost-analysis)** - Budget planning
+- **[FAQ](FAQ)** - Common questions and troubleshooting
+
+---
+
+**Need Help?** Check the [FAQ](FAQ) or report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues).

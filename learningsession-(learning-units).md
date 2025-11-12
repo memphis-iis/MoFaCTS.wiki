@@ -1,6 +1,40 @@
-## learningsession
+# Learning Sessions (Learning Units)
 
-Some units are learning sessions and have practice described in the "learningsession" tag:
+**Last Updated:** 2025-01-12 | **For:** Teachers & Content Creators | **Level:** Advanced
+
+---
+
+## 📖 What is a Learning Session?
+
+A **learning session** is a unit where MoFaCTS uses artificial intelligence to adaptively select which question to show the student next. Unlike assessment sessions (which have a fixed sequence), learning sessions continuously adapt based on:
+
+- Student's correct and incorrect answers
+- Time since last seeing each question
+- Overall performance trends
+- Spacing and retention intervals
+
+This creates an optimized learning experience where students practice what they need most, when they need it most.
+
+---
+
+## 🎯 When to Use Learning Sessions
+
+✅ **Use learning sessions for:**
+- Practice and review activities
+- Long-term retention training
+- Adaptive flashcard-style learning
+- Mastery-based learning
+
+❌ **Don't use learning sessions for:**
+- Standardized tests (use [assessment sessions](assessmentsession-(assessment-units)) instead)
+- Fixed-order tutorials
+- Pre/post tests requiring consistent ordering
+
+---
+
+## 📋 Learning Session Configuration
+
+Learning sessions are configured in a unit using the `learningsession` tag:
 
 | Fields              | Default        | Explanation                                                                                                                                                                                                                                                                                                                             |
 |---------------------|----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -176,3 +210,17 @@ Pick the item closest to the optimal probability, but below
 - Inverts the sequence array (`seq`) so that incorrect responses are marked with 1s and correct responses with 0s.
 - Returns a new array with these inverted values.
 
+---
+
+## 📚 See Also
+
+- **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Beginner-friendly guide
+- **[Content Creation Overview](Content-Creation-and-Posting)** - Complete TDF reference
+- **[Assessment Sessions](assessmentsession-(assessment-units))** - Fixed-order tests and quizzes
+- **[Stimulus Files](Stimulus-files-(content))** - Question content and media
+- **[Delivery Parameters](Content-Creation-and-Posting#deliveryparams)** - Timing and feedback settings
+- **[FAQ](FAQ)** - Common questions and troubleshooting
+
+---
+
+**Questions?** Check the [FAQ](FAQ) or report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues).

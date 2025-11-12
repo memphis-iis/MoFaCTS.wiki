@@ -1,4 +1,33 @@
-To setup some content for students, yourself, or someone else, you must create 2 files, a TDF and a stimulus file. It is usually best to download an example from the server (all demo files are free to download) and build from there. 
+# Content Creation and Posting
+
+**Last Updated:** 2025-01-12 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+
+> 💡 **New to content creation?** Start with the [Quick Start Guide](Quick-Start-Content-Creation) for a beginner-friendly introduction!
+
+---
+
+## 📋 Table of Contents
+
+1. [Overview](#overview)
+2. [TDF File Structure](#training-tutor-definition-file-tdf)
+   - [Setspec (Lesson Settings)](#setspec)
+   - [Units](#unit)
+   - [Delivery Parameters](#deliveryparams)
+   - [UI Settings](#mofacts-ui-settings)
+3. [Related Guides](#see-also)
+
+---
+
+## Overview
+
+To setup content for students, yourself, or someone else, you must create **2 files**:
+
+1. **TDF (Training/Tutor Definition File)** - Controls lesson behavior and structure
+2. **Stimulus File** - Contains the actual questions and answers
+
+> 💡 **Best Practice:** Download an example from your server (all demo files are free to download) and build from there.
+
+---
 
 # Training/Tutor Definition File (TDF)
 
@@ -174,3 +203,18 @@ The following settings can be defined in `setspec.uiSettings` for a lesson-wide 
 | suppressFeedbackDisplay | true \| false | false | Hides the feedback interface entirely, immediately advancing after an answer. |
 | incorrectColor | HTML color | "darkorange" | Color used for "Incorrect" labels in feedback. |
 | correctColor | HTML color | "green" | Color used for "Correct" labels in feedback. |
+
+---
+
+## 📚 See Also
+
+- **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Beginner-friendly guide
+- **[Learning Sessions](learningsession-(learning-units))** - Create adaptive learning units
+- **[Assessment Sessions](assessmentsession-(assessment-units))** - Create tests and quizzes
+- **[Stimulus Files](Stimulus-files-(content))** - Question content and media
+- **[Data Output](Data-Output)** - Analyze student performance
+- **[FAQ](FAQ)** - Common questions and troubleshooting
+
+---
+
+**Questions?** Check the [FAQ](FAQ) or report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues).

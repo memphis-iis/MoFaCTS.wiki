@@ -1,4 +1,8 @@
-# MoFaCTS Software Cost Analysis
+# MoFaCTS Implementation Cost Analysis
+
+**Last Updated:** 2025-01-12 | **For:** Administrators & Decision Makers | **Level:** Overview
+
+---
 
 ## Introduction
 
@@ -45,3 +49,17 @@ With the revised tech support cost structure, the overall costs remain extremely
 ## Rejoinder
 
 Please note that the system has only been tested for 10 classes (of approximately 20 students each) with a t2.medium server. Therefore, the projections for 100 classes are speculative and should be verified with further testing.
+
+---
+
+## 📚 See Also
+
+- **[Installation Guide](Getting-Started-Installation)** - Installation options and requirements
+- **[Remote Install](Remote-Install)** - Production server deployment
+- **[Local Install](Local-Install)** - Local development setup
+- **[Admin Reference](Admin-Reference)** - Administrative features
+- **[FAQ](FAQ)** - Common questions and troubleshooting
+
+---
+
+**Questions?** Check the [FAQ](FAQ) or report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues).

@@ -1,6 +1,20 @@
-# Building MoFaCTs
+# Building MoFaCTS from Source
 
-This repository contains the source code and docker compose files necessary to build custom versions of MoFaCTs. After customizing the source code, you may build it using this procedure.
+**Last Updated:** 2025-01-12 | **For:** Developers | **Level:** Advanced | **Version:** Meteor 3.3.2+
+
+> 💡 **New to installation?** Check the [Installation Guide](Getting-Started-Installation) to choose the right installation type.
+
+---
+
+## 📋 Overview
+
+This guide covers building custom Docker images from the MoFaCTS source code. Use this if you've modified the code and need to create your own deployment images.
+
+**Source repository:** https://github.com/memphis-iis/mofacts
+
+**Docker deployment files:** https://github.com/memphis-iis/mofacts-docker
+
+---
 
 ## Prerequisites
 
@@ -73,3 +87,18 @@ docker-compose push
 _Please see the remote install procedures on how to deploy your custom version of MoFaCTs. You will have to edit the docker-compose.yaml files to point to your docker hub account._
 
 
+
+---
+
+## 📚 See Also
+
+- **[Installation Guide](Getting-Started-Installation)** - Choose the right installation type
+- **[Local Install](Local-Install)** - Local development setup
+- **[Remote Install](Remote-Install)** - Production server deployment
+- **[Admin Reference](Admin-Reference)** - Administrative features
+- **[GitHub Repository](https://github.com/memphis-iis/mofacts)** - Source code and issues
+- **[FAQ](FAQ)** - Common questions and troubleshooting
+
+---
+
+**Need Help?** Check the [FAQ](FAQ) or report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues).
