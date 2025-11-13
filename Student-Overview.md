@@ -1,8 +1,3 @@
-# Student Overview
-
-**Last Updated:** 2025-01-12 | **For:** Students | **Level:** Beginner
-
----
 
 ## What is the MoFaCTS system?
 
