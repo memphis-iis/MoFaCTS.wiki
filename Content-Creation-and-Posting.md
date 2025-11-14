@@ -211,6 +211,7 @@ The following settings can be defined in `setspec.uiSettings` for a lesson-wide 
 - **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Beginner-friendly guide
 - **[Learning Sessions](learningsession-(learning-units))** - Create adaptive learning units
 - **[Assessment Sessions](assessmentsession-(assessment-units))** - Create tests and quizzes
+- **[Video Sessions](videosession-(video-units-and-adaptive-logic))** - Create video units with adaptive questions
 - **[Stimulus Files](Stimulus-files-(content))** - Question content and media
 - **[Data Output](Data-Output)** - Analyze student performance
 - **[FAQ](FAQ)** - Common questions and troubleshooting

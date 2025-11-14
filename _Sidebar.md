@@ -12,6 +12,7 @@
 * [Content Creation Overview](Content-Creation-and-Posting)
   * [Learning Units](learningsession-(learning-units))
   * [Assessment Units](assessmentsession-(assessment-units))
+  * [Video Units & Adaptive Logic](videosession-(video-units-and-adaptive-logic))
   * [Stimulus Files (Content)](Stimulus-files-(content))
 * [Data Output & Reports](Data-Output)
 

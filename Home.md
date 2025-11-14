@@ -30,6 +30,7 @@
 - [Content Creation Overview](Content-Creation-and-Posting) - Complete guide to TDF files and content
 - [Learning Units](learningsession-(learning-units)) - Create adaptive learning sessions
 - [Assessment Units](assessmentsession-(assessment-units)) - Create tests and quizzes
+- [Video Units & Adaptive Logic](videosession-(video-units-and-adaptive-logic)) - Create video-based units with adaptive questions
 - [Stimulus Files](Stimulus-files-(content)) - Add questions, images, and audio
 - [Data Output](Data-Output) - Download and analyze student performance
 
