@@ -45,14 +45,14 @@ All TDFs contain a setspec tag defining the setup for the module, which applies 
 | lfparameter | 1  | set from 0 to 1 which indicates the percentage of the response characters for string responses that need to be correct. For example if the response is feemure and the answer is femur, the edit distance is 2, and the max length is 7 for the 2 words, so that mean score is 5/7 correct, and the item will be marked wrong if the lfparameter is grater than .714. The logic is that the lf parameter is the % of the word you must get correct to be marked close enough.
 | simTimeout | integer >0 | How many milliseconds simulation takes per simulated test
 | simCorrectProb | range from 0 to 1 | Chance that each simulated trial is correctly responded to
-| speechAPIKey | n/a | Google SR API key, only applicable for experiments and classes, for other logins, key must be entered
-| audioInputEnabled | False | Whether SR is available |no
-| audioInputSensitivity |  | Setting for microphone gain. Has a default value of 20. Varying it could potentially improve speech-to-text accuracy. Its value can vary between 0 and 60. | no
-| speechIgnoreOutOf GrammarResponses | True | Boolean, whether to ignore and force users to try again if we transcribe a response not within the answer set of a tdf while using speech to text. autostopTranscriptionAttemptLimit controls how many times this is attempted for unit in delivery params.
-| speechOutOf GrammarFeedback | "Not a possible response." | Message to display if an answer not in the answer set is transcribed from speech recognition in the case that speechIgnoreOutOfGrammarResponses is set to true
-| enableAudio PromptAndFeedback |False| Boolean to enable/disable text to speech | no
-| audioPrompt SpeakingRate | 1 |Value from 0.1 to 2 for the speed of text to speech. Acts as percentage relative to 1
-| textToSpeechAPIKey |n/a  | Google TTS API key, only applicable for experiments and classes, for other logins, key must be entered
+| speechAPIKey | n/a | Google SR API key (see [Audio & Speech Settings](Audio-and-Speech-Settings) for full details)
+| audioInputEnabled | False | Whether SR is available (see [Audio & Speech Settings](Audio-and-Speech-Settings)) |no
+| audioInputSensitivity | 20 | Microphone gain (0-60) (see [Audio & Speech Settings](Audio-and-Speech-Settings)) | no
+| speechIgnoreOutOf GrammarResponses | True | Whether to ignore out-of-grammar responses (see [Audio & Speech Settings](Audio-and-Speech-Settings))
+| speechOutOf GrammarFeedback | "Not a possible response." | Message for out-of-grammar responses (see [Audio & Speech Settings](Audio-and-Speech-Settings))
+| enableAudio PromptAndFeedback |False| Enable text-to-speech (see [Audio & Speech Settings](Audio-and-Speech-Settings)) | no
+| audioPrompt SpeakingRate | 1 | TTS speed 0.25-4.0 (see [Audio & Speech Settings](Audio-and-Speech-Settings))
+| textToSpeechAPIKey |n/a  | Google TTS API key (see [Audio & Speech Settings](Audio-and-Speech-Settings))
 | shuffleclusters |n/a  | Allows shuffling within groups of n clusters, specified as x-y, each of which is shuffled as a unit, and replaced in the sequence. ranges may overlap as process is 1 by 1
 | experimentTarget |n/a  | location of no login link for tdf directly for experiments. Format is mofacts.optimallearning.org/experiment/experimentTarget 
 | swapclusters | n/a | Allows shuffling of groups of clusters, the n groups are shuffled, as specified by non-overlapping ranges. Shuffling the n groups occurs simultaneously. e.g. 0-3 4-6 7-9 indicates  3 groups and can result in 6 possible orders, groups 1,2,3; groups 1,3,2; 2,1,3; 2,3,1; 3,1,2; 3,2,1
@@ -163,7 +163,7 @@ MoFaCTS reads `uiSettings` from the tutor definition file. Most options can be s
 ## Lesson-Level Only (setspec.uiSettings)
 | uiSetting Name | Options | Default | Description |
 |----------------|---------|---------|-------------|
-| experimentLoginText | string | "Amazon Turk ID" | Supplies the prompt text shown on the experiment login screen before any units run. Retrieved exclusively from `setspec.uiSettings`. |
+| `experimentLoginText` | string | "Amazon Turk ID" | Supplies the prompt text shown on the experiment login screen before any units run. Retrieved exclusively from `setspec.uiSettings`. |
 
 ## Shared Lesson/Unit Settings
 The following settings can be defined in `setspec.uiSettings` for a lesson-wide default or overridden within individual units via `unit.uiSettings`.
@@ -171,38 +171,44 @@ The following settings can be defined in `setspec.uiSettings` for a lesson-wide 
 ### Main Trial Interface (question on screen)
 | uiSetting Name | Options | Default | Description |
 |----------------|---------|---------|-------------|
-| displayCardTimeoutAsBarOrText | "both" \| "bar" \| "text" \| "false" | "both" | Controls the countdown shown while the main prompt is visible. |
-| displayTimeOutDuringStudy | true \| false | true | Shows or hides the main-prompt timer during study trials. |
-| displayPerformanceDuringStudy | true \| false | false | Toggles live performance indicators during study trials. |
-| displayPerformanceDuringTrial | true \| false | true | Toggles live performance indicators during drill/test trials. |
-| stimuliPosition | "top" \| "left" | "top" | Sets the placement of the prompt relative to the response area. |
-| choiceButtonCols | number | 1 | Sets the number of columns used for multiple-choice options. |
-| showStimuliBox | true \| false | true | Adds or removes the background frame around the prompt. |
-| stimuliBoxColor | CSS color \| Bootstrap class | "alert-bg" | Defines the color/class applied to the prompt frame. |
-| inputPlaceholderText | string | "Type your answer here..." | Sets placeholder text inside open-response inputs. |
+| `displayCardTimeoutAsBarOrText` | "both" \| "bar" \| "text" \| "false" | "both" | Controls the countdown shown while the main prompt is visible. |
+| `displayTimeOutDuringStudy` | true \| false | true | Shows or hides the main-prompt timer during study trials. |
+| `displayPerformanceDuringStudy` | true \| false | false | Toggles live performance indicators during study trials. |
+| `displayPerformanceDuringTrial` | true \| false | true | Toggles live performance indicators during drill/test trials. |
+| `stimuliPosition` | "top" \| "left" | "top" | Sets the placement of the prompt relative to the response area. |
+| `choiceButtonCols` | number | 1 | Sets the number of columns used for multiple-choice options. |
+| `showStimuliBox` | true \| false | true | Adds or removes the background frame around the prompt. |
+| `stimuliBoxColor` | CSS color \| Bootstrap class | "alert-bg" | Defines the color/class applied to the prompt frame. |
+| `inputPlaceholderText` | string | "Type your answer here..." | Sets placeholder text inside open-response inputs. |
 
 ### Pre-Trial & Navigation Controls (before advancing)
 | uiSetting Name | Options | Default | Description |
 |----------------|---------|---------|-------------|
-| displayReadyPromptTimeoutAsBarOrText | "both" \| "bar" \| "text" \| "false" | "both" | Chooses how the pre-question ready countdown is displayed. |
-| displayConfirmButton | true \| false | false | Adds a confirm button that must be enabled before moving past the current prompt. |
-| continueButtonText | string | "Continue" | Provides the label used on Continue/Confirm buttons. |
-| skipStudyButtonText | string | "Skip" | Labels the optional Skip Study button when present. |
-| instructionsTitleDisplay | "headerOnly" \| true \| false | "headerOnly" | Controls the header shown on instruction screens preceding units. |
-| lastVideoModalText | string | "This is the last video, do not progress unless finished with this lesson." | Overrides the message that appears in the final video modal before returning to prompts. |
+| `displayReadyPromptTimeoutAsBarOrText` | "text" \| "false" | "false" | Shows or hides the ready-prompt countdown text. (Progress bar support removed.) |
+| `displayConfirmButton` | true \| false | false | Adds a confirm button that must be enabled before moving past the current prompt. |
+| `continueButtonText` | string | "Continue" | Provides the label used on Continue/Confirm buttons. |
+| `skipStudyButtonText` | string | "Skip" | Labels the optional Skip Study button when present. |
+| `instructionsTitleDisplay` | "headerOnly" \| true \| false | "headerOnly" | Controls the header shown on instruction screens preceding units. |
+| `lastVideoModalText` | string | "This is the last video, do not progress unless finished with this lesson." | Overrides the message that appears in the final video modal before returning to prompts. |
 
 ### Feedback & Review Interface (after answering)
 | uiSetting Name | Options | Default | Description |
 |----------------|---------|---------|-------------|
-| displayReviewTimeoutAsBarOrText | "both" \| "bar" \| "text" \| "false" | "both" | Chooses how the review countdown is shown after incorrect answers. |
-| displayUserAnswerInFeedback | "onCorrect" \| "onIncorrect" \| true \| false | "onIncorrect" | Determines when to echo the learners response in post-answer feedback. |
-| displayCorrectAnswerInCenter | true \| false | false | Centers the correct answer within the feedback panel. |
-| singleLineFeedback | true \| false | false | Keeps feedback text to a single line. |
-| feedbackDisplayPosition | "top" \| "middle" \| "bottom" | "middle" | Sets the vertical placement of the feedback container. |
-| onlyShowSimpleFeedback | "onCorrect" \| "onIncorrect" \| true \| false | "onCorrect" | Limits feedback to plain "Correct"/"Incorrect" messages for the selected outcomes. |
-| suppressFeedbackDisplay | true \| false | false | Hides the feedback interface entirely, immediately advancing after an answer. |
-| incorrectColor | HTML color | "darkorange" | Color used for "Incorrect" labels in feedback. |
-| correctColor | HTML color | "green" | Color used for "Correct" labels in feedback. |
+| `displayReviewTimeoutAsBarOrText` | "both" \| "bar" \| "text" \| "false" | "both" | Chooses how the review countdown is shown after incorrect answers. |
+| `displayUserAnswerInFeedback` | "onCorrect" \| "onIncorrect" \| true \| false | "onIncorrect" | Appends the learner's submitted response to the feedback label for the specified outcomes. When combined with simple feedback, the learner answer only shows if another element (such as the centered answer panel) is visible. |
+| `displayCorrectAnswerInCenter` | true \| false | false | Moves the correct answer into the dedicated panel between the prompt and response area; helpful when the feedback label itself is kept short. |
+| `singleLineFeedback` | true \| false | false | Keeps the feedback label on one line by stripping extra line breaks; set to false when the answer should drop beneath the Correct/Incorrect text. |
+| `feedbackDisplayPosition` | "top" \| "middle" \| "bottom" | "middle" | Chooses whether the feedback label renders in the top prompt area, the center overlay, or the lower panel, changing where the Correct/Incorrect text (and any appended answer) appears. |
+| `onlyShowSimpleFeedback` | "onCorrect" \| "onIncorrect" \| true \| false | "onCorrect" | Replaces the full feedback sentence with a colorized 'Correct.'/'Incorrect.' label for the selected outcomes; combine with the centered answer panel if you still need the answer visible. |
+| `suppressFeedbackDisplay` | true \| false | false | Hides the feedback interface entirely, immediately advancing after an answer. |
+| `incorrectColor` | HTML color | "darkorange" | Color used for "Incorrect" labels in feedback. |
+| `correctColor` | HTML color | "green" | Color used for "Correct" labels in feedback. |
+
+#### Feedback Interactions
+- Turning on `onlyShowSimpleFeedback` keeps the top/bottom label concise; enable `displayCorrectAnswerInCenter` if you still want the full answer visible beneath the prompt.
+- `singleLineFeedback` = true keeps the label inline, while false adds a break so the answer text can appear on the next line inside the same container.
+- `feedbackDisplayPosition` swaps which DOM container receives the label: top (`UserInteraction`), middle (`feedbackOverride` overlay), or bottom (`userLowerInteraction`).
+- `displayUserAnswerInFeedback` appends the learner response unless simple feedback replaces the message; pair it with the centered answer panel when you want both.
 
 ---
 
@@ -213,6 +219,8 @@ The following settings can be defined in `setspec.uiSettings` for a lesson-wide 
 - **[Assessment Sessions](assessmentsession-(assessment-units))** - Create tests and quizzes
 - **[Video Sessions](videosession-(video-units-and-adaptive-logic))** - Create video units with adaptive questions
 - **[Stimulus Files](Stimulus-files-(content))** - Question content and media
+- **[Trial Types Reference](Trial-Types-Reference)** - Understanding d, t, s, m, n, i, f trial types
+- **[Audio & Speech Settings](Audio-and-Speech-Settings)** - Configure speech recognition and text-to-speech
 - **[Data Output](Data-Output)** - Analyze student performance
 - **[FAQ](FAQ)** - Common questions and troubleshooting
 

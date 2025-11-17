@@ -14,6 +14,7 @@ This page provides a comprehensive reference for all administrative and teaching
 
 | Roles                  | Function             | Description                                       |
 |------------------------|----------------------|---------------------------------------------------|
+| All                    | [User Roles & Permissions](#User-Roles) | Understanding MoFaCTS role system and permissions. |
 | All                    | [Content Modules](#Content-Modules)         | All roles can practice with TDFs.                 |
 | Admin, Teacher         | [Content Upload](#Content-Upload)       | Admins and Teachers can upload new content.       |
 | Admin, Teacher         | [Data Download](#Data-Download)        | Admins and Teachers can download data.            |
@@ -26,6 +27,51 @@ This page provides a comprehensive reference for all administrative and teaching
 | Admin                  | [Admin Controls](#Admin-Controls)       | Admins have access to additional administrative controls.|
 | Admin                  | [Content Generation](#Content-Generation)   | Admins can generate content.                      |
 
+---
+
+## <a id="User-Roles"></a>User Roles & Permissions
+
+### Overview
+
+MoFaCTS uses the `alanning:roles` package to implement role-based access control. See the [official documentation](https://github.com/alanning/meteor-roles/) for technical details.
+
+### Role Assignment
+
+On server startup, MoFaCTS reads role assignments from the site configuration file (`server/lib/siteConfig.js`). The system adds any usernames (or email addresses) found in the configuration arrays to the corresponding roles.
+
+**Important notes:**
+- Role assignment logic will NOT remove users from roles on startup - only add them
+- Server-side methods handle actual security enforcement
+- Client-side role checks are for UI convenience only (not security)
+- See `server/methods.js` for security implementation details
+
+### Available Roles
+
+MoFaCTS has three primary roles:
+
+1. **Admin** - Full system access
+   - All teacher capabilities
+   - User management (add/remove roles)
+   - System configuration (theming, admin controls)
+   - TDF management (disable TDFs, view admin info)
+   - Content generation tools
+
+2. **Teacher** - Content management and student oversight
+   - Upload and manage content (TDFs, packages)
+   - Create and manage classes
+   - Assign TDFs to students
+   - Download student performance data
+   - Access instructor reporting
+
+3. **Student** - Learning and practice
+   - Access assigned content modules
+   - Practice with TDFs
+   - View personal progress
+   - (Default role for all authenticated users)
+
+See the [function table](#overview) above for detailed role-based feature access.
+
+---
 
 ## <a id="Content-Modules"></a>Content Modules
 

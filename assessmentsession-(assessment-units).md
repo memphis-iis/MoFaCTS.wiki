@@ -8,6 +8,8 @@
 
 An **assessment session** is a unit with a fixed, predetermined sequence of questions. Unlike learning sessions (which adapt to the student), assessment sessions present questions in a controlled order, making them ideal for:
 
+> 💡 **Important:** Assessment sessions use **trial types** (d, t, s, m, n, i, f) to control how each question is presented. See the **[Trial Types Reference](Trial-Types-Reference)** for complete details on each type.
+
 - Pre-tests and post-tests
 - Standardized quizzes and exams
 - Factorial experiment designs
@@ -102,11 +104,13 @@ Example of assessment session unit:
 
 ## 📚 See Also
 
+- **[Trial Types Reference](Trial-Types-Reference)** - Understanding d, t, s, m, n, i, f trial types (Essential!)
 - **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Beginner-friendly guide
 - **[Content Creation Overview](Content-Creation-and-Posting)** - Complete TDF reference
 - **[Learning Sessions](learningsession-(learning-units))** - Adaptive practice sessions
 - **[Stimulus Files](Stimulus-files-(content))** - Question content and media
 - **[Delivery Parameters](Content-Creation-and-Posting#deliveryparams)** - Timing and feedback settings
+- **[Audio & Speech Settings](Audio-and-Speech-Settings)** - Configure speech recognition and text-to-speech
 - **[FAQ](FAQ)** - Common questions and troubleshooting
 
 ---

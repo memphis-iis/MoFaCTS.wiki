@@ -14,6 +14,8 @@
   * [Assessment Units](assessmentsession-(assessment-units))
   * [Video Units & Adaptive Logic](videosession-(video-units-and-adaptive-logic))
   * [Stimulus Files (Content)](Stimulus-files-(content))
+  * [Trial Types Reference](Trial-Types-Reference)
+  * [Audio & Speech Settings](Audio-and-Speech-Settings)
 * [Data Output & Reports](Data-Output)
 
 ---

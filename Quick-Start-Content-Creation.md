@@ -276,6 +276,8 @@ Now that you understand the basics:
 ## 📚 See Also
 
 - [Content Creation Overview](Content-Creation-and-Posting) - Complete reference
+- [Trial Types Reference](Trial-Types-Reference) - Understanding d, t, s, m, n, i, f trial types
+- [Audio & Speech Settings](Audio-and-Speech-Settings) - Configure speech recognition and TTS
 - [Stimulus Files Guide](Stimulus-files-(content)) - Media and question types
 - [Learning Sessions](learningsession-(learning-units)) - AI-powered adaptive learning
 - [Assessment Sessions](assessmentsession-(assessment-units)) - Tests and quizzes

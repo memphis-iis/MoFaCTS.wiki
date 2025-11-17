@@ -48,11 +48,14 @@ MoFaCTS lets you answer questions and navigate using your voice alone. To get st
 
 Once enabled, select a practice lesson and speak your answer clearly when each question appears. The system will process your audio, tell you whether you were correct, and automatically move to the next question. For best results, speak clearly at a normal pace in a quiet environment, and make sure your microphone is working and allowed in your browser.
 
+> 💡 **For Teachers:** See the **[Audio & Speech Settings](Audio-and-Speech-Settings)** guide for detailed configuration options for speech recognition and text-to-speech in your lessons.
+
 ---
 
 ## 📚 See Also
 
 - **[Home](Home)** - Wiki home page with navigation
+- **[Audio & Speech Settings](Audio-and-Speech-Settings)** - For teachers: Configure speech recognition and TTS
 - **[FAQ](FAQ)** - Frequently asked questions
 - **[GitHub Repository](https://github.com/memphis-iis/mofacts)** - Report issues and view source code
 

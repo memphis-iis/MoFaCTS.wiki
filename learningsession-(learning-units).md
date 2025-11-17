@@ -217,8 +217,10 @@ Pick the item closest to the optimal probability, but below
 - **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Beginner-friendly guide
 - **[Content Creation Overview](Content-Creation-and-Posting)** - Complete TDF reference
 - **[Assessment Sessions](assessmentsession-(assessment-units))** - Fixed-order tests and quizzes
+- **[Trial Types Reference](Trial-Types-Reference)** - Understanding d, t, s, m, n, i, f trial types
 - **[Stimulus Files](Stimulus-files-(content))** - Question content and media
 - **[Delivery Parameters](Content-Creation-and-Posting#deliveryparams)** - Timing and feedback settings
+- **[Audio & Speech Settings](Audio-and-Speech-Settings)** - Configure speech recognition and text-to-speech
 - **[FAQ](FAQ)** - Common questions and troubleshooting
 
 ---
