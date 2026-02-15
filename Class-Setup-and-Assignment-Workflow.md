@@ -1,4 +1,4 @@
-﻿# Class Setup and Assignment Workflow
+# Class Setup and Assignment Workflow
 
 **Last Updated:** 2026-02-15 | **For:** Instructors and administrators
 
@@ -20,6 +20,13 @@ This is the end-to-end operational flow for: create class/section -> upload pack
 - Select the target class/section.
 - Assign the uploaded lesson package.
 - Save assignment changes.
+
+![Annotated assignment workflow](images/workflows/assign-lesson-annotated.svg)
+
+Annotations:
+1. Class/section selector
+2. Lesson assignment checklist
+3. Save assignment button
 
 4. Verify student view
 - Use a student account (or safe impersonation workflow) to verify the lesson appears.
@@ -43,7 +50,7 @@ This is the end-to-end operational flow for: create class/section -> upload pack
 
 - [Teacher: First Hour](Teacher-First-Hour)
 - [Quick Start: Content Creation](Quick-Start-Content-Creation)
-- [Admin Features Reference](Admin-Reference)
 - [Data Output](Data-Output)
+- [Admin Features Reference](Admin-Reference)
 - [Troubleshooting](Troubleshooting)
-- [Settings.json Reference](Settings-json-Reference)
+

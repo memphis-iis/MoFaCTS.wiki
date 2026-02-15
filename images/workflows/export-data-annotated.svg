@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <rect width="1200" height="700" fill="#f5f7fa"/>
+  <rect x="80" y="120" width="1040" height="480" rx="12" fill="#ffffff" stroke="#c9d3e0"/>
+  <text x="100" y="80" font-family="Arial" font-size="32" fill="#1f2d3d">Data Export Workflow (Annotated)</text>
+  <rect x="130" y="180" width="340" height="58" rx="8" fill="#eef3f8" stroke="#c9d3e0"/>
+  <text x="150" y="216" font-family="Arial" font-size="20" fill="#243447">Scope Selector</text>
+  <circle cx="115" cy="175" r="22" fill="#e84a5f"/><text x="108" y="183" font-family="Arial" font-size="20" fill="#fff">1</text>
+  <rect x="510" y="180" width="300" height="58" rx="8" fill="#eef3f8" stroke="#c9d3e0"/>
+  <text x="530" y="216" font-family="Arial" font-size="20" fill="#243447">Export Format</text>
+  <circle cx="495" cy="175" r="22" fill="#e84a5f"/><text x="488" y="183" font-family="Arial" font-size="20" fill="#fff">2</text>
+  <rect x="850" y="180" width="200" height="58" rx="8" fill="#2d7ff9"/>
+  <text x="892" y="216" font-family="Arial" font-size="22" fill="#fff">Download</text>
+  <circle cx="835" cy="175" r="22" fill="#e84a5f"/><text x="828" y="183" font-family="Arial" font-size="20" fill="#fff">3</text>
+  <rect x="130" y="280" width="920" height="260" rx="8" fill="#eef3f8" stroke="#c9d3e0"/>
+  <text x="150" y="315" font-family="Arial" font-size="22" fill="#243447">CSV Preview</text>
+  <text x="150" y="350" font-family="Arial" font-size="16" fill="#243447">Anon Student Id, Session ID, Outcome, CF (Response Latency), ...</text>
+  <circle cx="115" cy="275" r="22" fill="#e84a5f"/><text x="108" y="283" font-family="Arial" font-size="20" fill="#fff">4</text>
+</svg>

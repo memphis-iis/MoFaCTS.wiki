@@ -79,11 +79,25 @@ A minimal stimulus file looks like this:
 4. Click **Upload Package** and select your ZIP file
 5. Wait for processing to complete
 
+![Annotated upload workflow](images/workflows/upload-package-annotated.svg)
+
+Annotations:
+1. Upload Package button
+2. Selected zip package contents (TDF + stimulus + assets)
+3. Successful upload confirmation
+
 ### Step 5: Test Your Lesson
 1. Go to the main dashboard
 2. Find your lesson in the list
 3. Click **Start** to test it
 4. Verify your questions appear correctly
+
+![Annotated practice dashboard workflow](images/workflows/practice-dashboard-annotated.svg)
+
+Annotations:
+1. Lesson name row
+2. Start/Continue action button
+3. Practice statistic columns
 
 ---
 
@@ -93,6 +107,8 @@ TDF (Training/Tutor Definition File) files control how your lesson behaves. They
 
 ### 1. Setspec (Lesson Settings)
 The `setspec` section defines lesson-wide settings:
+
+> Note: This table is a subset of the most common fields. For the complete reference, see [Content Creation Reference Tables](Content-Creation-Reference-Tables).
 
 | Field | Required | Description |
 |-------|----------|-------------|
@@ -133,6 +149,8 @@ Units are the building blocks of your lesson. Each unit can be:
 Controls how questions are presented and timed.
 
 **Common Parameters:**
+> Note: This table is a subset of common delivery parameters. For the complete reference, see [Content Creation Reference Tables](Content-Creation-Reference-Tables).
+
 | Parameter | Description | Example Value |
 |-----------|-------------|---------------|
 | `drill` | Time limit for answering (ms) | `30000` (30 seconds) |
@@ -211,7 +229,6 @@ Set `buttontrial: "true"` in your unit's delivery params, and:
 ### For Spelling-Tolerant Lessons
 ```json
 "deliveryparams": {
-  "useSpellingCorrection": "true",
   "allowPhoneticMatching": "true",
   "lfparameter": "0.85"
 }
@@ -275,18 +292,11 @@ Use the canonical troubleshooting page: [Troubleshooting](Troubleshooting).
 
 ---
 
-## 📚 See Also
+## See Also
 
-- [Content Creation Overview](Content-Creation-and-Posting) - Complete reference
+- [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Complete field reference
+- [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow) - Assign to students
 - [Trial Types Reference](Trial-Types-Reference) - Understanding d, t, s, m, n, i, f trial types
-- [Audio & Speech Settings](Audio-and-Speech-Settings) - Configure speech recognition and TTS
-- [Settings.json Reference](Settings-json-Reference) - Runtime configuration reference
-- [Stimulus Files Guide](Stimulus-files-(content)) - Media and question types
-- [Glossary](Glossary) - Canonical terminology (lesson, TDF package, cluster/stim, settings scope)
-- [Learning Sessions](learningsession-(learning-units)) - AI-powered adaptive learning
-- [Assessment Sessions](assessmentsession-(assessment-units)) - Tests and quizzes
-- [FAQ](FAQ) - Common questions and answers
+- [Stimulus Files](Stimulus-files-(content)) - Media and question types
+- [Glossary](Glossary) - Canonical terminology
 
----
-
-**Ready to dive deeper?** Check out the [full Content Creation guide](Content-Creation-and-Posting)!
