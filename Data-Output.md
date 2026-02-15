@@ -1,89 +1,96 @@
-# Data Output & Reports
+# Data Output and Reports
 
-**Last Updated:** 2025-01-12 | **For:** Teachers, Researchers, Administrators | **Level:** Advanced
-
----
-
-## 📋 Overview
-
-Content owners can download detailed information on their students as indicated below. This is used mostly for experiments, as teachers have access to summary reports for grading.
-
-**Where to download:** Admin panel → Data Download section (see [Admin Reference](Admin-Reference#data-download))
+**Last Updated:** 2026-02-15 | **For:** Teachers, Researchers, Administrators | **Level:** Advanced
 
 ---
 
-## Output of student data in DataShop format
-  \* indicates fields are outputted for instruction screen trials and instruction units, while assessment sessions and learning session trials (after the instructions) produce the whole list of values.  "CF" in a name is the DataShop standardized method for adding new fields not in DataShop format already, but old fields should be used in preference in consulation with Pavlik on a case by case basis. DataShop format is specified here: https://pslcdatashop.web.cmu.edu/help?page=importFormatTd
+## Overview
 
-  | Column Header | Default | Example Value | Explanation |
-  |---------------|---------|---------------|-------------|
-  |* **Anon Student Id**|na|imrryr@gmail.com |Student login id
-  |* **Session ID**|integer|4|Integer counting which use of the tdf for the student (4 is the 4th time a student uses the tdf)
-  |* **Condition Namea**|na|xyz.json   |Filename for tdf
-  |* **Condition Typea**|'tdf file'   |'tdf file'   |DataShop required
-  |* **Condition Nameb**|0|2   |Integer indicating long-term retention condition for this student
-  |* **Condition Typeb**|'xcondition'   |DataShop required
- |**Condition Namec**|d(schedCondition, '')    |Assessment session provides data on \<assessmentsession> \<unit> condition, i.e. group and template number
- |**Condition Typec**|'schedule condition' |DataShop required
- |**Condition Named**|d(lasta.guiSource, '')|Mode of input for the trial (button, keypress, timeout)
- |**Condition Typed**|'how answered'   |DataShop required
- |* **Level (Unit)**|unitNum|Integer sequence value for the unit
-  |* **Level (Unitname)**|d(unitName, '')   |Proper name for the unit
- |**Problem Name**|  |Text of [**item**](#itemDef) or filename of [**item**](#itemDef)
- |**Step Name**|stepName   |Problem Name preappended with the count for the [**item**](#itemDef) for the student
-  |* **Time**|d(lastq.clientSideTimeStamp, 0)   |Time that a trial starts as measured on the client
- |**Selection**|''   |DataShop required
- |**Action**|''   |DataShop required
- |**Input**|d(lasta.answer, '')   |What the student input, for matching with CF (Correct Answer) below to check correctness
- |**Outcome**|d(outcome, null), //answerCorrect recoded as CORRECT or INCORRECT   |Used by DataShop to for scoring, HINT is also allowable, but not implemented
- |**Student Response Type**|isStudy ? "HINT_REQUEST" : "ATTEMPT", // where is ttype set?   |Used by DataShop to for scoring
- |**Student Response Subtype**|d(lasta.qtype, '')  |DataShop required
- |**Tutor Response Type**|isStudy ? "HINT_MSG" : "RESULT", // where is ttype set?   |Used by DataShop to for scoring
- |**Tutor Response Subtype**|''   |DataShop required
- |**KC (Default)**|  |The [**item**](#itemDef) KC, corresponds to verbatim repetitions
- |**KC Category(Default)**|''   |DataShop required
- |**KC (Cluster)**|kcCluster   |The grouping KC, used by models to indicate related [**item**](#itemDef)s
- |**KC Category(Cluster)**|''   |DataShop required
- |**CF (GUI Source)** | d(lasta.guiSource,'')   |seems redundant with Condition name D???
- |**CF (Audio Input Enabled)** | lasta.audioInputEnabled   |Was the student in SR mode
- |**CF (Audio Output Enabled)** | lasta.audioOutputEnabled   |Was the student in TTS mode
- |**CF (Display Order)**|d(lastq.questionIndex, -1)|Order of the trials within a unit
- |**CF (Stim File Index)**|d(lastq.clusterIndex, -1)|The integer value of the cluster for the [**item**](#itemDef)|
- |**CF (Set Shuffled Index)**|d(lastq.shufIndex, d(lastq.clusterIndex, -1)), //why?|Can't figure out why this is needed|
- |**CF (Alternate Display Index)**|d(lastq.alternateDisplayIndex, -1)|Index of the alternate display selected from within the same stim for presentation (used for work with paraphrases where the content is equivalent).|
- |**CF (Stimulus Version)**|whichStim|Which [**item**](#itemDef) of a cluster is displayed|
- |**CF (Correct Answer)**|correctAnswer|If a drill or test, this is the correct answer to the [**item**](#itemDef)|
- |**CF (Correct Answer Syllables)**|currentAnswerSyllablesArray|For text responses, this is the response segmented into syllables, comma delimited|
- |**CF (Correct Answer Syllables Count)**|currentAnswerSyllableCount|For text responses, this is the count of syllables in the response|
- |**CF (Display Syllable Indices)**|currentAnswerSyllableIndices|For text responses, this is the indexes of syllables given as hints|
- |**CF (Overlearning)**|d(lastq.showOverlearningText, false)|For thresholdCieling and distance \<learningsession>s this indicates the student is practicing with all [**item**](#itemDef)s above the critereon for selection|
- |**CF (Response Time)**|d(lasta.clientSideTimeStamp, 0)|The time corresponding to when CF (End Latency) is recorded|
- |**CF (Start Latency)**| history.stimulusduration|How long it takes from the start of the trial until the student begins typing a response|
- |**CF (Response Latency)**|history.responseduration|How long it takes from when a student begins typing a response to when they finish or hit ENTER||
- |* **CF (Review Latency)**|history.feedbackduration|How long they spent on the review opportunity, study trial, study screen, or study unit|
- |**CF (Review Entry)**|d(lasta.forceCorrectFeedback, ''),| feedback provided from \<forceCorrection> when turned on|
- |**CF (Button Order)**|d(lasta.buttonOrder, ''),|Order of buttons displayed to student for button interfaces|
- |**CF (Note)**|d(note, '')| Error logging notes|
- |* **Feedback Text**||The text or filename (e.g. image or sound location) of the feedback|
+Use Data Download in the admin interface to export detailed student activity.
 
-- CF_Self_Paced_Pretrial: the time between start of a trial and the user clicking to begin audio playback
-- CF_Self_Paced_Posttrial: the time between answering a question and the user clicking to begin second audio playback (defaults to -1 on correct answer or in assessment sessions or if `allowuserdelayaudioplayback` is false)
+**Where to download:** Admin panel -> Data Download (see [Admin Reference](Admin-Reference#data-download)).
 
+### Export screenshot (annotated)
+
+![Annotated data export workflow](images/workflows/export-data-annotated.svg)
+
+Annotations:
+1. Scope selector (owner/class filter)
+2. Export format selector
+3. Download button
+4. Output preview / downloaded CSV columns
+
+### Notation used in this page
+
+`d(x, y)` means: use value `x` if present; otherwise use fallback `y`.
 
 ---
 
+## DataShop export columns
 
-## 📚 See Also
+`*` indicates fields that are also emitted for instruction-only rows. Most learning/assessment rows include the full set.
 
-- **[Admin Reference](Admin-Reference)** - Administrative features including data download
-- **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Beginner-friendly guide
-- **[Content Creation Overview](Content-Creation-and-Posting)** - Creating lessons and assessments
-- **[Learning Sessions](learningsession-(learning-units))** - Adaptive learning configuration
-- **[Assessment Sessions](assessmentsession-(assessment-units))** - Tests and quizzes
-- **[Settings.json Reference](Settings-json-Reference)** - Runtime configuration reference
-- **[Troubleshooting](Troubleshooting)** - Canonical issue triage
-- **[FAQ](FAQ)** - Common questions and troubleshooting
+| Column Header | Default / Typical Value | Plain-English Description |
+| --- | --- | --- |
+| * **Anon Student Id** | student login | User identifier for the row. |
+| * **Session ID** | incrementing integer | Which attempt/run of the lesson this row belongs to for that student. |
+| * **Condition Namea** | TDF filename | Source lesson package identifier. |
+| * **Condition Typea** | `tdf file` | DataShop-required type label for Condition A. |
+| * **Condition Nameb** | condition index | Long-term retention/randomized condition assigned to the student. |
+| * **Condition Typeb** | `xcondition` | DataShop-required type label for Condition B. |
+| **Condition Namec** | schedule condition | Assessment schedule condition (for example group/template assignment). |
+| **Condition Typec** | `schedule condition` | DataShop-required type label for Condition C. |
+| **Condition Named** | input mode | How the response was entered (button, keypress, timeout, etc.). |
+| **Condition Typed** | `how answered` | DataShop-required type label for Condition D. |
+| * **Level (Unit)** | unit index | Unit order within the lesson run. |
+| * **Level (Unitname)** | unit name | Human-readable unit label. |
+| **Problem Name** | prompt text or filename | Item identifier used for the current prompt. |
+| **Step Name** | problem + sequence marker | Step identifier for repeated appearances of the same item. |
+| * **Time** | client timestamp | Trial start time captured on the client. |
+| **Selection** | empty | DataShop-required field (reserved). |
+| **Action** | empty | DataShop-required field (reserved). |
+| **Input** | learner response | Raw answer submitted by the learner. |
+| **Outcome** | `CORRECT` / `INCORRECT` | Scoring result for the response. |
+| **Student Response Type** | `HINT_REQUEST` or `ATTEMPT` | DataShop response category for learner action. |
+| **Student Response Subtype** | qtype | Additional response subtype metadata. |
+| **Tutor Response Type** | `HINT_MSG` or `RESULT` | DataShop response category for system output. |
+| **Tutor Response Subtype** | empty | DataShop-required field (reserved). |
+| **KC (Default)** | item KC | Knowledge component label for the exact item. |
+| **KC Category (Default)** | empty | DataShop-required field (reserved). |
+| **KC (Cluster)** | cluster KC | Knowledge component label for related item group/cluster. |
+| **KC Category (Cluster)** | empty | DataShop-required field (reserved). |
+| **CF (GUI Source)** | input mode | Custom field for UI source/channel metadata. |
+| **CF (Audio Input Enabled)** | true/false | Whether speech recognition mode was enabled on this trial. |
+| **CF (Audio Output Enabled)** | true/false | Whether text-to-speech/audio output mode was enabled on this trial. |
+| **CF (Display Order)** | integer | Position of this trial within the unit run. |
+| **CF (Stim File Index)** | integer | Cluster index from the stimulus file. |
+| **CF (Set Shuffled Index)** | integer | Post-shuffle cluster index when shuffled ordering is used. |
+| **CF (Alternate Display Index)** | integer | Which alternate display variant was used for this item. |
+| **CF (Stimulus Version)** | integer | Which stim variant in the cluster was shown. |
+| **CF (Correct Answer)** | text | Expected correct response for drill/test rows. |
+| **CF (Correct Answer Syllables)** | comma-delimited text | Correct answer segmented into syllables. |
+| **CF (Correct Answer Syllables Count)** | integer | Number of syllables in the correct answer. |
+| **CF (Display Syllable Indices)** | index list | Syllable positions currently shown as hints. |
+| **CF (Overlearning)** | true/false | Indicates overlearning selection state in adaptive modes. |
+| **CF (Response Time)** | client timestamp | End-of-response time used for latency calculations. |
+| **CF (Start Latency)** | milliseconds | Time from trial start to first learner input. |
+| **CF (Response Latency)** | milliseconds | Time from first input to submitted response. |
+| * **CF (Review Latency)** | milliseconds | Time spent in review/study/feedback phase. |
+| **CF (Review Entry)** | text/flag | Forced-correction or review entry marker/value. |
+| **CF (Button Order)** | order string | Button option order shown for button-based trials. |
+| **CF (Note)** | text | Error log / runtime note field. |
+| * **Feedback Text** | text or asset path | Feedback text or referenced media file shown after response. |
+
+Additional custom timing fields:
+- `CF_Self_Paced_Pretrial`: delay between trial load and learner-triggered audio playback.
+- `CF_Self_Paced_Posttrial`: delay between response and second playback trigger; often `-1` when not applicable.
 
 ---
 
-**Questions?** Check the [FAQ](FAQ) or report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues).
+## See Also
+
+- [Admin Reference](Admin-Reference) - Data download functionality
+- [Researcher Guide](Researcher-Guide) - Research data workflow
+- [Settings.json Reference](Settings-json-Reference) - Runtime configuration
+- [Troubleshooting](Troubleshooting) - Issue triage
+
