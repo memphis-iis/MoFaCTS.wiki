@@ -1,199 +1,160 @@
 # Troubleshooting
 
-**Last Updated:** 2026-02-15 | **Scope:** Students, teachers, administrators, and developers
+**Last Updated:** 2026-02-15 | **Scope:** Students, teachers, administrators, developers
 
-This is the canonical troubleshooting page for the wiki.  
-Other guides link here instead of duplicating error lists.
+Canonical triage page using: **symptom -> likely cause -> fix**.
 
----
+## Step 0: Pick Your Deployment Branch
 
-## Quick Triage (Always Start Here)
+- **Production (prebuilt image):** you pull published image tags and run containers.
+- **Local dev:** you run locally for development/debugging.
+- **Build from source:** you build your own image artifacts.
 
-1. Check running containers:
-   ```bash
-   docker ps
-   ```
-2. Check MoFaCTS logs:
-   ```bash
-   docker logs mofacts --tail 100
-   ```
-3. Check MongoDB logs:
-   ```bash
-   docker logs mongodb --tail 100
-   ```
-4. Confirm app URL is reachable:
-   - local: `http://localhost:3000`
-   - production: your HTTPS domain
+If you are in production/prebuilt, do not start with source-build commands.
 
----
-
-## Installation and Deployment
-
-### Container will not start
-
-Common causes:
-
-- port conflict (`3000` already in use)
-- invalid or missing `settings.json`
-- not enough RAM
-
-Checks:
+## Step 1: Baseline Checks
 
 ```bash
-docker logs mofacts --tail 200
+docker ps
+docker logs mofacts --tail 100
+docker logs mongodb --tail 100
 ```
 
-If modules look stale or missing:
+Reachability:
+- local: `http://localhost:3000`
+- production: your HTTPS domain
 
-```bash
-docker compose build --no-cache
-docker compose up -d
-```
+## Decision Tree
 
-### Cannot connect to database
+### Symptom: Container will not start
 
-```bash
-docker restart mongodb
-docker logs mongodb --tail 200
-```
+- Likely cause: port conflict, invalid `settings.json`, low memory.
+- Fix:
+  - Check logs: `docker logs mofacts --tail 200`
+  - Verify app port binding and host availability.
+  - Validate `settings.json` JSON syntax and required keys.
+  - Ensure minimum memory for your deployment size.
 
-Then verify your Mongo credentials and connection string in deploy config.
+Branch-specific follow-up:
+- Production (prebuilt): verify expected image tag, pull result, and mounted config paths.
+- Build from source: verify Dockerfile/build context and dependency cache.
 
-### `502 Bad Gateway` on production
+### Symptom: `502 Bad Gateway` in production
 
-Check:
+- Likely cause: app container down, reverse proxy down/misconfigured, wrong proxy target.
+- Fix:
+  - Confirm MoFaCTS container is healthy.
+  - Confirm reverse proxy is healthy.
+  - Verify upstream target points to app port (`127.0.0.1:3000` or configured equivalent).
+  - Verify firewall/security group rules.
 
-1. MoFaCTS container is running
-2. reverse proxy (Apache/Nginx/Caddy) is running
-3. proxy target is `127.0.0.1:3000` (or your configured app port)
-4. firewall/security group allows expected traffic
+### Symptom: `Cannot find module ...`
 
-Deployment runbook:
+- Likely cause: image/dependency mismatch.
+- Fix:
+  - Production (prebuilt): repull the expected tag and redeploy from runbook.
+  - Build from source: rebuild using your documented build flow and verify lockfile/dependency integrity.
+  - Recheck branch/tag/image alignment.
+
+### Symptom: Container keeps restarting
+
+- Likely cause: bad runtime config, memory pressure, DB connectivity failure.
+- Fix:
+  - Inspect logs: `docker logs mofacts --tail 200`
+  - Check container memory allocation.
+  - Validate runtime settings file.
+  - Validate Mongo container health and credentials.
+
+### Symptom: Cannot connect to database
+
+- Likely cause: Mongo not healthy, wrong credentials/connection string.
+- Fix:
+  - Restart and inspect Mongo:
+    ```bash
+    docker restart mongodb
+    docker logs mongodb --tail 200
+    ```
+  - Verify Mongo URI and credentials in deployment config.
+
+### Symptom: TDF package upload fails
+
+- Likely cause: bad package shape, invalid JSON, filename mismatches.
+- Fix:
+  - Ensure package contains required files.
+  - Ensure `stimulusfile` in TDF matches actual uploaded stimulus filename exactly.
+  - Validate JSON syntax and expected layout.
+
+### Symptom: Lesson does not appear for students
+
+- Likely cause: assignment/config mismatch.
+- Fix:
+  - Confirm `setspec.userselect` is `"true"`.
+  - Confirm package upload succeeded.
+  - Confirm class/section assignment context.
+
+### Symptom: Questions render incorrectly
+
+- Likely cause: malformed stimuli or missing media assets.
+- Fix:
+  - Validate stimulus JSON.
+  - Verify required response fields and canonical names.
+  - Verify media filenames match uploaded assets exactly.
+
+### Symptom: Speech recognition does not work
+
+- Likely cause: keys/permissions/protocol/browser mismatch.
+- Fix:
+  - Verify `speechAPIKey` and `audioInputEnabled`.
+  - Verify mic permission granted in browser.
+  - Verify HTTPS in production.
+  - Prefer Chrome/Edge.
+
+### Symptom: Text-to-speech does not work
+
+- Likely cause: TTS config disabled or invalid key/voice.
+- Fix:
+  - Verify `enableAudioPromptAndFeedback` is `"true"`.
+  - Verify `audioPromptMode` is not `"silent"`.
+  - Verify `textToSpeechAPIKey` and voice IDs.
+
+### Symptom: Students cannot log in
+
+- Likely cause: account mismatch, bad URL, auth service issue.
+- Fix:
+  - Verify account exists.
+  - Verify correct deployment URL.
+  - Verify auth-related server logs.
+
+### Symptom: Progress not updating
+
+- Likely cause: connectivity/session/write failure.
+- Fix:
+  - Verify network connectivity.
+  - Refresh session and retry.
+  - Check server logs for write errors.
+
+## Environment-Specific Escalation
+
+- **Production (prebuilt):** include deployed image tag, compose file version, and reverse proxy config snippet.
+- **Local dev:** include local branch, startup command, and browser/runtime details.
+- **Build from source:** include commit SHA, Dockerfile/build command, and build logs.
+
+## Related Guides
 
 - [Getting Started: Installation](Getting-Started-Installation)
 - [Remote Install](Remote-Install)
-- [Build from Source](Building-Mofacts-using-Docker-Compose)
-
----
-
-## Runtime and Module Errors
-
-### `"Cannot find module ..."`
-
-Usually an image/dependency mismatch.
-
-```bash
-docker compose build --no-cache
-docker compose up -d
-```
-
-Also confirm you are using the expected branch/tag/image.
-
-### Container keeps restarting
-
-1. Inspect logs:
-   ```bash
-   docker logs mofacts --tail 200
-   ```
-2. Check memory allocation (minimum 3GB for Mini).
-3. Validate `settings.json` syntax and required keys.
-4. Confirm Mongo is healthy and reachable.
-
----
-
-## Content Upload and Lesson Configuration
-
-### TDF package upload fails
-
-Common causes:
-
-- ZIP missing required files
-- `stimulusfile` name in TDF does not match actual stimulus file
-- invalid JSON syntax
-- invalid filenames or unsupported file layout
-
-### Lesson does not appear for students
-
-Check:
-
-- `userselect` is `"true"` in TDF `setspec`
-- upload actually succeeded
-- students are in the correct class/section context
-
-### Questions render incorrectly
-
-Check:
-
-- valid JSON in stimulus file
-- correct response fields are present and spelled correctly
-- media filenames in stimulus entries match uploaded assets
-
-Content docs:
-
-- [Quick Start: Content Creation](Quick-Start-Content-Creation)
+- [Building Mofacts using Docker Compose](Building-Mofacts-using-Docker-Compose)
+- [Settings.json Reference](Settings-json-Reference)
 - [Content Creation and Posting](Content-Creation-and-Posting)
-- [Stimulus Files](Stimulus-files-(content))
-
----
-
-## Audio and Speech
-
-### Speech recognition does not work
-
-Check:
-
-1. `speechAPIKey` configured
-2. `audioInputEnabled` is `"true"`
-3. browser microphone permission granted
-4. HTTPS in production (required for microphone APIs)
-5. compatible browser (Chrome/Edge preferred)
-
-### Text-to-speech does not work
-
-Check:
-
-1. `enableAudioPromptAndFeedback` is `"true"`
-2. `audioPromptMode` is not `"silent"`
-3. `textToSpeechAPIKey` is valid (or browser fallback available)
-4. configured voice IDs are valid
-
-Audio reference:
-
 - [Audio and Speech Settings](Audio-and-Speech-Settings)
 
----
+## When to Open an Issue
 
-## Login, Accounts, and Access
-
-### Students cannot log in
-
-Check:
-
-1. account exists
-2. correct URL
-3. server is running
-4. authentication-related errors in server logs
-
-### Progress not updating
-
-Check:
-
-- internet connectivity
-- refresh browser session
-- verify server logs for write errors
-
----
-
-## When to Escalate
-
-If the issue persists, file a GitHub issue with:
-
-1. exact error message
+If unresolved, open a GitHub issue with:
+1. exact error text
 2. timestamp
-3. environment (local/prod, OS, browser)
-4. relevant log excerpt (`mofacts` and `mongodb`)
-5. steps to reproduce
-
-Issue tracker:
+3. environment branch (production/local/build-from-source)
+4. relevant logs (`mofacts`, `mongodb`)
+5. reproducible steps
 
 - [GitHub Issues](https://github.com/memphis-iis/mofacts/issues)

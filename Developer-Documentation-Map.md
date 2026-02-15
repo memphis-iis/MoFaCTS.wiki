@@ -23,6 +23,7 @@ Use this page as the canonical map for development docs.
 - Production deployment operations: [Remote Install](Remote-Install)
 - Runtime configuration details: [Settings.json Reference](Settings-json-Reference)
 - Learning/session selection logic: [Learning Algorithms Reference](Learning-Algorithms-Reference)
+- Meteor method contract format: [Developer API Method Contracts](Developer-API-Method-Contracts)
 - Instructor/content workflow for Anki imports: [Anki Import Guide](Anki-Import-Guide)
 - Security disclosure and reporting: https://github.com/memphis-iis/mofacts/blob/main/svelte-app/SECURITY.md
 
@@ -48,4 +49,9 @@ These remain in `svelte-app/docs` as implementation-time reference (not canonica
 
 ## See Also
 
+- [Quick Start: Content Creation](Quick-Start-Content-Creation)
+- [Troubleshooting](Troubleshooting)
+- [Settings.json Reference](Settings-json-Reference)
+- [Developer API Method Contracts](Developer-API-Method-Contracts)
+- [Glossary](Glossary)
 - [Documentation Scope and Policy](Documentation-Scope-and-Policy)

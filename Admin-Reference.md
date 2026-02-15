@@ -2,6 +2,11 @@
 
 **Last Updated:** 2025-01-12 | **For:** Administrators & Teachers | **Level:** Advanced
 
+## Start Here
+
+1. Deploy or verify production: [Remote Install](Remote-Install)
+2. Confirm runtime configuration: [Settings.json Reference](Settings-json-Reference)
+
 ---
 
 ## 📋 Overview
@@ -222,8 +227,12 @@ This functionality is designed to make the content generation process straightfo
 
 - **[Installation Guide](Getting-Started-Installation)** - Install and deploy MoFaCTS
 - **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Create your first lesson
+- **[Settings.json Reference](Settings-json-Reference)** - Runtime configuration reference
+- **[Custom Help Page Setup](Custom-Help-Page-Setup)** - Configure in-app help fallback behavior
 - **[Content Creation Overview](Content-Creation-and-Posting)** - Complete TDF reference
 - **[Data Output](Data-Output)** - Download and analyze student data
+- **[Glossary](Glossary)** - Canonical terminology
+- **[Troubleshooting](Troubleshooting)** - Canonical issue triage
 - **[Cost Analysis](MoFaCTS-Implementation-Cost-analysis)** - Budget planning
 - **[FAQ](FAQ)** - Common questions and troubleshooting
 

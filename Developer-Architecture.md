@@ -2,6 +2,11 @@
 
 **Last Updated:** 2026-02-15 | **For:** Contributors
 
+## Start Here
+
+1. Run a local instance: [Local Install](Local-Install)
+2. Understand system boundaries: [System Topology](#system-topology)
+
 This document is the public architecture overview for MoFaCTS. It summarizes runtime boundaries, major subsystems, and key execution flows.
 
 ## System Topology
@@ -65,9 +70,14 @@ svelte-app/
 - `methods.js` and `card.js` are monolithic and high-risk change points.
 - Mixed Blaze/Svelte UI increases contributor onboarding complexity.
 - API contracts for many methods are implicit and not yet fully documented.
+- Method contract format is defined in [Developer API Method Contracts](Developer-API-Method-Contracts); catalog expansion remains ongoing.
 
 ## See Also
 
+- [Quick Start: Content Creation](Quick-Start-Content-Creation)
 - [Developer Data Model](Developer-Data-Model)
 - [Local Install](Local-Install)
+- [Settings.json Reference](Settings-json-Reference)
+- [Developer API Method Contracts](Developer-API-Method-Contracts)
+- [Troubleshooting](Troubleshooting)
 - [Developer Documentation Map](Developer-Documentation-Map)

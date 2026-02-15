@@ -14,7 +14,9 @@ MoFaCTS (Mobile Fact and Concept Training System) is an adaptive learning platfo
 
 ### For Teachers and Content Creators
 
+- [Teacher: First Hour](Teacher-First-Hour)
 - [Quick Start: Content Creation](Quick-Start-Content-Creation)
+- [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow)
 - [Content Creation and Posting](Content-Creation-and-Posting)
 - [Anki Import Guide](Anki-Import-Guide)
 - [Learning Sessions](learningsession-(learning-units))
@@ -29,9 +31,11 @@ MoFaCTS (Mobile Fact and Concept Training System) is an adaptive learning platfo
 - [Getting Started: Installation](Getting-Started-Installation)
 - [Local Install (Development)](Local-Install)
 - [Remote Install (Production)](Remote-Install)
+- [Production Upgrade Checklist](Production-Upgrade-Checklist)
 - [Runtime Settings Reference](Settings-json-Reference)
 - [Building from Source](Building-Mofacts-using-Docker-Compose)
 - [Admin Features Reference](Admin-Reference)
+- [Custom Help Page Setup](Custom-Help-Page-Setup)
 - [Troubleshooting](Troubleshooting)
 
 ### For Developers
@@ -41,11 +45,21 @@ MoFaCTS (Mobile Fact and Concept Training System) is an adaptive learning platfo
 - [Developer Architecture](Developer-Architecture)
 - [Developer Data Model](Developer-Data-Model)
 - [Learning Algorithms Reference](Learning-Algorithms-Reference)
+- [Developer API Method Contracts](Developer-API-Method-Contracts)
 - [Runtime Settings Reference](Settings-json-Reference)
 - [GitHub Repository](https://github.com/memphis-iis/mofacts)
+
+### For Researchers
+
+- [Researcher Overview](Researcher-Overview)
+- [Data Output](Data-Output)
+- [Consent and Privacy](Consent-and-Privacy)
+- [Citation and Attribution](Citation-and-Attribution)
+- [Experiment Routes](Experiment-Routes)
 
 ## Need Help
 
 1. Start with [Troubleshooting](Troubleshooting).
 2. Check [FAQ](FAQ).
-3. Open an issue: [GitHub Issues](https://github.com/memphis-iis/mofacts/issues).
+3. Check terminology in [Glossary](Glossary).
+4. Open an issue: [GitHub Issues](https://github.com/memphis-iis/mofacts/issues).

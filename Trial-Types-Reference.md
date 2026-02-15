@@ -1,6 +1,6 @@
 # MoFaCTS Trial Types Reference
 
-**Last Updated:** 2025-01-16 | **For:** Teachers & Content Creators | **Level:** Intermediate
+**Last Updated:** 2026-02-15 | **For:** Teachers & Content Creators | **Level:** Intermediate
 
 ---
 
@@ -98,12 +98,18 @@ MoFaCTS supports 7 different trial types that control how questions are presente
 4. Custom hint: "Remember: Paris is located on the Seine River." [shows for 3 seconds]
 5. [Auto-continues after timeout]
 
-**TDF Configuration:**
-```xml
-<deliveryparams>
-  <forcecorrectprompt>Remember: [helpful hint here]</forcecorrectprompt>
-  <forcecorrecttimeout>3000</forcecorrecttimeout>
-</deliveryparams>
+**TDF Configuration (JSON):**
+```json
+{
+  "unit": [
+    {
+      "deliveryparams": {
+        "forcecorrectprompt": "Remember: [helpful hint here]",
+        "forcecorrecttimeout": "3000"
+      }
+    }
+  ]
+}
 ```
 
 ---
@@ -156,25 +162,31 @@ MoFaCTS supports 7 different trial types that control how questions are presente
 
 **Initial Learning:**
 ```
-s → s → d → d → t
+s -> s -> d -> d -> t
 (study, study, drill, drill, test)
 ```
 
 **Spaced Review:**
 ```
-s → d → t → f → t
+s -> d -> t -> f -> t
 (study, drill, test, fast review, final test)
 ```
 
 **Scaffolded Practice:**
 ```
-s → n → n → d → m → t
+s -> n -> n -> d -> m -> t
 (study, prompted drills, standard drill, mandatory correction, test)
 ```
 
 ---
 
 ## Trial Type Selection in TDFs
+
+### Where this is configured (UI vs TDF)
+
+- **Primary source of truth:** TDF (`assessmentsession` templates and relevant `deliveryparams`).
+- **Teacher/Admin UI:** selects and assigns uploaded TDF packages to classes; it does not redefine trial-type logic.
+- **Implication:** if trial behavior is wrong, fix the TDF package first, then re-upload/re-assign.
 
 ### Schedule/Assessment Units
 
@@ -196,9 +208,9 @@ Valid TYPE values: **d, t, s, m, n, i, f**
 ### Model/Adaptive Units
 
 Model units use only the three core types based on item availability:
-- Items marked "drill" → type 'd'
-- Items marked "test" → type 't'
-- Items marked "study" → type 's'
+- Items marked "drill" -> type 'd'
+- Items marked "test" -> type 't'
+- Items marked "study" -> type 's'
 
 The specialized types (m, n, i, f) are **only available in schedule/assessment units**.
 
@@ -238,25 +250,25 @@ All other types disable the help button during trials.
 ### Graduated Difficulty
 Start with scaffolding, reduce support over time:
 ```
-s → n → n → d → d → t
+s -> n -> n -> d -> d -> t
 ```
 
 ### Mastery-Based
 Require correct production before moving to assessment:
 ```
-s → d → m → m → t
+s -> d -> m -> m -> t
 ```
 
 ### Self-Paced Learning
 Allow help during low-stakes practice:
 ```
-s → i → i → d → t
+s -> i -> i -> d -> t
 ```
 
 ### Quick Review
 Rapid review before summative assessment:
 ```
-f → f → t
+f -> f -> t
 ```
 
 ---
@@ -277,13 +289,15 @@ f → f → t
 
 ---
 
-## 📚 See Also
+## See Also
 
 - **[Content Creation Overview](Content-Creation-and-Posting)** - Complete TDF reference
 - **[Assessment Sessions](assessmentsession-(assessment-units))** - Create tests and quizzes with trial types
 - **[Learning Sessions](learningsession-(learning-units))** - Create adaptive learning units
 - **[Audio & Speech Settings](Audio-and-Speech-Settings)** - Configure TTS and speech recognition
 - **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Beginner-friendly guide
+- **[Settings.json Reference](Settings-json-Reference)** - Runtime configuration reference
+- **[Troubleshooting](Troubleshooting)** - Canonical issue triage
 
 ---
 
