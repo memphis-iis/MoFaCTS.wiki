@@ -16,6 +16,7 @@ This page defines where MoFaCTS documentation lives and what it covers.
   - temporary planning notes,
   - implementation reference (developer-only),
   - migration work-in-progress.
+- Imported wiki pages copied from repo docs must preserve an explicit `Source:` line to maintain provenance.
 
 If guidance conflicts, follow the wiki first, then verify against code.
 
@@ -32,4 +33,3 @@ If guidance conflicts, follow the wiki first, then verify against code.
 
 - Role navigation: `Home`
 - Contributor routing: `Developer-Documentation-Map`
-

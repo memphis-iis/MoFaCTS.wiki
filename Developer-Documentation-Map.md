@@ -8,6 +8,7 @@ Use this page as the canonical map for development docs.
 
 - Wiki pages are canonical for stable onboarding, architecture, data model, deployment, and settings guidance.
 - `svelte-app/docs` is for current reference material, design notes, and planning docs that may change quickly.
+- Imported snapshots from `svelte-app/docs` are maintained in wiki pages with explicit `Source` lines.
 - If guidance conflicts, follow this wiki first, then verify against code.
 - Scope: This documentation map covers **`svelte-app/` only**. `legacy-app/` is archived and not actively documented.
 
@@ -27,19 +28,23 @@ Use this page as the canonical map for development docs.
 - Instructor/content workflow for Anki imports: [Anki Import Guide](Anki-Import-Guide)
 - Security disclosure and reporting: https://github.com/memphis-iis/mofacts/blob/main/svelte-app/SECURITY.md
 
-## Current Reference Docs Kept in Repository
+## Integrated Reference and Planning Pages
 
-These remain in `svelte-app/docs` as implementation-time reference (not canonical wiki content):
+These pages were integrated from `svelte-app/docs` and include source attribution:
 
-- `DATA_PRIVACY_IRB_FERPA.md`
-- `DEPENDENCY_POLICY.md`
-- `LICENSE_GUIDANCE.md`
-- `CARD_JS_ARCHITECTURE.md`
-- `SR_SM_SYNCHRONIZATION_DESIGN.md`
-- `STATE_MACHINE_TRACING_GUIDE.md`
-- `OPEN_SOURCE_READINESS_PLAN.md`
-- `CARD_STATE_CONTAINMENT_PLAN.md`
-- `UISETTINGS_OLD_VS_NEW_COMPARISON.md`
+- [svelte-app/docs Integration Index](Svelte-App-Docs-Reference-Index)
+- [Data Privacy, IRB, and FERPA Notes](Data-Privacy-IRB-FERPA-Notes)
+- [Dependency Policy](Dependency-Policy)
+- [License Guidance](License-Guidance)
+- [Card.js Architecture Reference](Card-js-Architecture-Reference)
+- [Card State Containment Plan](Card-State-Containment-Plan)
+- [SR/SM Synchronization Design](SR-SM-Synchronization-Design)
+- [State Machine Tracing Guide](State-Machine-Tracing-Guide)
+- [Open Source Consortium Readiness Plan](Open-Source-Consortium-Readiness-Plan)
+- [TypeScript Adoption Plan](TypeScript-Adoption-Plan)
+- [UISettings Old vs New Comparison](UISettings-Old-vs-New-Comparison)
+- [Developer API Methods and Publications Reference](Developer-API-Methods-and-Publications-Reference)
+- [Documentation Audit Report (2026-02-15)](Documentation-Audit-Report-2026-02-15)
 
 ## UI Contribution Targeting
 

@@ -9,6 +9,7 @@ Use: [Researcher Guide - Consent and Privacy](Researcher-Guide#consent-and-priva
 ## See Also
 
 - [Researcher Guide](Researcher-Guide)
+- [Data Privacy, IRB, and FERPA Notes](Data-Privacy-IRB-FERPA-Notes)
 - [Data Output](Data-Output)
 - [Settings.json Reference](Settings-json-Reference)
 - [Troubleshooting](Troubleshooting)

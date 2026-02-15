@@ -65,6 +65,10 @@
 - [Developer Data Model](Developer-Data-Model)
 - [Learning Algorithms Reference](Learning-Algorithms-Reference)
 - [Runtime Settings Reference](Settings-json-Reference)
+- [svelte-app/docs Integration Index](Svelte-App-Docs-Reference-Index)
+- [TypeScript Adoption Plan](TypeScript-Adoption-Plan)
+- [State Machine Tracing Guide](State-Machine-Tracing-Guide)
+- [Dependency Policy](Dependency-Policy)
 - [Documentation Scope and Policy](Documentation-Scope-and-Policy)
 
 ---
