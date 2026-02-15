@@ -12,17 +12,32 @@
 
 ## For Teachers and Content Creators
 
+**Getting Started**
 - [Teacher: First Hour](Teacher-First-Hour)
 - [Quick Start Guide](Quick-Start-Content-Creation)
 - [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow)
+
+**Authoring Reference**
 - [Content Creation Overview](Content-Creation-and-Posting)
-- [Anki Import Guide](Anki-Import-Guide)
-- [Learning Units](learningsession-(learning-units))
-- [Assessment Units](assessmentsession-(assessment-units))
-- [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic))
+- [TDF Field Reference](TDF-Field-Reference)
+- [Content Creation Concepts](Content-Creation-Concepts)
+- [Content Creation Cookbook](Content-Creation-Cookbook)
 - [Stimulus Files (Content)](Stimulus-files-(content))
 - [Trial Types Reference](Trial-Types-Reference)
 - [Audio and Speech Settings](Audio-and-Speech-Settings)
+
+**Session Types**
+- [Learning Units](learningsession-(learning-units))
+- [Assessment Units](assessmentsession-(assessment-units))
+- [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic))
+
+**Operational Tutorials**
+- [Build a Multiple-Choice Quiz](Tutorial-Multiple-Choice-Quiz-Workflow)
+- [Import Anki and Assign to Class](Tutorial-Anki-Import-and-Assignment)
+- [Export and Interpret Student Data](Tutorial-Export-and-Interpret-Student-Data)
+- [Update a Live Lesson Safely](Tutorial-Update-Live-Lesson-Safely)
+
+- [Anki Import Guide](Anki-Import-Guide)
 - [Data Output and Reports](Data-Output)
 
 ---
@@ -56,11 +71,8 @@
 
 ## For Researchers
 
-- [Researcher Overview](Researcher-Overview)
+- [Researcher Guide](Researcher-Guide)
 - [Data Output and Reports](Data-Output)
-- [Consent and Privacy](Consent-and-Privacy)
-- [Citation and Attribution](Citation-and-Attribution)
-- [Experiment Routes](Experiment-Routes)
 
 ---
 
