@@ -4,6 +4,8 @@
 
 ## Overview
 
+> Prerequisites: understand [Stimulus Files](Stimulus-files-(content)), [Assessment Sessions](assessmentsession-(assessment-units)), and [Trial Types Reference](Trial-Types-Reference).
+
 MoFaCTS supports embedding YouTube videos (or local video files) into learning units with the ability to pause the video at specific timestamps and ask questions. The **adaptive logic** system allows you to dynamically insert or modify video units based on student performance on previous assessments.
 
 This page covers:
@@ -699,11 +701,9 @@ clientConsole(2, 'Inserted', templates.length, 'unitTemplates');
 
 ## See Also
 
-- [Quick Start: Content Creation](Quick-Start-Content-Creation)
-- [Content Creation and Posting](Content-Creation-and-Posting)
-- [Stimulus Files (Content)](Stimulus-files-(content))
-- [Assessment Sessions](assessmentsession-(assessment-units))
-- [Learning Sessions](learningsession-(learning-units))
-- [Audio & Speech Settings](Audio-and-Speech-Settings)
-- [Troubleshooting](Troubleshooting)
-- [Settings.json Reference](Settings-json-Reference)
+- [Assessment Sessions](assessmentsession-(assessment-units)) - Pretest/posttest design
+- [Stimulus Files](Stimulus-files-(content)) - Question content and media
+- [Content Creation and Posting](Content-Creation-and-Posting) - Authoring hub
+- [Troubleshooting](Troubleshooting) - Issue triage
+
+

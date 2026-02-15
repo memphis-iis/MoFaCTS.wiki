@@ -87,6 +87,8 @@ Use canonical spellings exactly:
 | `audioPromptFeedbackVoice` | string | `"en-US-Standard-A"` | Feedback voice ID. |
 | `audioPromptQuestionSpeakingRate` | number/string `0.25..4.0` | `1` | Question speed multiplier. |
 | `audioPromptFeedbackSpeakingRate` | number/string `0.25..4.0` | `1` | Feedback speed multiplier. |
+| `audioPromptQuestionVolume` | number/string `-6..6` | `0` | Gain (dB) applied to question prompts. |
+| `audioPromptFeedbackVolume` | number/string `-6..6` | `0` | Gain (dB) applied to feedback prompts. |
 | `audioPromptSpeakingRate` | number/string `0.25..4.0` | `1` | Legacy fallback speaking rate. |
 
 ### Reference `setspec` snippet
@@ -128,9 +130,9 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 | assessmentsession | n/a  | Set of values describing unit if it is a designed pattern of trials (not optimization), this is one of two current fundamental types of units.
 | learningsession |n/a  | Set of values describing control by a selection algorithm, the other fundamental type of unit.
 | buttonOptions |n/a  | If option for buttontrial is true, this is a comma delimited list of possible options
-| instructionminseconds | 0 | This is the mininmum time the student may may view the instructions (to better ensure reading)
-| instructionmaxseconds | 0 (which implies no maximuum) | This is the maximuum time the student may may view the instructions (to standardize instruction)
-| turkemailsubject | n/a  | Subject heading for the Amazon Turk message that reminds students to come back to practice the susequent unit later.
+| instructionminseconds | 0 | This is the minimum time the student may may view the instructions (to better ensure reading)
+| instructionmaxseconds | 0 (which implies no maximum) | This is the maximum time the student may may view the instructions (to standardize instruction)
+| turkemailsubject | n/a  | Subject heading for the Amazon Turk message that reminds students to come back to practice the subsequent unit later.
 | turkemail |n/a  | Contents of email
 | turkbonus |n/a  | Amount of the Amazon Turk bonus triggered if unit is reached
 | picture |n/a  | image presented with the unit instructions
@@ -177,10 +179,16 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 |skipstudy|false|If true, study trials can be skipped by pressing the spacebar|
 |lockoutminutes|0|The number of minutes waited before the system allows the student to proceed|
 |falseAnswerLimit|9999999|The number of incorrect responses provided for each button trial|
-|useSpellingCorrection|false|Deprecated: SymSpell path is deprecated; prefer `lfparameter` and/or `allowPhoneticMatching`.|
 |allowPhoneticMatching|false|Enables Double Metaphone phonetic matching|
 |autostopTimeoutThreshold|0|count the number of timeouts in a row. If we have seen that many (or more) timeouts in a row, then we leave the page.|
 |optimalThreshold|none| Overrides any stimulus file optimum values (p.stimParameters[1]) with a probability to be used in learningsession selections|
+
+### Deprecated Fields and Migration
+
+| Field | Status | Migration Guidance |
+|---|---|---|
+| `useSpellingCorrection` | Deprecated | Do not use in new lessons. Use `lfparameter` for tolerance and optionally `allowPhoneticMatching` for pronunciation-style matching. |
+| `audioPromptSpeakingRate` | Legacy fallback | Prefer `audioPromptQuestionSpeakingRate` and `audioPromptFeedbackSpeakingRate` for explicit per-channel control. |
 
 # MoFaCTS UI Settings
 
@@ -240,23 +248,9 @@ The following settings can be defined in `setspec.uiSettings` for a lesson-wide 
 
 ## See Also
 
-- **[Content Creation and Posting (hub)](Content-Creation-and-Posting)** - Routing page for concepts/reference/recipes
-- **[Content Creation Concepts](Content-Creation-Concepts)** - Definitions and modeling boundaries
-- **[Content Creation Cookbook](Content-Creation-Cookbook)** - Practical recipes and templates
-- **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Beginner-friendly guide
-- **[Learning Sessions](learningsession-(learning-units))** - Create adaptive learning units
-- **[Assessment Sessions](assessmentsession-(assessment-units))** - Create tests and quizzes
-- **[Video Sessions](videosession-(video-units-and-adaptive-logic))** - Create video units with adaptive questions
-- **[Stimulus Files](Stimulus-files-(content))** - Question content and media
-- **[Trial Types Reference](Trial-Types-Reference)** - Understanding d, t, s, m, n, i, f trial types
-- **[Audio & Speech Settings](Audio-and-Speech-Settings)** - Configure speech recognition and text-to-speech
-- **[Settings.json Reference](Settings-json-Reference)** - Runtime configuration reference
-- **[Troubleshooting](Troubleshooting)** - Canonical issue triage
-- **[Glossary](Glossary)** - Canonical terminology and scope definitions
-- **[Data Output](Data-Output)** - Analyze student performance
-- **[FAQ](FAQ)** - Common questions and troubleshooting
-
----
-
-**Questions?** Check the [FAQ](FAQ) or report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues).
+- [Content Creation and Posting (hub)](Content-Creation-and-Posting) - Routing page for concepts/reference/recipes
+- [Content Creation Concepts](Content-Creation-Concepts) - Definitions and modeling boundaries
+- [Content Creation Cookbook](Content-Creation-Cookbook) - Practical recipes and templates
+- [Stimulus Files](Stimulus-files-(content)) - Question content and media
+- [Trial Types Reference](Trial-Types-Reference) - Understanding d, t, s, m, n, i, f trial types
 

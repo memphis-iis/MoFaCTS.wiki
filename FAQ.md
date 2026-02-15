@@ -14,7 +14,7 @@
 
 ### What is MoFaCTS?
 
-MoFaCTS (Mobile Fact and Concept Training System) is an adaptive learning platform that uses performance history and spacing to optimize practice.
+See [Home](Home) for a summary and [Student Overview](Student-Overview) for details.
 
 ### Who can use MoFaCTS?
 

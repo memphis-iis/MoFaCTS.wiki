@@ -1,6 +1,6 @@
 # Admin Features Reference
 
-**Last Updated:** 2025-01-12 | **For:** Administrators & Teachers | **Level:** Advanced
+**Last Updated:** 2026-02-15 | **For:** Administrators & Teachers | **Level:** Advanced
 
 ## Start Here
 
@@ -20,7 +20,7 @@ This page provides a comprehensive reference for all administrative and teaching
 | Roles                  | Function             | Description                                       |
 |------------------------|----------------------|---------------------------------------------------|
 | All                    | [User Roles & Permissions](#User-Roles) | Understanding MoFaCTS role system and permissions. |
-| All                    | [Content Modules](#Content-Modules)         | All roles can practice with TDFs.                 |
+| All                    | [Lessons (legacy UI: Content Modules)](#Content-Modules)         | All roles can practice with TDFs.                 |
 | Admin, Teacher         | [Content Upload](#Content-Upload)       | Admins and Teachers can upload new content.       |
 | Admin, Teacher         | [Data Download](#Data-Download)        | Admins and Teachers can download data.            |
 | Admin, Teacher         | [User Admin](#User-Admin)           | Admins and Teachers can manage users.             |
@@ -69,7 +69,7 @@ MoFaCTS has three primary roles:
    - Access instructor reporting
 
 3. **Student** - Learning and practice
-   - Access assigned content modules
+   - Access assigned lessons
    - Practice with TDFs
    - View personal progress
    - (Default role for all authenticated users)
@@ -78,22 +78,22 @@ See the [function table](#overview) above for detailed role-based feature access
 
 ---
 
-## <a id="Content-Modules"></a>Content Modules
+## <a id="Content-Modules"></a>Lessons (legacy UI: Content Modules)
 
-Content Modules are a key component of the MoFaCTS system. They provide the actual learning and practice experience.
+Lessons are a key component of the MoFaCTS system. Some legacy admin labels still use "Content Modules."
 
 ### Overview
 
-Content Modules provide a list of learning materials that the user can practice with. The available materials depend on the user's role and any selections made in the Teacher Select and Class Select sections. The options include:
+Lessons provide the list of learning materials a user can practice with. The available materials depend on the user's role and any selections made in the Teacher Select and Class Select sections. The options include:
 
-- Select a content module to practice with.
+- Select a lesson to practice with.
 - Enable or disable audio output for the selected module.
 - Enable or disable speech input for the selected module.
-- Tag Search for content modules by tag. The tags available depend on the modules that have been uploaded to the system.
+- Tag search for lessons by tag. The tags available depend on the modules that have been uploaded to the system.
 
 ### Unit Structure of Learning
 
-Content Modules are organized into units. These units include:
+Lessons are organized into units. These units include:
 
 - **Instructions**: These provide guidance on how to navigate and interact with the learning module.
 - **Learning Sessions**: These are the main content of the module where users engage with the learning material.
@@ -101,7 +101,7 @@ Content Modules are organized into units. These units include:
 
 ### Types of Units
 
-Each unit in a Content Module can contain different types of trials or tasks. These include:
+Each unit in a lesson can contain different types of trials or tasks. These include:
 
 - **Multiple Choice**: Users are presented with a question and multiple answer options, and they must select the correct one.
 - **Cloze**: Users are presented with a sentence with a missing word or phrase, and they must fill in the blank.
@@ -109,10 +109,10 @@ Each unit in a Content Module can contain different types of trials or tasks. Th
 - **Sound**: Users are presented with a sound or piece of audio and asked a question about it.
 - **Short Answer**: Users are asked a question and must provide a short written answer.
 
-Content Modules also include several functions for admins:
+Lessons also include several functions for admins:
 
 - **Impersonation Mode**: If the user is an admin, they can enable impersonation mode. In this mode, nothing will be logged and the user can simulate the experience of other users.
-- **Show Content Module Admin Info**: If the user is an admin, they can enable this feature to view additional information about the content modules, such as the number of times each module has been practiced and the average score.
+- **Show Lesson Admin Info (legacy label: Show Content Module Admin Info)**: If the user is an admin, they can enable this feature to view additional information about lessons, such as practice counts and average scores.
 - **Disable selected TDFs**: Allows administrative deactivation of tdfs that have been shared with others (for admin use).
 
 ## <a id="Content-Upload"></a>Content Upload
@@ -223,19 +223,11 @@ This functionality is designed to make the content generation process straightfo
 
 ---
 
-## 📚 See Also
+## See Also
 
-- **[Installation Guide](Getting-Started-Installation)** - Install and deploy MoFaCTS
-- **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Create your first lesson
-- **[Settings.json Reference](Settings-json-Reference)** - Runtime configuration reference
-- **[Custom Help Page Setup](Custom-Help-Page-Setup)** - Configure in-app help fallback behavior
-- **[Content Creation Overview](Content-Creation-and-Posting)** - Complete TDF reference
-- **[Data Output](Data-Output)** - Download and analyze student data
-- **[Glossary](Glossary)** - Canonical terminology
-- **[Troubleshooting](Troubleshooting)** - Canonical issue triage
-- **[Cost Analysis](MoFaCTS-Implementation-Cost-analysis)** - Budget planning
-- **[FAQ](FAQ)** - Common questions and troubleshooting
+- [Settings.json Reference](Settings-json-Reference) - Runtime configuration
+- [Custom Help Page Setup](Custom-Help-Page-Setup) - In-app help
+- [Data Output](Data-Output) - Student data downloads
+- [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow) - Assignment workflow
+- [Troubleshooting](Troubleshooting) - Issue triage
 
----
-
-**Questions?** Check the [FAQ](FAQ) or report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues).

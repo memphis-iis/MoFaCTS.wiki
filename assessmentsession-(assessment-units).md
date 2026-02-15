@@ -1,6 +1,6 @@
 # Assessment Sessions (Assessment Units)
 
-**Last Updated:** 2025-01-12 | **For:** Teachers & Content Creators | **Level:** Advanced
+**Last Updated:** 2026-02-15 | **For:** Teachers & Content Creators | **Level:** Advanced
 
 ---
 
@@ -36,40 +36,44 @@ An **assessment session** is a unit with a fixed, predetermined sequence of ques
 
 ## 📋 Assessment Session Configuration
 
-An Assessment Session portion of a TDF is a uniquely tailored set of unit "rules" that defines the schedule creation process. Assessment, factorial designs, and survey unit creation is done with the "assessmentsession" field which is the alternative to the "learningsession" field. 
-      
-The following required fields are specified for assessmentsession:
+Assessment sessions are configured with the `assessmentsession` object in a unit. This object defines how the fixed schedule is generated.
 
-- conditiontemplatesbygroup This is where the sequence is setup. It has several necessary components to lay out a schedule. this layout is rather trivial for simple randomized or unrandomized blocks of items, but becomes more complex as spacing and repetition of items are interleaved together. The system this allows randomized assignment of items to complex fixed schedules that may also include further sequence randomization.
-  - groupnames letters to indicate the names of conditions of practice applying to sequences of item or cluster practices. 
-Contains single-character group names for each set of templates A to K (e.g. A, B, C, … K).
-  - clustersrepeated this is how many time each cluster is repeated, it is the template length for each of the groupnames. Contained integers determine the number of times a cluster will repeat in a template. ex. <clustersrepeated>1 3 3</clustersrepeated> Clusters will be displayed once in group A, repeated three times in both groups B and C
-  - templatesrepeated this is how many templates there are for each groupname. Contained integers determine the number of times a template will repeat. ex. <templatesrepeated>2 2 2</templatesrepeated> *Previously <grouptemplatenum> Groups A, B, and C will all be presented twice.
-  - group this is a list for each group of a,b,c,d (4 csv values) for each trial within each repetition of each groupname. The first value, a, is the stimulus item within the cluster (0 indexed) with r indicating a random index (see randomchoices below). The second value, b, is the dispay mode, e.g. f is standard text responses, b is a button trial. The third value, c,  is the type a test without feedback (t), test with feedback (d), or feedback only (s). The 4th value is the 0 index location of this trial within the "template" for example 2,f,d,0 2,f,d,18 2,f,d,36 indicates 3 fill-in trials for the 3rd stimulus in the cluster with the second trial 18 trials after the first and the third 18 trials after the second. This would require 3 positions in the initialpositions list, X_1 X_2 X_3
+> Prerequisites: understand `clusterlist` ranges in [Stimulus Files](Stimulus-files-(content)) and trial mode/type codes in [Trial Types Reference](Trial-Types-Reference).
 
-Once the base units of the schedule are laid out as above, the subsequent components interleave these patterns and allow various types of additional randomization. Keep in mind (and it can be important in multiunit designs) the setspec has shuffles and swapclusters tags which do randomization that applies the same to all units, while these tags below only randomize within the the unit. Thus they (e.g. assignrandomclusters) will not produce the same assignments across units. In some complex cases this is needed.
+### Field reference (`assessmentsession`)
 
-- initialpositions a list of the positions of the stimuli repetitions for the groups.  The key information here is the start location of each of the template repetitions. the template itself allow inference of the other positions, but the software requires them (it also serves as a logic checksum for the schedule). It is best to inspect examples to see how this works. In the example below, there are 3 groups, with 39 items per group, but since each is only given once, it appears only once in this list that places the 117 repetitions for the items assigned to each group. Group A (39 entries) is completed first, then group B, then group C.
-- randomizegroups not used in recent memory (could be removed)
-Boolean value that determines randomization within a group name.
-ex. <randomizegroups>true</randomizegroups> *Previously <randomizeconditionsbygroup>
-- clusterlist this is a consecutive list of x-y pairs indicating the sequential chunks of clusters, e.g. 0-6 12-17 would indicate the first 7 items, followed by items 13 to item 18. The example 12-17 0-6 is invalid, since it is inconsequential. ex. <clusterlist>0-7</clusterlist> If there are 10 clusters, only 0-7 will be used
-- permutefinalresult is the last step in creating the sequence (which is saved to the unitstate ? for that tdf for that user) each of these regions o the schedule is randomly ordered individually, then the regions (chunks) are pasted back in the same order. ex. <permutefinalresult>0-10</permutefinalresult> or <permutefinalresult>0-3 4-7 8-10</permutefinalresult> Both of the above are acceptable forms, the latter being the format for partitioned permutations.
-- assignrandomclusters this causes the assessment session, as a first step in making the schedule, to rerandomize the clusters (typically they are first randomized globally in the setspec which makes them random during the initial unit). To do random assignment for subsequent units this is needed because often subsequent units need to be randomized relative to initial units. for example in a pretest,learning, posttest design, you might need 3 randomization of the order
-Boolean value that determines if clusters are to be randomly assigned to groups.
-ex. <assignrandomclusters>false</assignrandomclusters>
-- randomchoices is the number of choice if the stimuli is selected randomly
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `conditiontemplatesbygroup` | object | Yes | Core schedule template definition grouped by condition labels. |
+| `initialpositions` | string | Yes | Space-delimited placeholders (for example `A_1 B_1`) that define template start positions and act as a schedule consistency check. |
+| `randomizegroups` | boolean/string | Optional (legacy) | Legacy control for randomization within each group template. Prefer explicit schedule definitions; keep only when reproducing legacy behavior. Alias: `randomizeconditionsbygroup`. |
+| `clusterlist` | string | Yes | Sequential cluster ranges used by this unit (for example `0-6 12-17`). Reversed ranges are invalid. |
+| `permutefinalresult` | string | Optional | Applies final partitioned shuffling across output index ranges (for example `0-3 4-7 8-10`). |
+| `assignrandomclusters` | boolean/string | Optional | Re-randomizes cluster assignment before schedule build, useful for independent ordering across units. |
+| `randomchoices` | number/string | Optional | Number of random item choices used when `r` appears in group template entries. |
 
+### Field reference (`conditiontemplatesbygroup`)
 
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `groupnames` | string | Yes | Space-separated single-letter group labels (for example `A B C`). |
+| `clustersrepeated` | string | Yes | Space-separated integers, one per group, for cluster repeats per template. |
+| `templatesrepeated` | string | Yes | Space-separated integers, one per group, for template repetitions. Formerly `grouptemplatenum`. |
+| `group` | array of strings | Yes | Per-group template definitions using `a,b,c,d` tokens: `a` = stim index or `r`; `b` = display mode; `c` = trial type; `d` = zero-based position offset. |
 
+### Worked interpretation example
 
+Template entry: `2,f,d,0 2,f,d,18 2,f,d,36`
 
-
-
+- `2` selects the third stim in the cluster (zero-based).
+- `f` uses fill-in display mode.
+- `d` uses test-with-feedback trial type.
+- Offsets `0`, `18`, `36` place three trials 18 positions apart.
+- This pattern requires matching slots in `initialpositions` (for example `X_1 X_2 X_3`).
 
 Example of assessment session unit:
 ```json
-{{
+{
 				"unitname": "Posttest",
 				"unitinstructions": "<p>Thank you for continuing with the experiment. You have now reached the posttest.<br><br> In the posttest, you will be presented with the 117 Chinese character components. Some of these you may not have seen in session 1 since not all items are introduced for all participants. Your task is to type the corresponding English meaning for each component. The timing and feedback will follow the same format as Part 1.</p>",
 				"deliveryparams": {
@@ -97,24 +101,15 @@ Example of assessment session unit:
 					"permutefinalresult": "0-116",
 					"assignrandomclusters": "false"
 				}
-			}}
+			}
 ```
 
 ---
 
-## 📚 See Also
+## See Also
 
-- **[Trial Types Reference](Trial-Types-Reference)** - Understanding d, t, s, m, n, i, f trial types (Essential!)
-- **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Beginner-friendly guide
-- **[Content Creation Overview](Content-Creation-and-Posting)** - Complete TDF reference
-- **[Learning Sessions](learningsession-(learning-units))** - Adaptive practice sessions
-- **[Stimulus Files](Stimulus-files-(content))** - Question content and media
-- **[Delivery Parameters](Content-Creation-and-Posting#deliveryparams)** - Timing and feedback settings
-- **[Audio & Speech Settings](Audio-and-Speech-Settings)** - Configure speech recognition and text-to-speech
-- **[Settings.json Reference](Settings-json-Reference)** - Runtime configuration reference
-- **[Troubleshooting](Troubleshooting)** - Canonical issue triage
-- **[FAQ](FAQ)** - Common questions and troubleshooting
-
----
-
-**Questions?** Check the [FAQ](FAQ) or report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues).
+- [Trial Types Reference](Trial-Types-Reference) - d, t, s, m, n, i, f trial types (essential)
+- [Learning Sessions](learningsession-(learning-units)) - Adaptive practice sessions
+- [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Delivery parameters
+- [Stimulus Files](Stimulus-files-(content)) - Question content and media
+- [Troubleshooting](Troubleshooting) - Canonical issue triage

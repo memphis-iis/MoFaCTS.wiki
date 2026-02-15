@@ -1,16 +1,16 @@
 ﻿# MoFaCTS Implementation Cost Analysis
 
-**Last Updated:** 2025-01-12 | **For:** Administrators & Decision Makers | **Level:** Overview
+**Last Updated:** 2026-02-15 | **For:** Administrators & Decision Makers | **Level:** Overview
 
 ---
 
 ## Introduction
 
-This document provides a comprehensive cost analysis for implementing the Mobile Fact and Concept Training System (MoFaCTS) educational software for a duration of one year. The software aims to enhance comprehension and retention of course material for students in community college introductory anatomy and physiology courses. The focus here is on the usage costs, specifically server and tech support costs, for three different scales: 3 classes, 10 classes, and 100 classes. Each class is assumed to have a capacity of 20 students.
+This document provides an illustrative one-year cost estimate for operating MoFaCTS at different class scales (3, 10, and 100 classes). It focuses on infrastructure and support effort, using historical assumptions that should be revalidated for your deployment environment.
 
 ## Assumptions
 
-- **Server Costs**: We are using an AWS (Amazon Web Services) t2.medium server instance. This is a type of cloud-based server that provides a balanced amount of CPU and memory resources. The cost is based on Reserved Instance pricing, which offers a 30% cost reduction compared to On-Demand pricing.
+- **Server Costs**: Uses a historical AWS `t2.medium` baseline and reserved-pricing assumption. Treat these numbers as examples, not current AWS quotes.
 - **Tech Support Costs**: Estimated at $50 per hour. We assume a base cost of 3 hours, with an additional hour for every 10 classes.
 - **Backup Support Costs**: 30 minutes of tech support time is required for backup configuration per server. This is a one-time fixed cost for all class sizes.
 
@@ -54,15 +54,9 @@ Please note that the system has only been tested for 10 classes (of approximatel
 
 ## See Also
 
-- **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Beginner-friendly guide
-- **[Installation Guide](Getting-Started-Installation)** - Installation options and requirements
-- **[Remote Install](Remote-Install)** - Production server deployment
-- **[Local Install](Local-Install)** - Local development setup
-- **[Settings.json Reference](Settings-json-Reference)** - Runtime configuration reference
-- **[Admin Reference](Admin-Reference)** - Administrative features
-- **[Troubleshooting](Troubleshooting)** - Canonical issue triage
-- **[FAQ](FAQ)** - Common questions and troubleshooting
----
-
-**Questions?** Check the [FAQ](FAQ) or report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues).
+- [Getting-Started-Installation](Getting-Started-Installation) - Installation options and requirements
+- [Remote-Install](Remote-Install) - Production deployment guidance
+- [Settings-json-Reference](Settings-json-Reference) - Runtime configuration reference
+- [Admin-Reference](Admin-Reference) - Administrative features
+- [Troubleshooting](Troubleshooting) - Canonical issue triage
 

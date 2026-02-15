@@ -1,6 +1,6 @@
 # Learning Sessions (Learning Units)
 
-**Last Updated:** 2025-01-12 | **For:** Teachers & Content Creators | **Level:** Advanced
+**Last Updated:** 2026-02-15 | **For:** Teachers & Content Creators | **Level:** Advanced
 
 ---
 
@@ -34,6 +34,8 @@ This creates an optimized learning experience where students practice what they 
 
 ## 📋 Learning Session Configuration
 
+> Prerequisites: understand [Stimulus Files](Stimulus-files-(content)), [Trial Types Reference](Trial-Types-Reference), and [Learning Algorithms Reference](Learning-Algorithms-Reference) before customizing adaptive behavior.
+
 Learning sessions are configured in a unit using the `learningsession` tag:
 
 | Fields              | Default        | Explanation                                                                                                                                                                                                                                                                                                                             |
@@ -41,8 +43,8 @@ Learning sessions are configured in a unit using the `learningsession` tag:
 | clusterlist         | not specified | This is a consecutive list of x-y pairs indicating the sequential chunks of clusters. All stimuli in each cluster are always used in learning sessions. For example, 0-6 12-17 would indicate the first 7 items, followed by items 13 to item 18. The example 12-17 0-6 is invalid, since it is nonsequential.                              |
 | unitMode            | unspecified    | This is the selection algorithm that specifies a method to select the next item to display for the learning session. Thresholdceiling and distance are current options described below.                                                                                                 |
 | calculateProbability| not specified | This is a JavaScript code block that may define functions, but must ultimately return a value, typically a probability (p), that may be used in the selection algorithms. The code block will have access to a variety of state and history information for the user. The list of variables available is listed in the calculateSingleProb function in unitEngine.js file. |
-|displayminseconds |0 (which implies no minimum)| This is the mininmum time the student may may use the learning session for before they may skip to the next unit by pressign continue (to ensure some practice)
-|displaymaxseconds| 0 (which implies no maximuum)| This is the maximuum time the student may use the practice (to standardize practice amount for the unit)
+|displayminseconds |0 (which implies no minimum)| This is the minimum time the student may use the learning session before they may skip to the next unit by pressing continue (to ensure some practice)
+|displaymaxseconds| 0 (which implies no maximum)| This is the maximum time the student may use the practice (to standardize practice amount for the unit)
 
 - If a calculateProbability is used, you can rely on these values to compute the final probability used for selection.
 
@@ -77,14 +79,14 @@ Learning sessions are configured in a unit using the `learningsession` tag:
 | | p.responseOutcomeHistory | JSON.parse(JSON.stringify (p.resp.outcomeStack)) | The outcome history of the response, deep-copied. |
 | | p.responseSecsSinceLastShown | elapsed (p.resp.lastSeen) | Seconds since the response was last shown. |
 | | p.responseStudyTrialCount | p.resp.priorStudy | The count of study trials for the response. |
-| Cluster metrics | p.clusterPrevious CalculatedProbabilities | JSON.parse(JSON.stringify (card.previousCalculatedProbabilities))||
-||p.clusterOutcomeHistory|JSON.parse (JSON.stringify(card.outcomeStack));||
-||p.syllables|stimSyllableData.length||
-||p.syllablesArray|stimSyllableData.syllables||
-||p.stimParameters|stimCluster.stims[stimIndex].params. split(',').map((x) => _.floatval(x))||
-||p.stimOutcomeHistory|JSON.parse (JSON.stringify(stim.outcomeStack))||
-||p.overallOutcomeHistory|Session.get('overallOutcomeHistory')||
-||p.overallStudyHistory|Session.get('overallStudyHistory')| practice order array with 1 for studies and 0 for drills |
+| Cluster metrics | p.clusterPreviousCalculatedProbabilities | JSON.parse(JSON.stringify(card.previousCalculatedProbabilities)) | Previously calculated probabilities for this cluster. |
+| Cluster metrics | p.clusterOutcomeHistory | JSON.parse(JSON.stringify(card.outcomeStack)) | Outcome history for this cluster. |
+| Cluster metrics | p.syllables | stimSyllableData.length | Number of syllables in the current answer. |
+| Cluster metrics | p.syllablesArray | stimSyllableData.syllables | Syllable tokens for the current answer. |
+| Cluster metrics | p.stimParameters | stimCluster.stims[stimIndex].params.split(',').map((x) => _.floatval(x)) | Parsed numeric params for the current stim. |
+| Cluster metrics | p.stimOutcomeHistory | JSON.parse(JSON.stringify(stim.outcomeStack)) | Outcome history for the current stim version. |
+| Cluster metrics | p.overallOutcomeHistory | Session.get('overallOutcomeHistory') | Session-level outcome history. |
+| Cluster metrics | p.overallStudyHistory | Session.get('overallStudyHistory') | Practice order array with 1 for studies and 0 for drills. |
 
 Also: allow prob function to disable stim item in the probability function set p.available to false to disable it.
 
@@ -92,7 +94,7 @@ Also: allow prob function to disable stim item in the probability function set p
 
 Example of Learning session unit:
 ```json
-{{
+{
 				"unitinstructions": "<p>Welcome to MoFaCTS! </p>\n <p>How it Works: fill-in-the-blank to complete each sentence from your textbook. MoFaCTS helps you practice - you are not graded on your performance, and it expects you to get answers wrong. MoFaCTS automatically moves on to the next flashcard so you can keep practicing at a good pace, and come back to difficult ones later.</p>\n <p>Progress: The Progress page shows how much practice you have done and how well you have learned the material to help you decide if you should keep practicing.</p>\n <p>Audio Settings: You can silently read and type your answers, or the system can read the questions out loud and detect your spoken answers.</p>\n <p>Practice Tips</p>\n <ul>\n <li>Read your textbook before using MoFaCTS</li>\n </ul>\n <ul>\n <li>Use the Refutation and Dialogue Feedback if you need help learning why you got an answer wrong</li>\n <li>This is not a test! It&rsquo;s ok to get answers wrong. The system will help you practice those items.</li>\n <li>If you have any technical problems, use the &ldquo;Report Error&rdquo; button to automatically alert the programmers about your issue.</li>\n </ul>",
 				"unitname": "Learning unit",
 				"learningsession": {
@@ -101,7 +103,6 @@ Example of Learning session unit:
 					"calculateProbability": "var intercept;\n if (p.hintLevel==0) {intercept=.65} else if (p.hintLevel==1) {intercept=1.27} else {intercept=1.81}\n var clozeProbability =p.stim.tags ? (p.stim.tags.clozeProbability || 0) : 0;\n var sentenceWeight =p.stim.tags ? (p.stim.tags.sentenceWeight || 0) : 0;\n p.y = intercept +\n .867 * pFunc.logitdec(\n p.overallOutcomeHistory.slice(Math.max(p.overallOutcomeHistory.length-60,1),\n p.overallOutcomeHistory.length), .9476214) +\n 3.1 * pFunc.recency(p.stimSecsSinceLastShown, .2397691) +\n 1.64 * pFunc.recency(p.responseSecsSinceLastShown, .01779432) +\n .0823*Math.log(parseFloat(clozeProbability))+\n -.0722*Math.log(parseFloat(sentenceWeight))+\n -.50* Math.log(p.answerText.length)+.14 * arrSum(p.stimOutcomeHistory) -.19 * arrSum(errlist(p.stimOutcomeHistory));\n p.probability = 1.0 / (1.0 + Math.exp(-p.y)); \n return p\n"
 				},
 				"deliveryparams": {
-					"useSpellingCorrection": "false",
 					"allowPhoneticMatching": "true",
 					"autostopTimeoutThreshold": "2",
 					"allowFeedbackTypeSelect": "true",
@@ -117,7 +118,7 @@ Example of Learning session unit:
 					"incorrectscore": "0",
 					"allowstimulusdropping": "true"
 				}
-			}}
+			}
 ```
 
 
@@ -129,103 +130,13 @@ Pick the item closest to optimal probability, where distance is measured in logi
 ### 'thresholdcieling' using function `selectCardAndHintBelowOptimalProbability` 
 Pick the item closest to the optimal probability, but below
 
-## Available calculateProbability functions
+## See Also
 
-### `pFunc.mul(m1, m2)`
+- [Learning Algorithms Reference](Learning-Algorithms-Reference) - Probability model and unitMode details
+- [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Delivery parameters
+- [Assessment Sessions](assessmentsession-(assessment-units)) - Fixed-order tests and quizzes
+- [Trial Types Reference](Trial-Types-Reference) - Understanding d, t, s, m, n, i, f trial types
+- [Troubleshooting](Troubleshooting) - Canonical issue triage
 
-- Initializes a variable to 0 for storing the sum.
-- Determines the length of the first array.
-- Loops through each element in both arrays.
-  - Multiplies the corresponding elements from each array.
-  - Adds the product to the sum.
-- Returns the sum.
 
----
 
-### `pFunc.logitdec(outcomes, decay)`
-
-- Checks if an array of `outcomes` exists.
-- Inverts the `outcomes` array so that incorrect responses are marked with 1s and correct responses with 0s.
-- Adds a '1' to the beginning of both arrays.
-- Performs specialized multiplication operations on both arrays, factoring in the decay value.
-- Calculates the natural logarithm of the ratio of these specialized multiplications.
-- Returns the calculated value.
-
----
-
-### `pFunc.recency(age, d)`
-
-- Checks if `age` is zero.
-  - If yes, returns 0.
-  - Otherwise, raises \(1 + \text{age}\) to the power of \(-d\).
-- Returns the calculated value.
-
----
-
-### `pFunc.quaddiffcor(seq, probs)`
-
-- Multiplies each element in the sequence array (`seq`) by the square of the corresponding element in the probabilities array (`probs`).
-- Adds up these products.
-- Returns the sum.
-
----
-
-### `pFunc.quaddiffincor(seq, probs)`
-
-- Inverts the sequence array (`seq`) so that incorrect responses are marked with 1s and correct responses with 0s.
-- Multiplies each resulting element by the square of the corresponding element in the probabilities array (`probs`).
-- Adds up these products.
-- Returns the sum.
-
----
-
-### `pFunc.linediffcor(seq, probs)`
-
-- Multiplies each element in the sequence array (`seq`) by the corresponding element in the probabilities array (`probs`).
-- Adds up these products.
-- Returns the sum.
-
----
-
-### `pFunc.linediffincor(seq, probs)`
-
-- Inverts the sequence array (`seq`) so that incorrect responses are marked with 1s and correct responses with 0s.
-- Multiplies each resulting element by the corresponding element in the probabilities array (`probs`).
-- Adds up these products.
-- Returns the sum.
-
----
-
-### `pFunc.arrSum(arr)`
-
-- Initializes a variable to 0 for storing the sum.
-- Loops through each element in the array.
-  - Adds each element to the sum.
-- Returns the sum.
-
----
-
-### `pFunc.errlist(seq)`
-
-- Inverts the sequence array (`seq`) so that incorrect responses are marked with 1s and correct responses with 0s.
-- Returns a new array with these inverted values.
-
----
-
-## 📚 See Also
-
-- **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Beginner-friendly guide
-- **[Content Creation Overview](Content-Creation-and-Posting)** - Complete TDF reference
-- **[Assessment Sessions](assessmentsession-(assessment-units))** - Fixed-order tests and quizzes
-- **[Learning Algorithms Reference](Learning-Algorithms-Reference)** - Probability model and unitMode selection details
-- **[Trial Types Reference](Trial-Types-Reference)** - Understanding d, t, s, m, n, i, f trial types
-- **[Stimulus Files](Stimulus-files-(content))** - Question content and media
-- **[Delivery Parameters](Content-Creation-and-Posting#deliveryparams)** - Timing and feedback settings
-- **[Audio & Speech Settings](Audio-and-Speech-Settings)** - Configure speech recognition and text-to-speech
-- **[Settings.json Reference](Settings-json-Reference)** - Runtime configuration reference
-- **[Troubleshooting](Troubleshooting)** - Canonical issue triage
-- **[FAQ](FAQ)** - Common questions and troubleshooting
-
----
-
-**Questions?** Check the [FAQ](FAQ) or report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues).
