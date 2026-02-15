@@ -23,6 +23,5 @@ This page is an orientation map for your first hour. It links to the right task 
 - [Quick Start: Content Creation](Quick-Start-Content-Creation)
 - [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow)
 - [Audio & Speech Settings](Audio-and-Speech-Settings)
-- [Settings.json Reference](Settings-json-Reference)
 - [Glossary](Glossary)
 - [Troubleshooting](Troubleshooting)

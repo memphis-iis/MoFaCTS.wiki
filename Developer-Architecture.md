@@ -74,10 +74,8 @@ svelte-app/
 
 ## See Also
 
-- [Quick Start: Content Creation](Quick-Start-Content-Creation)
 - [Developer Data Model](Developer-Data-Model)
+- [Developer API Method Contracts](Developer-API-Method-Contracts)
+- [Developer Documentation Map](Developer-Documentation-Map)
 - [Local Install](Local-Install)
 - [Settings.json Reference](Settings-json-Reference)
-- [Developer API Method Contracts](Developer-API-Method-Contracts)
-- [Troubleshooting](Troubleshooting)
-- [Developer Documentation Map](Developer-Documentation-Map)

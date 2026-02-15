@@ -61,9 +61,7 @@ docker compose logs --tail 100 mofacts
 
 ## See Also
 
-- [Quick Start: Content Creation](Quick-Start-Content-Creation)
 - [Remote Install](Remote-Install)
-- [Getting Started: Installation](Getting-Started-Installation)
 - [Settings.json Reference](Settings-json-Reference)
+- [Production Upgrade Checklist](Production-Upgrade-Checklist)
 - [Troubleshooting](Troubleshooting)
-- [Deployment Runbook](Remote-Install)

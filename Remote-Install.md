@@ -260,10 +260,8 @@ Operational minimum:
 
 ## See Also
 
-- [Quick Start: Content Creation](Quick-Start-Content-Creation)
 - [Production Upgrade Checklist](Production-Upgrade-Checklist)
 - [Settings.json Reference](Settings-json-Reference)
-- [Getting Started: Installation](Getting-Started-Installation)
-- [Local Install](Local-Install)
 - [Building from Source](Building-Mofacts-using-Docker-Compose)
+- [Local Install](Local-Install)
 - [Troubleshooting](Troubleshooting)

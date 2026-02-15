@@ -291,14 +291,7 @@ f -> f -> t
 
 ## See Also
 
-- **[Content Creation Overview](Content-Creation-and-Posting)** - Complete TDF reference
-- **[Assessment Sessions](assessmentsession-(assessment-units))** - Create tests and quizzes with trial types
-- **[Learning Sessions](learningsession-(learning-units))** - Create adaptive learning units
-- **[Audio & Speech Settings](Audio-and-Speech-Settings)** - Configure TTS and speech recognition
-- **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Beginner-friendly guide
-- **[Settings.json Reference](Settings-json-Reference)** - Runtime configuration reference
-- **[Troubleshooting](Troubleshooting)** - Canonical issue triage
-
----
-
-**Questions?** Check the [FAQ](FAQ) or report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues).
+- [Assessment Sessions](assessmentsession-(assessment-units)) - Create tests and quizzes with trial types
+- [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Delivery parameters
+- [Learning Sessions](learningsession-(learning-units)) - Adaptive learning units
+- [Stimulus Files](Stimulus-files-(content)) - Question content and media

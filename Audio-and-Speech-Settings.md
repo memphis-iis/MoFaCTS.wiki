@@ -165,18 +165,9 @@ Use the canonical troubleshooting page: [Troubleshooting](Troubleshooting).
 
 ---
 
-## 📚 See Also
+## See Also
 
-- **[Content Creation Overview](Content-Creation-and-Posting)** - Complete TDF reference
-- **[Learning Sessions](learningsession-(learning-units))** - Create adaptive learning units
-- **[Assessment Sessions](assessmentsession-(assessment-units))** - Create tests and quizzes
-- **[Trial Types Reference](Trial-Types-Reference)** - Understanding different trial types
-- **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Beginner-friendly guide
-- **[Settings.json Reference](Settings-json-Reference)** - Runtime settings reference
-- **[Troubleshooting](Troubleshooting)** - Canonical issue triage
-- **[Student Overview](Student-Overview)** - Student-facing documentation
-- **[Glossary](Glossary)** - Canonical terminology and API flow terms
-
----
-
-**Questions?** Check the [FAQ](FAQ) or report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues).
+- [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Audio/speech field definitions
+- [Student Overview](Student-Overview) - Student speech recognition setup
+- [Glossary](Glossary) - API key flow definitions
+- [Troubleshooting](Troubleshooting) - SR/TTS troubleshooting

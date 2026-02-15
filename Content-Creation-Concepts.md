@@ -44,6 +44,5 @@ This page defines authoring terms and boundaries. For field-level lookup, use [C
 - [Content Creation and Posting (hub)](Content-Creation-and-Posting)
 - [Content Creation Reference Tables](Content-Creation-Reference-Tables)
 - [Content Creation Cookbook](Content-Creation-Cookbook)
-- [Quick Start: Content Creation](Quick-Start-Content-Creation)
 - [Trial Types Reference](Trial-Types-Reference)
 - [Glossary](Glossary)

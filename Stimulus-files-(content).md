@@ -1,6 +1,6 @@
 # Stimulus Files (Content)
 
-**Last Updated:** 2025-01-12 | **For:** Teachers & Content Creators | **Level:** Intermediate
+**Last Updated:** 2026-02-15 | **For:** Teachers & Content Creators | **Level:** Intermediate
 
 > 💡 **New to content creation?** Start with the [Quick Start Guide](Quick-Start-Content-Creation) for a beginner-friendly introduction!
 
@@ -29,7 +29,7 @@ Stimulus files should be generated using the format of one of the example files.
 
 Example of 2 stimuli clusters, one cloze (but essentially just text) and one image based.
 ```json
-{{
+{
   "setspec": {
     "clusters": [
       {
@@ -93,7 +93,7 @@ Example of 2 stimuli clusters, one cloze (but essentially just text) and one ima
        ]}
     ]
   }
-}}
+}
 ```
 
 ## Using the Content Generation
@@ -107,17 +107,9 @@ In button trials where `responseType == "image"` the responses are interpreted a
 
 ---
 
-## 📚 See Also
+## See Also
 
-- **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Beginner-friendly guide
-- **[Content Creation Overview](Content-Creation-and-Posting)** - Complete TDF reference
-- **[Learning Sessions](learningsession-(learning-units))** - Adaptive learning configuration
-- **[Assessment Sessions](assessmentsession-(assessment-units))** - Tests and quizzes
-- **[Audio & Speech Settings](Audio-and-Speech-Settings)** - Speech and prompt settings
-- **[Settings.json Reference](Settings-json-Reference)** - Runtime configuration reference
-- **[Troubleshooting](Troubleshooting)** - Canonical issue triage
-- **[FAQ](FAQ)** - Common questions and troubleshooting
-
----
-
-**Questions?** Check the [FAQ](FAQ) or report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues).
+- [Quick Start: Content Creation](Quick-Start-Content-Creation) - Beginner-friendly guide
+- [Content Creation Reference Tables](Content-Creation-Reference-Tables) - TDF field reference
+- [Learning Sessions](learningsession-(learning-units)) - Adaptive learning configuration
+- [Assessment Sessions](assessmentsession-(assessment-units)) - Tests and quizzes

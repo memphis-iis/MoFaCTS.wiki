@@ -51,11 +51,8 @@ MoFaCTS (Mobile Fact and Concept Training System) is an adaptive learning platfo
 
 ### For Researchers
 
-- [Researcher Overview](Researcher-Overview)
-- [Data Output](Data-Output)
-- [Consent and Privacy](Consent-and-Privacy)
-- [Citation and Attribution](Citation-and-Attribution)
-- [Experiment Routes](Experiment-Routes)
+- [Researcher Guide](Researcher-Guide) — data export, consent, citation, experiment routes
+- [Data Output](Data-Output) — full column reference
 
 ## Need Help
 

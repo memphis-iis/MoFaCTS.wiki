@@ -49,9 +49,7 @@ These remain in `svelte-app/docs` as implementation-time reference (not canonica
 
 ## See Also
 
-- [Quick Start: Content Creation](Quick-Start-Content-Creation)
-- [Troubleshooting](Troubleshooting)
-- [Settings.json Reference](Settings-json-Reference)
 - [Developer API Method Contracts](Developer-API-Method-Contracts)
-- [Glossary](Glossary)
 - [Documentation Scope and Policy](Documentation-Scope-and-Policy)
+- [Glossary](Glossary)
+- [Troubleshooting](Troubleshooting)
