@@ -2,6 +2,11 @@
 
 **Last Updated:** 2026-02-15 | **For:** Teachers & Content Creators
 
+## Start Here
+
+1. Build your first lesson package: [5-Minute Quick Start](#-5-minute-quick-start)
+2. Complete the teacher assignment flow: [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow)
+
 Welcome! This guide will help you create your first MoFaCTS lesson in just a few steps.
 
 ---
@@ -12,6 +17,8 @@ To create content for students in MoFaCTS, you need two files:
 
 1. **TDF File** (Training/Tutor Definition File) - A JSON file that defines your lesson structure
 2. **Stimulus File** - A JSON file containing your questions and answers
+
+Terminology note: in learner-facing pages this may be called a "lesson." Canonically, a lesson is the uploaded TDF package (TDF + stimulus file + optional assets). See [Glossary](Glossary).
 
 > 💡 **Tip:** The easiest way to start is by downloading an example from your server and modifying it!
 
@@ -138,6 +145,11 @@ Controls how questions are presented and timed.
 ## 📝 Understanding Stimulus Files
 
 Stimulus files contain your actual questions, answers, and media.
+
+Semantics:
+- A `cluster` is a group of one or more related prompts.
+- `stims` is the array of prompt entries within that cluster.
+- A single `stim` is one entry in `stims` and contains the `display` and `response` data for one prompt variant.
 
 ### Basic Structure
 ```json
@@ -268,7 +280,9 @@ Use the canonical troubleshooting page: [Troubleshooting](Troubleshooting).
 - [Content Creation Overview](Content-Creation-and-Posting) - Complete reference
 - [Trial Types Reference](Trial-Types-Reference) - Understanding d, t, s, m, n, i, f trial types
 - [Audio & Speech Settings](Audio-and-Speech-Settings) - Configure speech recognition and TTS
+- [Settings.json Reference](Settings-json-Reference) - Runtime configuration reference
 - [Stimulus Files Guide](Stimulus-files-(content)) - Media and question types
+- [Glossary](Glossary) - Canonical terminology (lesson, TDF package, cluster/stim, settings scope)
 - [Learning Sessions](learningsession-(learning-units)) - AI-powered adaptive learning
 - [Assessment Sessions](assessmentsession-(assessment-units)) - Tests and quizzes
 - [FAQ](FAQ) - Common questions and answers

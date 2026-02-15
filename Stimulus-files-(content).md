@@ -113,6 +113,9 @@ In button trials where `responseType == "image"` the responses are interpreted a
 - **[Content Creation Overview](Content-Creation-and-Posting)** - Complete TDF reference
 - **[Learning Sessions](learningsession-(learning-units))** - Adaptive learning configuration
 - **[Assessment Sessions](assessmentsession-(assessment-units))** - Tests and quizzes
+- **[Audio & Speech Settings](Audio-and-Speech-Settings)** - Speech and prompt settings
+- **[Settings.json Reference](Settings-json-Reference)** - Runtime configuration reference
+- **[Troubleshooting](Troubleshooting)** - Canonical issue triage
 - **[FAQ](FAQ)** - Common questions and troubleshooting
 
 ---

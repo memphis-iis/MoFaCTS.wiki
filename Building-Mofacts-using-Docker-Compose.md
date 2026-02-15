@@ -30,6 +30,7 @@ Set at minimum:
 - `DOCKER_REGISTRY`
 - `IMAGE_NAME`
 - `IMAGE_TAG`
+- `METEOR_SETTINGS_PATH` (host path for `settings.json`; Compose maps this into internal `METEOR_SETTINGS_WORKAROUND`)
 
 3. Build:
 
@@ -60,7 +61,9 @@ docker compose logs --tail 100 mofacts
 
 ## See Also
 
+- [Quick Start: Content Creation](Quick-Start-Content-Creation)
 - [Remote Install](Remote-Install)
 - [Getting Started: Installation](Getting-Started-Installation)
+- [Settings.json Reference](Settings-json-Reference)
 - [Troubleshooting](Troubleshooting)
 - [Deployment Runbook](Remote-Install)

@@ -126,4 +126,7 @@ Multi-config generation bundles multiple such pairs into one package zip.
 
 - [Quick Start: Content Creation](Quick-Start-Content-Creation)
 - [Content Creation and Posting](Content-Creation-and-Posting)
+- [Audio & Speech Settings](Audio-and-Speech-Settings)
+- [Troubleshooting](Troubleshooting)
+- [Settings.json Reference](Settings-json-Reference)
 - [Developer Data Model](Developer-Data-Model)

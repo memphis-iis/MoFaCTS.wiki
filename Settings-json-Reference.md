@@ -6,9 +6,9 @@ This page describes runtime `settings.json` used by Meteor/MoFaCTS.
 
 Primary source files:
 
-- `mofacts/example.settings.json`
-- `mofacts/server/methods.js`
-- `mofacts/server/siteConfig.js`
+- `svelte-app/mofacts/example.settings.json`
+- `svelte-app/mofacts/server/methods.js`
+- `svelte-app/mofacts/server/siteConfig.js`
 
 ## Where `settings.json` Is Used
 
@@ -16,21 +16,22 @@ In Docker deployments, `settings.json` is mounted into the app container and loa
 
 Relevant deployment files:
 
-- `mofacts/.deploy/docker-compose.yml`
-- `mofacts/.deploy/.env.example`
+- `svelte-app/mofacts/.deploy/docker-compose.yml`
+- `svelte-app/mofacts/.deploy/.env.example`
 
 ## Quick Start
 
 1. Copy example file:
 
 ```bash
-cd mofacts
+cd mofacts/svelte-app/mofacts
 cp example.settings.json settings.json
 ```
 
 2. Fill required values.
 3. Keep `settings.json` private (never commit it).
 4. For Docker deploys, place server copy at `/mofactsAssets/settings.json` (or your configured `METEOR_SETTINGS_PATH`).
+5. In Compose, `METEOR_SETTINGS_PATH` is operator-facing and is forwarded into the app as `METEOR_SETTINGS_WORKAROUND` (`METEOR_SETTINGS_WORKAROUND: '${METEOR_SETTINGS_PATH:-/mofactsAssets/settings.json}'`).
 
 ## Top-Level Fields
 
@@ -116,6 +117,7 @@ Everything in `public` is readable by clients.
 
 ## See Also
 
+- [Getting Started: Installation](Getting-Started-Installation)
 - [Local Install](Local-Install)
 - [Remote Install](Remote-Install)
 - [Developer Data Model](Developer-Data-Model)

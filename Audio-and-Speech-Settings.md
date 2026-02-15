@@ -54,11 +54,17 @@ The tables below summarize every JSON tag that controls speech recognition (SR) 
 
 ### How API Keys Work
 
-- **In experiment logins** (and other routes that set `useEmbeddedAPIKeys` to `true`), the lesson's embedded keys (`speechAPIKey`, `textToSpeechAPIKey`) are sent directly to Google for both SR and TTS.
+See [Glossary](Glossary) for canonical definitions of embedded API keys, profile flow, and experiment logins.
 
-- **In the normal profile flow** (`useEmbeddedAPIKeys` remains `false`):
-  - **Text-to-Speech** still uses the embedded `textToSpeechAPIKey` when present; if the call fails the browser's `speechSynthesis` API is used as a fallback.
-  - **Speech Recognition** first tries the learner's saved key (`Meteor.user().speechAPIKey`). If none is stored, prompt the learner to enter one or switch to a flow that enables `useEmbeddedAPIKeys`; otherwise SR requests only reach Google automatically during experiment sessions.
+### Experiment Logins (Embedded Keys)
+
+In experiment logins (and other routes that set `useEmbeddedAPIKeys` to `true`), the lesson's embedded keys (`speechAPIKey`, `textToSpeechAPIKey`) are sent directly to Google for both SR and TTS.
+
+### Normal Profile Flow
+
+In the normal profile flow (`useEmbeddedAPIKeys` remains `false`):
+- **Text-to-Speech** still uses the embedded `textToSpeechAPIKey` when present; if the call fails the browser's `speechSynthesis` API is used as a fallback.
+- **Speech Recognition** first tries the learner's saved key (`Meteor.user().speechAPIKey`). If none is stored, prompt the learner to enter one or switch to a flow that enables `useEmbeddedAPIKeys`; otherwise SR requests only reach Google automatically during experiment sessions.
 
 ---
 
@@ -166,7 +172,10 @@ Use the canonical troubleshooting page: [Troubleshooting](Troubleshooting).
 - **[Assessment Sessions](assessmentsession-(assessment-units))** - Create tests and quizzes
 - **[Trial Types Reference](Trial-Types-Reference)** - Understanding different trial types
 - **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Beginner-friendly guide
+- **[Settings.json Reference](Settings-json-Reference)** - Runtime settings reference
+- **[Troubleshooting](Troubleshooting)** - Canonical issue triage
 - **[Student Overview](Student-Overview)** - Student-facing documentation
+- **[Glossary](Glossary)** - Canonical terminology and API flow terms
 
 ---
 

@@ -1,5 +1,7 @@
 # Video Units and Adaptive Logic
 
+**Last Updated:** 2026-02-15 | **For:** Teachers, researchers, and developers | **Level:** Advanced
+
 ## Overview
 
 MoFaCTS supports embedding YouTube videos (or local video files) into learning units with the ability to pause the video at specific timestamps and ask questions. The **adaptive logic** system allows you to dynamically insert or modify video units based on student performance on previous assessments.
@@ -695,12 +697,13 @@ clientConsole(2, 'Inserted', templates.length, 'unitTemplates');
 
 ---
 
-## Related Documentation
+## See Also
 
-- [Stimulus Files (Content)](Stimulus-files-(content).md) - How to structure question clusters
-- [Assessment Units](assessmentsession-(assessment-units).md) - Setting up pretests
-- [Content Creation and Posting](Content-Creation-and-Posting.md) - Uploading TDFs
-
----
-
-**Last Updated:** 2025-01-14
+- [Quick Start: Content Creation](Quick-Start-Content-Creation)
+- [Content Creation and Posting](Content-Creation-and-Posting)
+- [Stimulus Files (Content)](Stimulus-files-(content))
+- [Assessment Sessions](assessmentsession-(assessment-units))
+- [Learning Sessions](learningsession-(learning-units))
+- [Audio & Speech Settings](Audio-and-Speech-Settings)
+- [Troubleshooting](Troubleshooting)
+- [Settings.json Reference](Settings-json-Reference)

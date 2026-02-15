@@ -111,6 +111,8 @@ Example of assessment session unit:
 - **[Stimulus Files](Stimulus-files-(content))** - Question content and media
 - **[Delivery Parameters](Content-Creation-and-Posting#deliveryparams)** - Timing and feedback settings
 - **[Audio & Speech Settings](Audio-and-Speech-Settings)** - Configure speech recognition and text-to-speech
+- **[Settings.json Reference](Settings-json-Reference)** - Runtime configuration reference
+- **[Troubleshooting](Troubleshooting)** - Canonical issue triage
 - **[FAQ](FAQ)** - Common questions and troubleshooting
 
 ---

@@ -1,4 +1,4 @@
-# MoFaCTS Implementation Cost Analysis
+﻿# MoFaCTS Implementation Cost Analysis
 
 **Last Updated:** 2025-01-12 | **For:** Administrators & Decision Makers | **Level:** Overview
 
@@ -52,14 +52,17 @@ Please note that the system has only been tested for 10 classes (of approximatel
 
 ---
 
-## 📚 See Also
+## See Also
 
+- **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Beginner-friendly guide
 - **[Installation Guide](Getting-Started-Installation)** - Installation options and requirements
 - **[Remote Install](Remote-Install)** - Production server deployment
 - **[Local Install](Local-Install)** - Local development setup
+- **[Settings.json Reference](Settings-json-Reference)** - Runtime configuration reference
 - **[Admin Reference](Admin-Reference)** - Administrative features
+- **[Troubleshooting](Troubleshooting)** - Canonical issue triage
 - **[FAQ](FAQ)** - Common questions and troubleshooting
-
 ---
 
 **Questions?** Check the [FAQ](FAQ) or report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues).
+

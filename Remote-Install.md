@@ -65,12 +65,14 @@ Set at minimum:
 - `ROOT_URL=https://your-domain`
 - `MONGO_INITDB_ROOT_PASSWORD` to a strong secret
 - `MONGO_URL` with matching Mongo credentials
+- `METEOR_SETTINGS_PATH=/mofactsAssets/settings.json` (or your host path to `settings.json`)
 - image registry/tag values matching your release process
 
 Important:
 
 - Do not commit `.env`.
 - Keep `MONGO_URL` and all secrets out of screenshots/shared docs.
+- `METEOR_SETTINGS_PATH` is the operator variable; Compose forwards it to `METEOR_SETTINGS_WORKAROUND` inside the app container.
 
 ## Restrict App Port to Localhost
 
@@ -258,6 +260,8 @@ Operational minimum:
 
 ## See Also
 
+- [Quick Start: Content Creation](Quick-Start-Content-Creation)
+- [Production Upgrade Checklist](Production-Upgrade-Checklist)
 - [Settings.json Reference](Settings-json-Reference)
 - [Getting Started: Installation](Getting-Started-Installation)
 - [Local Install](Local-Install)

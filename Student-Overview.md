@@ -1,6 +1,11 @@
-# Student Overview
+﻿# Student Overview
 
 **Last Updated:** 2026-02-15 | **For:** Students
+
+## Start Here
+
+1. Practice now: [Student Dashboard and Practice Basics](#learning-dashboard)
+2. If something is broken: [Troubleshooting](Troubleshooting)
 
 ## What is the MoFaCTS system?
 
@@ -13,6 +18,8 @@ Whether you're using MoFaCTS for classroom learning, homework assignments, or re
 ### Learning Dashboard
 
 The Learning Dashboard is your home base for all practice activities. When you open it, you'll see a search bar at the top where you can find lessons quickly by name or tag, and below that, a table listing all your available lessons.
+
+Terminology note: some admin pages call lessons "content modules." They are the same learner-facing item. See [Glossary](Glossary).
 
 For each lesson, the dashboard shows how many questions you've answered (Total Trials), your correctness percentage across all attempts (Overall Accuracy), and your performance on the most recent 10 trials (Last 10 Accuracy). You can also see how many minutes you've spent practicing (helpful for meeting course requirements), how many different concepts you've encountered (Items Practiced), how many separate days you've practiced, and when you last worked on the lesson. Small icons indicate whether text-to-speech (headphones icon) or speech recognition (microphone icon) features are available for that lesson.
 
@@ -49,16 +56,19 @@ MoFaCTS lets you answer questions and navigate using your voice alone. To get st
 3. Copy your API key and return to your MoFaCTS profile page
 4. Click "Set up API Key" and paste your key, then click "Save changes"
 
+This API-key setup applies to the normal profile flow. If your class uses an experiment login with embedded API keys, your lesson may work without storing a personal key. See [Audio & Speech Settings: API Key Usage](Audio-and-Speech-Settings#api-key-usage), [Experiment Logins](Audio-and-Speech-Settings#experiment-logins-embedded-keys), and [Normal Profile Flow](Audio-and-Speech-Settings#normal-profile-flow).
+
 Once enabled, select a practice lesson and speak your answer clearly when each question appears. The system will process your audio, tell you whether you were correct, and automatically move to the next question. For best results, speak clearly at a normal pace in a quiet environment, and make sure your microphone is working and allowed in your browser.
 
-> 💡 **For Teachers:** See the **[Audio & Speech Settings](Audio-and-Speech-Settings)** guide for detailed configuration options for speech recognition and text-to-speech in your lessons.
+> ðŸ’¡ **For Teachers:** See the **[Audio & Speech Settings](Audio-and-Speech-Settings)** guide for detailed configuration options for speech recognition and text-to-speech in your lessons.
 
 ---
 
-## 📚 See Also
+## ðŸ“š See Also
 
-- **[Home](Home)** - Wiki home page with navigation
-- **[Audio & Speech Settings](Audio-and-Speech-Settings)** - For teachers: Configure speech recognition and TTS
+- **[Home](Home)** - Wiki home page with navigation`r`n- **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Instructor setup guide for first lesson package
+- **[Audio & Speech Settings](Audio-and-Speech-Settings)** - For teachers: Configure speech recognition and TTS`r`n- **[Settings.json Reference](Settings-json-Reference)** - Admin/runtime configuration reference
+- **[Glossary](Glossary)** - Canonical terminology (lesson/content module, API flow terms)
 - **[FAQ](FAQ)** - Frequently asked questions
 - **[Troubleshooting](Troubleshooting)** - Common issue triage
 - **[GitHub Repository](https://github.com/memphis-iis/mofacts)** - Report issues and view source code
@@ -66,3 +76,4 @@ Once enabled, select a practice lesson and speak your answer clearly when each q
 ---
 
 **Need Help?** Contact your instructor or check the [FAQ](FAQ).
+
