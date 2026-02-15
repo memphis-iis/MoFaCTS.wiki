@@ -1,6 +1,6 @@
 # Audio & Speech Settings
 
-**Last Updated:** 2025-01-16 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+**Last Updated:** 2026-02-15 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
 ---
 
@@ -155,33 +155,7 @@ The tables below summarize every JSON tag that controls speech recognition (SR) 
 
 ## Troubleshooting
 
-### Speech Recognition Not Working
-
-1. **Check API key**: Ensure `speechAPIKey` is set in `setspec`
-2. **Check enabled flag**: Ensure `audioInputEnabled` is `"true"`
-3. **Check user permission**: User must enable microphone in browser
-4. **Check microphone sensitivity**: Try adjusting `audioInputSensitivity` (default: 20)
-5. **Check browser**: Chrome/Edge work best; Firefox/Safari have limitations
-
-### Text-to-Speech Not Working
-
-1. **Check API key**: Ensure `textToSpeechAPIKey` is set in `setspec`
-2. **Check enabled flag**: Ensure `enableAudioPromptAndFeedback` is `"true"`
-3. **Check prompt mode**: Ensure `audioPromptMode` is not `"silent"`
-4. **Check browser fallback**: If no API key, browser's `speechSynthesis` will be used
-5. **Check voice ID**: Ensure `audioPromptVoice` is a valid Google TTS voice
-
-### Audio Too Fast/Slow
-
-- Adjust `audioPromptQuestionSpeakingRate` and `audioPromptFeedbackSpeakingRate`
-- Valid range: 0.25-4.0 (1.0 = normal speed)
-- Example: `"1.5"` = 1.5x speed, `"0.75"` = 0.75x speed
-
-### Audio Too Quiet/Loud
-
-- Adjust `audioPromptQuestionVolume` and `audioPromptFeedbackVolume`
-- Valid range: -6 to 6 (dB)
-- Example: `"2"` = +2dB louder, `"-2"` = -2dB quieter
+Use the canonical troubleshooting page: [Troubleshooting](Troubleshooting).
 
 ---
 

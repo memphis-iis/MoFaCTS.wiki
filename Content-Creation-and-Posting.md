@@ -1,6 +1,6 @@
 # Content Creation and Posting
 
-**Last Updated:** 2025-01-12 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+**Last Updated:** 2026-02-15 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
 > 💡 **New to content creation?** Start with the [Quick Start Guide](Quick-Start-Content-Creation) for a beginner-friendly introduction!
 
@@ -48,10 +48,10 @@ All TDFs contain a setspec tag defining the setup for the module, which applies 
 | speechAPIKey | n/a | Google SR API key (see [Audio & Speech Settings](Audio-and-Speech-Settings) for full details)
 | audioInputEnabled | False | Whether SR is available (see [Audio & Speech Settings](Audio-and-Speech-Settings)) |no
 | audioInputSensitivity | 20 | Microphone gain (0-60) (see [Audio & Speech Settings](Audio-and-Speech-Settings)) | no
-| speechIgnoreOutOf GrammarResponses | True | Whether to ignore out-of-grammar responses (see [Audio & Speech Settings](Audio-and-Speech-Settings))
-| speechOutOf GrammarFeedback | "Not a possible response." | Message for out-of-grammar responses (see [Audio & Speech Settings](Audio-and-Speech-Settings))
-| enableAudio PromptAndFeedback |False| Enable text-to-speech (see [Audio & Speech Settings](Audio-and-Speech-Settings)) | no
-| audioPrompt SpeakingRate | 1 | TTS speed 0.25-4.0 (see [Audio & Speech Settings](Audio-and-Speech-Settings))
+| speechIgnoreOutOfGrammarResponses | False | Whether to ignore out-of-grammar responses (see [Audio & Speech Settings](Audio-and-Speech-Settings))
+| speechOutOfGrammarFeedback | "Response not in answer set" | Message for out-of-grammar responses (see [Audio & Speech Settings](Audio-and-Speech-Settings))
+| enableAudioPromptAndFeedback | False | Enable text-to-speech (see [Audio & Speech Settings](Audio-and-Speech-Settings)) | no
+| audioPromptSpeakingRate | 1 | Legacy overall TTS speaking rate 0.25-4.0 (see [Audio & Speech Settings](Audio-and-Speech-Settings))
 | textToSpeechAPIKey |n/a  | Google TTS API key (see [Audio & Speech Settings](Audio-and-Speech-Settings))
 | shuffleclusters |n/a  | Allows shuffling within groups of n clusters, specified as x-y, each of which is shuffled as a unit, and replaced in the sequence. ranges may overlap as process is 1 by 1
 | experimentTarget |n/a  | location of no login link for tdf directly for experiments. Format is mofacts.optimallearning.org/experiment/experimentTarget 
@@ -79,8 +79,8 @@ Example:
 			"speechOutOfGrammarFeedback": "Please try again",
 			"enableAudioPromptAndFeedback": "true",
 			"audioPromptSpeakingRate": "1",
-			"textToSpeechAPIKey": "AIzaSyAjxoQ8qRAw88SI2H3F97TT7bPyOhxz-B0",
-			"speechAPIKey": "AIzaSyAjxoQ8qRAw88SI2H3F97TT7bPyOhxz-B0",
+			"textToSpeechAPIKey": "YOUR_GOOGLE_TTS_API_KEY",
+			"speechAPIKey": "YOUR_GOOGLE_SPEECH_API_KEY",
 			"alternateImageFiltering": "true",
 			"tags" : ["Anatomy and Physiology","A & P","Holes"],
 			"progressReporterParams": [0.8,30,60,30,90,60],

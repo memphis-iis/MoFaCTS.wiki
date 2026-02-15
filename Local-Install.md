@@ -1,108 +1,126 @@
 # Local Install (Development)
 
-**Last Updated:** 2025-01-12 | **For:** Developers & Local Testing | **Version:** Meteor 3.3.2+
+**Last Updated:** 2026-02-15 | **For:** Developers and local testing | **Version:** Meteor 3.4+
 
-> 💡 **New to installation?** Check the [Installation Guide](Getting-Started-Installation) to choose the right installation type.
+Use this workflow when you are writing or testing code locally.
 
----
+## What You Will Be Able to Do
 
-## 📋 Overview
+1. Run MoFaCTS locally.
+2. Confirm your environment is working.
+3. Make a small code change safely.
+4. Run baseline quality checks before opening a PR.
 
-This guide covers installing MoFaCTS on your local machine for **development** and **testing** purposes. For production server deployment, see the [Remote Install guide](Remote-Install).
+## Mental Model
 
-**Deployment files:** https://github.com/memphis-iis/mofacts-docker
+MoFaCTS has three main app areas:
 
-**Main repository:** https://github.com/memphis-iis/mofacts
+- `client/`: browser UI
+- `server/`: methods/publications and backend logic
+- `common/`: shared collections/constants
 
-**Full README:** https://github.com/memphis-iis/mofacts#readme
+For first contributions, keep changes narrow and validate quickly.
 
----
+## Prerequisites
 
-MoFaCTS-Full is the comprehensive version of Dr. Phil Pavlik's MoFACTs system, which includes authoring tools utilizing Machine Learning. It requires additional containers from Dr. Andrew Olney's Docker Hub repositories. Due to its memory-intensive nature, it requires a minimum of 64GB RAM.
-
-MoFaCTS-Mini is a more cost-effective version of the system that sacrifices authoring tools. It currently operates with around 3GB of RAM.
-
-
-## Software Requirements (Local)
-
-- Windows 10, Linux, or Mac OSX
-- Vagrant
-- Virtualbox
+- Node.js `22.x`
+- npm `10.x`
+- Meteor `3.4`
 - Git
 
-## Local Usage
+Optional:
 
-A Vagrantfile is provided in this repository along with a provisioning script that sets up all the requirements. To use it:
+- Docker Desktop
 
-1. Use Git to pull https://github.com/memphis-iis/mofacts-docker into your preferred directory.
-2. Edit the /mofactsAssets/settings.json to setup the admin user account.
-3. Naviagte a PowerShell or Terminal Prompt to that directory
-4. Run the following commands: vagrant up && vagrant ssh
-5. Follow the instructions in the welcome message.
-6. In your host browser, navigate to `localhost:3000`.
+## Setup Steps
 
-## Detailed Local Usage Guide
+1. Clone repository:
 
-1. **Use Git to pull https://github.com/memphis-iis/mofacts-docker into your preferred directory.**
+```bash
+git clone https://github.com/memphis-iis/mofacts.git
+cd mofacts/svelte-app/mofacts
+```
 
-    Prerequisite: You should have Git installed on your computer. If not, you can download it from the official Git website (https://git-scm.com/downloads). 
+2. Install dependencies:
 
-    Details: Git is a free and open source distributed version control system designed to handle everything from small to very large projects with speed and efficiency. It's used for versioning and collaborative development.
+```bash
+npm ci
+```
 
-    Steps: Open Terminal (on MacOS or Linux) or Git Bash (on Windows) and navigate to the directory where you want to clone the repository. You can change the directory by using the `cd` (change directory) command followed by the path of the directory. Once you're in the desired directory, run the following command:
+3. Create local settings:
 
-    ```
-    git clone https://github.com/memphis-iis/mofacts-docker.git
-    ```
+```bash
+cp example.settings.json settings.json
+```
 
-    This command will create a new directory in your current location with the name `mofacts-docker`, which contains the files from the repository.
+Do not commit `settings.json`.
 
-2. **Edit the /mofactsAssets/settings.json to setup the admin user account.**
+4. Start app:
 
-    Details: The `settings.json` file is a configuration file that allows you to manage various settings of the application. Here, you need to set up the admin user account.
+```bash
+meteor run --settings settings.json
+```
 
-    Steps: Navigate to the `mofactsAssets` directory, which should now be in the `mofacts-docker` directory you cloned earlier. Open the `settings.json` file in a text editor of your choice (like Notepad, Atom, or VS Code). Find the section for the admin user account, and modify the fields as necessary. Save and close the file when you're done.
+5. Open:
 
-3. **Navigate a PowerShell or Terminal Prompt to that directory.**
+- `http://localhost:3000`
 
-    Details: PowerShell is a task automation and configuration management framework from Microsoft, consisting of a command-line shell and scripting language. On MacOS or Linux, you can use Terminal.
+## Baseline Checks
 
-    Steps: Open PowerShell (on Windows) or Terminal (on MacOS or Linux) and navigate to the directory where you cloned the repository using the `cd` command followed by the directory path.
+From `mofacts/svelte-app/mofacts`:
 
-    ```
-    cd path_to_your_directory/mofacts-docker
-    ```
+```bash
+npm run lint
+npm run test:ci
+```
 
-    Replace `path_to_your_directory` with the actual path where the `mofacts-docker` directory is located.
+The lint command may report pre-existing legacy issues; focus on new issues from your change.
 
-4. **Run the following commands: `vagrant up && vagrant ssh`**
+## First Safe Change Workflow
 
-    Prerequisite: You need to have Vagrant and VirtualBox (or another provider supported by Vagrant) installed on your computer. Vagrant is a tool for building and managing virtual machine environments in a single workflow. If not already installed, you can download them from the official Vagrant (https://www.vagrantup.com/downloads) and VirtualBox (https://www.virtualbox.org/wiki/Downloads) websites.
+```bash
+git checkout -b docs/first-change
+# edit files
+git add -A
+git commit -m "docs: improve contributor setup wording"
+```
 
-    Details: Running `vagrant up` command will turn on the virtual machine (VM) defined by the Vagrantfile in the current directory. It also provisions the VM if the provisioning script is provided. After the VM is running, `vagrant ssh` command allows you to securely log into the VM and interact with it.
+Pre-commit hooks run staged linting and secret checks.
 
-    Gotcha: Ensure that the versions of Vagrant and VirtualBox are compatible with each other. Compatibility issues might lead to errors during the setup process.
+## Common Local Issues
 
-5. **Follow the instructions in the welcome message.**
+### Meteor command not found
 
-    Details: After you've successfully logged into the virtual machine, you should see a welcome message that might contain further instructions or information about the virtual machine. Make sure to read it thoroughly and follow any additional instructions that might be relevant to your setup.
+Meteor is not installed or not on PATH.
 
-6. **In your host browser, navigate to localhost:3000.**
+### Wrong Node version
 
-    Details: You can access the application through your web browser by going to `localhost:3000`. This is because the application is set up to run on port 3000 in the virtual machine, and the port is forwarded to your host machine.
+Use Node 22 before install/run.
 
-    Gotcha: If you are running other applications that also use port 3000, you may encounter a conflict. You'll need to either stop the other applications or change the port in the Vagrantfile for the virtual machine.
----
+### App starts but behavior is odd
 
-## 📚 See Also
+```bash
+rm -rf .meteor/local
+meteor run --settings settings.json
+```
 
-- **[Installation Guide](Getting-Started-Installation)** - Choose the right installation type
-- **[Remote Install](Remote-Install)** - Production server deployment
-- **[Building from Source](Building-Mofacts-using-Docker-Compose)** - Custom builds
-- **[Admin Reference](Admin-Reference)** - Administrative features
-- **[Quick Start: Content Creation](Quick-Start-Content-Creation)** - Create your first lesson
-- **[FAQ](FAQ)** - Common questions and troubleshooting
+### Docker vs native confusion
 
----
+For coding, prefer native `meteor run`. Use Docker only for deployment-parity checks.
 
-**Need Help?** Check the [FAQ](FAQ) or report issues on [GitHub](https://github.com/memphis-iis/mofacts/issues).
+## Optional: Local Docker Run
+
+```bash
+cd .deploy
+cp .env.example .env
+docker compose up -d
+```
+
+## See Also
+
+- [Developer Documentation Map](Developer-Documentation-Map)
+- [Developer Architecture](Developer-Architecture)
+- [Developer Data Model](Developer-Data-Model)
+- [Settings.json Reference](Settings-json-Reference)
+- [Remote Install](Remote-Install)
+- [Troubleshooting](Troubleshooting)

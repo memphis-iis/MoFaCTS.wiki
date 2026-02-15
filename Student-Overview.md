@@ -1,3 +1,6 @@
+# Student Overview
+
+**Last Updated:** 2026-02-15 | **For:** Students
 
 ## What is the MoFaCTS system?
 
@@ -57,6 +60,7 @@ Once enabled, select a practice lesson and speak your answer clearly when each q
 - **[Home](Home)** - Wiki home page with navigation
 - **[Audio & Speech Settings](Audio-and-Speech-Settings)** - For teachers: Configure speech recognition and TTS
 - **[FAQ](FAQ)** - Frequently asked questions
+- **[Troubleshooting](Troubleshooting)** - Common issue triage
 - **[GitHub Repository](https://github.com/memphis-iis/mofacts)** - Report issues and view source code
 
 ---

@@ -1,6 +1,6 @@
 # Quick Start: Content Creation
 
-**Last Updated:** 2025-01-12 | **For:** Teachers & Content Creators
+**Last Updated:** 2026-02-15 | **For:** Teachers & Content Creators
 
 Welcome! This guide will help you create your first MoFaCTS lesson in just a few steps.
 
@@ -257,19 +257,9 @@ Now that you understand the basics:
 
 ---
 
-## 🆘 Troubleshooting
+## Troubleshooting
 
-**"Lesson doesn't appear on student dashboard"**
-- Check that `userselect` is set to `"true"` in setspec
-- Verify the TDF was uploaded successfully
-
-**"Questions don't display correctly"**
-- Check your stimulus file JSON syntax (use a JSON validator)
-- Verify the `stimulusfile` name in TDF matches your file name exactly
-
-**"Students can't answer questions"**
-- Check that `correctResponse` is spelled correctly
-- Verify delivery params don't have `drill: "0"` for tests
+Use the canonical troubleshooting page: [Troubleshooting](Troubleshooting).
 
 ---
 
