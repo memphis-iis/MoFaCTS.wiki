@@ -1,13 +1,13 @@
-# Documentation Scope and Policy
+﻿# Documentation Scope and Policy
 
-**Last Updated:** 2026-02-15 | **Scope:** `svelte-app` only | **Audience:** All roles
+**Last Updated:** 2026-03-04 | **Scope:** `svelte-app` only | **Audience:** All roles
 
 This page defines where MoFaCTS documentation lives and what it covers.
 
 ## Scope: What Is Documented
 
 - **Canonical product documentation covers the current MoFaCTS deployment under `svelte-app/` only.**
-- The `legacy-app/` codebase is **archived**. It is **not actively documented** and should not receive new docs beyond a brief “archived” notice and a pointer to the current system.
+- The `legacy-app/` codebase is **archived**. It is **not actively documented** and should not receive new docs beyond a brief "archived" notice and a pointer to the current system.
 
 ## Source of Truth Rules
 
@@ -33,3 +33,4 @@ If guidance conflicts, follow the wiki first, then verify against code.
 
 - Role navigation: `Home`
 - Contributor routing: `Developer-Documentation-Map`
+

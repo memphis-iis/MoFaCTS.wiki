@@ -1,6 +1,6 @@
-# Content Creation and Posting
+﻿# Content Creation and Posting
 
-**Last Updated:** 2026-02-15 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+**Last Updated:** 2026-03-04 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
 This page is now the routing hub for content authoring docs.
 
@@ -28,6 +28,13 @@ If you need practical templates, use:
 
 If you need terminology and boundaries (`deliveryparams` vs `uiSettings`, unit types, etc.), use:
 - [Content Creation Concepts](Content-Creation-Concepts)
+
+## Current Authoring Constraints (Important)
+
+1. Media references in content should use canonical asset identifiers from uploaded packages.
+2. Legacy filename fallback behavior should not be assumed in new content.
+3. If media cannot be resolved at runtime, lessons can fail fast instead of silently substituting missing assets.
+4. Validate package media references before assigning lessons to live classes.
 
 ## See Also
 

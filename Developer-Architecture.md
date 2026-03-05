@@ -1,6 +1,6 @@
-# Developer Architecture
+﻿# Developer Architecture
 
-**Last Updated:** 2026-02-15 | **For:** Contributors
+**Last Updated:** 2026-03-04 | **For:** Contributors
 
 ## Start Here
 
@@ -42,7 +42,7 @@ svelte-app/
 ### 1) Client Action -> Method -> Database
 
 1. UI event in `mofacts/client/views/...` triggers `Meteor.call` or `Meteor.callAsync`.
-2. Server handler in `mofacts/server/methods.js` validates auth/input and performs DB updates.
+2. Server handler in `mofacts/server/methods.ts` validates auth/input and performs DB updates.
 3. Reactive publications push updates back to subscribed clients.
 
 ### 2) Subscription -> Reactive UI Update
@@ -55,7 +55,7 @@ svelte-app/
 
 - Adaptive learning engine: `mofacts/client/views/experiment/unitEngine.js`
 - Trial/session orchestration: `mofacts/client/views/experiment/card.js`
-- Core method surface: `mofacts/server/methods.js`
+- Core method surface: `mofacts/server/methods.ts`
 - Data publication layer: `mofacts/server/publications.js`
 - Collection model: `mofacts/common/Collections.js`
 
@@ -67,7 +67,7 @@ svelte-app/
 
 ## Current Structural Risks
 
-- `methods.js` and `card.js` are monolithic and high-risk change points.
+- `methods.ts` and `card.js` are monolithic and high-risk change points.
 - Mixed Blaze/Svelte UI increases contributor onboarding complexity.
 - API contracts for many methods are implicit and not yet fully documented.
 - Method contract format is defined in [Developer API Method Contracts](Developer-API-Method-Contracts); catalog expansion remains ongoing.
@@ -79,3 +79,5 @@ svelte-app/
 - [Developer Documentation Map](Developer-Documentation-Map)
 - [Local Install](Local-Install)
 - [Settings.json Reference](Settings-json-Reference)
+
+

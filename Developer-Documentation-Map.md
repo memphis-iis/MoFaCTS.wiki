@@ -1,6 +1,6 @@
-# Developer Documentation Map
+﻿# Developer Documentation Map
 
-**Last Updated:** 2026-02-15 | **For:** Contributors to `svelte-app`
+**Last Updated:** 2026-03-04 | **For:** Contributors to `svelte-app`
 
 Use this page as the canonical map for development docs.
 
@@ -23,6 +23,7 @@ Use this page as the canonical map for development docs.
 
 - Production deployment operations: [Remote Install](Remote-Install)
 - Runtime configuration details: [Settings.json Reference](Settings-json-Reference)
+- Operations/security workflow touchpoints: [Admin Reference](Admin-Reference)
 - Learning/session selection logic: [Learning Algorithms Reference](Learning-Algorithms-Reference)
 - Meteor method contract format: [Developer API Method Contracts](Developer-API-Method-Contracts)
 - Instructor/content workflow for Anki imports: [Anki Import Guide](Anki-Import-Guide)
@@ -58,3 +59,4 @@ These pages were integrated from `svelte-app/docs` and include source attributio
 - [Documentation Scope and Policy](Documentation-Scope-and-Policy)
 - [Glossary](Glossary)
 - [Troubleshooting](Troubleshooting)
+

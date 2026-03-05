@@ -1,10 +1,10 @@
-# Learning Sessions (Learning Units)
+﻿# Learning Sessions (Learning Units)
 
-**Last Updated:** 2026-02-15 | **For:** Teachers & Content Creators | **Level:** Advanced
+**Last Updated:** 2026-03-04 | **For:** Teachers & Content Creators | **Level:** Advanced
 
 ---
 
-## 📖 What is a Learning Session?
+##  What is a Learning Session?
 
 A **learning session** is a unit where MoFaCTS uses artificial intelligence to adaptively select which question to show the student next. Unlike assessment sessions (which have a fixed sequence), learning sessions continuously adapt based on:
 
@@ -17,22 +17,22 @@ This creates an optimized learning experience where students practice what they 
 
 ---
 
-## 🎯 When to Use Learning Sessions
+##  When to Use Learning Sessions
 
-✅ **Use learning sessions for:**
+ **Use learning sessions for:**
 - Practice and review activities
 - Long-term retention training
 - Adaptive flashcard-style learning
 - Mastery-based learning
 
-❌ **Don't use learning sessions for:**
+ **Don't use learning sessions for:**
 - Standardized tests (use [assessment sessions](assessmentsession-(assessment-units)) instead)
 - Fixed-order tutorials
 - Pre/post tests requiring consistent ordering
 
 ---
 
-## 📋 Learning Session Configuration
+##  Learning Session Configuration
 
 > Prerequisites: understand [Stimulus Files](Stimulus-files-(content)), [Trial Types Reference](Trial-Types-Reference), and [Learning Algorithms Reference](Learning-Algorithms-Reference) before customizing adaptive behavior.
 
@@ -137,6 +137,14 @@ Pick the item closest to the optimal probability, but below
 - [Assessment Sessions](assessmentsession-(assessment-units)) - Fixed-order tests and quizzes
 - [Trial Types Reference](Trial-Types-Reference) - Understanding d, t, s, m, n, i, f trial types
 - [Troubleshooting](Troubleshooting) - Canonical issue triage
+
+## Operational Validation
+
+1. Validate at least one real student launch for this unit.
+2. Verify intended response/timing behavior in Data Output rows.
+3. If media is used, verify canonical media references resolve during runtime.
+
+
 
 
 

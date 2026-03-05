@@ -1,6 +1,6 @@
-# Welcome to MoFaCTS
+﻿# Welcome to MoFaCTS
 
-**Last Updated:** 2026-02-15 | **Version:** Meteor 3.4+
+**Last Updated:** 2026-03-04 | **Version:** Current
 
 MoFaCTS (Mobile Fact and Concept Training System) is an adaptive learning platform that uses spacing and performance history to optimize practice.
 
@@ -51,8 +51,9 @@ MoFaCTS (Mobile Fact and Concept Training System) is an adaptive learning platfo
 
 ### For Researchers
 
-- [Researcher Guide](Researcher-Guide) — data export, consent, citation, experiment routes
-- [Data Output](Data-Output) — full column reference
+- [Researcher Guide](Researcher-Guide) - data export, consent, citation, experiment routes
+- [Researcher Overview](Researcher-Overview) - quick workflow entry page
+- [Data Output](Data-Output) - full column reference
 
 ## Need Help
 
@@ -60,3 +61,6 @@ MoFaCTS (Mobile Fact and Concept Training System) is an adaptive learning platfo
 2. Check [FAQ](FAQ).
 3. Check terminology in [Glossary](Glossary).
 4. Open an issue: [GitHub Issues](https://github.com/memphis-iis/mofacts/issues).
+
+
+

@@ -1,6 +1,6 @@
-# Audio & Speech Settings
+﻿# Audio & Speech Settings
 
-**Last Updated:** 2026-02-15 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+**Last Updated:** 2026-03-04 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
 ---
 
@@ -75,6 +75,8 @@ In the normal profile flow (`useEmbeddedAPIKeys` remains `false`):
 - **All settings are case-sensitive** and must remain strings (`"true"`, not `true`).
 - **When no `textToSpeechAPIKey` is present**, MoFaCTS falls back to the browser's built-in `speechSynthesis` for any enabled prompts.
 - **Learners can override** prompt modes (`silent`, `question`, `feedback`, `all`) and mic use during a session; the values above only establish the starting configuration.
+- **Runtime behavior depends on valid media references**; unresolved audio/media references can fail delivery instead of silently skipping.
+- **Verify sandbox/production intent for MTurk-linked workflows** when speech/audio settings are part of those sessions.
 
 ### Example Configuration
 
@@ -163,6 +165,11 @@ In the normal profile flow (`useEmbeddedAPIKeys` remains `false`):
 
 Use the canonical troubleshooting page: [Troubleshooting](Troubleshooting).
 
+Quick checks:
+1. Confirm lesson-level audio settings are present and valid.
+2. Confirm referenced media resolves in the assigned package scope.
+3. Confirm browser permissions and HTTPS requirements are met.
+
 ---
 
 ## See Also
@@ -171,3 +178,4 @@ Use the canonical troubleshooting page: [Troubleshooting](Troubleshooting).
 - [Student Overview](Student-Overview) - Student speech recognition setup
 - [Glossary](Glossary) - API key flow definitions
 - [Troubleshooting](Troubleshooting) - SR/TTS troubleshooting
+

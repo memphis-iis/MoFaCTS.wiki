@@ -1,6 +1,6 @@
-# Content Creation Cookbook
+﻿# Content Creation Cookbook
 
-**Last Updated:** 2026-02-15 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+**Last Updated:** 2026-03-04 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
 Task-oriented recipes for common authoring patterns. For field definitions, use [Content Creation Reference Tables](Content-Creation-Reference-Tables). For terminology and scope, use [Content Creation Concepts](Content-Creation-Concepts).
 
@@ -85,3 +85,5 @@ Use canonical names only:
 - [Content Creation Reference Tables](Content-Creation-Reference-Tables)
 - [Quick Start: Content Creation](Quick-Start-Content-Creation)
 - [Troubleshooting](Troubleshooting)
+
+

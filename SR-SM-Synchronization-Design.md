@@ -26,11 +26,11 @@ From [card.js:349-354](mofacts/client/views/experiment/card.js#L349-L354):
 ```
 
 **The Contract:**
-1. User speaks â†’ Voice START â†’ resets timeout (gives more time)
-2. User stops â†’ Voice STOP â†’ `processLINEAR16()` â†’ `waitingForTranscription = true`
-3. Timeout tries to fire â†’ checks `waitingForTranscription` â†’ **DELAYS 3 more seconds**
-4. Google API returns â†’ `speechAPICallback()` â†’ `waitingForTranscription = false`
-5. Answer processed â†’ `handleUserInput()` â†’ Feedback shows
+1. User speaks  Voice START  resets timeout (gives more time)
+2. User stops  Voice STOP  `processLINEAR16()`  `waitingForTranscription = true`
+3. Timeout tries to fire  checks `waitingForTranscription`  **DELAYS 3 more seconds**
+4. Google API returns  `speechAPICallback()`  `waitingForTranscription = false`
+5. Answer processed  `handleUserInput()`  Feedback shows
 6. **ONLY THEN** can state transition to `FEEDBACK.SHOWING`
 
 **This is beautiful design!** The SR subsystem and Main State Machine are properly synchronized.
@@ -39,29 +39,29 @@ From [card.js:349-354](mofacts/client/views/experiment/card.js#L349-L354):
 
 ## What Actually Happened in Your Trace
 
-### Trial 1 (Cayman Islands) - WORKED CORRECTLY âœ“
+### Trial 1 (Cayman Islands) - WORKED CORRECTLY 
 
 ```
-16:45:12 - allowUserInput() â†’ PRESENTING.AWAITING â†’ startRecording()
-16:45:15 - VOICE START (3 sec) â†’ resetMainCardTimeout()
-16:45:16 - VOICE STOP (4 sec) â†’ processLINEAR16() â†’ waitingForTranscription=true
-16:45:16 - Timeout tries to fire but waitingForTranscription=true â†’ DELAYS
-16:45:18 - speechAPICallback (2s later) â†’ waitingForTranscription=false
+16:45:12 - allowUserInput()  PRESENTING.AWAITING  startRecording()
+16:45:15 - VOICE START (3 sec)  resetMainCardTimeout()
+16:45:16 - VOICE STOP (4 sec)  processLINEAR16()  waitingForTranscription=true
+16:45:16 - Timeout tries to fire but waitingForTranscription=true  DELAYS
+16:45:18 - speechAPICallback (2s later)  waitingForTranscription=false
 16:45:18 - handleUserInput(source='voice', answer='cayman islands')
-16:45:18 - Correct! â†’ showUserFeedback() â†’ FEEDBACK.SHOWING
+16:45:18 - Correct!  showUserFeedback()  FEEDBACK.SHOWING
 16:45:18 - TTS: "Correct"
 ```
 
 **Perfect synchronization!** Timeout was blocked while waiting for transcription.
 
-### Trial 2 (Gabon) - THE BUG âŒ
+### Trial 2 (Gabon) - THE BUG 
 
 ```
-16:45:19 - Next trial â†’ PRESENTING.AWAITING â†’ startRecording()
+16:45:19 - Next trial  PRESENTING.AWAITING  startRecording()
 16:45:29 - 10 seconds pass, user SILENT
-16:45:29 - Timeout fires (user never spoke, waitingForTranscription=false) âœ“ CORRECT
-16:45:29 - handleUserInput(source='timeout') â†’ showUserFeedback()
-16:45:29 - STATE: PRESENTING.AWAITING â†’ FEEDBACK.SHOWING âœ“
+16:45:29 - Timeout fires (user never spoke, waitingForTranscription=false)  CORRECT
+16:45:29 - handleUserInput(source='timeout')  showUserFeedback()
+16:45:29 - STATE: PRESENTING.AWAITING  FEEDBACK.SHOWING 
 16:45:29 - TTS: "The correct answer is Gabon" starts
 16:45:29 - Session.set('ttsRequested', true)
 
@@ -70,22 +70,22 @@ From [card.js:349-354](mofacts/client/views/experiment/card.js#L349-L354):
 16:45:30 - TTS plays... (~1 second)
 
 PROBLEM STARTS HERE:
-16:45:30 - [SR] VOICE START â† User says "skip" (1 sec after timeout!)
-16:45:30 - [SR] RESETMAINCARDTIMEOUT NOT DEFINED â† Because timeout already fired!
+16:45:30 - [SR] VOICE START  User says "skip" (1 sec after timeout!)
+16:45:30 - [SR] RESETMAINCARDTIMEOUT NOT DEFINED  Because timeout already fired!
 16:45:30 - [SR] VOICE STOP
 16:45:30 - processLINEAR16() called
-16:45:30 - waitingForTranscription=true â† Too late, already in FEEDBACK!
+16:45:30 - waitingForTranscription=true  Too late, already in FEEDBACK!
 
 16:45:31 - TTS audio ends
 16:45:31 - addEventListener('ended') fires
-16:45:31 - startRecording() called â† RESTARTS RECORDING IN FEEDBACK STATE! âŒ
+16:45:31 - startRecording() called  RESTARTS RECORDING IN FEEDBACK STATE! 
 
 16:45:33 - speechAPICallback (3s after VOICE STOP)
 16:45:33 - waitingForTranscription=false
 16:45:33 - handleUserInput(source='voice', answer='skip')
 16:45:33 - STATE: FEEDBACK.SHOWING (invalid!)
 16:45:33 - showUserFeedback() called AGAIN
-16:45:33 - DUPLICATE FEEDBACK! âŒ
+16:45:33 - DUPLICATE FEEDBACK! 
 ```
 
 ---
@@ -94,14 +94,14 @@ PROBLEM STARTS HERE:
 
 **The synchronization breaks because:**
 
-1. âœ… **Timeout fires correctly** when user is silent for 10 seconds
-2. âœ… **State transitions to FEEDBACK.SHOWING** correctly
-3. âœ… **TTS starts** correctly
-4. âŒ **User speaks AFTER timeout** (saying "skip" to move on)
-5. âŒ **Recording is still active OR restarted by TTS**
-6. âŒ **Speech is processed** even though state is FEEDBACK.SHOWING
-7. âŒ **`handleUserInput()` called from wrong state**
-8. âŒ **Duplicate feedback**
+1.  **Timeout fires correctly** when user is silent for 10 seconds
+2.  **State transitions to FEEDBACK.SHOWING** correctly
+3.  **TTS starts** correctly
+4.  **User speaks AFTER timeout** (saying "skip" to move on)
+5.  **Recording is still active OR restarted by TTS**
+6.  **Speech is processed** even though state is FEEDBACK.SHOWING
+7.  **`handleUserInput()` called from wrong state**
+8.  **Duplicate feedback**
 
 **The key realization:** The user saying "skip" at 16:45:30 is **1 second AFTER the timeout**. This is a **post-timeout voice command** that should be ignored, but instead it's processed because:
 
@@ -116,27 +116,27 @@ PROBLEM STARTS HERE:
 ### Pipeline A: Main State Machine (Primary)
 ```
 PRESENTING.AWAITING
-  â†’ (10s timeout with no user input)
-  â†’ handleUserInput(source='timeout')
-  â†’ showUserFeedback()
-  â†’ FEEDBACK.SHOWING
-  â†’ TTS starts
-  â†’ TTS ends
-  â†’ afterAnswerFeedbackCallback()
-  â†’ TRANSITION.START
+   (10s timeout with no user input)
+   handleUserInput(source='timeout')
+   showUserFeedback()
+   FEEDBACK.SHOWING
+   TTS starts
+   TTS ends
+   afterAnswerFeedbackCallback()
+   TRANSITION.START
 ```
 
 ### Pipeline B: Speech Recognition (Subsystem)
 ```
 VOICE START (at 16:45:30, AFTER timeout)
-  â†’ VOICE STOP
-  â†’ processLINEAR16()
-  â†’ waitingForTranscription=true
-  â†’ Google Speech API call
-  â†’ (3 second wait)
-  â†’ speechAPICallback()
-  â†’ waitingForTranscription=false
-  â†’ handleUserInput(source='voice') â† VIOLATES STATE!
+   VOICE STOP
+   processLINEAR16()
+   waitingForTranscription=true
+   Google Speech API call
+   (3 second wait)
+   speechAPICallback()
+   waitingForTranscription=false
+   handleUserInput(source='voice')  VIOLATES STATE!
 ```
 
 **The Problem:** Pipeline B **doesn't check** if Pipeline A has already moved on!
@@ -160,10 +160,10 @@ if (waitingForTranscription) {
 ```
 
 **This works perfectly when:**
-- User speaks **BEFORE timeout** â†’ timeout is delayed â†’ SR completes â†’ feedback shows
+- User speaks **BEFORE timeout**  timeout is delayed  SR completes  feedback shows
 
 **This FAILS when:**
-- User is silent â†’ timeout fires â†’ enters FEEDBACK â†’ **THEN user speaks** â†’ SR processes it anyway!
+- User is silent  timeout fires  enters FEEDBACK  **THEN user speaks**  SR processes it anyway!
 
 ### The Missing Guard
 
@@ -190,7 +190,7 @@ async function showUserFeedback(isCorrect, feedbackMessage, isTimeout, isSkip) {
     transitionTrialState(TRIAL_STATES.FEEDBACK_SHOWING, `Showing feedback (${isCorrect ? 'correct' : 'incorrect'})`);
   }
 
-  // âœ… NEW: Stop recording when entering FEEDBACK phase
+  //  NEW: Stop recording when entering FEEDBACK phase
   // We're done accepting input - any in-flight SR should complete but no new recording
   if (recorder && Session.get('recording')) {
     clientConsole(2, '[SR] Stopping recording - entered FEEDBACK phase');
@@ -212,7 +212,7 @@ async function showUserFeedback(isCorrect, feedbackMessage, isTimeout, isSkip) {
 window.currentAudioObj.addEventListener('ended', (event) => {
   Session.set('recordingLocked', false);
   Session.set('ttsRequested', false);
-  startRecording();  // â† BLINDLY RESTARTS!
+  startRecording();  //  BLINDLY RESTARTS!
 });
 
 // FIXED:
@@ -242,9 +242,9 @@ function speechAPICallback(err, data){
   waitingForTranscription = false;
   clientConsole(2, '[SR] speechAPICallback received, set waitingForTranscription=false');
 
-  // âœ… NEW: Check if we're still in a valid state for input
+  //  NEW: Check if we're still in a valid state for input
   if (currentTrialState !== TRIAL_STATES.PRESENTING_AWAITING) {
-    clientConsole(2, '[SR] âš ï¸ Transcription arrived too late - trial state is:', currentTrialState);
+    clientConsole(2, '[SR]  Transcription arrived too late - trial state is:', currentTrialState);
     clientConsole(2, '[SR] Discarding transcription to prevent state machine violation');
 
     // Clear the "waiting for transcription" message if still showing
@@ -253,7 +253,7 @@ function speechAPICallback(err, data){
       userAnswer.value = '';
     }
 
-    return; // â† EXIT EARLY, don't call handleUserInput()
+    return; //  EXIT EARLY, don't call handleUserInput()
   }
 
   // Original code continues...
@@ -275,7 +275,7 @@ From your observation:
 
 **This is correct!** Looking at the flow:
 
-1. User speaks â†’ VOICE STOP â†’ `processLINEAR16()`
+1. User speaks  VOICE STOP  `processLINEAR16()`
 2. Sets `waitingForTranscription = true`
 3. **UI should show:** "waiting for transcription" + red mic (locked)
 4. Google API processes (1-3 seconds)
@@ -290,34 +290,34 @@ From your observation:
 
 ## Summary: SR/SM Synchronization Design
 
-### As Designed (Correct) âœ“
+### As Designed (Correct) 
 
 ```
 User speaks at 3s:
-  VOICE START â†’ reset timeout
-  VOICE STOP â†’ processLINEAR16() â†’ waitingForTranscription=true
-  Timeout tries at 10s â†’ BLOCKED (waitingForTranscription=true)
-  Google API returns â†’ speechAPICallback() â†’ waitingForTranscription=false
-  handleUserInput(source='voice') â†’ State: AWAITING âœ“
-  showUserFeedback() â†’ FEEDBACK.SHOWING âœ“
+  VOICE START  reset timeout
+  VOICE STOP  processLINEAR16()  waitingForTranscription=true
+  Timeout tries at 10s  BLOCKED (waitingForTranscription=true)
+  Google API returns  speechAPICallback()  waitingForTranscription=false
+  handleUserInput(source='voice')  State: AWAITING 
+  showUserFeedback()  FEEDBACK.SHOWING 
 ```
 
 **Perfect synchronization!** SR blocks state transition until complete.
 
-### The Bug (User speaks AFTER timeout) âŒ
+### The Bug (User speaks AFTER timeout) 
 
 ```
 User silent for 10s:
-  Timeout fires â†’ handleUserInput(source='timeout')
-  showUserFeedback() â†’ FEEDBACK.SHOWING âœ“
-  TTS starts â†’ locks recording
+  Timeout fires  handleUserInput(source='timeout')
+  showUserFeedback()  FEEDBACK.SHOWING 
+  TTS starts  locks recording
 
 User speaks at 11s (AFTER timeout):
-  VOICE START/STOP â†’ processLINEAR16() â†’ waitingForTranscription=true
-  TTS ends â†’ startRecording() â† WRONG STATE! âŒ
-  Google API returns â†’ speechAPICallback()
-  handleUserInput(source='voice') â†’ State: FEEDBACK.SHOWING âŒ
-  showUserFeedback() AGAIN â†’ DUPLICATE! âŒ
+  VOICE START/STOP  processLINEAR16()  waitingForTranscription=true
+  TTS ends  startRecording()  WRONG STATE! 
+  Google API returns  speechAPICallback()
+  handleUserInput(source='voice')  State: FEEDBACK.SHOWING 
+  showUserFeedback() AGAIN  DUPLICATE! 
 ```
 
 **Broken synchronization!** SR processes late input from wrong state.
@@ -331,9 +331,9 @@ User speaks at 11s (AFTER timeout):
   ### Fade Transition Impact
   
   Keeping SR aligned with the UI transitions also means honoring the fade pipeline established in `card.js`:
-  - `cardEnd()` â†’ `prepareCard()` (`mofacts/client/views/experiment/card.js:2856-3520`) sets `displayReady=false` and waits for the CSS fade-out before clearing DOM. SR must already be idle here so no new transcriptions can arrive while the card is invisible.
+  - `cardEnd()`  `prepareCard()` (`mofacts/client/views/experiment/card.js:2856-3520`) sets `displayReady=false` and waits for the CSS fade-out before clearing DOM. SR must already be idle here so no new transcriptions can arrive while the card is invisible.
   - `checkAndDisplayTwoPartQuestion()` + `beginQuestionAndInitiateUserInput()` (`card.js:3749-3864`) only call `allowUserInput()` after `completeFadeIn()` fires. This is the single point where SR should re-enter `PRESENTING.AWAITING`.
-  - Any TTS that runs during feedback or before input toggles `CardStore.setTtsRequested(true)`; `afterFeedbackCallback()` waits for it before `cardEnd()` triggers the next fade. If that flag ever stays true, the UI appears â€œstuckâ€ because the next card cannot start fading in.
+  - Any TTS that runs during feedback or before input toggles `CardStore.setTtsRequested(true)`; `afterFeedbackCallback()` waits for it before `cardEnd()` triggers the next fade. If that flag ever stays true, the UI appears stuck because the next card cannot start fading in.
   
   Treat these transition hooks as state-machine boundaries: SR should never restart before `allowUserInput()` fires, and it should always be stopped before `prepareCard()` drops opacity to zero. Otherwise the fade-out/fade-in cycle and the SR callbacks will drift apart again.
   
@@ -354,6 +354,8 @@ User speaks at 11s (AFTER timeout):
 
 **Document Created:** 2025-10-20
 **Key Insight:** SR and SM are designed to synchronize, but TTS breaks it by restarting recording in wrong state
-**Status:** âœ… Full understanding achieved, ready to implement
+**Status:**  Full understanding achieved, ready to implement
+
+
 
 

@@ -1,6 +1,6 @@
-# Local Install (Development)
+﻿# Local Install (Development)
 
-**Last Updated:** 2026-02-15 | **For:** Developers and local testing | **Version:** Meteor 3.4+
+**Last Updated:** 2026-03-04 | **For:** Developers and local testing | **Version:** Current
 
 Use this workflow when you are writing or testing code locally.
 
@@ -116,6 +116,11 @@ cp .env.example .env
 docker compose up -d
 ```
 
+If you use Docker locally, validate:
+- app responds on local URL,
+- Mongo is healthy,
+- `/health` endpoint returns success.
+
 ## See Also
 
 - [Developer Documentation Map](Developer-Documentation-Map)
@@ -123,3 +128,4 @@ docker compose up -d
 - [Settings.json Reference](Settings-json-Reference)
 - [Remote Install](Remote-Install)
 - [Troubleshooting](Troubleshooting)
+

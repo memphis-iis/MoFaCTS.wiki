@@ -1,6 +1,6 @@
-# Tutorial: Import Anki and Assign to Class
+﻿# Tutorial: Import Anki and Assign to Class
 
-**Last Updated:** 2026-02-15 | **For:** Teachers | **Level:** Beginner to Intermediate
+**Last Updated:** 2026-03-04 | **For:** Teachers | **Level:** Beginner to Intermediate
 
 ## Goal
 
@@ -18,14 +18,16 @@ Import an Anki deck and make it available to a class in one flow.
 ## Common pitfalls
 
 - Missing stimulus filename match between TDF and JSON
-- Unsupported media path references
+- Non-canonical or unresolved media references
 - Assignment saved to wrong class/section
+- Class-selection context mismatch after sign-in
 
 ## Post-import checks
 
 - Lesson title is clear to students
 - Tag/search metadata is usable
 - First 10 learner attempts have valid responses and outcomes
+- One student launch confirms media renders correctly
 
 ## See Also
 
@@ -34,3 +36,4 @@ Import an Anki deck and make it available to a class in one flow.
 - [Data Output](Data-Output)
 - [Content Creation Reference Tables](Content-Creation-Reference-Tables)
 - [Troubleshooting](Troubleshooting)
+

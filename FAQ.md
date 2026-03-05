@@ -1,6 +1,6 @@
-# Frequently Asked Questions (FAQ)
+﻿# Frequently Asked Questions (FAQ)
 
-**Last Updated:** 2026-02-15 | **Version:** Meteor 3.4+
+**Last Updated:** 2026-03-04 | **Version:** Current
 
 ## Table of Contents
 
@@ -96,6 +96,22 @@ Canonical pages:
 - [Remote Install](Remote-Install)
 - [Settings.json Reference](Settings-json-Reference)
 
+### Where does `settings.json` live in current deployments?
+
+- Default runtime behavior uses `/app/settings.json` in the app image.
+- Operators can override with `METEOR_SETTINGS_PATH` in `.env`.
+- See [Settings.json Reference](Settings-json-Reference) and [Remote Install](Remote-Install).
+
+### Is there a health endpoint for uptime checks?
+
+Yes. Use:
+
+```bash
+curl -fsS https://your-domain.example.edu/health
+```
+
+See [Remote Install](Remote-Install) for monitoring baseline guidance.
+
 ### How should backups be handled?
 
 Follow the production runbook and schedule recurring DB backups with restore drills.
@@ -109,3 +125,4 @@ For all operational and technical issue triage, use:
 Then escalate to:
 
 - [GitHub Issues](https://github.com/memphis-iis/mofacts/issues)
+

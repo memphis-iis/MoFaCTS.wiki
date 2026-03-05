@@ -1,6 +1,6 @@
-# MoFaCTS Trial Types Reference
+﻿# MoFaCTS Trial Types Reference
 
-**Last Updated:** 2026-02-15 | **For:** Teachers & Content Creators | **Level:** Intermediate
+**Last Updated:** 2026-03-04 | **For:** Teachers & Content Creators | **Level:** Intermediate
 
 ---
 
@@ -295,3 +295,5 @@ f -> f -> t
 - [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Delivery parameters
 - [Learning Sessions](learningsession-(learning-units)) - Adaptive learning units
 - [Stimulus Files](Stimulus-files-(content)) - Question content and media
+
+

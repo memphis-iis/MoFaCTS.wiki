@@ -1,14 +1,14 @@
-# Researcher Guide
+﻿# Researcher Guide
 
-**Last Updated:** 2026-02-15 | **For:** Researchers
+**Last Updated:** 2026-03-04 | **For:** Researchers
 
 This page consolidates all researcher-facing documentation: data export, consent/privacy, citation, and experiment routes.
 
 ## Start Here
 
-1. **Export study data** — see [Data Export](#data-export) below
-2. **Confirm consent/privacy workflow** — see [Consent and Privacy](#consent-and-privacy) below
-3. **Cite properly** — see [Citation and Attribution](#citation-and-attribution) below
+1. **Export study data** - see [Data Export](#data-export) below
+2. **Confirm consent/privacy workflow** - see [Consent and Privacy](#consent-and-privacy) below
+3. **Cite properly** - see [Citation and Attribution](#citation-and-attribution) below
 
 ---
 
@@ -16,13 +16,14 @@ This page consolidates all researcher-facing documentation: data export, consent
 
 Content owners can download detailed per-trial data in DataShop-compatible format. Teachers additionally have access to summary reports for grading.
 
-**How to download:** Admin panel → Data Download section (see [Admin Reference](Admin-Reference#data-download) and [Data Output](Data-Output) for full column reference).
+**How to download:** Admin panel -> Data Download section (see [Admin Reference](Admin-Reference#data-download) and [Data Output](Data-Output) for full column reference).
 
 Key points:
 - Exported data includes per-trial timing, correctness, response text, and scheduling metadata.
 - Fields prefixed with `CF` are custom MoFaCTS extensions to the DataShop format.
 - Consult with the project lead (Pavlik) for any new custom field additions.
 - Instruction-screen trials output a subset of columns; learning/assessment trials produce the full column set.
+- Condition-root exports can include multiple related condition branches in one run; validate condition labels during QC.
 
 ---
 
@@ -70,6 +71,7 @@ This section maps experiment-oriented runtime behaviors to their documentation p
 | Behavior | Where documented |
 |----------|-----------------|
 | Experiment-oriented login and API-key mode | [Audio & Speech Settings](Audio-and-Speech-Settings) |
+| Route context and launch targeting checks | [Experiment Routes](Experiment-Routes) |
 | Adaptive unit orchestration (video units) | [Video Sessions](videosession-(video-units-and-adaptive-logic)) |
 | Learning unit behavior and scheduling | [Learning Sessions](learningsession-(learning-units)) |
 | Assessment/pretest/posttest unit behavior | [Assessment Sessions](assessmentsession-(assessment-units)) |
@@ -83,5 +85,8 @@ This section maps experiment-oriented runtime behaviors to their documentation p
 - [Data Output](Data-Output) - Full column reference for exported data
 - [Admin Reference](Admin-Reference) - Admin panel operations
 - [Learning Algorithms Reference](Learning-Algorithms-Reference) - Scheduling model details
+- [Experiment Routes](Experiment-Routes) - Route and launch context checks
 - [Settings.json Reference](Settings-json-Reference) - Runtime configuration
 - [Troubleshooting](Troubleshooting) - Issue triage
+
+

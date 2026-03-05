@@ -1,6 +1,6 @@
-# Learning Algorithms Reference
+﻿# Learning Algorithms Reference
 
-**Last Updated:** 2026-02-15 | **For:** Developers and advanced content authors
+**Last Updated:** 2026-03-04 | **For:** Developers and advanced content authors
 
 This page explains the learning-session scheduling logic currently implemented in MoFaCTS and ties it to relevant literature.
 
@@ -105,3 +105,5 @@ MoFaCTS currently operationalizes this as a pragmatic, configurable engineering 
 - [Content Creation Reference Tables](Content-Creation-Reference-Tables)
 - [Settings.json Reference](Settings-json-Reference)
 - [Troubleshooting](Troubleshooting)
+
+

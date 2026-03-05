@@ -1,6 +1,6 @@
-# Consent and Privacy
+﻿# Consent and Privacy
 
-**Last Updated:** 2026-02-15 | **For:** Researchers and administrators
+**Last Updated:** 2026-03-04 | **For:** Researchers and administrators
 
 This page has moved.
 
@@ -13,3 +13,5 @@ Use: [Researcher Guide - Consent and Privacy](Researcher-Guide#consent-and-priva
 - [Data Output](Data-Output)
 - [Settings.json Reference](Settings-json-Reference)
 - [Troubleshooting](Troubleshooting)
+
+

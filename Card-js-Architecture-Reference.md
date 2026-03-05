@@ -127,7 +127,7 @@ Prevent concurrent operations:
 ### H. Stimulus & Content Mapping (7 keys)
 Map stimuli to display types:
 
-- **stimDisplayTypeMap** - Stim set ID â†’ {hasAudio, hasImage}
+- **stimDisplayTypeMap** - Stim set ID  {hasAudio, hasImage}
 - **currentStimProbFunctionParameters** - Probability algorithm params
 - **clusterMapping** - Cluster index mapping
 - **overallOutcomeHistory** / **overallStudyHistory** - Trial history
@@ -256,7 +256,7 @@ currentTrialState = TRIAL_STATES.IDLE
 | `determineUserFeedback(userAnswer, isSkip, isCorrect, feedbackForAnswer, correctAndText)` | Route to feedback | showUserFeedback |
 | `showUserFeedback(isCorrect, feedbackMessage, isTimeout, isSkip)` | Async display feedback | speakMessageIfAudioPromptFeedbackEnabled |
 
-**Key Dependency Chain:** handleUserInput â†’ userAnswerFeedback â†’ determineUserFeedback â†’ showUserFeedback
+**Key Dependency Chain:** handleUserInput  userAnswerFeedback  determineUserFeedback  showUserFeedback
 
 ### Card Lifecycle (12 functions)
 
@@ -296,7 +296,7 @@ currentTrialState = TRIAL_STATES.IDLE
 
 ## 3. Template.card Sections Analysis
 
-### onCreated Hook (lines 360-520) â€“ 5 Autoruns (M3 Complete)
+### onCreated Hook (lines 360-520)  5 Autoruns (M3 Complete)
 
 ```javascript
 Template.card.onCreated(function onCreatedCard() {
@@ -441,8 +441,8 @@ Template.card.rendered = initCard; // Async initialization
 - `currentSound` - Currently playing Audio element
 
 ### Content Caches
-- `soundsDict` - Map of {audioSrc â†’ Audio object}
-- `imagesDict` - Map of {imgSrc â†’ Image object}
+- `soundsDict` - Map of {audioSrc  Audio object}
+- `imagesDict` - Map of {imgSrc  Image object}
 - `onEndCallbackDict` - Callbacks for sound end events
 
 ### Counters
@@ -453,8 +453,8 @@ Template.card.rendered = initCard; // Async initialization
 ### Collections & Structures
 - `scrollList` - Local Mongo.Collection(null) for scroll history
 - `hark` - Voice activity detection library
-- `activeTimeouts` - Map of {name â†’ {id, type, delay, created, description}}
-- `phoneticCache` - Map of {word â†’ phonetic codes}
+- `activeTimeouts` - Map of {name  {id, type, delay, created, description}}
+- `phoneticCache` - Map of {word  phonetic codes}
 
 ### Constants
 - `TRIAL_STATES` - Object with state name constants
@@ -546,13 +546,13 @@ import {doubleMetaphone} from 'double-metaphone'; // Phonetic codes
 **Tightest Coupling:**
 ```
 handleUserInput
-  â†’ userAnswerFeedback
-    â†’ determineUserFeedback
-      â†’ showUserFeedback
-        â†’ afterFeedbackCallbackBind
-          â†’ afterAnswerFeedbackCallback
-            â†’ afterFeedbackCallback
-              â†’ prepareCard (loops back!)
+   userAnswerFeedback
+     determineUserFeedback
+       showUserFeedback
+         afterFeedbackCallbackBind
+           afterAnswerFeedbackCallback
+             afterFeedbackCallback
+               prepareCard (loops back!)
 ```
 
 **Recommended Fix:**
@@ -632,7 +632,7 @@ function sanitizeHTML(dirty) {
 ## 7. Recent Improvements (2025-01-10)
 
 ### M3: Tracker.autoruns Migration (Complete)
-**Status:** âœ… COMPLETE - 6 autoruns total
+**Status:**  COMPLETE - 6 autoruns total
 **Impact:** Proper reactive DOM management, eliminated manual jQuery updates
 
 **Autoruns Added:**
@@ -649,7 +649,7 @@ function sanitizeHTML(dirty) {
 - **Lesson Learned:** DOM-managing autoruns MUST be bidirectional to prevent stuck states
 
 ### C4: Accessibility Improvements (Complete)
-**Status:** âœ… COMPLETE - WCAG 2.1 Level A: 90% compliant
+**Status:**  COMPLETE - WCAG 2.1 Level A: 90% compliant
 **Time:** 9 hours actual (vs 17.5 estimated - 2x faster)
 
 **Improvements:**
@@ -666,7 +666,7 @@ function sanitizeHTML(dirty) {
 - `profileDialogueToggles.html` - Removed 3 blocking empty onclick handlers
 
 ### MO5: Remove Inline Styles (Complete)
-**Status:** âœ… COMPLETE - 100% CSP compliant (zero inline styles)
+**Status:**  COMPLETE - 100% CSP compliant (zero inline styles)
 **Time:** 5 hours actual (vs 14 estimated - 2.8x faster)
 
 **Improvements:**
@@ -682,7 +682,7 @@ function sanitizeHTML(dirty) {
 - `classic.css` - Added dynamic CSS classes and initial progress bar styles
 
 ### Countdown Timer Freeze Fix (Critical)
-**Status:** âœ… FIXED - Post-M3 bug fix
+**Status:**  FIXED - Post-M3 bug fix
 **Issue:** System froze after correct voice answers, displaying "Correct." indefinitely
 
 **Root Cause:**
@@ -711,12 +711,12 @@ CardStore.setCurIntervalId(undefined);
 | Phase | Focus | Scope | Effort |
 |-------|-------|-------|--------|
 | 1 (DONE) | Inventory & Document | All sections analyzed | 4 hours |
-| 2 | State Management | 107 Session keys â†’ organized containers | 20-30 hours |
-| 3 | Split Large Functions | card.js â†’ 6-8 modules | 40-50 hours |
+| 2 | State Management | 107 Session keys  organized containers | 20-30 hours |
+| 3 | Split Large Functions | card.js  6-8 modules | 40-50 hours |
 | 4 | Remove jQuery | Convert to Blaze reactive | 20-30 hours |
 | 5 | Async/Await | Flatten callback pyramid | 30-40 hours |
 | 6 | Testing | Add unit tests for extracted modules | 20-30 hours |
-| **Total** | | 6,088 lines â†’ 3,500-4,000 across modules | 130-180 hours |
+| **Total** | | 6,088 lines  3,500-4,000 across modules | 130-180 hours |
 
 ---
 
@@ -738,10 +738,10 @@ The 6,088-line file can be reduced to ~3,500-4,000 lines across 6-8 focused modu
 
 **Status:** Ready to begin Phase 1
 **Plan Document:** See `C1_CARD_SPLIT_IMPLEMENTATION_PLAN.md`
-**Target:** Split 5,872 lines â†’ 10 focused modules
+**Target:** Split 5,872 lines  10 focused modules
 
 **Phase 1 (START HERE):** Extract cardTimeouts.js (~500 lines)
-- **Priority:** ðŸŸ¢ LOW RISK - Pure utility functions
+- **Priority:**  LOW RISK - Pure utility functions
 - **Effort:** 8 hours estimated
 - **Why First:** Minimal dependencies, easy to test, immediate value
 - **Expected Impact:** Easier debugging, clearer timeout management
@@ -754,6 +754,8 @@ See implementation plan for full 17-week roadmap.
 **Documentation created:** 2025-01-08
 **Last updated:** 2025-01-10 (Living document)
 **Status:** Current production state with M3/C4/MO5 improvements
+
+
 
 
 

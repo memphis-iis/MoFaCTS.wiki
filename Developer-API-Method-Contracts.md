@@ -1,12 +1,12 @@
-# Developer API Method Contracts
+﻿# Developer API Method Contracts
 
-**Last Updated:** 2026-02-15 | **For:** Developers and integrators
+**Last Updated:** 2026-03-04 | **For:** Developers and integrators
 
 This page defines the minimum contract format required for Meteor methods.
 
 ## Scope
 
-- Covers Meteor method calls exposed by `svelte-app/mofacts/server/methods.js`.
+- Covers Meteor method calls exposed by `svelte-app/mofacts/server/methods.ts`.
 - Focuses on integration-critical behavior: auth, payload shape, side effects, and failures.
 
 ## Contract Format (Required)
@@ -51,9 +51,9 @@ Each method entry must include:
 
 ## Suggested Authoring Workflow
 
-1. Extract method names from `methods.js`.
+1. Extract method names from `methods.ts`.
 2. Fill the template for each externally used/integrator-relevant method first.
-3. Add code references (`methods.js` line links) for each contract.
+3. Add code references (`methods.ts` line links) for each contract.
 4. Review with a second contributor for auth and error accuracy.
 
 ## Current Status
@@ -68,3 +68,5 @@ Each method entry must include:
 - [Developer Architecture](Developer-Architecture)
 - [Developer Data Model](Developer-Data-Model)
 - [Troubleshooting](Troubleshooting)
+
+

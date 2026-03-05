@@ -1,6 +1,6 @@
 ﻿# Custom Help Page Setup
 
-**Last Updated:** 2026-02-15 | **For:** Administrators
+**Last Updated:** 2026-03-04 | **For:** Administrators
 
 MoFaCTS can serve a site-specific in-app help page. The client checks for custom help first and falls back to GitHub wiki content when custom help is not set.
 
@@ -45,3 +45,5 @@ Use a local custom help page for production deployments that may have restricted
 - [Admin Features Reference](Admin-Reference)
 - [Settings.json Reference](Settings-json-Reference)
 - [Troubleshooting](Troubleshooting)
+
+

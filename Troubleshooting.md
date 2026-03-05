@@ -1,6 +1,6 @@
-# Troubleshooting
+﻿# Troubleshooting
 
-**Last Updated:** 2026-02-15 | **Scope:** Students, teachers, administrators, developers
+**Last Updated:** 2026-03-04 | **Scope:** Students, teachers, administrators, developers
 
 Canonical triage page using: **symptom -> likely cause -> fix**.
 
@@ -62,7 +62,7 @@ Branch-specific follow-up:
 - Fix:
   - Inspect logs: `docker logs mofacts --tail 200`
   - Check container memory allocation.
-  - Validate runtime settings file.
+  - Validate runtime settings file (`/app/settings.json` by default, or your `METEOR_SETTINGS_PATH` override).
   - Validate Mongo container health and credentials.
 
 ### Symptom: Cannot connect to database
@@ -133,6 +133,23 @@ Branch-specific follow-up:
   - Refresh session and retry.
   - Check server logs for write errors.
 
+### Symptom: MTurk actions fail with ownership/authorization errors
+
+- Likely cause: acting user is not admin and not owner of target TDF.
+- Fix:
+  - Verify target TDF owner.
+  - Use an authorized owner account or admin account.
+  - Re-run status check before retrying sends.
+
+### Symptom: MTurk scheduled messages fail repeatedly
+
+- Likely cause: missing/invalid owner AWS credentials, wrong endpoint mode, or invalid worker targeting.
+- Fix:
+  - Verify owner profile AWS credential flags are present.
+  - Verify sandbox vs production mode (`mturkSandbox` plus user `use_sandbox`).
+  - Validate request target IDs before scheduling large batches.
+  - Treat repeated terminal failures as incident-level and escalate.
+
 ## Environment-Specific Escalation
 
 - **Production (prebuilt):** include deployed image tag, compose file version, and reverse proxy config snippet.
@@ -145,6 +162,7 @@ Branch-specific follow-up:
 - [Remote Install](Remote-Install)
 - [Building Mofacts using Docker Compose](Building-Mofacts-using-Docker-Compose)
 - [Settings.json Reference](Settings-json-Reference)
+- [Admin Reference](Admin-Reference)
 - [Content Creation and Posting](Content-Creation-and-Posting)
 - [Audio and Speech Settings](Audio-and-Speech-Settings)
 
@@ -158,3 +176,4 @@ If unresolved, open a GitHub issue with:
 5. reproducible steps
 
 - [GitHub Issues](https://github.com/memphis-iis/mofacts/issues)
+

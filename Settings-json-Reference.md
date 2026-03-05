@@ -1,23 +1,23 @@
-# Settings.json Reference
+﻿# Settings.json Reference
 
-**Last Updated:** 2026-02-15 | **For:** Administrators and developers
+**Last Updated:** 2026-03-04 | **For:** Administrators and developers
 
 This page describes runtime `settings.json` used by Meteor/MoFaCTS.
 
 Primary source files:
 
 - `svelte-app/mofacts/example.settings.json`
-- `svelte-app/mofacts/server/methods.js`
-- `svelte-app/mofacts/server/siteConfig.js`
+- `svelte-app/mofacts/server/methods.ts`
+- `svelte-app/mofacts/server/siteConfig.ts`
 
 ## Where `settings.json` Is Used
 
-In Docker deployments, `settings.json` is mounted into the app container and loaded by environment configuration.
+In Docker deployments, `settings.json` is baked into the app image and loaded by environment configuration.
 
 Relevant deployment files:
 
 - `svelte-app/mofacts/.deploy/docker-compose.yml`
-- `svelte-app/mofacts/.deploy/.env.example`
+- `svelte-app/mofacts/.deploy/src/docker/entrypoint.sh`
 
 ## Quick Start
 
@@ -25,13 +25,13 @@ Relevant deployment files:
 
 ```bash
 cd mofacts/svelte-app/mofacts
-cp example.settings.json settings.json
+cp example.settings.json .deploy/settings.json
 ```
 
 2. Fill required values.
-3. Keep `settings.json` private (never commit it).
-4. For Docker deploys, place server copy at `/mofactsAssets/settings.json` (or your configured `METEOR_SETTINGS_PATH`).
-5. In Compose, `METEOR_SETTINGS_PATH` is operator-facing and is forwarded into the app as `METEOR_SETTINGS_WORKAROUND` (`METEOR_SETTINGS_WORKAROUND: '${METEOR_SETTINGS_PATH:-/mofactsAssets/settings.json}'`).
+3. Keep `.deploy/settings.json` private (never commit secrets).
+4. Default runtime settings path is `/app/settings.json`.
+5. To override runtime settings file, set `METEOR_SETTINGS_PATH`; app reads it via `METEOR_SETTINGS_WORKAROUND`.
 
 ## Top-Level Fields
 
@@ -41,6 +41,8 @@ cp example.settings.json settings.json
 | `ROOT_URL` | string (URL) | Yes | Public base URL for deployment. |
 | `encryptionKey` | string | Yes | Server-side encryption key for sensitive stored values. |
 | `prod` | boolean | Yes | Production mode flag for runtime behavior/logging. |
+| `enableEmail` | boolean | Yes | Enables outbound email behavior. |
+| `mturkSandbox` | boolean | Yes | Default MTurk endpoint mode for new profile usage. |
 | `initRoles` | object | Yes | Startup role assignment lists. |
 | `MAIL_URL` | string | Yes (for password reset mail) | SMTP URL for email sending. |
 | `public` | object | Yes | Client-visible settings (`Meteor.settings.public`). |
@@ -85,6 +87,8 @@ Everything in `public` is readable by clients.
   "ROOT_URL": "https://mofacts.yourdomain.edu",
   "encryptionKey": "REPLACE_WITH_RANDOM_BASE64",
   "prod": true,
+  "enableEmail": true,
+  "mturkSandbox": false,
   "initRoles": {
     "admins": ["admin@yourdomain.edu"],
     "teachers": []
@@ -106,11 +110,11 @@ Everything in `public` is readable by clients.
 3. `owner` and `initRoles.admins` refer to real accounts/emails.
 4. `encryptionKey` is high entropy and documented for disaster recovery.
 5. `MAIL_URL` tested (password reset email succeeds).
-6. `settings.json` is excluded from git and restricted by filesystem permissions.
+6. `.deploy/settings.json` is excluded from git and restricted by filesystem permissions.
 
 ## Common Mistakes
 
-- Mismatch between `ROOT_URL` in `.env` and `settings.json`.
+- Mismatch between `ROOT_URL` in `.env` and `.deploy/settings.json`.
 - Invalid SMTP URL encoding (special characters in password not URL-encoded).
 - Changing `encryptionKey` after data has already been encrypted.
 - Putting secrets under `public` (client-visible).
@@ -122,3 +126,4 @@ Everything in `public` is readable by clients.
 - [Remote Install](Remote-Install)
 - [Developer Data Model](Developer-Data-Model)
 - [Troubleshooting](Troubleshooting)
+

@@ -1,6 +1,6 @@
-# Tutorial: Build a Multiple-Choice Quiz
+﻿# Tutorial: Build a Multiple-Choice Quiz
 
-**Last Updated:** 2026-02-15 | **For:** Teachers and content creators | **Level:** Beginner to Intermediate
+**Last Updated:** 2026-03-04 | **For:** Teachers and content creators | **Level:** Beginner to Intermediate
 
 ## Goal
 
@@ -86,3 +86,5 @@ Create, upload, assign, and validate a multiple-choice lesson from scratch.
 - [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow)
 - [Data Output](Data-Output)
 - [Troubleshooting](Troubleshooting)
+
+

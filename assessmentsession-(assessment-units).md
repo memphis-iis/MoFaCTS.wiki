@@ -1,14 +1,14 @@
-# Assessment Sessions (Assessment Units)
+﻿# Assessment Sessions (Assessment Units)
 
-**Last Updated:** 2026-02-15 | **For:** Teachers & Content Creators | **Level:** Advanced
+**Last Updated:** 2026-03-04 | **For:** Teachers & Content Creators | **Level:** Advanced
 
 ---
 
-## 📖 What is an Assessment Session?
+##  What is an Assessment Session?
 
 An **assessment session** is a unit with a fixed, predetermined sequence of questions. Unlike learning sessions (which adapt to the student), assessment sessions present questions in a controlled order, making them ideal for:
 
-> 💡 **Important:** Assessment sessions use **trial types** (d, t, s, m, n, i, f) to control how each question is presented. See the **[Trial Types Reference](Trial-Types-Reference)** for complete details on each type.
+>  **Important:** Assessment sessions use **trial types** (d, t, s, m, n, i, f) to control how each question is presented. See the **[Trial Types Reference](Trial-Types-Reference)** for complete details on each type.
 
 - Pre-tests and post-tests
 - Standardized quizzes and exams
@@ -18,23 +18,23 @@ An **assessment session** is a unit with a fixed, predetermined sequence of ques
 
 ---
 
-## 🎯 When to Use Assessment Sessions
+##  When to Use Assessment Sessions
 
-✅ **Use assessment sessions for:**
+ **Use assessment sessions for:**
 - Tests and quizzes with specific question order
 - Pre/post assessments
 - Controlled experiments
 - Standardized evaluations
 - Surveys
 
-❌ **Don't use assessment sessions for:**
+ **Don't use assessment sessions for:**
 - Adaptive practice (use [learning sessions](learningsession-(learning-units)) instead)
 - Long-term spaced repetition
 - Personalized learning paths
 
 ---
 
-## 📋 Assessment Session Configuration
+##  Assessment Session Configuration
 
 Assessment sessions are configured with the `assessmentsession` object in a unit. This object defines how the fixed schedule is generated.
 
@@ -113,3 +113,11 @@ Example of assessment session unit:
 - [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Delivery parameters
 - [Stimulus Files](Stimulus-files-(content)) - Question content and media
 - [Troubleshooting](Troubleshooting) - Canonical issue triage
+
+## Operational Validation
+
+1. Validate schedule output against expected `initialpositions`.
+2. Validate condition labels in Data Output for condition-root deployments.
+3. Validate class/assignment context before running high-stakes assessments.
+
+

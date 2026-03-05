@@ -1,4 +1,4 @@
-# Wiki Reorganization and Modernization Plan
+﻿# Wiki Reorganization and Modernization Plan
 
 **Created:** 2026-02-15  
 **Scope:** `mofacts.wiki` user-facing documentation
@@ -67,3 +67,4 @@ Modernize and simplify the wiki so it matches the current MoFaCTS deployment and
 2. Install/deploy docs no longer rely on legacy `mofacts-docker` assumptions.
 3. FAQ technical issue section replaced with reference to `Troubleshooting.md`.
 4. Home and Sidebar include Troubleshooting in primary navigation.
+

@@ -1,6 +1,6 @@
-# Content Creation Concepts
+﻿# Content Creation Concepts
 
-**Last Updated:** 2026-02-15 | **For:** Teachers & Content Creators | **Level:** Intermediate
+**Last Updated:** 2026-03-04 | **For:** Teachers & Content Creators | **Level:** Intermediate
 
 This page defines authoring terms and boundaries. For field-level lookup, use [Content Creation Reference Tables](Content-Creation-Reference-Tables). For practical templates, use [Content Creation Cookbook](Content-Creation-Cookbook).
 
@@ -46,3 +46,5 @@ This page defines authoring terms and boundaries. For field-level lookup, use [C
 - [Content Creation Cookbook](Content-Creation-Cookbook)
 - [Trial Types Reference](Trial-Types-Reference)
 - [Glossary](Glossary)
+
+

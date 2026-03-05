@@ -1,12 +1,12 @@
-# Stimulus Files (Content)
+﻿# Stimulus Files (Content)
 
-**Last Updated:** 2026-02-15 | **For:** Teachers & Content Creators | **Level:** Intermediate
+**Last Updated:** 2026-03-04 | **For:** Teachers & Content Creators | **Level:** Intermediate
 
-> 💡 **New to content creation?** Start with the [Quick Start Guide](Quick-Start-Content-Creation) for a beginner-friendly introduction!
+>  **New to content creation?** Start with the [Quick Start Guide](Quick-Start-Content-Creation) for a beginner-friendly introduction!
 
 ---
 
-## 📋 Overview
+##  Overview
 
 **Stimulus files** contain the actual questions, answers, and media for your MoFaCTS lessons. They work in conjunction with TDF files to create complete learning experiences.
 
@@ -26,6 +26,13 @@ Stimulus files should be generated using the format of one of the example files.
 * audioSrc
 * imgSrc
 * videoSrc
+
+### Media reference rules
+
+1. Use canonical media references produced by package upload/conversion.
+2. Do not rely on legacy/non-canonical filename fallbacks.
+3. Keep media references scoped to the correct package/content set.
+4. If a referenced media asset is unresolved, runtime can hard-fail instead of continuing with missing media.
 
 Example of 2 stimuli clusters, one cloze (but essentially just text) and one image based.
 ```json
@@ -105,6 +112,13 @@ For content generation, our cloze generation algorithm can be used to make conte
 ## Images
 In button trials where `responseType == "image"` the responses are interpreted as image paths and feedback is presented as an image.
 
+## Authoring validation checklist
+
+1. Each referenced media key resolves to an uploaded asset.
+2. Audio/image/video references are consistent across TDF and stimulus content.
+3. Condition-root and subcondition variants reference assets available in their package scope.
+4. A test launch verifies at least one representative item per media type.
+
 ---
 
 ## See Also
@@ -113,3 +127,5 @@ In button trials where `responseType == "image"` the responses are interpreted a
 - [Content Creation Reference Tables](Content-Creation-Reference-Tables) - TDF field reference
 - [Learning Sessions](learningsession-(learning-units)) - Adaptive learning configuration
 - [Assessment Sessions](assessmentsession-(assessment-units)) - Tests and quizzes
+
+

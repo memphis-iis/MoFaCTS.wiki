@@ -1,6 +1,6 @@
-# Getting Started: Installation Guide
+﻿# Getting Started: Installation Guide
 
-**Last Updated:** 2026-02-15 | **For:** Administrators and developers | **Version:** Meteor 3.4+
+**Last Updated:** 2026-03-04 | **For:** Administrators and developers | **Version:** Current
 
 This page helps you choose the right installation path for current MoFaCTS deployments.
 
@@ -45,7 +45,8 @@ MoFaCTS deploys from `svelte-app/mofacts/.deploy` in the main repository.
 
 1. Clone repository to host.
 2. Configure `svelte-app/mofacts/.deploy/.env`.
-3. Place `settings.json` at mounted host path (default `/mofactsAssets/settings.json`).
+3. Create `.deploy/settings.json` from `example.settings.json`.
+4. Optionally set `METEOR_SETTINGS_PATH` override (otherwise app uses `/app/settings.json`).
 4. Start containers with `docker compose`.
 5. Put reverse proxy + TLS in front of app.
 6. Validate logs and backup workflow.
@@ -69,3 +70,4 @@ Then confirm app URL loads and login works.
 - [Building from Source](Building-Mofacts-using-Docker-Compose)
 - [Settings.json Reference](Settings-json-Reference)
 - [Troubleshooting](Troubleshooting)
+

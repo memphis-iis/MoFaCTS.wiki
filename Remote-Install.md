@@ -1,6 +1,6 @@
-# Remote Install (Production Server)
+﻿# Remote Install (Production Server)
 
-**Last Updated:** 2026-02-15 | **For:** System administrators | **Version:** Meteor 3.4+
+**Last Updated:** 2026-03-04 | **For:** System administrators | **Version:** Current
 
 This guide is the production deployment path for MoFaCTS in `svelte-app`.
 
@@ -23,7 +23,7 @@ Core files:
 
 - Compose: `svelte-app/mofacts/.deploy/docker-compose.yml`
 - Environment template: `svelte-app/mofacts/.deploy/.env.example`
-- Runtime settings file: host path mounted to `/mofactsAssets/settings.json`
+- Runtime settings defaults to `/app/settings.json` in the image (override with `METEOR_SETTINGS_PATH` if needed)
 
 ## Prerequisites
 
@@ -38,18 +38,17 @@ Core files:
 
 ```bash
 sudo mkdir -p /var/www/mofacts
-sudo mkdir -p /mofactsAssets
 sudo mkdir -p /dynamic-assets
 sudo mkdir -p /var/backups/mofacts
 ```
 
 2. Place your deployment checkout under `/var/www/mofacts`.
-3. Copy production `settings.json` to `/mofactsAssets/settings.json`.
+3. Copy production settings to `svelte-app/mofacts/.deploy/settings.json`.
 4. Set strict permissions:
 
 ```bash
-sudo chmod 700 /mofactsAssets
-sudo chmod 600 /mofactsAssets/settings.json
+sudo chmod 700 /var/www/mofacts/svelte-app/mofacts/.deploy
+sudo chmod 600 /var/www/mofacts/svelte-app/mofacts/.deploy/settings.json
 ```
 
 ## Configure `.env` for Production
@@ -65,14 +64,14 @@ Set at minimum:
 - `ROOT_URL=https://your-domain`
 - `MONGO_INITDB_ROOT_PASSWORD` to a strong secret
 - `MONGO_URL` with matching Mongo credentials
-- `METEOR_SETTINGS_PATH=/mofactsAssets/settings.json` (or your host path to `settings.json`)
+- optional: `METEOR_SETTINGS_PATH=/custom/path/settings.json` if not using default `/app/settings.json`
 - image registry/tag values matching your release process
 
 Important:
 
 - Do not commit `.env`.
 - Keep `MONGO_URL` and all secrets out of screenshots/shared docs.
-- `METEOR_SETTINGS_PATH` is the operator variable; Compose forwards it to `METEOR_SETTINGS_WORKAROUND` inside the app container.
+- `METEOR_SETTINGS_PATH` is an override variable; Compose forwards it to `METEOR_SETTINGS_WORKAROUND` inside the app container.
 
 ## Restrict App Port to Localhost
 
@@ -230,11 +229,11 @@ docker compose logs --tail=100 mofacts
 
 ## Monitoring Baseline
 
-MoFaCTS does not currently expose a dedicated `/health` endpoint. Use:
+MoFaCTS exposes a `/health` endpoint. Use:
 
 ```bash
 docker compose ps
-curl -fsS https://your-domain.example.edu/ >/dev/null && echo "up"
+curl -fsS https://your-domain.example.edu/health
 docker compose logs --since=10m mofacts
 ```
 
@@ -265,3 +264,4 @@ Operational minimum:
 - [Building from Source](Building-Mofacts-using-Docker-Compose)
 - [Local Install](Local-Install)
 - [Troubleshooting](Troubleshooting)
+

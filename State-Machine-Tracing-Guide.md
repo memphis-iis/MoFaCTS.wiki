@@ -11,7 +11,7 @@ State machine logging has been added throughout `card.js` to trace actual execut
 **Console Filter:** `[SM]`
 
 This will show:
-- State transitions (âœ“ valid, âŒ invalid)
+- State transitions ( valid,  invalid)
 - Function entry points with current state
 - Execution flow through the trial lifecycle
 
@@ -40,18 +40,18 @@ The logging enables:
 
 | Function | Expected State(s) | Purpose |
 |----------|------------------|---------|
-| `allowUserInput()` | PRESENTING.DISPLAYING â†’ PRESENTING.AWAITING or STUDY.SHOWING | Enable user to type/click |
-| `stopUserInput()` | Any active state â†’ transitioning | Disable user input |
+| `allowUserInput()` | PRESENTING.DISPLAYING  PRESENTING.AWAITING or STUDY.SHOWING | Enable user to type/click |
+| `stopUserInput()` | Any active state  transitioning | Disable user input |
 | `handleUserInput()` | PRESENTING.AWAITING | Process user's answer submission |
 
 ### Feedback & Transition
 
 | Function | Expected State(s) | Purpose |
 |----------|------------------|---------|
-| `showUserFeedback()` | PRESENTING.AWAITING â†’ FEEDBACK.SHOWING | Display drill feedback (drills only) |
-| `hideUserFeedback()` | FEEDBACK.SHOWING â†’ TRANSITION.START | Hide feedback before transition |
+| `showUserFeedback()` | PRESENTING.AWAITING  FEEDBACK.SHOWING | Display drill feedback (drills only) |
+| `hideUserFeedback()` | FEEDBACK.SHOWING  TRANSITION.START | Hide feedback before transition |
 | `afterFeedbackCallback()` | FEEDBACK.SHOWING or STUDY.SHOWING | After feedback display completes |
-| `cardEnd()` | FEEDBACK.SHOWING, STUDY.SHOWING, or PRESENTING.AWAITING (tests) â†’ TRANSITION.START | Begin trial end transition |
+| `cardEnd()` | FEEDBACK.SHOWING, STUDY.SHOWING, or PRESENTING.AWAITING (tests)  TRANSITION.START | Begin trial end transition |
 
 ### Cleanup
 
@@ -68,16 +68,16 @@ The logging enables:
 [SM] preloadStimuliFiles called in PRESENTING.LOADING
 [SM] newQuestionHandler called in PRESENTING.LOADING
 [SM] checkAndDisplayTwoPartQuestion called in PRESENTING.LOADING
-[SM] âœ“ STATE: PRESENTING.FADING_IN (displayReady=true)
-[SM] âœ“ STATE: PRESENTING.DISPLAYING (fade-in complete)
+[SM]  STATE: PRESENTING.FADING_IN (displayReady=true)
+[SM]  STATE: PRESENTING.DISPLAYING (fade-in complete)
 [SM] allowUserInput called in PRESENTING.DISPLAYING
-[SM] âœ“ STATE: PRESENTING.AWAITING (ready for input)
+[SM]  STATE: PRESENTING.AWAITING (ready for input)
 [SM] handleUserInput called in PRESENTING.AWAITING (source: keypress)
-[SM] âœ“ STATE: FEEDBACK.SHOWING (showing feedback)
+[SM]  STATE: FEEDBACK.SHOWING (showing feedback)
 [SM] showUserFeedback called in PRESENTING.AWAITING
 [SM] afterFeedbackCallback called in FEEDBACK.SHOWING
 [SM] cardEnd called in FEEDBACK.SHOWING
-[SM] âœ“ STATE: TRANSITION.START (trial complete)
+[SM]  STATE: TRANSITION.START (trial complete)
 [SM] hideUserFeedback called in TRANSITION.START
 [SM] prepareCard called in TRANSITION.START
 ```
@@ -89,14 +89,14 @@ The logging enables:
 [SM] preloadStimuliFiles called in PRESENTING.LOADING
 [SM] newQuestionHandler called in PRESENTING.LOADING
 [SM] checkAndDisplayTwoPartQuestion called in PRESENTING.LOADING
-[SM] âœ“ STATE: PRESENTING.FADING_IN (displayReady=true)
-[SM] âœ“ STATE: PRESENTING.DISPLAYING (fade-in complete)
+[SM]  STATE: PRESENTING.FADING_IN (displayReady=true)
+[SM]  STATE: PRESENTING.DISPLAYING (fade-in complete)
 [SM] allowUserInput called in PRESENTING.DISPLAYING
-[SM] âœ“ STATE: STUDY.SHOWING (study trial, no input needed)
+[SM]  STATE: STUDY.SHOWING (study trial, no input needed)
 [SM] handleUserInput called in STUDY.SHOWING (source: timeout)
 [SM] afterFeedbackCallback called in STUDY.SHOWING
 [SM] cardEnd called in STUDY.SHOWING
-[SM] âœ“ STATE: TRANSITION.START (trial complete)
+[SM]  STATE: TRANSITION.START (trial complete)
 [SM] prepareCard called in TRANSITION.START
 ```
 
@@ -107,54 +107,54 @@ The logging enables:
 [SM] preloadStimuliFiles called in PRESENTING.LOADING
 [SM] newQuestionHandler called in PRESENTING.LOADING
 [SM] checkAndDisplayTwoPartQuestion called in PRESENTING.LOADING
-[SM] âœ“ STATE: PRESENTING.FADING_IN (displayReady=true)
-[SM] âœ“ STATE: PRESENTING.DISPLAYING (fade-in complete)
+[SM]  STATE: PRESENTING.FADING_IN (displayReady=true)
+[SM]  STATE: PRESENTING.DISPLAYING (fade-in complete)
 [SM] allowUserInput called in PRESENTING.DISPLAYING
-[SM] âœ“ STATE: PRESENTING.AWAITING (ready for input)
+[SM]  STATE: PRESENTING.AWAITING (ready for input)
 [SM] handleUserInput called in PRESENTING.AWAITING (source: keypress)
 [SM] afterFeedbackCallback called in PRESENTING.AWAITING (test skips feedback)
 [SM] cardEnd called in PRESENTING.AWAITING
-[SM] âœ“ STATE: TRANSITION.START (trial complete)
+[SM]  STATE: TRANSITION.START (trial complete)
 [SM] prepareCard called in TRANSITION.START
 ```
 
-## Transition Phase: Fade-out â†’ Fade-in Timeline
+## Transition Phase: Fade-out  Fade-in Timeline
 
 This captures every subsystem involved after one card finishes feedback and before the following card finishes its fade-in. Cross-reference the noted functions when debugging perceived slowness between cards.
 
-1. **Feedback / Study completion** â€“ `afterFeedbackCallback()` (`mofacts/client/views/experiment/card.js:2720`) blocks until both the review countdown and any requested TTS (`CardStore.isTtsRequested()`) finish. Only then does it clear timers, write history, and invoke `cardEnd()`.
-2. **Transition start** â€“ `cardEnd()` (`card.js:2856`) forces `TRIAL_STATES.TRANSITION_START`, clears feedback flags, and immediately awaits `prepareCard()`. Content remains visible during this step.
-3. **Fade-out and cleanup** â€“ `prepareCard()` (`card.js:3497`) asserts a valid entry state, toggles `displayReady=false` / `inputReady=false`, and waits one CSS transition (`getTransitionDuration()`, default â‰ˆ220â€¯ms). While opacity=0 it runs `cleanupTrialContent()`, transitions to `TRANSITION.CLEARING`, and wipes `currentDisplay`, button metadata, etc.
+1. **Feedback / Study completion**  `afterFeedbackCallback()` (`mofacts/client/views/experiment/card.js:2720`) blocks until both the review countdown and any requested TTS (`CardStore.isTtsRequested()`) finish. Only then does it clear timers, write history, and invoke `cardEnd()`.
+2. **Transition start**  `cardEnd()` (`card.js:2856`) forces `TRIAL_STATES.TRANSITION_START`, clears feedback flags, and immediately awaits `prepareCard()`. Content remains visible during this step.
+3. **Fade-out and cleanup**  `prepareCard()` (`card.js:3497`) asserts a valid entry state, toggles `displayReady=false` / `inputReady=false`, and waits one CSS transition (`getTransitionDuration()`, default 220ms). While opacity=0 it runs `cleanupTrialContent()`, transitions to `TRANSITION.CLEARING`, and wipes `currentDisplay`, button metadata, etc.
    - **Branches**: `engine.unitFinished()` routes to `unitIsFinished()` (navigates to instructions/home). Video sessions skip the normal loading path and hand off to `playerController`. Unexpected states are logged but still forced into `TRANSITION_FADING_OUT`.
    - Otherwise the flow jumps to `PRESENTING.LOADING`, optionally awaits `engine.selectNextCard()`, sets `CardStore.setButtonTrial(...)`, runs `newQuestionHandler()`, and stores the `CardStore.setCardStartTimestamp(...)`.
-4. **New question prep** â€“ `newQuestionHandler()` (â‰ˆ`card.js:3605`) resets scroll history flags, handles study-specific cloze fills, and calls `startQuestionTimeout()`.
-5. **Ready prompt / prestimulus** â€“ `startQuestionTimeout()` (`card.js:3639`) calculates the drill/study timeout, registers any ready-prompt delay, and chains `checkAndDisplayPrestimulus()` â†’ `checkAndDisplayTwoPartQuestion()` â†’ `beginQuestionAndInitiateUserInput()`.
+4. **New question prep**  `newQuestionHandler()` (`card.js:3605`) resets scroll history flags, handles study-specific cloze fills, and calls `startQuestionTimeout()`.
+5. **Ready prompt / prestimulus**  `startQuestionTimeout()` (`card.js:3639`) calculates the drill/study timeout, registers any ready-prompt delay, and chains `checkAndDisplayPrestimulus()`  `checkAndDisplayTwoPartQuestion()`  `beginQuestionAndInitiateUserInput()`.
    - **Prestimulus branch** (`card.js:3715`): if setspec defines `prestimulusDisplay`, the pipeline performs a dedicated fade-in for that text, waits `prestimulusdisplaytime`, then proceeds.
-6. **Question fade-in** â€“ `checkAndDisplayTwoPartQuestion()` (`card.js:3749`) injects the main payload.
+6. **Question fade-in**  `checkAndDisplayTwoPartQuestion()` (`card.js:3749`) injects the main payload.
    - When `shouldSkipFadeIn()` (video or prestimulus already visible) it simply marks `inputReady=true`.
    - Otherwise it waits one RAF so Blaze finishes CSS class updates, pre-enables the proper input control, waits for `waitForDOMImageReady()`, sets `inputReady=true`, calls `beginFadeIn('Question fade-in')`, and schedules `completeFadeIn()` after another CSS transition to enter `PRESENTING.DISPLAYING`.
    - Two-part questions may still delay part 2 via `deliveryParams.initialview` while staying in `PRESENTING.DISPLAYING`.
-7. **Audio prompt / SR gating** â€“ `beginQuestionAndInitiateUserInput()` (`card.js:3826`) either delays on `currentDisplay.audioSrc` (input locked until playback finishes) or immediately fires optional question TTS. Once the prompt finishes it calls `allowUserInput()`.
-8. **Final fade-in complete â†’ Awaiting** â€“ `allowUserInput()` (`card.js:3865`) moves to `PRESENTING.AWAITING` (drill/test) or `STUDY.SHOWING`, starts SR for text trials, announces readiness for accessibility, and leaves the UI visible until the next `cardEnd()`.
+7. **Audio prompt / SR gating**  `beginQuestionAndInitiateUserInput()` (`card.js:3826`) either delays on `currentDisplay.audioSrc` (input locked until playback finishes) or immediately fires optional question TTS. Once the prompt finishes it calls `allowUserInput()`.
+8. **Final fade-in complete  Awaiting**  `allowUserInput()` (`card.js:3865`) moves to `PRESENTING.AWAITING` (drill/test) or `STUDY.SHOWING`, starts SR for text trials, announces readiness for accessibility, and leaves the UI visible until the next `cardEnd()`.
 
 ### Branch signals to watch
 
-- **TTS / SR** â€“ `CardStore.isTtsRequested()` remains true until question or feedback TTS ends; transitions wait for it so audio never overlaps the next fade. SR only restarts inside `allowUserInput()`, keeping late speech from leaking into feedback (see `docs/SR_SM_SYNCHRONIZATION_DESIGN.md`).
-- **Unit changes** â€“ During instruction/unit jumps, `prepareCard()` first forces `TRANSITION.START` so the fade-out path runs even if we were still in `PRESENTING.AWAITING` or `STUDY.SHOWING`.
-- **Video sessions** â€“ `shouldSkipFadeIn()` bypasses both prestimulus and question fades, so `displayReady` remains true and CSS transitions are skipped entirely.
+- **TTS / SR**  `CardStore.isTtsRequested()` remains true until question or feedback TTS ends; transitions wait for it so audio never overlaps the next fade. SR only restarts inside `allowUserInput()`, keeping late speech from leaking into feedback (see `docs/SR_SM_SYNCHRONIZATION_DESIGN.md`).
+- **Unit changes**  During instruction/unit jumps, `prepareCard()` first forces `TRANSITION.START` so the fade-out path runs even if we were still in `PRESENTING.AWAITING` or `STUDY.SHOWING`.
+- **Video sessions**  `shouldSkipFadeIn()` bypasses both prestimulus and question fades, so `displayReady` remains true and CSS transitions are skipped entirely.
 
 ## Anomaly Detection
 
 ### Invalid State Transitions
 
-If you see `[SM] âŒ INVALID STATE TRANSITION`, investigate:
+If you see `[SM]  INVALID STATE TRANSITION`, investigate:
 - Why the function was called from an unexpected state
 - Whether the transition is a race condition
 - If the code path is actually needed
 
 Example of what to look for:
 ```
-[SM] âŒ INVALID STATE TRANSITION: PRESENTING.FADING_IN â†’ PRESENTING.AWAITING
+[SM]  INVALID STATE TRANSITION: PRESENTING.FADING_IN  PRESENTING.AWAITING
    Valid transitions from PRESENTING.FADING_IN: PRESENTING.DISPLAYING
 ```
 
@@ -336,8 +336,8 @@ All state machine logs follow this format:
 ### State Transitions
 
 ```
-[SM] âœ“ [Trial N] STATE: OLD_STATE â†’ NEW_STATE (reason)
-[SM] âŒ [Trial N] INVALID STATE TRANSITION: OLD_STATE â†’ NEW_STATE
+[SM]  [Trial N] STATE: OLD_STATE  NEW_STATE (reason)
+[SM]  [Trial N] INVALID STATE TRANSITION: OLD_STATE  NEW_STATE
    Valid transitions from OLD_STATE: STATE1, STATE2, STATE3
    Reason: reason
 ```
@@ -392,9 +392,9 @@ Using `--transition-smooth` (200ms) provides smooth, perceptible fades without b
 **Testing:**
 After fix, console should show:
 ```
-[SM] âœ“ STATE: PRESENTING.FADING_IN (displayReady=true)
+[SM]  STATE: PRESENTING.FADING_IN (displayReady=true)
 [SM]   Waiting 200ms for fade-in transition to complete...
-[SM] âœ“ STATE: PRESENTING.DISPLAYING (fade-in complete)
+[SM]  STATE: PRESENTING.DISPLAYING (fade-in complete)
 ```
 
 ## Files Modified
@@ -413,6 +413,8 @@ After fix, console should show:
 
 **Created:** 2025-10-10
 **Purpose:** Enable superstitious code analysis via state machine execution tracing
-**Status:** âœ… Ready for Trial Testing
+**Status:**  Ready for Trial Testing
+
+
 
 

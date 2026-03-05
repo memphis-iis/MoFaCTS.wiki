@@ -1,15 +1,15 @@
-# Anki Import Guide
+﻿# Anki Import Guide
 
-**Last Updated:** 2026-02-15 | **For:** Teachers and researchers
+**Last Updated:** 2026-03-04 | **For:** Teachers and researchers
 
 This guide explains the current Anki import workflow (`.apkg` -> MoFaCTS package).
 
 Primary implementation files:
 
 - UI entry point: `mofacts/client/views/experimentSetup/contentUpload.html`
-- Wizard logic: `mofacts/client/views/experimentSetup/apkgWizard.js`
-- APKG conversion core: `mofacts/client/lib/apkgProcessor.js`
-- Package ingestion method: `mofacts/server/methods.js` (`processPackageUpload`)
+- Wizard logic: `mofacts/client/views/experimentSetup/apkgWizard.ts`
+- APKG conversion core: `mofacts/client/lib/apkgProcessor.ts`
+- Package ingestion method: `mofacts/server/methods.ts` (`processPackageUpload`)
 
 ## What the Import Does
 
@@ -86,6 +86,8 @@ Converter resolves media from:
 
 It maps Anki media index keys to filenames when possible. Missing media references can cause cards to be skipped.
 
+Use canonical media references in generated content and validate media resolution before class assignment.
+
 ## Why Cards May Be Skipped
 
 Skipped counts can include:
@@ -128,3 +130,5 @@ Multi-config generation bundles multiple such pairs into one package zip.
 - [Content Creation and Posting](Content-Creation-and-Posting)
 - [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow)
 - [Troubleshooting](Troubleshooting)
+
+

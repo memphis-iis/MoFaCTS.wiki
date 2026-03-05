@@ -1,6 +1,6 @@
-# Data Output and Reports
+﻿# Data Output and Reports
 
-**Last Updated:** 2026-02-15 | **For:** Teachers, Researchers, Administrators | **Level:** Advanced
+**Last Updated:** 2026-03-04 | **For:** Teachers, Researchers, Administrators | **Level:** Advanced
 
 ---
 
@@ -9,6 +9,11 @@
 Use Data Download in the admin interface to export detailed student activity.
 
 **Where to download:** Admin panel -> Data Download (see [Admin Reference](Admin-Reference#data-download)).
+
+Current export behavior includes condition-root scoped exports used by recent reporting updates. In practice:
+- owner/class filters still scope who is included,
+- condition-root exports can include multiple related condition variants in one operation,
+- output validation should confirm both row count and expected condition labels.
 
 ### Export screenshot (annotated)
 
@@ -87,10 +92,23 @@ Additional custom timing fields:
 
 ---
 
+## Condition-Root Export Checks
+
+Use this checklist when exporting reports that span condition-root families.
+
+1. Confirm selected target includes the intended root/condition set.
+2. Confirm export includes expected condition labels (not only one subcondition).
+3. Spot-check at least one known participant per condition branch.
+4. Verify timestamps and response fields for recent activity.
+5. If expected branches are missing, re-check assignment scope and TDF ownership context.
+
+---
+
 ## See Also
 
 - [Admin Reference](Admin-Reference) - Data download functionality
 - [Researcher Guide](Researcher-Guide) - Research data workflow
 - [Settings.json Reference](Settings-json-Reference) - Runtime configuration
 - [Troubleshooting](Troubleshooting) - Issue triage
+
 

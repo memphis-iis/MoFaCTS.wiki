@@ -1,6 +1,6 @@
-# Admin Features Reference
+﻿# Admin Features Reference
 
-**Last Updated:** 2026-02-15 | **For:** Administrators & Teachers | **Level:** Advanced
+**Last Updated:** 2026-03-04 | **For:** Administrators & Teachers | **Level:** Advanced
 
 ## Start Here
 
@@ -9,11 +9,11 @@
 
 ---
 
-## 📋 Overview
+##  Overview
 
 This page provides a comprehensive reference for all administrative and teaching features available in MoFaCTS once the application is installed and running.
 
-> 💡 **Quick Navigation:** Use the function table below to jump to specific features, or browse the sidebar for other documentation.
+>  **Quick Navigation:** Use the function table below to jump to specific features, or browse the sidebar for other documentation.
 
 ---
 
@@ -42,13 +42,13 @@ MoFaCTS uses the `alanning:roles` package to implement role-based access control
 
 ### Role Assignment
 
-On server startup, MoFaCTS reads role assignments from the site configuration file (`server/lib/siteConfig.js`). The system adds any usernames (or email addresses) found in the configuration arrays to the corresponding roles.
+On server startup, MoFaCTS reads role assignments from the site configuration file (`server/lib/siteConfig.ts`). The system adds any usernames (or email addresses) found in the configuration arrays to the corresponding roles.
 
 **Important notes:**
 - Role assignment logic will NOT remove users from roles on startup - only add them
 - Server-side methods handle actual security enforcement
 - Client-side role checks are for UI convenience only (not security)
-- See `server/methods.js` for security implementation details
+- See `server/methods.ts` for security implementation details
 
 ### Available Roles
 
@@ -220,6 +220,44 @@ The Content Generation functionality is a part of the MoFacts system, specifical
 
 This functionality is designed to make the content generation process straightforward and efficient for administrators.
 
+## <a id="MTurk-Operations"></a>MTurk Operations and Security
+
+MTurk messaging and status features are restricted by role and TDF ownership.
+
+### Access rules
+
+1. Admins can operate across TDFs.
+2. Non-admin users must own the target TDF.
+3. Methods fail when owner profile or AWS credentials are missing.
+
+### Credential handling rules
+
+1. Enter credentials only through approved profile workflows.
+2. Do not store or share raw AWS keys in tickets, chat, or screenshots.
+3. After credential changes, run a status check before scheduling large sends.
+4. Confirm `mturkSandbox` and user `use_sandbox` values before campaigns.
+
+### Operator preflight before sending MTurk messages
+
+1. Confirm experiment/TDF target is correct.
+2. Confirm acting user is authorized for that target.
+3. Confirm owner credentials are present and valid.
+4. Confirm sandbox vs production endpoint mode.
+5. Send a small test batch first, then scale.
+
+### Delivery state expectations
+
+- Jobs transition through delivery states (`attempting`, `success`, `failed`).
+- Transient failures can retry.
+- Terminal failures require operator intervention (credentials, ownership, or worker targeting).
+
+### Incident checklist
+
+1. Capture experiment ID, acting user, and timestamp.
+2. Capture delivery state, attempt count, and last error.
+3. Validate owner mapping and credentials.
+4. Escalate immediately on repeated authorization failures or suspected credential exposure.
+
 
 ---
 
@@ -230,4 +268,6 @@ This functionality is designed to make the content generation process straightfo
 - [Data Output](Data-Output) - Student data downloads
 - [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow) - Assignment workflow
 - [Troubleshooting](Troubleshooting) - Issue triage
+
+
 

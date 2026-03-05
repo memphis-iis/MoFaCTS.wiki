@@ -1,6 +1,6 @@
-# Developer Data Model
+﻿# Developer Data Model
 
-**Last Updated:** 2026-02-15 | **For:** Contributors
+**Last Updated:** 2026-03-04 | **For:** Contributors
 
 Primary collection definitions live in `mofacts/common/Collections.js`.
 
@@ -54,7 +54,7 @@ This file defines shared Meteor/Mongo collections used by both client and server
 
 - Server-side code should prefer async collection APIs in Meteor 3.x (`findOneAsync`, `insertAsync`, `updateAsync`, etc.).
 - Client-side minimongo reads are still synchronous.
-- Sensitive writes should occur through validated methods in `mofacts/server/methods.js`.
+- Sensitive writes should occur through validated methods in `mofacts/server/methods.ts`.
 
 ## Security Notes
 
@@ -74,3 +74,5 @@ This file defines shared Meteor/Mongo collections used by both client and server
 - [Developer API Method Contracts](Developer-API-Method-Contracts)
 - [Settings.json Reference](Settings-json-Reference)
 - [Troubleshooting](Troubleshooting)
+
+

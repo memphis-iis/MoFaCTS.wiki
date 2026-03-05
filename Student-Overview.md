@@ -1,6 +1,6 @@
-# Student Overview
+﻿# Student Overview
 
-**Last Updated:** 2026-02-15 | **For:** Students
+**Last Updated:** 2026-03-04 | **For:** Students
 
 ## Start Here
 
@@ -32,6 +32,8 @@ Terminology note: some admin pages still use the legacy term "content module." T
 For each lesson, the dashboard shows how many questions you've answered (Total Trials), your correctness percentage across all attempts (Overall Accuracy), and your performance on the most recent 10 trials (Last 10 Accuracy). You can also see how many minutes you've spent practicing (helpful for meeting course requirements), how many different concepts you've encountered (Items Practiced), how many separate days you've practiced, and when you last worked on the lesson. Small icons indicate whether text-to-speech (headphones icon) or speech recognition (microphone icon) features are available for that lesson.
 
 Lessons you haven't started yet show a green **Start** button. Once you begin, that changes to a blue **Continue** button and all your statistics become visible. The dashboard automatically sorts your recently practiced lessons to the top, making it easy to jump right back in.
+
+If your school setup uses class selection or experiment targeting, make sure you are in the expected class context before launching a lesson. If a lesson does not appear, re-check class selection and ask your instructor to verify assignment scope.
 
 ### What is optimal learning?
 
@@ -68,7 +70,7 @@ This API-key setup applies to the normal profile flow. If your class uses an exp
 
 Once enabled, select a practice lesson and speak your answer clearly when each question appears. The system will process your audio, tell you whether you were correct, and automatically move to the next question. For best results, speak clearly at a normal pace in a quiet environment, and make sure your microphone is working and allowed in your browser.
 
-> 💡 **For Teachers:** See the **[Audio & Speech Settings](Audio-and-Speech-Settings)** guide for detailed configuration options for speech recognition and text-to-speech in your lessons.
+>  **For Teachers:** See the **[Audio & Speech Settings](Audio-and-Speech-Settings)** guide for detailed configuration options for speech recognition and text-to-speech in your lessons.
 
 ---
 
@@ -77,7 +79,10 @@ Once enabled, select a practice lesson and speak your answer clearly when each q
 - [FAQ](FAQ) - Frequently asked questions
 - [Troubleshooting](Troubleshooting) - Common issue triage
 - [Glossary](Glossary) - Terminology (lesson, content module, etc.)
+- [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow) - Instructor-side assignment checks
 
 ---
+
+
 
 

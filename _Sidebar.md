@@ -1,4 +1,4 @@
-## [Home](Home)
+﻿## [Home](Home)
 
 ---
 
@@ -76,6 +76,7 @@
 ## For Researchers
 
 - [Researcher Guide](Researcher-Guide)
+- [Researcher Overview](Researcher-Overview)
 - [Data Output and Reports](Data-Output)
 
 ---
@@ -87,3 +88,4 @@
 - [Troubleshooting](Troubleshooting)
 - [GitHub Repository](https://github.com/memphis-iis/mofacts)
 - [GitHub Issues](https://github.com/memphis-iis/mofacts/issues)
+

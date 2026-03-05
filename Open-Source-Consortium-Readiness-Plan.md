@@ -70,7 +70,7 @@ Changes contributors will expect or request upon reviewing the codebase.
 
 | Priority | Issue | What is Needed | Status |
 |----------|-------|----------------|--------|
-| **P0** | Monolithic `methods.js` (6K+ LOC) and `card.js` (8K+ LOC) | Break into domain modules (auth, content, data, admin). Contributors cannot navigate or safely modify these. | [x] |
+| **P0** | Monolithic `methods.ts` (6K+ LOC) and `card.js` (8K+ LOC) | Break into domain modules (auth, content, data, admin). Contributors cannot navigate or safely modify these. | [x] |
 | **P1** | Only 3 test files exist | Expand test coverage significantly; add coverage config (c8/nyc). No contributor will trust their changes without tests. | [x] |
 | **P1** | Mixed Blaze + Svelte templates in `client/views/experiment/svelte/` | Document the migration roadmap so contributors know which UI framework to target. | [ ] |
 | **P2** | No TypeScript (all vanilla JS) | Consider gradual adoption; researchers value type safety for data pipelines. | [x] |
@@ -163,17 +163,18 @@ No open items remain in this phase.
 
 ### Phase 4 - Code Quality and Runtime Hardening
 
-1. [x] Split monolithic files (`methods.js`, `card.js`) into domain modules.
+1. [x] Split monolithic files (`methods.ts`, `card.js`) into domain modules.
 2. [x] Expand test suite and add coverage reporting.
 3. [x] Add `/health` endpoint.
 4. [x] Generate API documentation for Meteor methods/publications.
 5. [x] Plan and execute gradual TypeScript adoption in high-change modules.
 
 Completed on 2026-02-15:
-- Extracted dashboard cache method domain to `mofacts/server/methods/dashboardCacheMethods.js` and composed it into `mofacts/server/methods.js`.
+- Extracted dashboard cache method domain to `mofacts/server/methods/dashboardCachemethods.ts` and composed it into `mofacts/server/methods.ts`.
 - Added coverage script `test:coverage` using `c8` in `mofacts/package.json` and expanded tests in `mofacts/server/methods/dashboardCacheMethods.test.js`.
 - Added runtime health endpoint at `mofacts/server/http/health.js` (wired via `mofacts/server/main.js`).
 - Generated API reference at `docs/API_REFERENCE_METHODS_PUBLICATIONS.md` with `mofacts/scripts/generateApiDocs.js`.
 - Added TypeScript rollout plan and baseline config in `mofacts/tsconfig.json`; implementation migration is deferred until rspack TypeScript parsing is enabled in build.
+
 
 

@@ -1,6 +1,6 @@
-# Class Setup and Assignment Workflow
+﻿# Class Setup and Assignment Workflow
 
-**Last Updated:** 2026-02-15 | **For:** Instructors and administrators
+**Last Updated:** 2026-03-04 | **For:** Instructors and administrators
 
 This is the end-to-end operational flow for: create class/section -> upload package -> assign to class -> verify student view -> export data.
 
@@ -20,6 +20,7 @@ This is the end-to-end operational flow for: create class/section -> upload pack
 - Select the target class/section.
 - Assign the uploaded lesson package.
 - Save assignment changes.
+- If content uses condition-root structure, confirm the correct root target is assigned.
 
 ![Annotated assignment workflow](images/workflows/assign-lesson-annotated.svg)
 
@@ -30,6 +31,7 @@ Annotations:
 
 4. Verify student view
 - Use a student account (or safe impersonation workflow) to verify the lesson appears.
+- Confirm sign-in completes and class-selection flow resolves to the expected class.
 - Confirm `Start`/`Continue` behavior and basic trial rendering.
 - Verify media/audio if used.
 
@@ -43,8 +45,19 @@ Annotations:
 - Class and section exist
 - Package upload is present and parseable
 - Assignment is saved to expected class
+- Sign-in and class-select route to expected class context
 - Student can see and launch lesson
 - Data export contains expected fields and recent attempts
+
+## Fast Failure Triage
+
+If assignment appears correct but students do not see lessons:
+
+1. Re-check class assignment target and section mapping.
+2. Re-check sign-in/class-selection context for that account.
+3. Confirm learner account authorization for the selected class.
+4. Confirm package references resolve (media/assets present).
+5. Validate via Data Output that new activity rows appear after launch attempts.
 
 ## See Also
 
@@ -53,4 +66,5 @@ Annotations:
 - [Data Output](Data-Output)
 - [Admin Features Reference](Admin-Reference)
 - [Troubleshooting](Troubleshooting)
+
 

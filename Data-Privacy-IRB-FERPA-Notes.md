@@ -27,7 +27,7 @@ MoFaCTS stores learning and course operations data in MongoDB collections (see `
 
 Data export paths are implemented in:
 
-- `mofacts/server/methods.js` (`downloadDataByTeacher`, `downloadDataByClass`, `downloadDataByFile`, `downloadDataById`)
+- `mofacts/server/methods.ts` (`downloadDataByTeacher`, `downloadDataByClass`, `downloadDataByFile`, `downloadDataById`)
 - `mofacts/server/experiment_times.js` (DataShop-style tab-delimited export formatting)
 
 ## Data Lifecycle Checklist for IRB Protocols
@@ -109,5 +109,6 @@ Coordinate with institutional privacy officers for jurisdiction-specific require
 - `SECURITY.md`
 - `https://github.com/memphis-iis/mofacts/wiki/Learning-Algorithms-Reference`
 - `https://github.com/memphis-iis/mofacts/wiki/Local-Install`
+
 
 

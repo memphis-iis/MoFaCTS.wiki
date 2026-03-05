@@ -1,4 +1,4 @@
-# MoFaCTS Wiki Documentation Audit Report
+﻿# MoFaCTS Wiki Documentation Audit Report
 
 **Audit Date:** 2026-02-15  
 **Auditor Role:** Senior Technical Editor / UX Documentation Specialist / Software Quality Auditor  
@@ -12,15 +12,15 @@
 ### Overall Strengths
 
 1. **Clear information architecture exists.** The wiki has a role-based Home page, a functional sidebar, and a Documentation Scope and Policy page that establishes source-of-truth rules. This is better than most open-source projects.
-2. **Strong onboarding funnel for teachers.** The Teacher-First-Hour → Quick-Start-Content-Creation → Class-Setup-and-Assignment-Workflow chain is well-sequenced and avoids unnecessary depth.
+2. **Strong onboarding funnel for teachers.** The Teacher-First-Hour  Quick-Start-Content-Creation  Class-Setup-and-Assignment-Workflow chain is well-sequenced and avoids unnecessary depth.
 3. **Glossary and terminology discipline.** A canonical Glossary exists and several pages cross-reference it. The `deliveryparams` vs `uiSettings` boundary is clearly drawn.
-4. **Troubleshooting page is well-structured.** The symptom → cause → fix decision tree with deployment-branch awareness is excellent and avoids the common anti-pattern of mixing dev/prod advice.
-5. **Content authoring split (Concepts / Reference Tables / Cookbook) is a sound architecture** in principle—it separates "why" from "what" from "how."
+4. **Troubleshooting page is well-structured.** The symptom  cause  fix decision tree with deployment-branch awareness is excellent and avoids the common anti-pattern of mixing dev/prod advice.
+5. **Content authoring split (Concepts / Reference Tables / Cookbook) is a sound architecture** in principleit separates "why" from "what" from "how."
 
 ### Major Weaknesses
 
 1. **Duplicated reference tables.** The Content-Creation-and-Posting "routing hub" page contains a full copy of the Feedback & Review uiSettings table that also lives in Content-Creation-Reference-Tables, directly violating its own stated purpose.
-2. **Bloated, near-identical "See Also" sections.** Most pages carry 8–14 See Also links that are largely the same set, creating visual noise and maintenance burden without aiding navigation.
+2. **Bloated, near-identical "See Also" sections.** Most pages carry 814 See Also links that are largely the same set, creating visual noise and maintenance burden without aiding navigation.
 3. **Stale dates and legacy formatting.** Six pages still show "Last Updated: 2025-01-12" while the rest show "2026-02-15." Assessment Sessions still uses XML tag notation (`<clustersrepeated>`) for a JSON-formatted system.
 4. **No visual aids anywhere.** Zero screenshots, diagrams, or annotated UI images across 40 pages. This is a critical gap for a system with significant UI-driven workflows.
 5. **Researcher documentation is skeletal.** Three pages (Researcher-Overview, Consent-and-Privacy, Citation-and-Attribution) are stubs with essentially no substantive content.
@@ -30,7 +30,7 @@
 | # | Fix | Impact | Effort |
 |---|-----|--------|--------|
 | 1 | Remove duplicated uiSettings tables from Content-Creation-and-Posting; keep only in Reference Tables | Eliminates the single largest redundancy and confusion about which page is canonical | Low |
-| 2 | Standardize See Also sections to ≤5 links per page, role-relevant only | Reduces noise on every page; simplifies maintenance | Medium |
+| 2 | Standardize See Also sections to 5 links per page, role-relevant only | Reduces noise on every page; simplifies maintenance | Medium |
 | 3 | Update 6 stale page dates; remove XML tag notation from Assessment Sessions | Fixes correctness issues that erode trust | Low |
 | 4 | Add annotated screenshots for the 4 core workflows (upload, assign, practice, export) | Largest single usability improvement possible | Medium |
 | 5 | Consolidate or substantively expand the 3 researcher stub pages | Closes the biggest audience gap | Medium |
@@ -41,8 +41,8 @@
 
 ### 1. Duplicated uiSettings Feedback Tables
 
-**Location A:** [Content-Creation-Reference-Tables.md](Content-Creation-Reference-Tables.md) — "Feedback & Review Interface" table + "Feedback Interactions" section (lines ~155–195).  
-**Location B:** [Content-Creation-and-Posting.md](Content-Creation-and-Posting.md) — identical table block appended after the "routing hub" navigation section.
+**Location A:** [Content-Creation-Reference-Tables.md](Content-Creation-Reference-Tables.md)  "Feedback & Review Interface" table + "Feedback Interactions" section (lines ~155195).  
+**Location B:** [Content-Creation-and-Posting.md](Content-Creation-and-Posting.md)  identical table block appended after the "routing hub" navigation section.
 
 **Evidence:** Both contain the identical `displayUserAnswerInFeedback`, `displayCorrectAnswerInCenter`, `singleLineFeedback`, `feedbackDisplayPosition`, `onlyShowSimpleFeedback`, `suppressFeedbackDisplay`, `incorrectColor`, `correctColor` table rows and the identical four-bullet "Feedback Interactions" explanation.
 
@@ -52,7 +52,7 @@
 
 ### 2. Bloated See Also Sections
 
-**Scope:** 25+ pages carry See Also blocks of 8–14 links. The following link set appears in approximately 15 pages nearly verbatim:
+**Scope:** 25+ pages carry See Also blocks of 814 links. The following link set appears in approximately 15 pages nearly verbatim:
 
 ```
 Quick Start, Content Creation Overview, Learning Sessions, Assessment Sessions,
@@ -68,13 +68,13 @@ Stimulus Files, Trial Types, Audio & Speech, Settings.json, Troubleshooting, FAQ
 
 **Impact:** The See Also sections become invisible through repetition. A user on the Assessment Sessions page does not need a link to Quick Start; they are far past that stage.
 
-**Fix:** Cap See Also at 5 links per page. Select only links that are (a) the logical next/previous page for the reader's workflow, or (b) a genuinely related reference not already linked in the body text. Remove "Questions? Check the FAQ" boilerplate footer from all pages—it is already in the sidebar.
+**Fix:** Cap See Also at 5 links per page. Select only links that are (a) the logical next/previous page for the reader's workflow, or (b) a genuinely related reference not already linked in the body text. Remove "Questions? Check the FAQ" boilerplate footer from all pagesit is already in the sidebar.
 
 ### 3. Quick-Start-Content-Creation Duplicates Reference Tables Content
 
 **Overlap:** The Quick Start page includes a `setspec` field table (6 rows), a delivery parameters table (4 rows), and stimulus file structure examples that overlap significantly with Content-Creation-Reference-Tables.
 
-**Assessment:** This is *partially justified*—a quick start should be self-contained. However, the setspec table and the delivery params table are simplified subsets presented without marking them as such, which risks readers treating the Quick Start as the complete reference.
+**Assessment:** This is *partially justified*a quick start should be self-contained. However, the setspec table and the delivery params table are simplified subsets presented without marking them as such, which risks readers treating the Quick Start as the complete reference.
 
 **Fix:** Keep the Quick Start tables but add a note above each: "Subset of most common fields. For the complete reference, see [Content Creation Reference Tables](Content-Creation-Reference-Tables)." This preserves self-containment while preventing misuse as a complete reference.
 
@@ -92,7 +92,7 @@ These are not identical but cover the same ground with varying detail.
 
 ### 5. Terminology Notes Repeated
 
-The note "some admin pages call lessons 'content modules'—they are the same learner-facing item" appears in:
+The note "some admin pages call lessons 'content modules'they are the same learner-facing item" appears in:
 - Student-Overview.md
 - Quick-Start-Content-Creation.md
 
@@ -112,7 +112,7 @@ The Learning Algorithms Reference page also documents the default probability mo
 | Redundancy | Action | Pages Affected |
 |---|---|---|
 | uiSettings tables in hub page | Delete from Content-Creation-and-Posting | 1 page |
-| See Also bloat | Trim to ≤5 per page | ~25 pages |
+| See Also bloat | Trim to 5 per page | ~25 pages |
 | Quick Start field tables | Add "subset" disclaimer + link | 1 page |
 | "What is MoFaCTS" repeats | Consolidate to Home + Student-Overview | 2 pages |
 | Terminology notes | Keep in Student-Overview only | 1 page |
@@ -135,7 +135,7 @@ The Learning Algorithms Reference page also documents the default probability mo
 
 ### Sections Requiring Rewrite
 
-#### 1. Assessment Sessions — `conditiontemplatesbygroup` Explanation (Critical)
+#### 1. Assessment Sessions  `conditiontemplatesbygroup` Explanation (Critical)
 
 **Current state:** Wall-of-text prose with embedded XML notation for a JSON system. Sentences like "this is a consecutive list of x-y pairs indicating the sequential chunks of clusters" are grammatically strained and conceptually overloaded.
 
@@ -150,13 +150,13 @@ The Learning Algorithms Reference page also documents the default probability mo
 2. A worked example with line-by-line annotation
 3. Remove all XML notation; use JSON exclusively
 
-#### 2. Data-Output — Column Descriptions (High Priority)
+#### 2. Data-Output  Column Descriptions (High Priority)
 
 **Current state:** Many column descriptions contain raw JavaScript code (`d(lasta.guiSource, '')`, `isStudy ? "HINT_REQUEST" : "ATTEMPT"`) instead of plain-English descriptions. Several have inline comments like `// where is ttype set?` and `//why?` which are developer notes, not documentation.
 
 **Recommended rewrite:** Replace every JavaScript expression with a plain-English description. Move code references to a "Developer Notes" subsection or inline code comments.
 
-#### 3. Learning Sessions — Variable Table Formatting (Medium Priority)
+#### 3. Learning Sessions  Variable Table Formatting (Medium Priority)
 
 **Current state:** The `calculateProbability` variable table has broken formatting:
 - `p.clusterPrevious CalculatedProbabilities` appears to have a line break in the variable name
@@ -168,9 +168,9 @@ The Learning Algorithms Reference page also documents the default probability mo
 #### 4. Unit Table in Content-Creation-Reference-Tables (Medium Priority)
 
 **Current state:** Contains multiple typos:
-- "mininmum" → "minimum"
-- "maximuum" → "maximum"
-- "susequent" → "subsequent"
+- "mininmum"  "minimum"
+- "maximuum"  "maximum"
+- "susequent"  "subsequent"
 - "inconsequential" should be "non-sequential" (in clusterlist description for Assessment Sessions)
 
 **Fix:** Correct all typos. These are in reference tables that authors will copy-paste from, making accuracy critical.
@@ -181,7 +181,7 @@ The Learning Algorithms Reference page also documents the default probability mo
 
 2. **Video Sessions (710 lines):** Well-structured but very long. Consider splitting into "Basic Video Units" (shorter, for teachers) and "Adaptive Video Logic" (longer, for researchers/advanced authors). The adaptive logic system is a specialist feature.
 
-3. **Admin-Reference:** The page alternates between terse feature descriptions and verbose prose. Normalize to a consistent level of detail. The Content Upload, Data Download, and Class Edit sections read like auto-generated feature specs—tighten the language.
+3. **Admin-Reference:** The page alternates between terse feature descriptions and verbose prose. Normalize to a consistent level of detail. The Content Upload, Data Download, and Class Edit sections read like auto-generated feature specstighten the language.
 
 ---
 
@@ -216,8 +216,8 @@ The Learning Algorithms Reference page also documents the default probability mo
 
 ### Recommended Corrections
 
-1. **Assessment Sessions:** Full rewrite of the `conditiontemplatesbygroup` section using JSON-only notation. Estimated 2–3 hours.
-2. **Data Output:** Replace all JavaScript expressions in column descriptions with plain English. Estimated 1–2 hours.
+1. **Assessment Sessions:** Full rewrite of the `conditiontemplatesbygroup` section using JSON-only notation. Estimated 23 hours.
+2. **Data Output:** Replace all JavaScript expressions in column descriptions with plain English. Estimated 12 hours.
 3. **Learning Sessions variable table:** Fix broken formatting and remove double-brace JSON. Estimated 30 minutes.
 4. **Date normalization:** Update all 6 stale dates. Estimated 10 minutes.
 5. **Typo corrections:** Fix "mininmum," "maximuum," "susequent," "inconsequential" in Reference Tables. Estimated 5 minutes.
@@ -230,12 +230,12 @@ The Learning Algorithms Reference page also documents the default probability mo
 
 | Audience | Current Path | Gap |
 |---|---|---|
-| **Students** | Student-Overview → practice | Good. No gap for basic use. Speech recognition setup requires Google API key creation which may be beyond many students. |
-| **Teachers** | Teacher-First-Hour → Quick Start → Class Setup | Good sequencing. Missing: no screenshot walkthrough of the upload UI. A teacher who has never seen the interface has to guess at button locations. |
-| **Content Authors** | Quick Start → Concepts → Reference Tables → Cookbook | Over-fragmented. A teacher creating their second lesson must navigate 4 pages to find a field name. The Reference Tables page is the practical workhorse but is buried one hop too deep. |
-| **Developers** | Developer-Documentation-Map → Local Install → Architecture → Data Model | Good. The Documentation Map page is an excellent routing mechanism. Gap: no "first contribution" tutorial beyond the brief workflow in Local Install. |
-| **Administrators** | Getting Started → Remote Install → Settings.json | Good. Remote Install is comprehensive and actionable. Gap: no monitoring/alerting setup beyond "use uptime monitor." |
-| **Researchers** | Researcher Overview → Data Output / Consent / Citation | **Critical gap.** Researcher Overview is a 15-line stub. Consent-and-Privacy is a pointer page. Citation-and-Attribution has no actual citation. Data Output assumes DataShop expertise. A researcher new to MoFaCTS has no meaningful onboarding path. |
+| **Students** | Student-Overview  practice | Good. No gap for basic use. Speech recognition setup requires Google API key creation which may be beyond many students. |
+| **Teachers** | Teacher-First-Hour  Quick Start  Class Setup | Good sequencing. Missing: no screenshot walkthrough of the upload UI. A teacher who has never seen the interface has to guess at button locations. |
+| **Content Authors** | Quick Start  Concepts  Reference Tables  Cookbook | Over-fragmented. A teacher creating their second lesson must navigate 4 pages to find a field name. The Reference Tables page is the practical workhorse but is buried one hop too deep. |
+| **Developers** | Developer-Documentation-Map  Local Install  Architecture  Data Model | Good. The Documentation Map page is an excellent routing mechanism. Gap: no "first contribution" tutorial beyond the brief workflow in Local Install. |
+| **Administrators** | Getting Started  Remote Install  Settings.json | Good. Remote Install is comprehensive and actionable. Gap: no monitoring/alerting setup beyond "use uptime monitor." |
+| **Researchers** | Researcher Overview  Data Output / Consent / Citation | **Critical gap.** Researcher Overview is a 15-line stub. Consent-and-Privacy is a pointer page. Citation-and-Attribution has no actual citation. Data Output assumes DataShop expertise. A researcher new to MoFaCTS has no meaningful onboarding path. |
 
 ### Missing Workflows
 
@@ -245,7 +245,7 @@ The Learning Algorithms Reference page also documents the default probability mo
 
 3. **"Export and interpret student data" tutorial.** Data Output lists columns but doesn't explain how to answer common questions like "How do I see which students completed the lesson?" or "How do I calculate per-student accuracy?"
 
-4. **"Update a live lesson" workflow.** No page describes the process for modifying a TDF that students are already using—whether to re-upload, what happens to existing progress, and whether to force-reassign.
+4. **"Update a live lesson" workflow.** No page describes the process for modifying a TDF that students are already usingwhether to re-upload, what happens to existing progress, and whether to force-reassign.
 
 ### Suggested Reorganization
 
@@ -315,20 +315,20 @@ The current sidebar lists 15+ pages in the "For Teachers" section. Add visual gr
 
 | # | Action | Pages | Time |
 |---|---|---|---|
-| 8 | Trim all See Also sections to ≤5 contextually relevant links | ~25 | 2 hr |
+| 8 | Trim all See Also sections to 5 contextually relevant links | ~25 | 2 hr |
 | 9 | Remove boilerplate "Questions?" footer from all pages | ~20 | 30 min |
-| 10 | Rewrite Assessment Sessions `conditiontemplatesbygroup` in JSON-only format with structured table | 1 | 2–3 hr |
-| 11 | Rewrite Data Output column descriptions in plain English | 1 | 1–2 hr |
-| 12 | Consolidate 4 researcher pages into single Researcher Guide | 4→1 | 1 hr |
-| 13 | Add 4 annotated screenshot sets (upload, assign, dashboard, export) | 4+ pages | 3–4 hr |
+| 10 | Rewrite Assessment Sessions `conditiontemplatesbygroup` in JSON-only format with structured table | 1 | 23 hr |
+| 11 | Rewrite Data Output column descriptions in plain English | 1 | 12 hr |
+| 12 | Consolidate 4 researcher pages into single Researcher Guide | 41 | 1 hr |
+| 13 | Add 4 annotated screenshot sets (upload, assign, dashboard, export) | 4+ pages | 34 hr |
 | 14 | Add prerequisite callouts to Assessment Sessions, Video Sessions, Learning Sessions | 3 | 30 min |
 
 ### Long-Term Architectural Documentation Improvements
 
 | # | Action | Time |
 |---|---|---|
-| 15 | Create end-to-end tutorial: "Build a multiple-choice quiz from scratch" | 2–3 hr |
-| 16 | Create end-to-end tutorial: "Import Anki deck and assign to class" | 1–2 hr |
+| 15 | Create end-to-end tutorial: "Build a multiple-choice quiz from scratch" | 23 hr |
+| 16 | Create end-to-end tutorial: "Import Anki deck and assign to class" | 12 hr |
 | 17 | Create end-to-end tutorial: "Export and interpret student data" | 2 hr |
 | 18 | Create "Updating a live lesson" operational guide | 1 hr |
 | 19 | Split Video Sessions into basic (teacher) and advanced (researcher) pages | 2 hr |
@@ -344,56 +344,56 @@ The current sidebar lists 15+ pages in the "For Teachers" section. Add visual gr
 
 ```
 HOME (role router)
-├── FOR STUDENTS
-│   └── Student Overview (self-contained, includes FAQ excerpt)
-│
-├── FOR TEACHERS & AUTHORS
-│   ├── Teacher: First Hour (orientation map)
-│   ├── Quick Start: Content Creation (hands-on tutorial)
-│   ├── Class Setup and Assignment Workflow (end-to-end ops)
-│   ├── Anki Import Guide (specialized import)
-│   ├── AUTHORING REFERENCE
-│   │   ├── Content Creation Concepts (mental model)
-│   │   ├── TDF Field Reference (rename of Reference Tables)
-│   │   ├── Content Creation Cookbook (recipes)
-│   │   ├── Trial Types Reference
-│   │   ├── Stimulus Files Reference
-│   │   └── Audio & Speech Settings
-│   └── SESSION TYPES
-│       ├── Learning Sessions (adaptive units)
-│       ├── Assessment Sessions (fixed-sequence units)
-│       └── Video Units & Adaptive Logic
-│
-├── FOR ADMINISTRATORS
-│   ├── Getting Started: Installation (path chooser)
-│   ├── Local Install (development)
-│   ├── Remote Install (production)
-│   ├── Building from Source
-│   ├── Production Upgrade Checklist
-│   ├── Settings.json Reference
-│   ├── Admin Features Reference
-│   ├── Custom Help Page Setup
-│   └── Cost Analysis
-│
-├── FOR DEVELOPERS
-│   ├── Developer Documentation Map (routing)
-│   ├── Developer Architecture
-│   ├── Developer Data Model
-│   ├── Developer API Method Contracts
-│   └── Learning Algorithms Reference
-│
-├── FOR RESEARCHERS
-│   └── Researcher Guide (merged: overview, consent, citation, experiment routes)
-│
-├── REFERENCE
-│   ├── Glossary (canonical terms)
-│   ├── Data Output & Reports
-│   ├── Troubleshooting (canonical triage)
-│   └── FAQ (conceptual Q&A only)
-│
-└── META
-    ├── Documentation Scope and Policy
-    └── Wiki Reorg Execution Plan (internal)
+ FOR STUDENTS
+    Student Overview (self-contained, includes FAQ excerpt)
+
+ FOR TEACHERS & AUTHORS
+    Teacher: First Hour (orientation map)
+    Quick Start: Content Creation (hands-on tutorial)
+    Class Setup and Assignment Workflow (end-to-end ops)
+    Anki Import Guide (specialized import)
+    AUTHORING REFERENCE
+       Content Creation Concepts (mental model)
+       TDF Field Reference (rename of Reference Tables)
+       Content Creation Cookbook (recipes)
+       Trial Types Reference
+       Stimulus Files Reference
+       Audio & Speech Settings
+    SESSION TYPES
+        Learning Sessions (adaptive units)
+        Assessment Sessions (fixed-sequence units)
+        Video Units & Adaptive Logic
+
+ FOR ADMINISTRATORS
+    Getting Started: Installation (path chooser)
+    Local Install (development)
+    Remote Install (production)
+    Building from Source
+    Production Upgrade Checklist
+    Settings.json Reference
+    Admin Features Reference
+    Custom Help Page Setup
+    Cost Analysis
+
+ FOR DEVELOPERS
+    Developer Documentation Map (routing)
+    Developer Architecture
+    Developer Data Model
+    Developer API Method Contracts
+    Learning Algorithms Reference
+
+ FOR RESEARCHERS
+    Researcher Guide (merged: overview, consent, citation, experiment routes)
+
+ REFERENCE
+    Glossary (canonical terms)
+    Data Output & Reports
+    Troubleshooting (canonical triage)
+    FAQ (conceptual Q&A only)
+
+ META
+     Documentation Scope and Policy
+     Wiki Reorg Execution Plan (internal)
 ```
 
 ### Canonical Terminology Glossary (Additions)
@@ -416,13 +416,13 @@ The existing Documentation Scope and Policy page establishes the right principle
 
 1. **Rule: No substantive documentation in repo READMEs.** Repo READMEs should contain at most: one-paragraph project summary, link to wiki, and development-only setup commands. All explanatory content belongs in the wiki.
 2. **Rule: `svelte-app/docs/` is for planning documents only.** Planning docs should carry a `Status: Planning` header and an explicit expiration date.
-3. **Rule: Wiki pages are the only place where field names and behaviors are authoritatively defined.** If code behavior conflicts with wiki, file a bug—don't silently update only the wiki.
+3. **Rule: Wiki pages are the only place where field names and behaviors are authoritatively defined.** If code behavior conflicts with wiki, file a bugdon't silently update only the wiki.
 
 ### Documentation Maintenance Workflow
 
 To prevent future drift:
 
-1. **PR template addition.** Add a checkbox to the GitHub PR template: "☐ If this PR changes method signatures, field names, UI labels, or settings behavior, the corresponding wiki page has been updated."
+1. **PR template addition.** Add a checkbox to the GitHub PR template: " If this PR changes method signatures, field names, UI labels, or settings behavior, the corresponding wiki page has been updated."
 2. **Quarterly review cadence.** Every quarter, one maintainer reviews all "Last Updated" dates. Any page not updated in >6 months gets a freshness review.
 3. **Role-based ownership.** Assign wiki page ownership by section:
    - Teacher/Author pages: content lead
@@ -434,3 +434,5 @@ To prevent future drift:
 ---
 
 **End of Audit Report**
+
+

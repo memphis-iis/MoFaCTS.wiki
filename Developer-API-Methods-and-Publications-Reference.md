@@ -4,6 +4,8 @@
 
 Generated on 2026-02-15 by `mofacts/scripts/generateApiDocs.js`.
 
+Last verified against current runtime docs on 2026-03-04.
+
 ## Meteor Methods
 
 ### Synchronous (68)
@@ -186,4 +188,5 @@ Generated on 2026-02-15 by `mofacts/scripts/generateApiDocs.js`.
 
 ## HTTP Endpoints
 - `GET /health` - Basic process health payload.
+
 

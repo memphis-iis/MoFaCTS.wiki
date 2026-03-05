@@ -7,7 +7,7 @@
 
 _Last updated: 2025-11-21_
 
-This document expands the high-level â€œcontrol the global stateâ€ idea into an actionable plan for refactoring `mofacts/client/views/experiment/card.js`. The goal is to eliminate ad-hoc mutations of `cardState`, `srState`, `trialState`, `timeoutState`, and the scattered `Session` keys so the rest of the refactor can rely on predictable, testable abstractions.
+This document expands the high-level control the global state idea into an actionable plan for refactoring `mofacts/client/views/experiment/card.js`. The goal is to eliminate ad-hoc mutations of `cardState`, `srState`, `trialState`, `timeoutState`, and the scattered `Session` keys so the rest of the refactor can rely on predictable, testable abstractions.
 
 ---
 
@@ -46,7 +46,7 @@ Action (completed): captured a definitive list by grepping for `cardState.get`, 
 
 ## 4. Detailed Implementation Plan
 
-### Phase 0 â€“ Source of Truth Audit
+### Phase 0  Source of Truth Audit
 1. Generate reports for each state bucket (`cardState`, `srState`, etc.) with:
    ```bash
    rg -n "cardState\\.(get|set)" client/views/experiment/card.js > docs/cardState-usage.txt
@@ -61,7 +61,7 @@ Deliverable: this document's state inventory and status notes list each key fami
 
 > _Status (complete)_: If you generate raw grep outputs (cardState, srState, trialState, timeoutState, Session get/set), keep them as local artifacts for posterity. Re-run the scripts if new state buckets are added.
 
-### Phase 1 â€“ CardStore Skeleton
+### Phase 1  CardStore Skeleton
 1. Create `client/views/experiment/modules/cardStore.js`:
    - Import `ReactiveDict`.
    - Instantiate internal dicts (`card`, `sr`, `trial`, `timeout`).
@@ -81,7 +81,7 @@ Deliverable: this document's state inventory and status notes list each key fami
 
 > _Status (complete)_: `client/views/experiment/modules/cardStore.js` seeds all dicts within `initialize()`, exposes typed accessors, and `Template.card.onCreated/onDestroyed` invoke `CardStore.initialize()` / `CardStore.destroy()` to guarantee clean lifecycles.
 
-### Phase 2 â€“ Accessor Migration
+### Phase 2  Accessor Migration
 Iterate through features, replacing direct `cardState`/`srState` manipulation with store calls. Suggested order:
 1. **UI flags & helpers** (button trials, submission locks, `displayFeedback`):
    - Replace `cardState.get('buttonTrial')` with `CardStore.isButtonTrial()`.
@@ -99,7 +99,7 @@ Each sub-step should include:
 - Removing `import { ReactiveDict }` usage from the feature file (if moved).
 - Adding unit-level comments so future authors know which CardStore API to use.
 
-### Phase 3 â€“ Session Key Hardening
+### Phase 3  Session Key Hardening
 1. Identify keys that should not be mutated outside dedicated controllers (e.g., `Session.set('currentDeliveryParams', ...)`).
 2. Build small helper modules (`deliveryParamsStore`, `experimentStateStore`) or extend CardStore to proxy these keys.
 3. Update code to call `DeliveryParamsStore.get()` instead of `Session.get(...)` in helpers/events.
@@ -107,10 +107,10 @@ Each sub-step should include:
 
 > _Status (complete)_: `DeliveryParamsStore` now wraps `currentDeliveryParams`, and the card template plus supporting modules read/write the object exclusively through the facade alongside the other Session facades.
 
-### Phase 4 â€“ Enforcement & Cleanup
+### Phase 4  Enforcement & Cleanup
 1. Remove direct exports of `cardState` and friends. Only the store module should hold references.
 2. Replace remaining `cardState.` occurrences with CardStore accessors (verify via `rg`).
-3. Add lint rule or grep-able comment block at the top of `card.js` stating the policy (â€œDo not use `cardState` directly; import CardStore insteadâ€).
+3. Add lint rule or grep-able comment block at the top of `card.js` stating the policy (Do not use `cardState` directly; import CardStore instead).
 4. Update relevant docs (CARD_JS_ARCHITECTURE, README_CARD_REFACTORING) to reflect the new architecture.
 
 > _Update (2025-11-21)_: Complete. `client/views/experiment/modules/cardStore.js` now only exports `CardStore`, and `card.js` declares an inline `no-restricted-imports` rule to block direct `cardState`/`srState`/`trialState`/`timeoutState` imports. `rg "cardState\."`, `rg "srState\."`, `rg "trialState\."`, and `rg "timeoutState\."` all return no matches outside the store module, so lingering direct mutations have been removed ahead of the broader trial-state refactor.
@@ -130,8 +130,8 @@ Each sub-step should include:
 ---
 
 ## 6. Risks & Mitigations
-- **Missed keys**: If a `cardState` entry isnâ€™t migrated, behavior may diverge. Mitigate by running the grep report after each phase.
-- **Reactive ripple effects**: Moving data can break autoruns if dependencies arenâ€™t tracked. Ensure CardStore uses `ReactiveVar`/`Tracker.Dependency` for derived selectors where needed.
+- **Missed keys**: If a `cardState` entry isnt migrated, behavior may diverge. Mitigate by running the grep report after each phase.
+- **Reactive ripple effects**: Moving data can break autoruns if dependencies arent tracked. Ensure CardStore uses `ReactiveVar`/`Tracker.Dependency` for derived selectors where needed.
 - **Session coupling**: Some `Session` data is shared outside card.js. Coordinate with owners (e.g., `unitEngine`) before wrapping those keys.
 
 ---
@@ -142,6 +142,8 @@ Each sub-step should include:
 3. Re-run the Phase 0 scripts whenever new card-scoped state appears to keep the appendices current and help reviewers catch regressions quickly.
 
 With those follow-ups, the codebase remains ready for the trial-state refactor and other elegance improvements.
+
+
 
 
 

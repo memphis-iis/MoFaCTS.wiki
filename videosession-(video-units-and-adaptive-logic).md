@@ -1,6 +1,6 @@
-# Video Units and Adaptive Logic
+﻿# Video Units and Adaptive Logic
 
-**Last Updated:** 2026-02-15 | **For:** Teachers, researchers, and developers | **Level:** Advanced
+**Last Updated:** 2026-03-04 | **For:** Teachers, researchers, and developers | **Level:** Advanced
 
 ## Overview
 
@@ -71,6 +71,8 @@ A simple video unit shows a video with **fixed questions** at predetermined time
 "videosource": "my-video.mp4"
 ```
 (File must be uploaded with the TDF package)
+
+Use canonical asset references for local media and validate runtime resolution before assignment.
 
 ### Empty Questions (Continuous Playback)
 
@@ -232,7 +234,7 @@ unit[1] = Final
 **After processing `"2,t"`:**
 ```
 unit[0] = pretest
-unit[1] = video (from template[0]) ← INSERTED
+unit[1] = video (from template[0])  INSERTED
 unit[2] = Final
 ```
 
@@ -252,11 +254,17 @@ unit[2] = Final
 **After processing `"2,f"`:**
 ```
 unit[0] = pretest
-unit[1] = video (with hardcoded + adaptive questions) ← MODIFIED
+unit[1] = video (with hardcoded + adaptive questions)  MODIFIED
 unit[2] = Final
 ```
 
 **Use case:** When you have a **pre-existing video unit** with hardcoded questions, and you want to **add MORE questions** based on student performance.
+
+## Operational Validation
+
+1. Verify at least one complete video run with pause/question checkpoints.
+2. Verify no blank-screen transitions after feedback.
+3. Verify inserted/modified adaptive units appear at expected sequence positions.
 
 ### Comparison Example
 
@@ -347,8 +355,8 @@ IF <condition> THEN <action> AT <timestamp>
 **Examples:**
 
 ```
-NOT C5S0              → Student got cluster 5 wrong
-NOT C2S0 OR NOT C4S0  → Student got cluster 2 OR cluster 4 wrong (or both)
+NOT C5S0               Student got cluster 5 wrong
+NOT C2S0 OR NOT C4S0   Student got cluster 2 OR cluster 4 wrong (or both)
 ```
 
 ### Action Syntax
@@ -499,9 +507,9 @@ NOT C2S0 OR NOT C4S0  → Student got cluster 2 OR cluster 4 wrong (or both)
 3. **System builds Video 1 unit:**
    - Takes `unitTemplate[0]`
    - Evaluates logic for position "2":
-     - `IF NOT C5S0 THEN C8S0 AT 174` → TRUE (got C5 wrong) → Add C8 at 174s
-     - `IF NOT C2S0 OR NOT C4S0 THEN C9S0 AT 215` → TRUE (got C4 wrong) → Add C9 at 215s
-     - `IF NOT C6S0 THEN C10S0 AT 308` → FALSE (got C6 correct) → Skip
+     - `IF NOT C5S0 THEN C8S0 AT 174`  TRUE (got C5 wrong)  Add C8 at 174s
+     - `IF NOT C2S0 OR NOT C4S0 THEN C9S0 AT 215`  TRUE (got C4 wrong)  Add C9 at 215s
+     - `IF NOT C6S0 THEN C10S0 AT 308`  FALSE (got C6 correct)  Skip
    - Inserts video at position 2 with questions [C8, C9] at times [174s, 215s]
 4. **System builds Video 2 unit** (similar process for position "3")
 5. **Final sequence:**
@@ -538,24 +546,24 @@ NOT C2S0 OR NOT C4S0  → Student got cluster 2 OR cluster 4 wrong (or both)
 
 | Rule | Translation |
 |------|-------------|
-| `IF NOT C5S0 THEN C8S0 AT 174` | If student missed "Producer" → pause at 2:54, ask Q8 |
-| `IF NOT C2S0 OR NOT C4S0 THEN C9S0 AT 215` | If student missed "Photosynthesis" OR "Carbon Cycle" → pause at 3:35, ask Q9 |
-| `IF NOT C6S0 THEN C10S0 AT 308` | If student missed "Consumer" → pause at 5:08, ask Q10 |
-| `IF NOT C4S0 OR NOT C6S0 THEN C11S0 AT 367` | If student missed "Carbon Cycle" OR "Consumer" → pause at 6:07, ask Q11 |
-| `IF NOT C4S0 OR NOT C7S0 THEN C12S0 AT 441` | If student missed "Carbon Cycle" OR "Decomposer" → pause at 7:21, ask Q12 |
-| `IF NOT C3S0 THEN C13S0 AT 568` | If student missed "Cellular Respiration" → pause at 9:28, ask Q13 |
+| `IF NOT C5S0 THEN C8S0 AT 174` | If student missed "Producer"  pause at 2:54, ask Q8 |
+| `IF NOT C2S0 OR NOT C4S0 THEN C9S0 AT 215` | If student missed "Photosynthesis" OR "Carbon Cycle"  pause at 3:35, ask Q9 |
+| `IF NOT C6S0 THEN C10S0 AT 308` | If student missed "Consumer"  pause at 5:08, ask Q10 |
+| `IF NOT C4S0 OR NOT C6S0 THEN C11S0 AT 367` | If student missed "Carbon Cycle" OR "Consumer"  pause at 6:07, ask Q11 |
+| `IF NOT C4S0 OR NOT C7S0 THEN C12S0 AT 441` | If student missed "Carbon Cycle" OR "Decomposer"  pause at 7:21, ask Q12 |
+| `IF NOT C3S0 THEN C13S0 AT 568` | If student missed "Cellular Respiration"  pause at 9:28, ask Q13 |
 
 **Example Student Path:**
 
 Student gets C2, C4, and C6 wrong on pretest.
 
 **Video 1 will have:**
-- ✓ At 2:54 (174s): **No** question (got C5 correct)
-- ✓ At 3:35 (215s): **Q9** (got C4 wrong)
-- ✓ At 5:08 (308s): **Q10** (got C6 wrong)
-- ✓ At 6:07 (367s): **Q11** (got C4 AND C6 wrong)
-- ✓ At 7:21 (441s): **Q12** (got C4 wrong)
-- ✓ At 9:28 (568s): **No** question (got C3 correct)
+-  At 2:54 (174s): **No** question (got C5 correct)
+-  At 3:35 (215s): **Q9** (got C4 wrong)
+-  At 5:08 (308s): **Q10** (got C6 wrong)
+-  At 6:07 (367s): **Q11** (got C4 AND C6 wrong)
+-  At 7:21 (441s): **Q12** (got C4 wrong)
+-  At 9:28 (568s): **No** question (got C3 correct)
 
 Total: 4 adaptive questions during the video.
 
@@ -577,8 +585,8 @@ We want the final sequence to be:
 ```
 Position 0: pretest
 Position 1: (something here)
-Position 2: video1  ← First insertion
-Position 3: video2  ← Second insertion
+Position 2: video1   First insertion
+Position 3: video2   Second insertion
 Position 4: Final
 ```
 
@@ -644,9 +652,9 @@ Yes! Each unit can have its own `adaptive` logic that triggers when that unit co
 ```
 Video timeline:
 0:00-1:45  Introduction to producers
-1:46-2:54  Explanation of photosynthesis ← Good time for producer question
+1:46-2:54  Explanation of photosynthesis  Good time for producer question
 2:55-4:20  Discussion of consumers
-4:21-5:15  Examples of food chains ← Good time for consumer question
+4:21-5:15  Examples of food chains  Good time for consumer question
 ```
 
 Corresponding logic:
@@ -705,5 +713,7 @@ clientConsole(2, 'Inserted', templates.length, 'unitTemplates');
 - [Stimulus Files](Stimulus-files-(content)) - Question content and media
 - [Content Creation and Posting](Content-Creation-and-Posting) - Authoring hub
 - [Troubleshooting](Troubleshooting) - Issue triage
+
+
 
 
