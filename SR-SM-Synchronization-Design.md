@@ -14,7 +14,7 @@
 
 ### SR Blocks Timeout (By Design!)
 
-From [card.js:349-354](mofacts/client/views/experiment/card.js#L349-L354):
+From [card.ts:349-354](../mofacts/svelte-app/mofacts/client/views/experiment/card.ts#L349-L354):
 
 ```javascript
 } else if (waitingForTranscription) {

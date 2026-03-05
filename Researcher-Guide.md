@@ -59,7 +59,7 @@ MoFaCTS is an application platform; **institution-specific consent language, IRB
 
 1. **Software version:** Record the exact version/commit hash used in your study. Include the deployment date.
 2. **Learning model literature:** If your study uses or references the adaptive scheduling algorithm, cite the relevant papers from the [Learning Algorithms Reference](Learning-Algorithms-Reference#references).
-3. **CITATION.cff:** A machine-readable citation file is available at [`svelte-app/CITATION.cff`](https://github.com/memphis-iis/mofacts/blob/main/svelte-app/CITATION.cff).
+3. **CITATION.cff:** A machine-readable citation file is available at [`svelte-app/CITATION.cff`](https://github.com/memphis-iis/mofacts/blob/staging/svelte-app/CITATION.cff).
 4. **Protocol alignment:** Keep local protocol documents aligned with the exact deployment revision to ensure reproducibility.
 
 ---

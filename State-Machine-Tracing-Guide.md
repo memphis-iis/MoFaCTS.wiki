@@ -377,8 +377,8 @@ All state machine logs follow this format:
 - Result: 10ms fade was too fast for smooth animation, causing visible flashing
 
 **Files Changed:**
-- [card.js:1292](../mofacts/client/views/experiment/card.js#L1292) - Changed `getTransitionDuration()` to read `--transition-smooth` instead of `--transition-instant`
-- [classic.css:1005](../mofacts/public/styles/classic.css#L1005) - Updated `#trialContentWrapper` transition to use `--transition-smooth`
+- [card.ts:1292](../mofacts/svelte-app/mofacts/client/views/experiment/card.ts#L1292) - Changed `getTransitionDuration()` to read `--transition-smooth` instead of `--transition-instant`
+- [classic.css:1005](../mofacts/svelte-app/mofacts/public/styles/classic.css#L1005) - Updated `#trialContentWrapper` transition to use `--transition-smooth`
 - Added GPU acceleration hints (`will-change: opacity` and `transform: translateZ(0)`)
 
 **Why This Happened:**
