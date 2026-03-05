@@ -4,7 +4,7 @@
 
 ## Start Here
 
-1. Build your first lesson package: [5-Minute Quick Start](#-5-minute-quick-start)
+1. Build your first lesson package: [5-Minute Quick Start](#5-minute-quick-start)
 2. Complete the teacher assignment flow: [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow)
 
 Welcome! This guide will help you create your first MoFaCTS lesson in just a few steps.

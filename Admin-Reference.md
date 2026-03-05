@@ -27,8 +27,8 @@ This page provides a comprehensive reference for all administrative and teaching
 | Admin, Teacher         | [Class Edit](#Class-Edit)           | Admins and Teachers can edit classes.             |
 | Admin, Teacher         | [TDF Assignment Edit](#TDF-Assignment-Edit)  | Admins and Teachers can edit TDF assignments.     |
 | Admin, Teacher         | [Instructor Reporting](#Instructor-Reporting) | Admins and Teachers can access instructor reports.|
-| Admin                  | [Show TDF admin info](#Show-TDF-admin-info)  | Admins can view additional information about TDFs.|
-| Admin                  | [Disable selected TDFs](#Disable-selected-TDFs)| Admins can disable certain TDFs.                  |
+| Admin                  | [Show TDF admin info](#Admin-Controls)  | Admins can view additional information about TDFs.|
+| Admin                  | [Disable selected TDFs](#Admin-Controls)| Admins can disable certain TDFs.                  |
 | Admin                  | [Admin Controls](#Admin-Controls)       | Admins have access to additional administrative controls.|
 | Admin                  | [Content Generation](#Content-Generation)   | Admins can generate content.                      |
 

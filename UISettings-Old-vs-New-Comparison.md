@@ -14,9 +14,9 @@
 
 1. [Quick Summary](#1-quick-summary)
 2. [Field-by-Field Comparison (card_old defaults  new Svelte)](#2-field-by-field-comparison)
-3. [Settings NOT Implemented in Svelte](#3-settings-not-implemented-in-svelte)
-4. [Settings in Svelte That Are NEW (no card_old equivalent)](#4-settings-in-svelte-that-are-new)
-5. [Implementation Differences (same field, different behavior)](#5-implementation-differences)
+3. [Settings NOT Implemented in Svelte](#3-settings-not-wanted-in-svelte-intentionally-excluded)
+4. [Settings in Svelte That Are NEW (no card_old equivalent)](#4-settings-in-svelte-that-are-new-no-cardold-equivalent)
+5. [Implementation Differences (same field, different behavior)](#5-implementation-differences-same-field-different-behavior)
 6. [Component Mapping: Where Each Setting Is Consumed](#6-component-mapping)
 7. [Priority TODO List](#7-priority-todo-list)
 

@@ -12,7 +12,7 @@ This page is the field-level lookup companion to:
 ## Table of Contents
 
 1. [Overview](#overview)
-2. [TDF File Structure](#training-tutor-definition-file-tdf)
+2. [TDF File Structure](#trainingtutor-definition-file-tdf)
    - [Setspec (Lesson Settings)](#setspec)
    - [Units](#unit)
    - [Delivery Parameters](#deliveryparams)
