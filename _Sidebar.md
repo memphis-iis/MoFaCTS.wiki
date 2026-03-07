@@ -70,6 +70,7 @@
 - [State Machine Tracing Guide](State-Machine-Tracing-Guide)
 - [Dependency Policy](Dependency-Policy)
 - [Documentation Scope and Policy](Documentation-Scope-and-Policy)
+- [SEO and AI Discoverability](SEO-and-AI-Discoverability)
 
 ---
 

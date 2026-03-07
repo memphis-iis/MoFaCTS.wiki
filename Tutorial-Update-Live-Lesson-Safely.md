@@ -19,7 +19,7 @@ Apply lesson changes without breaking in-progress learners or reporting continui
 3. Validate with test student accounts.
 4. Upload as new package.
 5. Assign new version to future cohorts/sections.
-6. Retain legacy version for active in-progress users when needed.
+6. Keep currently assigned lesson packages for active in-progress users when needed.
 
 ## High-risk changes
 

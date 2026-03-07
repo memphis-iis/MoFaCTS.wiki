@@ -27,8 +27,6 @@ Annotations:
 
 The Learning Dashboard is your home base for all practice activities. When you open it, you'll see a search bar at the top where you can find lessons quickly by name or tag, and below that, a table listing all your available lessons.
 
-Terminology note: some admin pages still use the legacy term "content module." The canonical term is "lesson." See [Glossary](Glossary).
-
 For each lesson, the dashboard shows how many questions you've answered (Total Trials), your correctness percentage across all attempts (Overall Accuracy), and your performance on the most recent 10 trials (Last 10 Accuracy). You can also see how many minutes you've spent practicing (helpful for meeting course requirements), how many different concepts you've encountered (Items Practiced), how many separate days you've practiced, and when you last worked on the lesson. Small icons indicate whether text-to-speech (headphones icon) or speech recognition (microphone icon) features are available for that lesson.
 
 Lessons you haven't started yet show a green **Start** button. Once you begin, that changes to a blue **Continue** button and all your statistics become visible. The dashboard automatically sorts your recently practiced lessons to the top, making it easy to jump right back in.
@@ -78,7 +76,7 @@ Once enabled, select a practice lesson and speak your answer clearly when each q
 
 - [FAQ](FAQ) - Frequently asked questions
 - [Troubleshooting](Troubleshooting) - Common issue triage
-- [Glossary](Glossary) - Terminology (lesson, content module, etc.)
+- [Glossary](Glossary) - Canonical terminology
 - [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow) - Instructor-side assignment checks
 
 ---

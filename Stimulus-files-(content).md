@@ -30,7 +30,7 @@ Stimulus files should be generated using the format of one of the example files.
 ### Media reference rules
 
 1. Use canonical media references produced by package upload/conversion.
-2. Do not rely on legacy/non-canonical filename fallbacks.
+2. Do not rely on non-canonical filename fallbacks.
 3. Keep media references scoped to the correct package/content set.
 4. If a referenced media asset is unresolved, runtime can hard-fail instead of continuing with missing media.
 

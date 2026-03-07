@@ -19,5 +19,4 @@ This page tracks wiki pages imported from `svelte-app/docs`.
 - [SR/SM Synchronization Design](SR-SM-Synchronization-Design)
 - [State Machine Tracing Guide](State-Machine-Tracing-Guide)
 - [TypeScript Adoption Plan](TypeScript-Adoption-Plan)
-- [UISettings Old vs New Comparison](UISettings-Old-vs-New-Comparison)
 

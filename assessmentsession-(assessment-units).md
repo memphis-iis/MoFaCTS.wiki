@@ -46,7 +46,7 @@ Assessment sessions are configured with the `assessmentsession` object in a unit
 | --- | --- | --- | --- |
 | `conditiontemplatesbygroup` | object | Yes | Core schedule template definition grouped by condition labels. |
 | `initialpositions` | string | Yes | Space-delimited placeholders (for example `A_1 B_1`) that define template start positions and act as a schedule consistency check. |
-| `randomizegroups` | boolean/string | Optional (legacy) | Legacy control for randomization within each group template. Prefer explicit schedule definitions; keep only when reproducing legacy behavior. Alias: `randomizeconditionsbygroup`. |
+| `randomizegroups` | boolean/string | Optional | Controls randomization within each group template. Prefer explicit schedule definitions. Alias: `randomizeconditionsbygroup`. |
 | `clusterlist` | string | Yes | Sequential cluster ranges used by this unit (for example `0-6 12-17`). Reversed ranges are invalid. |
 | `permutefinalresult` | string | Optional | Applies final partitioned shuffling across output index ranges (for example `0-3 4-7 8-10`). |
 | `assignrandomclusters` | boolean/string | Optional | Re-randomizes cluster assignment before schedule build, useful for independent ordering across units. |

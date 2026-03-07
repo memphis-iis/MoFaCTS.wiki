@@ -21,7 +21,7 @@
 
 1. **Duplicated reference tables.** The Content-Creation-and-Posting "routing hub" page contains a full copy of the Feedback & Review uiSettings table that also lives in Content-Creation-Reference-Tables, directly violating its own stated purpose.
 2. **Bloated, near-identical "See Also" sections.** Most pages carry 814 See Also links that are largely the same set, creating visual noise and maintenance burden without aiding navigation.
-3. **Stale dates and legacy formatting.** Six pages still show "Last Updated: 2025-01-12" while the rest show "2026-02-15." Assessment Sessions still uses XML tag notation (`<clustersrepeated>`) for a JSON-formatted system.
+3. **Stale dates and outdated formatting.** Six pages still show "Last Updated: 2025-01-12" while the rest show "2026-02-15." Assessment Sessions still uses XML tag notation (`<clustersrepeated>`) for a JSON-formatted system.
 4. **No visual aids anywhere.** Zero screenshots, diagrams, or annotated UI images across 40 pages. This is a critical gap for a system with significant UI-driven workflows.
 5. **Researcher documentation is skeletal.** Three pages (Researcher-Overview, Consent-and-Privacy, Citation-and-Attribution) are stubs with essentially no substantive content.
 
@@ -200,7 +200,7 @@ The Learning Algorithms Reference page also documents the default probability mo
 
 | Issue | Location | Details |
 |---|---|---|
-| XML notation in JSON system | Assessment-Sessions.md | References `<clustersrepeated>`, `<randomizeconditionsbygroup>`, `<grouptemplatenum>`, `<permutefinalresult>`, `<assignrandomclusters>`, `<clusterlist>` using XML angle-bracket syntax. The actual system uses JSON. This is a legacy artifact from an earlier XML-based format. **Fix:** Replace all XML examples with JSON equivalents. |
+| XML notation in JSON system | Assessment-Sessions.md | References `<clustersrepeated>`, `<randomizeconditionsbygroup>`, `<grouptemplatenum>`, `<permutefinalresult>`, `<assignrandomclusters>`, `<clusterlist>` using XML angle-bracket syntax. The actual system uses JSON. This is an artifact from an earlier XML-based format. **Fix:** Replace all XML examples with JSON equivalents. |
 | `useSpellingCorrection` deprecation | Content-Creation-Reference-Tables | Marked "Deprecated: SymSpell path is deprecated; prefer `lfparameter`" but still listed as a valid field. No migration guide provided. **Fix:** Move to a "Deprecated Fields" section with explicit migration instructions. |
 | `randomizegroups` status | Assessment-Sessions.md | States "not used in recent memory (could be removed)" but still documented as a valid field. **Fix:** Either confirm it works and document it properly, or mark it deprecated. |
 | Double-brace JSON examples | Learning-Sessions.md, Assessment-Sessions.md, Stimulus-Files.md | JSON examples use `{{` and `}}` double braces which are invalid JSON. Likely a template artifact. **Fix:** Replace with single braces `{` and `}`. |

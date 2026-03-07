@@ -1,6 +1,6 @@
 ﻿# Developer Documentation Map
 
-**Last Updated:** 2026-03-04 | **For:** Contributors to `svelte-app`
+**Last Updated:** 2026-03-07 | **For:** Contributors to `svelte-app`
 
 Use this page as the canonical map for development docs.
 
@@ -10,7 +10,7 @@ Use this page as the canonical map for development docs.
 - `svelte-app/docs` is for current reference material, design notes, and planning docs that may change quickly.
 - Imported snapshots from `svelte-app/docs` are maintained in wiki pages with explicit `Source` lines.
 - If guidance conflicts, follow this wiki first, then verify against code.
-- Scope: This documentation map covers **`svelte-app/` only**. `legacy-app/` is archived and not actively documented.
+- Scope: This documentation map covers **`svelte-app/` only**.
 
 ## Start Here (In Order)
 
@@ -25,6 +25,7 @@ Use this page as the canonical map for development docs.
 - Runtime configuration details: [Settings.json Reference](Settings-json-Reference)
 - Operations/security workflow touchpoints: [Admin Reference](Admin-Reference)
 - Learning/session selection logic: [Learning Algorithms Reference](Learning-Algorithms-Reference)
+- Public crawlability and AI discoverability plan/integration: [SEO and AI Discoverability](SEO-and-AI-Discoverability)
 - Meteor method contract format: [Developer API Method Contracts](Developer-API-Method-Contracts)
 - Instructor/content workflow for Anki imports: [Anki Import Guide](Anki-Import-Guide)
 - Security disclosure and reporting: https://github.com/memphis-iis/mofacts/blob/main/svelte-app/SECURITY.md
@@ -43,7 +44,6 @@ These pages were integrated from `svelte-app/docs` and include source attributio
 - [State Machine Tracing Guide](State-Machine-Tracing-Guide)
 - [Open Source Consortium Readiness Plan](Open-Source-Consortium-Readiness-Plan)
 - [TypeScript Adoption Plan](TypeScript-Adoption-Plan)
-- [UISettings Old vs New Comparison](UISettings-Old-vs-New-Comparison)
 - [Developer API Methods and Publications Reference](Developer-API-Methods-and-Publications-Reference)
 - [Documentation Audit Report (2026-02-15)](Documentation-Audit-Report-2026-02-15)
 
@@ -51,7 +51,7 @@ These pages were integrated from `svelte-app/docs` and include source attributio
 
 - New UI work should default to Svelte paths under `mofacts/client/views/experiment/svelte/`.
 - Blaze code remains in production flows; touch Blaze only when task scope requires it.
-- When changing legacy flows, document migration intent toward Svelte.
+- When changing Blaze-connected flows, keep behavior aligned with the active Svelte-target architecture.
 
 ## See Also
 

@@ -238,7 +238,7 @@ Set `buttontrial: "true"` in your unit's delivery params, and:
 
 Media note:
 - Use canonical media references produced by package upload/conversion.
-- Do not rely on legacy filename fallback behavior.
+- Do not rely on non-canonical filename fallback behavior.
 
 ### For Timed Quizzes
 ```json

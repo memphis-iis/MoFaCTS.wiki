@@ -74,7 +74,7 @@ npm run lint
 npm run test:ci
 ```
 
-The lint command may report pre-existing legacy issues; focus on new issues from your change.
+The lint command may report pre-existing issues; focus on new issues from your change.
 
 ## First Safe Change Workflow
 

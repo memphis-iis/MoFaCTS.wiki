@@ -1,267 +1,269 @@
-﻿# Remote Install (Production Server)
+# Remote Install (Production Server)
 
-**Last Updated:** 2026-03-04 | **For:** System administrators | **Version:** Current
+**Last Updated:** 2026-03-07 | **For:** System administrators | **Version:** Current
 
-This guide is the production deployment path for MoFaCTS in `svelte-app`.
+This is the authoritative production cutover runbook for MoFaCTS image deployment on AWS EC2.
 
 ## Outcome
 
-After completing this guide, you will have:
+After this guide:
 
-1. MoFaCTS running in Docker Compose.
-2. HTTPS enabled with a reverse proxy.
-3. Repeatable MongoDB backup/restore commands.
-4. Baseline monitoring checks for uptime and logs.
+1. New production host is fully bootstrapped before traffic cutover.
+2. App runs in Docker Compose (`mofacts` + `mongodb`).
+3. Apache + Let's Encrypt serves HTTPS on `mofacts.optimallearning.org`.
+4. Elastic IP reassociation is used for fast cutover and rollback.
 
 ## Deployment Model
 
-- MoFaCTS app runs in container `mofacts` on port `3000`.
-- MongoDB runs in container `mongodb` on the internal Docker network.
-- A host-level reverse proxy (Caddy, Nginx, or Apache) terminates TLS and forwards traffic to `127.0.0.1:3000`.
+- App container: `mofacts` on `3000`.
+- DB container: `mongodb` (Docker internal network).
+- Edge proxy: **Apache** on host (`80/443`) to `127.0.0.1:3000`.
+- TLS: Certbot (`python3-certbot-apache`).
+- Traffic switch: Elastic IP reassociation.
 
-Core files:
+Core assets:
 
 - Compose: `svelte-app/mofacts/.deploy/docker-compose.yml`
-- Environment template: `svelte-app/mofacts/.deploy/.env.example`
-- Runtime settings defaults to `/app/settings.json` in the image (override with `METEOR_SETTINGS_PATH` if needed)
+- Env template: `svelte-app/mofacts/.deploy/.env.example`
+- Deploy validator: `svelte-app/mofacts/.deploy/server-deploy-validate.sh`
+
+## Critical Sequencing
+
+Do this in order:
+
+1. Build/push image.
+2. Bootstrap new host completely (Docker + Apache + TLS + app running).
+3. Validate host.
+4. Reassociate Elastic IP last.
+
+Do **not** move Elastic IP before step 2 is complete.
 
 ## Prerequisites
 
-- Ubuntu server with public DNS name (example: `mofacts.example.edu`).
-- Docker Engine + Docker Compose plugin installed.
-- Open inbound ports `80` and `443` in firewall/security group.
-- `settings.json` prepared and stored outside the git repo.
+- New EC2 instance (recommended parity with staging: `t3.medium`).
+- Security group inbound:
+  - `22` from admin IPs
+  - `80` from anywhere
+  - `443` from anywhere
+- SSH key for instance login.
+- Domain in DNS (`mofacts.optimallearning.org`).
+- Docker image pushed to registry (for example `ppavlikmemphis/mofacts-mini:<tag>`).
 
-## Initial Server Setup
+## Host Bootstrap (One-Time Per New Server)
 
-1. Create host directories:
+### 1) Install Docker + Compose
+
+```bash
+curl -fsSL https://get.docker.com | sudo sh
+sudo apt-get update
+sudo apt-get install -y docker-compose-plugin
+sudo systemctl enable --now docker
+sudo usermod -aG docker ubuntu
+```
+
+### 2) Prepare runtime directory
 
 ```bash
 sudo mkdir -p /var/www/mofacts
-sudo mkdir -p /dynamic-assets
-sudo mkdir -p /var/backups/mofacts
+sudo chown ubuntu:ubuntu /var/www/mofacts
 ```
 
-2. Place your deployment checkout under `/var/www/mofacts`.
-3. Copy production settings to `svelte-app/mofacts/.deploy/settings.json`.
-4. Set strict permissions:
+### 3) Copy runtime files to server
+
+Required at `/var/www/mofacts`:
+
+- `docker-compose.yaml`
+- `.env`
+- `server-deploy-validate.sh`
+
+Minimal `.env`:
+
+```dotenv
+DOCKER_REGISTRY=ppavlikmemphis
+IMAGE_NAME=mofacts-mini
+IMAGE_TAG=upgrades
+ROOT_URL=https://mofacts.optimallearning.org
+PORT=3000
+MONGO_URL=mongodb://mongodb:27017/MoFACT-meteor3
+METEOR_SETTINGS_PATH=/app/settings.json
+```
+
+### 4) Start containers
 
 ```bash
-sudo chmod 700 /var/www/mofacts/svelte-app/mofacts/.deploy
-sudo chmod 600 /var/www/mofacts/svelte-app/mofacts/.deploy/settings.json
+cd /var/www/mofacts
+sudo docker compose --env-file .env -f docker-compose.yaml pull
+sudo docker compose --env-file .env -f docker-compose.yaml up -d
 ```
 
-## Configure `.env` for Production
-
-From `svelte-app/mofacts/.deploy`:
+### 5) Validate app locally
 
 ```bash
-cp .env.example .env
+cd /var/www/mofacts
+sudo docker compose --env-file .env -f docker-compose.yaml ps
+sudo docker logs --tail 120 mofacts
+curl -I http://localhost:3000
 ```
 
-Set at minimum:
+## Edge Layer (Staging-Parity Apache Setup)
 
-- `ROOT_URL=https://your-domain`
-- `MONGO_INITDB_ROOT_PASSWORD` to a strong secret
-- `MONGO_URL` with matching Mongo credentials
-- optional: `METEOR_SETTINGS_PATH=/custom/path/settings.json` if not using default `/app/settings.json`
-- image registry/tag values matching your release process
+Use Apache to match staging behavior.
 
-Important:
-
-- Do not commit `.env`.
-- Keep `MONGO_URL` and all secrets out of screenshots/shared docs.
-- `METEOR_SETTINGS_PATH` is an override variable; Compose forwards it to `METEOR_SETTINGS_WORKAROUND` inside the app container.
-
-## Restrict App Port to Localhost
-
-Create `svelte-app/mofacts/.deploy/docker-compose.prod.yml`:
-
-```yaml
-services:
-  mofacts:
-    ports:
-      - "127.0.0.1:3000:3000"
-```
-
-Use this override in production commands:
+### 1) Install Apache + Certbot and required modules
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+sudo apt-get update
+sudo apt-get install -y apache2 certbot python3-certbot-apache
+sudo a2enmod proxy proxy_http proxy_wstunnel ssl rewrite headers
 ```
 
-## Reverse Proxy + HTTPS
+### 2) Configure HTTP vhost
 
-Choose one option.
+`/etc/apache2/sites-available/000-default.conf`:
 
-### Option A: Caddy
+```apache
+<VirtualHost *:80>
+  ServerName mofacts.optimallearning.org
+  ServerAlias mofacts.optimallearning.org
 
-`/etc/caddy/Caddyfile`:
+  ProxyPass / http://127.0.0.1:3000/
+  ProxyPassReverse / http://127.0.0.1:3000/
+  ProxyPreserveHost on
 
-```caddyfile
-your-domain.example.edu {
-    reverse_proxy 127.0.0.1:3000
-}
+  RewriteEngine on
+  RewriteCond %{SERVER_NAME} =mofacts.optimallearning.org
+  RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+</VirtualHost>
+```
+
+Apply:
+
+```bash
+sudo apache2ctl configtest
+sudo systemctl restart apache2
+```
+
+### 3) Issue TLS cert
+
+```bash
+sudo certbot --apache -d mofacts.optimallearning.org \
+  --non-interactive --agree-tos --register-unsafely-without-email --redirect
+```
+
+Expected cert files:
+
+- `/etc/letsencrypt/live/mofacts.optimallearning.org/fullchain.pem`
+- `/etc/letsencrypt/live/mofacts.optimallearning.org/privkey.pem`
+
+### 4) Ensure Meteor proxy directives exist on HTTPS vhost
+
+Check `/etc/apache2/sites-enabled/000-default-le-ssl.conf` contains:
+
+```apache
+RequestHeader set X-Forwarded-Proto "https"
+RequestHeader set X-Forwarded-Port "443"
+
+ProxyPass /websocket ws://localhost:3000/websocket
+ProxyPassMatch ^/sockjs/(.*)/websocket ws://localhost:3000/sockjs/$1/websocket
+
+ProxyPass / http://127.0.0.1:3000/
+ProxyPassReverse / http://127.0.0.1:3000/
+ProxyPreserveHost on
+
+SetEnv proxy-initial-not-pooled 1
+SetEnv proxy-nokeepalive 1
 ```
 
 Reload:
 
 ```bash
-sudo systemctl reload caddy
+sudo apache2ctl configtest
+sudo systemctl reload apache2
 ```
 
-### Option B: Nginx + Certbot
-
-```nginx
-server {
-    listen 80;
-    server_name your-domain.example.edu;
-
-    location / {
-        proxy_pass http://127.0.0.1:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-Proto https;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "upgrade";
-    }
-}
-```
-
-Issue certificate:
+### 5) Validate edge
 
 ```bash
-sudo certbot --nginx -d your-domain.example.edu
-sudo certbot renew --dry-run
+sudo ss -ltnp | egrep ':80|:443|:3000'
+curl -I http://localhost:80
+curl -I https://localhost --insecure
+curl -I https://mofacts.optimallearning.org
 ```
 
-### Option C: Apache + Certbot
+## Ongoing Deploy (No Source Build On Server)
 
-Enable modules:
+From server:
 
 ```bash
-sudo a2enmod proxy proxy_http proxy_wstunnel rewrite ssl headers
-sudo systemctl restart apache2
+cd /var/www/mofacts
+bash ./server-deploy-validate.sh --image ppavlikmemphis/mofacts-mini:<tag>
 ```
 
-Virtual host:
+What this does:
 
-```apache
-<VirtualHost *:80>
-    ServerName your-domain.example.edu
-    ProxyRequests Off
-    ProxyPass /websocket ws://127.0.0.1:3000/websocket
-    ProxyPassMatch ^/sockjs/(.*)/websocket ws://127.0.0.1:3000/sockjs/$1/websocket
-    ProxyPass / http://127.0.0.1:3000/
-    ProxyPassReverse / http://127.0.0.1:3000/
-    ProxyPreserveHost on
-</VirtualHost>
-```
+1. Preflight checks (`docker`, compose, file presence).
+2. Pull target image.
+3. Update app service via compose override.
+4. Verify container reaches `running`.
+5. Roll back automatically if validation fails.
 
-Issue certificate:
+## Cutover (Elastic IP)
 
-```bash
-sudo certbot --apache -d your-domain.example.edu
-sudo certbot renew --dry-run
-```
+1. Confirm new host passes local + domain checks.
+2. Reassociate production Elastic IP to new instance.
+3. Re-test:
+   - `https://mofacts.optimallearning.org`
+   - OAuth sign-in
+   - admin pages and core learner path
 
-## Deploy and Verify
+If reassociation fails with "already associated", enable **Allow reassociation** or disassociate first, then associate.
 
-From `svelte-app/mofacts/.deploy`:
+## Fast Rollback
 
-```bash
-docker compose -f docker-compose.yml -f docker-compose.prod.yml pull
-docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
-docker compose -f docker-compose.yml -f docker-compose.prod.yml ps
-```
+If production fails:
 
-Checks:
+1. Reassociate Elastic IP back to old instance immediately.
+2. Keep old instance running until new host is stable.
+3. Fix and repeat cutover.
 
-```bash
-docker compose logs --tail=100 mofacts
-docker compose logs --tail=100 mongodb
-curl -I https://your-domain.example.edu/
-```
+## Post-Cutover Checklist
 
-## Database Backup
+1. Monitor logs and restart count for 24 hours.
+2. Stop old instance first (do not terminate immediately).
+3. Terminate old instance only after stability window and resource cleanup review.
 
-```bash
-STAMP=$(date +%Y%m%d_%H%M%S)
-BACKUP_FILE="/var/backups/mofacts/mofacts_${STAMP}.archive.gz"
+## AWS Cleanup Notes
 
-docker compose exec -T mongodb sh -lc \
-  'mongodump --username "$MONGO_INITDB_ROOT_USERNAME" \
-             --password "$MONGO_INITDB_ROOT_PASSWORD" \
-             --authenticationDatabase admin \
-             --db MoFACT \
-             --gzip --archive' \
-  > "$BACKUP_FILE"
+- Terminated instances are not restartable.
+- You may still need to clean up separately:
+  - unattached EBS volumes
+  - snapshots
+  - unused Elastic IPs
+- Snapshot deletion may fail if referenced by an AMI; deregister AMI first.
 
-gzip -t "$BACKUP_FILE"
-echo "Backup created: $BACKUP_FILE"
-```
+## Troubleshooting
 
-Recommended cadence:
-
-- Nightly backup.
-- Keep at least 7 daily copies and 4 weekly copies.
-- Replicate backups off-host to institutional storage.
-
-## Database Restore
-
-Restoring with `--drop` overwrites existing data.
-
-```bash
-BACKUP_FILE="/var/backups/mofacts/mofacts_YYYYMMDD_HHMMSS.archive.gz"
-
-cat "$BACKUP_FILE" | docker compose exec -T mongodb sh -lc \
-  'mongorestore --drop \
-                --username "$MONGO_INITDB_ROOT_USERNAME" \
-                --password "$MONGO_INITDB_ROOT_PASSWORD" \
-                --authenticationDatabase admin \
-                --db MoFACT \
-                --gzip --archive'
-
-docker compose restart mofacts
-docker compose logs --tail=100 mofacts
-```
-
-## Monitoring Baseline
-
-MoFaCTS exposes a `/health` endpoint. Use:
-
-```bash
-docker compose ps
-curl -fsS https://your-domain.example.edu/health
-docker compose logs --since=10m mofacts
-```
-
-Operational minimum:
-
-- Keep one uptime monitor polling homepage every 1-5 minutes.
-- Keep log retention for incident review.
-- Alert on repeated container restarts.
-
-## Troubleshooting Shortlist
-
-- `502 Bad Gateway`: proxy is up but app not reachable at `127.0.0.1:3000`.
-- App starts then exits: check `settings.json` mount path and `MONGO_URL` credentials.
-- TLS not issuing: verify DNS A/AAAA records and open ports `80/443`.
-- DB auth failures: ensure `MONGO_URL` credentials match `MONGO_INITDB_ROOT_*` values.
+- `redirect_uri_mismatch` (Google): callback URL mismatch.
+  - Ensure authorized redirect URI includes:
+    - `https://mofacts.optimallearning.org/_oauth/google`
+- Microsoft OAuth callback mismatch:
+  - In Azure App Registration -> Authentication -> Web redirect URIs, ensure:
+    - `https://mofacts.optimallearning.org/_oauth/microsoft`
+  - If staging shares the same app registration, also keep:
+    - `https://staging.optimallearning.org/_oauth/microsoft`
+- `503` from Apache while container running: app container crash loop or proxy target unavailable.
+- Startup crash `Match error: Expected string, got undefined`: invalid/missing email entries in settings/user data.
+- `ssh ... port 22 timed out`: wrong IP or SG inbound SSH missing.
 
 ## Security Reminders
 
-- Keep MongoDB internal to Docker network.
-- Use strong unique credentials for MongoDB and SMTP/OAuth secrets.
-- Rotate secrets during team transitions.
-- Keep host and container images patched.
+- Do not commit `.env` or secrets.
+- Rotate secrets if they are exposed.
+- Keep Mongo internal-only unless explicit external access is required.
+- Patch host packages and base images regularly.
 
 ## See Also
 
 - [Production Upgrade Checklist](Production-Upgrade-Checklist)
 - [Settings.json Reference](Settings-json-Reference)
-- [Building from Source](Building-Mofacts-using-Docker-Compose)
-- [Local Install](Local-Install)
 - [Troubleshooting](Troubleshooting)
-

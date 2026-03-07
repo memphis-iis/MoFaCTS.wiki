@@ -25,7 +25,7 @@
 
 ## Completed Items (All Categories)
 
-- [Code] Removed legacy `resetPasswordWithSecret` and rewired to `requestPasswordReset` + `resetPasswordWithToken`.
+- [Code] Removed `resetPasswordWithSecret` and rewired to `requestPasswordReset` + `resetPasswordWithToken`.
 - [Code] Added ESLint scripts in `package.json` (`lint`, `lint:fix`).
 - [Code] Unified root app license in `mofacts/package.json` to MIT.
 - [Deployment] Parameterized Docker image (`DOCKER_REGISTRY`, `IMAGE_NAME`, `IMAGE_TAG`) in compose.

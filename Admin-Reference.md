@@ -20,7 +20,7 @@ This page provides a comprehensive reference for all administrative and teaching
 | Roles                  | Function             | Description                                       |
 |------------------------|----------------------|---------------------------------------------------|
 | All                    | [User Roles & Permissions](#User-Roles) | Understanding MoFaCTS role system and permissions. |
-| All                    | [Lessons (legacy UI: Content Modules)](#Content-Modules)         | All roles can practice with TDFs.                 |
+| All                    | [Lessons](#Lessons)         | All roles can practice with TDFs.                 |
 | Admin, Teacher         | [Content Upload](#Content-Upload)       | Admins and Teachers can upload new content.       |
 | Admin, Teacher         | [Data Download](#Data-Download)        | Admins and Teachers can download data.            |
 | Admin, Teacher         | [User Admin](#User-Admin)           | Admins and Teachers can manage users.             |
@@ -78,24 +78,24 @@ See the [function table](#overview) above for detailed role-based feature access
 
 ---
 
-## <a id="Content-Modules"></a>Lessons (legacy UI: Content Modules)
+## <a id="Lessons"></a>Lessons
 
-Lessons are a key component of the MoFaCTS system. Some legacy admin labels still use "Content Modules."
+Lessons are a key component of the MoFaCTS system.
 
 ### Overview
 
 Lessons provide the list of learning materials a user can practice with. The available materials depend on the user's role and any selections made in the Teacher Select and Class Select sections. The options include:
 
 - Select a lesson to practice with.
-- Enable or disable audio output for the selected module.
-- Enable or disable speech input for the selected module.
-- Tag search for lessons by tag. The tags available depend on the modules that have been uploaded to the system.
+- Enable or disable audio output for the selected lesson.
+- Enable or disable speech input for the selected lesson.
+- Tag search for lessons by tag. The tags available depend on the lessons that have been uploaded to the system.
 
 ### Unit Structure of Learning
 
 Lessons are organized into units. These units include:
 
-- **Instructions**: These provide guidance on how to navigate and interact with the learning module.
+- **Instructions**: These provide guidance on how to navigate and interact with the lesson.
 - **Learning Sessions**: These are the main content of the module where users engage with the learning material.
 - **Assessment Sessions**: These are evaluations that measure the user's understanding and retention of the learning material.
 
@@ -112,7 +112,7 @@ Each unit in a lesson can contain different types of trials or tasks. These incl
 Lessons also include several functions for admins:
 
 - **Impersonation Mode**: If the user is an admin, they can enable impersonation mode. In this mode, nothing will be logged and the user can simulate the experience of other users.
-- **Show Lesson Admin Info (legacy label: Show Content Module Admin Info)**: If the user is an admin, they can enable this feature to view additional information about lessons, such as practice counts and average scores.
+- **Show Lesson Admin Info**: If the user is an admin, they can enable this feature to view additional information about lessons, such as practice counts and average scores.
 - **Disable selected TDFs**: Allows administrative deactivation of tdfs that have been shared with others (for admin use).
 
 ## <a id="Content-Upload"></a>Content Upload

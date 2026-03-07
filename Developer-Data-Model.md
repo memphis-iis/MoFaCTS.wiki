@@ -31,7 +31,7 @@ This file defines shared Meteor/Mongo collections used by both client and server
 - `Stims` -> `stim_files`
 - `itemSourceSentences` -> `item_source_sentences`
 - `DynamicAssets` -> FilesCollection `Assets`
-- `DynamicSettings` -> `dynaminc_settings` (legacy typo in collection name)
+- `DynamicSettings` -> `dynaminc_settings` (historical typo retained in collection name)
 - `DynamicConfig` -> `dynamicConfig`
 
 ### Security, Audit, and Utility Collections

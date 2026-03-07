@@ -9,7 +9,7 @@ Modernize and simplify the wiki so it matches the current MoFaCTS deployment and
 
 ## Audit Summary (Condensed)
 
-1. Deployment docs still reference legacy `mofacts-docker`/Vagrant flow in multiple pages.
+1. Deployment docs still reference older `mofacts-docker`/Vagrant flow in multiple pages.
 2. `settings.json` examples in wiki do not match current app configuration shape.
 3. Troubleshooting content is duplicated across installation/content/audio/FAQ docs.
 4. FAQ is overloaded with operational troubleshooting instead of concise Q&A.
@@ -35,7 +35,7 @@ Modernize and simplify the wiki so it matches the current MoFaCTS deployment and
    - `Local-Install.md`
    - `Remote-Install.md`
    - `Building-Mofacts-using-Docker-Compose.md`
-2. Replace legacy references to `mofacts-docker` and Vagrant-first paths.
+2. Replace older references to `mofacts-docker` and Vagrant-first paths.
 3. Align guidance with current Docker Compose + `.env` + mounted settings flow.
 4. Add cross-links to canonical deployment runbook/troubleshooting resources.
 
@@ -52,7 +52,7 @@ Modernize and simplify the wiki so it matches the current MoFaCTS deployment and
    - Last Updated
    - audience/context line
    - See Also block
-2. Normalize command style (`docker compose` preferred, avoid mixed legacy command forms unless explicitly needed).
+2. Normalize command style (`docker compose` preferred, avoid mixed older command forms unless explicitly needed).
 
 ## Deliverables
 
@@ -64,7 +64,7 @@ Modernize and simplify the wiki so it matches the current MoFaCTS deployment and
 ## Definition of Done
 
 1. No duplicate troubleshooting sections remain in target pages.
-2. Install/deploy docs no longer rely on legacy `mofacts-docker` assumptions.
+2. Install/deploy docs no longer rely on `mofacts-docker` assumptions.
 3. FAQ technical issue section replaced with reference to `Troubleshooting.md`.
 4. Home and Sidebar include Troubleshooting in primary navigation.
 
