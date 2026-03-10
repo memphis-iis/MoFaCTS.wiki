@@ -1,29 +1,30 @@
 ﻿# Experiment Routes
 
-**Last Updated:** 2026-03-04 | **For:** Researchers and developers
+**Last Updated:** 2026-03-09 | **For:** Researchers and developers
 
 This page summarizes route behavior that affects experiment launch, sign-in, and assignment context.
 
 ## Route Behavior Model
 
 1. User signs in.
-2. Route context resolves account + class/target context.
-3. Launch target resolves to allowed experiment content.
-4. Runtime initializes experiment state.
+2. Account context resolves in authenticated state.
+3. Student class context is selected post-login from dashboard/main menu (not via public sign-in route).
+4. Launch target resolves to allowed experiment content.
+5. Runtime initializes experiment state.
 
 If any context check fails, launch can redirect or stop before experiment entry.
 
 ## Common Route Context Dependencies
 
 - authenticated user identity
-- class selection context (when required)
+- post-login class selection context (student dashboard/main menu)
 - target experiment/assignment context
 - authorization checks for selected target
 
 ## Operator Checks for Route-Related Failures
 
 1. Confirm sign-in succeeded and session is current.
-2. Confirm class-select context is present and correct.
+2. Confirm post-login class-select context is present and correct.
 3. Confirm assignment exists for that user/class.
 4. Confirm target experiment is accessible to that user role.
 5. Re-test from a clean session if stale route state is suspected.
@@ -43,4 +44,13 @@ Use [Troubleshooting](Troubleshooting) for symptom-level triage and [Class Setup
 - [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow)
 - [Settings.json Reference](Settings-json-Reference)
 - [Troubleshooting](Troubleshooting)
+
+## Removed Legacy Routes
+
+Legacy public class-coupled sign-in routes were removed from the auth flow:
+
+- `/classes/:teacher`
+- `/classes/:teacher/:class`
+
+Class selection is now an authenticated workflow step and does not occur on public sign-in routes.
 

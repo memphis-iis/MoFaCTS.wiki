@@ -1,6 +1,6 @@
 ﻿# Troubleshooting
 
-**Last Updated:** 2026-03-04 | **Scope:** Students, teachers, administrators, developers
+**Last Updated:** 2026-03-10 | **Scope:** Students, teachers, administrators, developers
 
 Canonical triage page using: **symptom -> likely cause -> fix**.
 
@@ -90,7 +90,8 @@ Branch-specific follow-up:
 - Fix:
   - Confirm `setspec.userselect` is `"true"`.
   - Confirm package upload succeeded.
-  - Confirm class/section assignment context.
+  - Confirm class/section assignment context if the lesson is meant to be class-assigned.
+  - Confirm the lesson is owned by, public to, or explicitly shared with the affected user.
 
 ### Symptom: Questions render incorrectly
 
@@ -138,7 +139,7 @@ Branch-specific follow-up:
 - Likely cause: acting user is not admin and not owner of target TDF.
 - Fix:
   - Verify target TDF owner.
-  - Use an authorized owner account or admin account.
+  - Use the authorized owner account.
   - Re-run status check before retrying sends.
 
 ### Symptom: MTurk scheduled messages fail repeatedly

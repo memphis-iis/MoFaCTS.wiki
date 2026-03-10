@@ -1,6 +1,6 @@
 ﻿# Admin Features Reference
 
-**Last Updated:** 2026-03-04 | **For:** Administrators & Teachers | **Level:** Advanced
+**Last Updated:** 2026-03-10 | **For:** Administrators, Teachers, Content Owners | **Level:** Advanced
 
 ## Start Here
 
@@ -21,8 +21,8 @@ This page provides a comprehensive reference for all administrative and teaching
 |------------------------|----------------------|---------------------------------------------------|
 | All                    | [User Roles & Permissions](#User-Roles) | Understanding MoFaCTS role system and permissions. |
 | All                    | [Lessons](#Lessons)         | All roles can practice with TDFs.                 |
-| Admin, Teacher         | [Content Upload](#Content-Upload)       | Admins and Teachers can upload new content.       |
-| Admin, Teacher         | [Data Download](#Data-Download)        | Admins and Teachers can download data.            |
+| All authenticated users | [Content Upload](#Content-Upload)       | Users can upload and manage only lessons they own. |
+| All authenticated users | [Data Download](#Data-Download)        | Users can download all learner data for TDFs they own. |
 | Admin, Teacher         | [User Admin](#User-Admin)           | Admins and Teachers can manage users.             |
 | Admin, Teacher         | [Class Edit](#Class-Edit)           | Admins and Teachers can edit classes.             |
 | Admin, Teacher         | [TDF Assignment Edit](#TDF-Assignment-Edit)  | Admins and Teachers can edit TDF assignments.     |
@@ -70,6 +70,8 @@ MoFaCTS has three primary roles:
 
 3. **Student** - Learning and practice
    - Access assigned lessons
+   - Access public lessons marked with `setspec.userselect = "true"`
+   - Access lessons explicitly shared through content accessors
    - Practice with TDFs
    - View personal progress
    - (Default role for all authenticated users)
@@ -84,7 +86,14 @@ Lessons are a key component of the MoFaCTS system.
 
 ### Overview
 
-Lessons provide the list of learning materials a user can practice with. The available materials depend on the user's role and any selections made in the Teacher Select and Class Select sections. The options include:
+Lessons provide the list of learning materials a user can practice with. The learner dashboard now follows one visibility rule for every authenticated user:
+
+- lessons the current user owns
+- lessons marked public with `content.tdfs.tutor.setspec.userselect = "true"`
+- lessons explicitly shared with the current user through content accessors
+- class-assigned lessons for the currently selected class/section
+
+Class assignment adds to the visible set; it does not replace owned/shared/public lessons. From that dashboard a user can:
 
 - Select a lesson to practice with.
 - Enable or disable audio output for the selected lesson.
@@ -117,23 +126,34 @@ Lessons also include several functions for admins:
 
 ## <a id="Content-Upload"></a>Content Upload
 
-The "Content Upload" feature in the MoFaCTS system allows users with the roles of 'admin' and 'teacher' to upload various types of files for use in experiments. Here's a more detailed breakdown of the functionality:
+Content Upload is an owner workspace, not a role-override workspace.
 
-- **Assets**: Shows the packages your account has access to. Root tdfs control multiple randomized conditions called subtdfs. Subtdfs will no longer appear in the content manager. We will now only display the root tdf and list the conditions and their counts. Root tdfs now have a button to reset participant condition counts. It looks like a refresh button.
+- Any authenticated user can open Content Upload.
+- The list only shows lessons and packages owned by the current user.
+- Admins do not bypass this rule.
+- Shared/accessor access does not make another user's package appear here.
 
-- **Upload Package**: This feature allows users to upload a packaged zip file that contains a combination of TDFs, stimulus files, and other assets, such as images. This is useful for uploading multiple related files at once. The package can be selected using a file browser and uploaded by clicking the "Upload Package" button. Once uploaded, these files can be downloaded or deleted.
+Main functions:
+
+- **Assets / lesson list**: Shows only the current user's owned root TDFs and packages. Root TDFs control multiple randomized conditions called sub-TDFs. Content Upload displays the root TDF and summarizes its condition branches.
+- **Upload Package**: Upload a packaged zip file containing TDFs, stimulus files, and optional assets. Uploaded content is owned by the current user account.
+- **Public toggle**: Public learner visibility is controlled by `content.tdfs.tutor.setspec.userselect`. When this value is `"true"`, the lesson appears on learner dashboards for authenticated users.
+- **Accessor management**: Owners can explicitly share content for learner-dashboard visibility without transferring ownership.
 
 ## <a id="Data-Download"></a>Data Download
 
-The Data Download function provides several options for downloading data:
+Data Download is owner-scoped export, not role-scoped reporting.
 
-1. **Teacher Select**: If the user is an admin, they can select a teacher from a dropdown menu. Once a teacher is selected, they can download all TDF data for the selected teacher.
+1. The page is available to any authenticated user.
+2. The list only shows TDFs owned by the current user.
+3. Exports include all learner data collected for those owned TDFs.
+4. Admins do not bypass ownership rules here.
+5. Shared/accessor access is not enough to export another owner's TDF data from this flow.
 
-2. **Class Select**: If a teacher or class is selected, the user can select a class from a dropdown menu. Once a class is selected, they can download all TDF data for the selected class.
-
-3. **Data Downloads**: This section provides a list of data downloads available to the user. The options available depend on the user's role and any selections made in the Teacher Select and Class Select sections. The options include:
-    - Download all TDF data for the current user.
-    - Download specific TDF data files. The files available depend on the user's role and any selections made in the Teacher Select and Class Select sections.
+Current page behavior:
+- **Download all owned TDF data**: Export all learner data for every TDF owned by the current user.
+- **Download specific TDF data**: Export all learner data for one selected owned TDF.
+- **No teacher/class scope selector**: This flow no longer supports selecting another teacher or a class for export.
 
 ## <a id="User-Admin"></a>User Admin
 

@@ -1,6 +1,6 @@
 ﻿# Settings.json Reference
 
-**Last Updated:** 2026-03-04 | **For:** Administrators and developers
+**Last Updated:** 2026-03-09 | **For:** Administrators and developers
 
 This page describes runtime `settings.json` used by Meteor/MoFaCTS.
 
@@ -8,7 +8,6 @@ Primary source files:
 
 - `svelte-app/mofacts/example.settings.json`
 - `svelte-app/mofacts/server/methods.ts`
-- `svelte-app/mofacts/server/siteConfig.ts`
 
 ## Where `settings.json` Is Used
 
@@ -43,6 +42,7 @@ cp example.settings.json .deploy/settings.json
 | `prod` | boolean | Yes | Production mode flag for runtime behavior/logging. |
 | `enableEmail` | boolean | Yes | Enables outbound email behavior. |
 | `mturkSandbox` | boolean | Yes | Default MTurk endpoint mode for new profile usage. |
+| `auth` | object | Yes | Auth policy object. Must include `auth.allowPublicSignup` boolean. |
 | `initRoles` | object | Yes | Startup role assignment lists. |
 | `MAIL_URL` | string | Yes (for password reset mail) | SMTP URL for email sending. |
 | `public` | object | Yes | Client-visible settings (`Meteor.settings.public`). |
@@ -56,12 +56,19 @@ cp example.settings.json .deploy/settings.json
 | `initRoles.admins` | string[] | Yes | Emails/usernames granted admin role. |
 | `initRoles.teachers` | string[] | Yes | Emails/usernames granted teacher role. |
 
+## `auth` Object
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `auth.allowPublicSignup` | boolean | Yes | Controls visibility/availability of public native signup. No fallback default is used; missing value is a startup/runtime config error. |
+
 ## `public` Object (Client-Visible)
 
 Everything in `public` is readable by clients.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
+| `public.systemName` | string | Recommended | Product/system name shown in the navbar, sign-in/reset pages, footer, and document title. |
 | `public.forceSSL` | boolean | Recommended | Redirect HTTP to HTTPS on client startup. |
 | `public.admin` | string | Recommended | Contact/admin email shown in UI. |
 | `public.enableDeleteAllButton` | boolean | Optional | Enables destructive admin UI deletion button. |
@@ -89,12 +96,16 @@ Everything in `public` is readable by clients.
   "prod": true,
   "enableEmail": true,
   "mturkSandbox": false,
+  "auth": {
+    "allowPublicSignup": false
+  },
   "initRoles": {
     "admins": ["admin@yourdomain.edu"],
     "teachers": []
   },
   "MAIL_URL": "smtp://user:password@mailhost:587",
   "public": {
+    "systemName": "MoFaCTS",
     "forceSSL": true,
     "admin": "admin@yourdomain.edu",
     "enableDeleteAllButton": false,

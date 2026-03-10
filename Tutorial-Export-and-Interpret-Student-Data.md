@@ -1,6 +1,6 @@
 ﻿# Tutorial: Export and Interpret Student Data
 
-**Last Updated:** 2026-03-04 | **For:** Teachers and researchers | **Level:** Intermediate
+**Last Updated:** 2026-03-10 | **For:** Teachers, researchers, content owners | **Level:** Intermediate
 
 ## Goal
 
@@ -8,12 +8,12 @@ Export learner data and answer common operational questions.
 
 ## Workflow
 
-1. Open Admin -> Data Download.
-2. Select scope (teacher/class/owner as needed).
-3. If using condition-root content, confirm target scope includes expected condition branches.
-3. Download DataShop-format output.
-4. Filter rows by lesson and unit.
-5. Compute completion and accuracy summaries.
+1. Open Main Menu -> Data Download.
+2. Select the owned TDF you want to export, or export all owned TDFs.
+3. If using condition-root content, confirm the selected root TDF includes the expected condition branches.
+4. Download DataShop-format output.
+5. Filter rows by lesson and unit.
+6. Compute completion and accuracy summaries.
 
 ## Practical questions
 

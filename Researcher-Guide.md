@@ -1,6 +1,6 @@
 ﻿# Researcher Guide
 
-**Last Updated:** 2026-03-04 | **For:** Researchers
+**Last Updated:** 2026-03-10 | **For:** Researchers
 
 This page consolidates all researcher-facing documentation: data export, consent/privacy, citation, and experiment routes.
 
@@ -14,15 +14,16 @@ This page consolidates all researcher-facing documentation: data export, consent
 
 ## Data Export
 
-Content owners can download detailed per-trial data in DataShop-compatible format. Teachers additionally have access to summary reports for grading.
+Content owners can download detailed per-trial data in DataShop-compatible format. Instructor Reporting remains the class-focused grading/reporting flow.
 
-**How to download:** Admin panel -> Data Download section (see [Admin Reference](Admin-Reference#data-download) and [Data Output](Data-Output) for full column reference).
+**How to download:** Main menu -> Data Download (see [Admin Reference](Admin-Reference#data-download) and [Data Output](Data-Output) for full column reference).
 
 Key points:
 - Exported data includes per-trial timing, correctness, response text, and scheduling metadata.
 - Fields prefixed with `CF` are custom MoFaCTS extensions to the DataShop format.
 - Consult with the project lead (Pavlik) for any new custom field additions.
 - Instruction-screen trials output a subset of columns; learning/assessment trials produce the full column set.
+- Data Download is restricted to TDFs owned by the current user; admins do not bypass ownership in that flow.
 - Condition-root exports can include multiple related condition branches in one run; validate condition labels during QC.
 
 ---
