@@ -45,6 +45,7 @@ MoFaCTS deploys from `svelte-app/mofacts/.deploy` in the main repository.
 
 1. Clone repository to host.
 2. Configure `svelte-app/mofacts/.deploy/.env`.
+   - Keep `MONGO_URL` on the canonical `MoFACT-meteor3` database name. Current deploy startup rejects other DB names to avoid accidental extra Mongo databases.
 3. Create `.deploy/settings.json` from `example.settings.json`.
 4. Optionally set `METEOR_SETTINGS_PATH` override (otherwise app uses `/app/settings.json`).
 4. Start containers with `docker compose`.

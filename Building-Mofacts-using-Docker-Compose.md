@@ -30,6 +30,8 @@ Set at minimum:
 - `DOCKER_REGISTRY`
 - `IMAGE_NAME`
 - `IMAGE_TAG`
+- `MONGO_URL=mongodb://mongodb:27017/MoFACT-meteor3`
+- `EXPECTED_MONGO_DB_NAME=MoFACT-meteor3`
 
 3. Prepare runtime settings file used by the app image:
 
@@ -75,6 +77,7 @@ Verify:
 
 - Build context is the repository root (`../../` from `.deploy`).
 - App startup waits for Mongo connectivity before launching.
+- App startup also validates that `MONGO_URL` points to `MoFACT-meteor3`; it exits instead of silently creating a second Mongo database.
 - Keep tags meaningful (`staging`, `prod-YYYYMMDD`, release tags).
 - Avoid using mutable tags alone for production promotion.
 

@@ -85,8 +85,11 @@ IMAGE_TAG=upgrades
 ROOT_URL=https://mofacts.optimallearning.org
 PORT=3000
 MONGO_URL=mongodb://mongodb:27017/MoFACT-meteor3
+EXPECTED_MONGO_DB_NAME=MoFACT-meteor3
 METEOR_SETTINGS_PATH=/app/settings.json
 ```
+
+`MONGO_URL` must target `MoFACT-meteor3`. The container startup now fails fast if `.env` points at any other Mongo database name, which prevents deploys from silently creating a redundant database.
 
 ### 4) Start containers
 
