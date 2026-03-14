@@ -42,7 +42,7 @@ cp example.settings.json .deploy/settings.json
 | `prod` | boolean | Yes | Production mode flag for runtime behavior/logging. |
 | `enableEmail` | boolean | Yes | Enables outbound email behavior. |
 | `mturkSandbox` | boolean | Yes | Default MTurk endpoint mode for new profile usage. |
-| `auth` | object | Yes | Auth policy object. Must include `auth.allowPublicSignup` boolean. |
+| `auth` | object | Yes | Auth policy object. Must include `auth.allowPublicSignup`, `auth.requireEmailVerification`, `auth.enableBreachedPasswordScreening`, and `auth.argon2Enabled` booleans. |
 | `initRoles` | object | Yes | Startup role assignment lists. |
 | `MAIL_URL` | string | Yes (for password reset mail) | SMTP URL for email sending. |
 | `public` | object | Yes | Client-visible settings (`Meteor.settings.public`). |
@@ -61,6 +61,9 @@ cp example.settings.json .deploy/settings.json
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `auth.allowPublicSignup` | boolean | Yes | Controls visibility/availability of public native signup. No fallback default is used; missing value is a startup/runtime config error. |
+| `auth.requireEmailVerification` | boolean | Yes | If `true`, normal password accounts receive verification email links and cannot sign in until their email is verified. |
+| `auth.enableBreachedPasswordScreening` | boolean | Yes | If `true`, password signup and reset flows screen passwords against the HIBP Pwned Passwords range API and fail closed if screening cannot complete. |
+| `auth.argon2Enabled` | boolean | Yes | Explicitly selects the Meteor Accounts password-hash runtime. `false` keeps the legacy bcrypt runtime; `true` enables Meteor's Argon2 path for new/refreshed password hashes. Roll out only after checking runtime memory/CPU budget. |
 
 ## `public` Object (Client-Visible)
 
@@ -97,7 +100,10 @@ Everything in `public` is readable by clients.
   "enableEmail": true,
   "mturkSandbox": false,
   "auth": {
-    "allowPublicSignup": false
+    "allowPublicSignup": false,
+    "requireEmailVerification": true,
+    "enableBreachedPasswordScreening": true,
+    "argon2Enabled": false
   },
   "initRoles": {
     "admins": ["admin@yourdomain.edu"],
@@ -121,7 +127,38 @@ Everything in `public` is readable by clients.
 3. `owner` and `initRoles.admins` refer to real accounts/emails.
 4. `encryptionKey` is high entropy and documented for disaster recovery.
 5. `MAIL_URL` tested (password reset email succeeds).
-6. `.deploy/settings.json` is excluded from git and restricted by filesystem permissions.
+6. Verification email delivery succeeds for a test signup.
+7. Breached-password screening can reach the HIBP range API from the deployment network.
+8. `auth.argon2Enabled` is an intentional choice for this deployment and matches capacity planning.
+9. `.deploy/settings.json` is excluded from git and restricted by filesystem permissions.
+
+## Auth Notes
+
+### Password Hashing
+
+- MoFaCTS uses Meteor `accounts-password` for password hashing.
+- Native password signup and reset currently require a minimum length of 8 characters.
+- The runtime is explicitly configured with `auth.argon2Enabled`.
+- `false` means bcrypt compatibility mode.
+- `true` means Meteor's Argon2 path for newly created/refreshed password hashes.
+- Safe rollout plan:
+  1. enable Argon2 first in staging
+  2. validate login/reset latency and memory usage
+  3. deploy with `auth.argon2Enabled: true`
+  4. allow successful password logins/resets to migrate active users forward over time
+
+### Abuse Protection
+
+- MoFaCTS enforces layered auth throttles:
+  - Meteor DDP connection-level limits
+  - server-side IP + identifier throttles for signup, password reset, verification resend, and password login
+  - soft lockouts for repeated password-login failures
+
+### MFA-Ready State
+
+- The app remains password-only today.
+- User records now carry `authState` metadata and sessions carry `loginParams.authSessionState`.
+- These fields are intentionally shaped to support later MFA/step-up flows without changing current user behavior.
 
 ## Common Mistakes
 
