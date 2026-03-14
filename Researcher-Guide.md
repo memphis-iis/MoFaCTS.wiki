@@ -1,6 +1,6 @@
 ﻿# Researcher Guide
 
-**Last Updated:** 2026-03-10 | **For:** Researchers
+**Last Updated:** 2026-03-11 | **For:** Researchers
 
 This page consolidates all researcher-facing documentation: data export, consent/privacy, citation, and experiment routes.
 
@@ -24,7 +24,7 @@ Key points:
 - Consult with the project lead (Pavlik) for any new custom field additions.
 - Instruction-screen trials output a subset of columns; learning/assessment trials produce the full column set.
 - Data Download is restricted to TDFs owned by the current user; admins do not bypass ownership in that flow.
-- Condition-root exports can include multiple related condition branches in one run; validate condition labels during QC.
+- Condition-root exports can include the selected owned root plus any owned condition branches tied to that root; validate condition labels during QC.
 
 ---
 

@@ -1,6 +1,6 @@
 ﻿# Data Output and Reports
 
-**Last Updated:** 2026-03-10 | **For:** Teachers, Researchers, Content Owners | **Level:** Advanced
+**Last Updated:** 2026-03-11 | **For:** Teachers, Researchers, Content Owners | **Level:** Advanced
 
 ---
 
@@ -10,9 +10,9 @@ Use Data Download to export detailed student activity for TDFs you own.
 
 **Where to download:** Main menu -> Data Download (see [Admin Reference](Admin-Reference#data-download)).
 
-Current export behavior includes condition-root scoped exports used by recent reporting updates. In practice:
-- TDF ownership scopes who is included,
-- condition-root exports can include multiple related condition variants in one operation,
+Current export behavior is owner-scoped. In practice:
+- TDF ownership scopes who can export,
+- condition-root exports can include the selected owned root plus any owned condition variants tied to that root,
 - output validation should confirm both row count and expected condition labels.
 
 ### Export screenshot (annotated)
@@ -100,7 +100,7 @@ Use this checklist when exporting reports that span condition-root families.
 2. Confirm export includes expected condition labels (not only one subcondition).
 3. Spot-check at least one known participant per condition branch.
 4. Verify timestamps and response fields for recent activity.
-5. If expected branches are missing, re-check root-TDF ownership and target selection.
+5. If expected branches are missing, re-check root-TDF ownership and whether those condition children are also owned under that root.
 
 ---
 

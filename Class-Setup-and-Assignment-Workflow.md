@@ -1,6 +1,6 @@
 ﻿# Class Setup and Assignment Workflow
 
-**Last Updated:** 2026-03-10 | **For:** Instructors and administrators
+**Last Updated:** 2026-03-11 | **For:** Instructors and administrators
 
 This is the end-to-end operational flow for: create class/section -> upload package -> assign to class -> verify student view -> export data.
 
@@ -31,14 +31,15 @@ Annotations:
 
 4. Verify student view
 - Use a student account (or safe impersonation workflow) to verify the lesson appears.
-- Confirm sign-in completes and class-selection flow resolves to the expected class.
+- Confirm sign-in completes and the student is enrolled in the expected class/section.
 - Confirm any intended public lesson has `setspec.userselect = "true"`.
+- Confirm any intended shared lesson was explicitly shared to the target account.
 - Confirm `Start`/`Continue` behavior and basic trial rendering.
 - Verify media/audio if used.
 
 5. Export data
 - Open Data Download / Data Output.
-- Export expected report type for your class or owner scope.
+- Export expected owner-scoped report.
 - Spot-check rows for recent student activity.
 
 ## Verification Checklist
@@ -56,8 +57,7 @@ If assignment appears correct but students do not see lessons:
 
 1. Re-check class assignment target and section mapping.
 2. Re-check whether the lesson should be public, explicitly shared, or class-assigned.
-2. Re-check sign-in/class-selection context for that account.
-3. Confirm learner account authorization for the selected class.
+3. Re-check student enrollment for the assigned section/course.
 4. Confirm package references resolve (media/assets present).
 5. Validate via Data Output that new activity rows appear after launch attempts.
 

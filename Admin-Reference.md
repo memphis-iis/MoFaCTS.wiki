@@ -1,6 +1,6 @@
 ﻿# Admin Features Reference
 
-**Last Updated:** 2026-03-10 | **For:** Administrators, Teachers, Content Owners | **Level:** Advanced
+**Last Updated:** 2026-03-11 | **For:** Administrators, Teachers, Content Owners | **Level:** Advanced
 
 ## Start Here
 
@@ -21,7 +21,7 @@ This page provides a comprehensive reference for all administrative and teaching
 |------------------------|----------------------|---------------------------------------------------|
 | All                    | [User Roles & Permissions](#User-Roles) | Understanding MoFaCTS role system and permissions. |
 | All                    | [Lessons](#Lessons)         | All roles can practice with TDFs.                 |
-| All authenticated users | [Content Upload](#Content-Upload)       | Users can upload and manage only lessons they own. |
+| All authenticated users | [Content Upload](#Content-Upload)       | Users can access lessons they own or that were explicitly shared with them. |
 | All authenticated users | [Data Download](#Data-Download)        | Users can download all learner data for TDFs they own. |
 | Admin, Teacher         | [User Admin](#User-Admin)           | Admins and Teachers can manage users.             |
 | Admin, Teacher         | [Class Edit](#Class-Edit)           | Admins and Teachers can edit classes.             |
@@ -91,7 +91,7 @@ Lessons provide the list of learning materials a user can practice with. The lea
 - lessons the current user owns
 - lessons marked public with `content.tdfs.tutor.setspec.userselect = "true"`
 - lessons explicitly shared with the current user through content accessors
-- class-assigned lessons for the currently selected class/section
+- class-assigned lessons for a valid enrolled class/course assignment
 
 Class assignment adds to the visible set; it does not replace owned/shared/public lessons. From that dashboard a user can:
 
@@ -126,19 +126,19 @@ Lessons also include several functions for admins:
 
 ## <a id="Content-Upload"></a>Content Upload
 
-Content Upload is an owner workspace, not a role-override workspace.
+Content Upload is a content-access workspace, not a role-override workspace.
 
 - Any authenticated user can open Content Upload.
-- The list only shows lessons and packages owned by the current user.
+- The list shows lessons the current user owns and lessons explicitly shared with the current user through content accessors.
 - Admins do not bypass this rule.
-- Shared/accessor access does not make another user's package appear here.
+- Public learner access alone does not make a lesson appear here.
 
 Main functions:
 
-- **Assets / lesson list**: Shows only the current user's owned root TDFs and packages. Root TDFs control multiple randomized conditions called sub-TDFs. Content Upload displays the root TDF and summarizes its condition branches.
+- **Assets / lesson list**: Shows root TDFs the current user owns or that were explicitly shared with the current user. Root TDFs control multiple randomized conditions called sub-TDFs. Content Upload displays the root TDF and summarizes its condition branches.
 - **Upload Package**: Upload a packaged zip file containing TDFs, stimulus files, and optional assets. Uploaded content is owned by the current user account.
 - **Public toggle**: Public learner visibility is controlled by `content.tdfs.tutor.setspec.userselect`. When this value is `"true"`, the lesson appears on learner dashboards for authenticated users.
-- **Accessor management**: Owners can explicitly share content for learner-dashboard visibility without transferring ownership.
+- **Accessor management**: Owners can explicitly share content without transferring ownership. Shared users can access that content in Content Upload, but ownership controls remain owner-only.
 
 ## <a id="Data-Download"></a>Data Download
 
@@ -153,6 +153,7 @@ Data Download is owner-scoped export, not role-scoped reporting.
 Current page behavior:
 - **Download all owned TDF data**: Export all learner data for every TDF owned by the current user.
 - **Download specific TDF data**: Export all learner data for one selected owned TDF.
+- **Condition-root export scope**: Root-based export includes the selected owned root plus any owned condition children resolved from that root.
 - **No teacher/class scope selector**: This flow no longer supports selecting another teacher or a class for export.
 
 ## <a id="User-Admin"></a>User Admin

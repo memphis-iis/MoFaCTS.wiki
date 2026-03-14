@@ -1,6 +1,6 @@
 ﻿# Student Overview
 
-**Last Updated:** 2026-03-09 | **For:** Students
+**Last Updated:** 2026-03-11 | **For:** Students
 
 ## Start Here
 
@@ -31,13 +31,13 @@ Your dashboard can include lessons from several sources at the same time:
 - lessons you own
 - lessons your account has been explicitly shared on
 - lessons marked public by their owner through `setspec.userselect = "true"`
-- lessons assigned through your selected class/section
+- lessons assigned to you through a valid class/course assignment
 
 For each lesson, the dashboard shows how many questions you've answered (Total Trials), your correctness percentage across all attempts (Overall Accuracy), and your performance on the most recent 10 trials (Last 10 Accuracy). You can also see how many minutes you've spent practicing (helpful for meeting course requirements), how many different concepts you've encountered (Items Practiced), how many separate days you've practiced, and when you last worked on the lesson. Small icons indicate whether text-to-speech (headphones icon) or speech recognition (microphone icon) features are available for that lesson.
 
 Lessons you haven't started yet show a green **Start** button. Once you begin, that changes to a blue **Continue** button and all your statistics become visible. The dashboard automatically sorts your recently practiced lessons to the top, making it easy to jump right back in.
 
-If you do not see an expected lesson, use the post-login class selector in the main menu to choose your teacher/class. Assigned lessons are only shown after enrollment in that class is recorded. Public lessons and explicitly shared lessons can still appear even when no class is selected.
+If you do not see an expected lesson, confirm that your enrollment and assignment were recorded for the correct class/section. Public lessons and explicitly shared lessons can appear without any class assignment.
 
 ### What is optimal learning?
 
