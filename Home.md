@@ -28,12 +28,12 @@ MoFaCTS (Mobile Fact and Concept Training System) is an adaptive learning platfo
 
 ### For Administrators
 
-- [Getting Started: Installation](Getting-Started-Installation)
-- [Local Install (Development)](Local-Install)
-- [Remote Install (Production)](Remote-Install)
+- [Deployment Guide](Deployment-Guide.md)
+- [Local Development & Install](Deployment-Guide.md#local-development)
+- [Production Deployment](Deployment-Guide.md#production-deployment)
 - [Production Upgrade Checklist](Production-Upgrade-Checklist)
 - [Runtime Settings Reference](Settings-json-Reference)
-- [Building from Source](Building-Mofacts-using-Docker-Compose)
+- [Remote Install Runbook](Remote-Install)
 - [Admin Features Reference](Admin-Reference)
 - [Custom Help Page Setup](Custom-Help-Page-Setup)
 - [Troubleshooting](Troubleshooting)
@@ -61,6 +61,5 @@ MoFaCTS (Mobile Fact and Concept Training System) is an adaptive learning platfo
 2. Check [FAQ](FAQ).
 3. Check terminology in [Glossary](Glossary).
 4. Open an issue: [GitHub Issues](https://github.com/memphis-iis/mofacts/issues).
-
 
 

@@ -44,12 +44,12 @@
 
 ## For Administrators
 
-- [Installation Guide](Getting-Started-Installation)
-- [Local Install (Development)](Local-Install)
-- [Remote Install (Production)](Remote-Install)
+- [Deployment Guide](Deployment-Guide.md)
+- [Local Development & Install](Deployment-Guide.md#local-development)
+- [Production Deployment](Deployment-Guide.md#production-deployment)
 - [Production Upgrade Checklist](Production-Upgrade-Checklist)
 - [Runtime Settings Reference](Settings-json-Reference)
-- [Build from Source](Building-Mofacts-using-Docker-Compose)
+- [Remote Install Runbook](Remote-Install)
 - [Admin Features Reference](Admin-Reference)
 - [Custom Help Page Setup](Custom-Help-Page-Setup)
 - [Cost Analysis](MoFaCTS-Implementation-Cost-analysis)
@@ -89,4 +89,3 @@
 - [Troubleshooting](Troubleshooting)
 - [GitHub Repository](https://github.com/memphis-iis/mofacts)
 - [GitHub Issues](https://github.com/memphis-iis/mofacts/issues)
-
