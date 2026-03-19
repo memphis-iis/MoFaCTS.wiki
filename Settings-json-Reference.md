@@ -169,7 +169,7 @@ Everything in `public` is readable by clients.
 
 ## See Also
 
-- [Getting Started: Installation](Getting-Started-Installation)
+- [Deployment Guide](Deployment-Guide.md)
 - [Local Install](Local-Install)
 - [Remote Install](Remote-Install)
 - [Developer Data Model](Developer-Data-Model)

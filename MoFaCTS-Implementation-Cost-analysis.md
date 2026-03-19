@@ -54,8 +54,8 @@ Please note that the system has only been tested for 10 classes (of approximatel
 
 ## See Also
 
-- [Getting-Started-Installation](Getting-Started-Installation) - Installation options and requirements
-- [Remote-Install](Remote-Install) - Production deployment guidance
+- [Deployment Guide](Deployment-Guide.md) - Installation options and requirements
+- [Deployment Guide](Deployment-Guide.md#production-deployment) - Production deployment guidance
 - [Settings-json-Reference](Settings-json-Reference) - Runtime configuration reference
 - [Admin-Reference](Admin-Reference) - Administrative features
 - [Troubleshooting](Troubleshooting) - Canonical issue triage

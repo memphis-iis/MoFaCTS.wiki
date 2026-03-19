@@ -136,7 +136,7 @@ Gap analysis of current wiki (`mofacts.wiki/`).
 | Document | Coverage | Quality |
 |----------|----------|---------|
 | Home.md | Role-based navigation, feature list | **Good** |
-| Getting-Started-Installation.md | Local vs production vs build-from-source | **Good** |
+| Deployment-Guide.md | Local vs production vs build-from-source | **Good** |
 | Local-Install.md | Vagrant/VirtualBox setup | **Moderate** - no Docker-only local path |
 | Remote-Install.md | Basic Docker Compose | **Thin** - missing SSL, proxy, firewall, backups |
 | Building-Mofacts-using-Docker-Compose.md | Build custom images | **Moderate** - no CI/CD or dev workflow |

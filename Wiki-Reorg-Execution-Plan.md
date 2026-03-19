@@ -22,7 +22,7 @@ Modernize and simplify the wiki so it matches the current MoFaCTS deployment and
 1. Create canonical troubleshooting page (`Troubleshooting.md`).  
    Status: Completed (created).
 2. Replace duplicate troubleshooting sections in:
-   - `Getting-Started-Installation.md`
+   - `Deployment-Guide.md`
    - `Quick-Start-Content-Creation.md`
    - `Audio-and-Speech-Settings.md`
    - `FAQ.md` (Technical Issues section)
@@ -31,7 +31,7 @@ Modernize and simplify the wiki so it matches the current MoFaCTS deployment and
 ### Phase B - Installation/Deployment Modernization
 
 1. Rewrite installation docs to match current repository/deploy workflow:
-   - `Getting-Started-Installation.md`
+   - `Deployment-Guide.md`
    - `Local-Install.md`
    - `Remote-Install.md`
    - `Building-Mofacts-using-Docker-Compose.md`

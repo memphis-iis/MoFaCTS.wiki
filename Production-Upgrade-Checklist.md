@@ -46,7 +46,7 @@ curl -fsS https://your-domain.example.edu/health
 
 ## See Also
 
-- [Remote Install](Remote-Install)
+- [Deployment Guide](Deployment-Guide.md#production-deployment)
 - [Settings.json Reference](Settings-json-Reference)
 - [Admin Reference](Admin-Reference)
 - [Troubleshooting](Troubleshooting)

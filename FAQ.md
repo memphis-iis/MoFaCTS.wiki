@@ -1,6 +1,6 @@
 ﻿# Frequently Asked Questions (FAQ)
 
-**Last Updated:** 2026-03-04 | **Version:** Current
+**Last Updated:** 2026-03-16 | **Version:** Current
 
 ## Table of Contents
 
@@ -35,7 +35,7 @@ Best experience:
 - Edge
 - Firefox
 
-Safari support is improving but may vary by feature.
+Safari and iPhone WebKit browsers are supported for lesson audio features when the lesson enables audio, a valid speech API key is available, the site is loaded in a secure context (`https`), and microphone permission is granted.
 
 ## For Students
 
@@ -81,15 +81,15 @@ See [Data Output](Data-Output).
 
 See:
 
-- [Getting Started: Installation](Getting-Started-Installation)
-- [Remote Install](Remote-Install)
+- [Deployment Guide](Deployment-Guide.md)
+- [Deployment Guide](Deployment-Guide.md#production-deployment)
 
 ### Where is current deployment guidance?
 
 Use:
 
 - [Remote Install](Remote-Install)
-- [Building from Source](Building-Mofacts-using-Docker-Compose)
+- [Deployment Guide](Deployment-Guide.md)
 
 Canonical pages:
 
@@ -100,7 +100,7 @@ Canonical pages:
 
 - Default runtime behavior uses `/app/settings.json` in the app image.
 - Operators can override with `METEOR_SETTINGS_PATH` in `.env`.
-- See [Settings.json Reference](Settings-json-Reference) and [Remote Install](Remote-Install).
+- See [Settings.json Reference](Settings-json-Reference) and [Deployment Guide](Deployment-Guide.md#production-deployment).
 
 ### Is there a health endpoint for uptime checks?
 
@@ -110,7 +110,7 @@ Yes. Use:
 curl -fsS https://your-domain.example.edu/health
 ```
 
-See [Remote Install](Remote-Install) for monitoring baseline guidance.
+See [Deployment Guide](Deployment-Guide.md#production-deployment) for monitoring baseline guidance.
 
 ### How should backups be handled?
 
