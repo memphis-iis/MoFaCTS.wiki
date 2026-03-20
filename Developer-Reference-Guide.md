@@ -1,0 +1,205 @@
+# Developer Reference Guide
+
+**Last Updated:** 2026-03-20 | **For:** Developers working in `C:\dev\mofacts`
+
+This is the canonical developer doc for the wiki. It replaces the previous map, architecture, data model, API-contract, API-index, and card/state-machine reference pages.
+
+## Start Here
+
+1. Use [Local Install](Local-Install) for the default local setup.
+2. Read the code in `svelte-app/mofacts` before changing runtime behavior.
+3. Use this page as the stable reference for architecture, data model, runtime boundaries, and high-risk areas.
+
+## Source of Truth
+
+- The wiki is canonical for stable contributor guidance.
+- The code is canonical for exact runtime behavior.
+- `svelte-app/docs` is for planning and working notes, not for parallel user-facing documentation.
+
+## Codebase Map
+
+MoFaCTS currently lives under `svelte-app/mofacts`.
+
+```text
+svelte-app/
+  mofacts/
+    client/    UI, routing, experiment runtime, reactive state
+    server/    Meteor methods, publications, auth, migrations, HTTP endpoints
+    common/    shared collections, constants, helpers
+    packages/  custom Meteor packages
+    .deploy/   Docker-based local and production deployment assets
+```
+
+## Runtime Architecture
+
+```text
+Browser UI (Blaze + some Svelte)
+  -> Meteor DDP / HTTP
+Meteor app server
+  -> MongoDB
+  -> Dynamic assets / file storage
+```
+
+Key patterns:
+
+- Meteor methods handle writes and business logic.
+- Publications handle reactive reads.
+- Shared collections are defined in `mofacts/common/Collections.js`.
+- The experiment runtime is still centered on the Blaze-based card flow, with Svelte work alongside it rather than replacing it everywhere.
+
+## Main Runtime Files
+
+Use these first when you need to understand behavior:
+
+- `mofacts/server/methods.ts`
+- `mofacts/server/publications.js`
+- `mofacts/common/Collections.js`
+- `mofacts/client/views/experiment/card.js`
+- `mofacts/client/views/experiment/unitEngine.js`
+- `mofacts/client/views/experiment/modules/cardStore.js`
+- `mofacts/client/views/experimentSetup/contentUpload.ts`
+- `mofacts/client/views/experimentSetup/apkgWizard.ts`
+
+## Data Model
+
+Primary collection groups:
+
+- learning and course data: `Tdfs`, `Items`, `Histories`, `Assignments`, `Courses`, `Sections`, `SectionUserMap`
+- experiment/session state: `ComponentStates`, `GlobalExperimentStates`, `UserTimesLog`, `UserMetrics`, `UserDashboardCache`
+- content/assets/config: `Stims`, `itemSourceSentences`, `DynamicAssets`, `DynamicSettings`, `DynamicConfig`
+- security/audit/utility: `PasswordResetTokens`, `AuditLog`, `ErrorReports`, `UserUploadQuota`, `ScheduledTurkMessages`, `ClozeEditHistory`
+
+Important relationships:
+
+- course -> section -> assignment
+- TDF -> items -> histories
+- user <-> section through `SectionUserMap`
+- per-user runtime state lives separately from lesson definition data
+
+Notes:
+
+- Meteor 3 server code should prefer async collection APIs.
+- JS variable names and Mongo collection names do not always match.
+- `DynamicSettings` still uses the historical collection name `dynaminc_settings`.
+
+## API Surface
+
+The raw method/publication inventory is large and not useful as a separate wiki page. The practical split is:
+
+- auth/user management
+- content upload and editing
+- assignments and class management
+- experiment/runtime state
+- reporting and data export
+- theme/help-page/admin utilities
+
+High-value methods to know:
+
+- `processPackageUpload`
+- `analyzeApkgFile`
+- `generateTdfsFromApkg`
+- `saveTdfStimuli`
+- `saveTdfContent`
+- `copyTdf`
+- `tdfUpdateConfirmed`
+- `downloadDataByTeacher`
+- `downloadDataByFile`
+- `downloadDataById`
+- `getTdfsAssignedToStudent`
+- `getAllCourseAssignmentsForInstructor`
+- `insertHistory`
+- `getHistoryByTDFID`
+
+Important publication groups:
+
+- content listing and editing: `allTdfsListing`, `dashboardTdfsListing`, `tdfForEdit`, `ownedTdfs`
+- runtime/session: `userComponentStates`, `userExperimentState`, `currentTdf`
+- assets/settings/theme: `assets`, `settings`, `theme`, `themeLibrary`
+
+When documenting or changing a method, capture:
+
+1. auth/roles required
+2. input shape
+3. return shape
+4. side effects
+5. failure cases
+
+## Card Runtime and State Machine
+
+The experiment card flow is a high-risk area. Treat changes here as architectural work, not routine UI polish.
+
+Core flow:
+
+1. `prepareCard()` selects and prepares the next trial
+2. content preloads and display state is set up
+3. the question fades in and `allowUserInput()` opens the response path
+4. input is processed through `handleUserInput()`
+5. feedback/study/transition logic runs
+6. `cardEnd()` returns to the next-trial path
+
+Important trial states:
+
+- `IDLE`
+- `PRESENTING_LOADING`
+- `PRESENTING_FADING_IN`
+- `PRESENTING_DISPLAYING`
+- `PRESENTING_AWAITING`
+- `STUDY_SHOWING`
+- `FEEDBACK_SHOWING`
+- `TRANSITION_START`
+- `TRANSITION_FADING_OUT`
+- `TRANSITION_CLEARING`
+
+Use these rules when editing trial behavior:
+
+- input should only be accepted in input-accepting states
+- speech recognition should not restart during feedback or transition phases
+- fade-out/fade-in boundaries are part of runtime correctness, not just animation
+- duplicated cleanup and fallback guards in `card.js` should be verified against real execution flow before keeping them
+
+## Card State Ownership
+
+`CardStore` is the intended facade for card-scoped state. Avoid adding fresh direct state mutations in unrelated modules.
+
+State buckets you should think in:
+
+- card UI state
+- speech-recognition state
+- trial-state-machine state
+- timeout/timer state
+- shared Session-backed lesson/runtime state
+
+If you need a new state value, prefer:
+
+1. an existing store or facade
+2. a narrowly scoped new accessor
+3. direct raw Session usage only if there is a clear reason
+
+## Current Structural Risks
+
+- `methods.ts` is still large and change-dense
+- `card.js` remains one of the highest-risk files in the codebase
+- Blaze and Svelte coexist, which makes contribution targeting non-obvious
+- some older planning docs in the repo describe future intent, not current truth
+
+## Dependency and Change Policy
+
+- use `npm ci`, not `npm install`, for reproducible installs
+- keep dependency updates focused
+- prefer explicit image/version tags over floating `latest`
+- run `npm run lint` and `npm run test:ci` before merging when possible
+- treat auth, upload, export, and runtime-trial changes as high-verification areas
+
+## Contribution Targeting
+
+- default new UI work to the active Svelte direction only when the feature area already lives there
+- if behavior still runs through Blaze/card runtime, document and test against the Blaze path instead of pretending the migration is complete
+- for content/import/export changes, update the user-facing wiki pages in the same change when behavior changes
+
+## Related Pages
+
+- [Local Install](Local-Install)
+- [Deployment Guide](Deployment-Guide)
+- [Settings-json Reference](Settings-json-Reference)
+- [Learning Algorithms Reference](Learning-Algorithms-Reference)
+- [Troubleshooting](Troubleshooting)

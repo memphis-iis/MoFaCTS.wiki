@@ -2,10 +2,7 @@
 
 **Last Updated:** 2026-03-04 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
-This page is the field-level lookup companion to:
-- [Content Creation Concepts](Content-Creation-Concepts)
-- [Content Creation Cookbook](Content-Creation-Cookbook)
-- [Content Creation and Posting (hub)](Content-Creation-and-Posting)
+This page is the field-level lookup companion to [Quick Start: Content Creation](Quick-Start-Content-Creation).
 
 ---
 
@@ -264,10 +261,8 @@ The following settings can be defined in `setspec.uiSettings` for a lesson-wide 
 
 ## See Also
 
-- [Content Creation and Posting (hub)](Content-Creation-and-Posting) - Routing page for concepts/reference/recipes
-- [Content Creation Concepts](Content-Creation-Concepts) - Definitions and modeling boundaries
-- [Content Creation Cookbook](Content-Creation-Cookbook) - Practical recipes and templates
-- [Stimulus Files](Stimulus-files-(content)) - Question content and media
-- [Trial Types Reference](Trial-Types-Reference) - Understanding d, t, s, m, n, i, f trial types
+- [Quick Start: Content Creation](Quick-Start-Content-Creation)
+- [Stimulus Files](Stimulus-files-(content))
+- [Trial Types Reference](Trial-Types-Reference)
 
 

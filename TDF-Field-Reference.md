@@ -9,8 +9,6 @@ Use: [Content Creation Reference Tables](Content-Creation-Reference-Tables)
 ## See Also
 
 - [Content Creation Reference Tables](Content-Creation-Reference-Tables)
-- [Content Creation Concepts](Content-Creation-Concepts)
-- [Content Creation Cookbook](Content-Creation-Cookbook)
 - [Quick Start: Content Creation](Quick-Start-Content-Creation)
 
 

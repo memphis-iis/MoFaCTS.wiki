@@ -1,37 +1,36 @@
-﻿# Quick Start: Content Creation
+# Quick Start: Content Creation
 
-**Last Updated:** 2026-03-04 | **For:** Teachers & Content Creators
+**Last Updated:** 2026-03-20 | **For:** Teachers & Content Creators
 
-## Start Here
+This is the canonical getting-started page for lesson authoring.
 
-1. Build your first lesson package: [5-Minute Quick Start](#5-minute-quick-start)
-2. Complete the teacher assignment flow: [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow)
+Use this page if you want the normal path:
 
-Welcome! This guide will help you create your first MoFaCTS lesson in just a few steps.
+1. make a simple lesson package
+2. upload it
+3. test it
+4. assign it
 
----
+Use advanced pages only after this flow works.
 
-##  What You Need
+## What You Need
 
-To create content for students in MoFaCTS, you need two files:
+Every lesson package starts with:
 
-1. **TDF File** (Training/Tutor Definition File) - A JSON file that defines your lesson structure
-2. **Stimulus File** - A JSON file containing your questions and answers
+1. a TDF file that defines lesson structure and behavior
+2. a stimulus file that contains prompts, answers, and media references
 
-Terminology note: in learner-facing pages this may be called a "lesson." Canonically, a lesson is the uploaded TDF package (TDF + stimulus file + optional assets). See [Glossary](Glossary).
+The easiest starting point is to download an existing example package and modify it.
 
->  **Tip:** The easiest way to start is by downloading an example from your server and modifying it!
-
----
-
-##  5-Minute Quick Start
+## Default Workflow
 
 ### Step 1: Download an Example
-Log into your MoFaCTS instance and download a demo TDF package. All demo files are free to download from the Content Upload page.
 
-### Step 2: Understand the Basic Structure
+Log into your MoFaCTS instance and download a demo TDF package from Content Upload.
 
-A minimal TDF file looks like this:
+### Step 2: Start with the Smallest Possible Lesson
+
+Minimal TDF:
 
 ```json
 {
@@ -43,7 +42,7 @@ A minimal TDF file looks like this:
 }
 ```
 
-A minimal stimulus file looks like this:
+Minimal stimulus file:
 
 ```json
 {
@@ -66,127 +65,95 @@ A minimal stimulus file looks like this:
 }
 ```
 
-### Step 3: Modify the Content
-1. Open the example files in a text editor (VS Code, Notepad++, etc.)
-2. Change the lesson name in the TDF file
-3. Modify the questions and answers in the stimulus file
-4. Save both files
+### Step 3: Edit the Files
 
-### Step 4: Upload to MoFaCTS
-1. Create a ZIP file containing both your TDF and stimulus file
-2. Log into MoFaCTS with your teacher/admin account
-3. Go to **Content Upload**
-4. Click **Upload Package** and select your ZIP file
-5. Wait for processing to complete
+1. change the lesson name
+2. change the prompt and answer content
+3. save both files
+
+### Step 4: Upload the Package
+
+1. zip the TDF and stimulus file together
+2. go to **Content Upload**
+3. click **Upload Package**
+4. wait for processing to complete
 
 ![Annotated upload workflow](images/workflows/upload-package-annotated.svg)
 
 Annotations:
 1. Upload Package button
-2. Selected zip package contents (TDF + stimulus + assets)
+2. Selected zip package contents
 3. Successful upload confirmation
 
-### Step 5: Test Your Lesson
-1. Go to the main dashboard
-2. Find your lesson in the list
-3. Click **Start** to test it
-4. Verify your questions appear correctly
-5. Verify media references resolve correctly (audio/image/video if used)
-6. Verify one test attempt appears in Data Output
+### Step 5: Test the Lesson
+
+1. find the lesson on the dashboard
+2. click **Start**
+3. verify the prompt displays correctly
+4. verify any media resolves
+5. verify one test attempt appears in export data
 
 ![Annotated practice dashboard workflow](images/workflows/practice-dashboard-annotated.svg)
 
 Annotations:
-1. Lesson name row
-2. Start/Continue action button
-3. Practice statistic columns
+1. Lesson row
+2. Start or Continue action
+3. Practice statistics
 
----
+## Minimal Mental Model
 
-##  Understanding TDF Files
+Keep these boundaries straight:
 
-TDF (Training/Tutor Definition File) files control how your lesson behaves. They use JSON format and have three main parts:
+- `setspec` is lesson-wide configuration
+- `unit` controls one section of the lesson
+- `deliveryparams` controls timing and behavior
+- the stimulus file contains the actual prompt and response content
 
-### 1. Setspec (Lesson Settings)
-The `setspec` section defines lesson-wide settings:
+## Common TDF Fields
 
-> Note: This table is a subset of the most common fields. For the complete reference, see [Content Creation Reference Tables](Content-Creation-Reference-Tables).
+This is a subset of the fields most authors need. Use [Content Creation Reference Tables](Content-Creation-Reference-Tables) for the full reference.
 
 | Field | Required | Description |
 |-------|----------|-------------|
-| `lessonname` |  Yes | The full name of your lesson |
-| `userselect` |  Yes | Set to `"true"` to show on the main page |
-| `stimulusfile` |  Yes | Filename of your questions/answers file |
-| `lfparameter` | No | Answer matching strictness (0-1, default 1) |
+| `lessonname` | Yes | Full display name |
+| `userselect` | Yes | Show the lesson on the dashboard |
+| `stimulusfile` | Yes | Filename of the stimulus file |
+| `lfparameter` | No | Open-response match tolerance |
 | `audioInputEnabled` | No | Enable speech recognition |
 | `enableAudioPromptAndFeedback` | No | Enable text-to-speech |
 
-**Example:**
-```json
-{
-  "setspec": {
-    "lessonname": "Chapter 1: Introduction",
-    "userselect": "true",
-    "stimulusfile": "chapter1.json",
-    "lfparameter": "0.85"
-  }
-}
-```
+## Units
 
-### 2. Units (Lesson Sections)
-Units are the building blocks of your lesson. Each unit can be:
-- **Instructions** - Display text with a Continue button
-- **Learning Session** - Adaptive practice with the AI algorithm
-- **Assessment Session** - Fixed quizzes or tests
+Most authors need only these unit ideas:
 
-**Simple Instruction Example:**
+- instruction unit: shows text and a continue button
+- learning session: adaptive practice
+- assessment session: fixed quiz or test
+
+Example instruction unit:
+
 ```json
 {
   "unitname": "Welcome",
-  "unitinstructions": "<p>Welcome to Chapter 1! Click Continue when ready.</p>"
+  "unitinstructions": "<p>Welcome. Click Continue when ready.</p>"
 }
 ```
 
-### 3. Delivery Parameters
-Controls how questions are presented and timed.
+## Common Delivery Parameters
 
-**Common Parameters:**
-> Note: This table is a subset of common delivery parameters. For the complete reference, see [Content Creation Reference Tables](Content-Creation-Reference-Tables).
+This is a subset of the most-used parameters. Use [Content Creation Reference Tables](Content-Creation-Reference-Tables) for the full reference.
 
-| Parameter | Description | Example Value |
-|-----------|-------------|---------------|
-| `drill` | Time limit for answering (ms) | `30000` (30 seconds) |
-| `correctprompt` | How long to show "Correct!" (ms) | `1000` (1 second) |
-| `reviewstudy` | How long to show answer after wrong (ms) | `6000` (6 seconds) |
+| Parameter | Description | Example |
+|-----------|-------------|---------|
+| `drill` | answer time limit in ms | `30000` |
+| `correctprompt` | correct-message duration in ms | `1000` |
+| `reviewstudy` | review duration after wrong answer | `6000` |
 | `fontsize` | CSS font size | `3` |
 
----
+## Common Prompt Types
 
-##  Understanding Stimulus Files
+### Fill-in-the-Blank
 
-Stimulus files contain your actual questions, answers, and media.
-
-Semantics:
-- A `cluster` is a group of one or more related prompts.
-- `stims` is the array of prompt entries within that cluster.
-- A single `stim` is one entry in `stims` and contains the `display` and `response` data for one prompt variant.
-
-### Basic Structure
-```json
-{
-  "setspec": {
-    "clusters": [
-      {
-        "stims": [ /* questions go here */ ]
-      }
-    ]
-  }
-}
-```
-
-### Question Types
-
-#### Fill-in-the-Blank (Cloze)
 ```json
 {
   "display": {
@@ -198,7 +165,8 @@ Semantics:
 }
 ```
 
-#### Image-Based Questions
+### Image-Based
+
 ```json
 {
   "display": {
@@ -210,8 +178,10 @@ Semantics:
 }
 ```
 
-#### Multiple Choice (Button Trial)
-Set `buttontrial: "true"` in your unit's delivery params, and:
+### Multiple Choice
+
+Set `buttontrial: "true"` in the unit and provide `response.responses` in the stimulus entry:
+
 ```json
 {
   "display": {
@@ -224,11 +194,10 @@ Set `buttontrial: "true"` in your unit's delivery params, and:
 }
 ```
 
----
+## Common Starting Recipes
 
-##  Common Settings for New Teachers
+### Spelling-Tolerant Lesson
 
-### For Spelling-Tolerant Lessons
 ```json
 "deliveryparams": {
   "allowPhoneticMatching": "true",
@@ -236,11 +205,8 @@ Set `buttontrial: "true"` in your unit's delivery params, and:
 }
 ```
 
-Media note:
-- Use canonical media references produced by package upload/conversion.
-- Do not rely on non-canonical filename fallback behavior.
+### Timed Quiz
 
-### For Timed Quizzes
 ```json
 "deliveryparams": {
   "drill": "15000",
@@ -249,7 +215,8 @@ Media note:
 }
 ```
 
-### For Self-Paced Study
+### Self-Paced Study
+
 ```json
 "deliveryparams": {
   "drill": "0",
@@ -258,56 +225,36 @@ Media note:
 }
 ```
 
----
+## Before You Assign It
 
-##  Next Steps
+- test the lesson yourself
+- confirm it appears in the intended class context
+- confirm media works
+- confirm one launch creates exportable data
 
-Now that you understand the basics:
+## Use These Pages Only When Needed
 
-1. **Explore Examples** - Download and study existing TDFs from your server
-2. **Read Detailed Docs:**
-   - [Full Content Creation Guide](Content-Creation-and-Posting) - All TDF options
-   - [Learning Sessions](learningsession-(learning-units)) - Adaptive learning setup
-   - [Assessment Sessions](assessmentsession-(assessment-units)) - Creating tests
-   - [Stimulus Files](Stimulus-files-(content)) - Advanced media options
-3. **Test Thoroughly** - Always test your lessons before assigning to students
-4. **Verify Class Context** - Confirm class-selection/sign-in context exposes the lesson to the intended student group
-5. **Get Data** - Use [Data Output](Data-Output) to track student performance
+- [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow)
+- [Anki Import Guide](Anki-Import-Guide)
+- [Content Creation Reference Tables](Content-Creation-Reference-Tables)
+- [Learning Sessions](learningsession-(learning-units))
+- [Assessment Sessions](assessmentsession-(assessment-units))
+- [Stimulus Files](Stimulus-files-(content))
+- [Audio and Speech Settings](Audio-and-Speech-Settings)
 
----
+## Practical Rules
 
-##  Tips for Success
+Do:
 
- **DO:**
-- Start simple - get a basic lesson working first
-- Test your lessons yourself before assigning
-- Use descriptive `unitname` values for tracking
-- Set `userselect: "true"` so students can see your lesson
-- Include clear instructions in your units
-- Validate one real student launch before broad assignment
+- start simple
+- test before assigning
+- use descriptive `unitname` values
+- set `userselect: "true"` when students should see the lesson
+- validate with one real student launch before broad rollout
 
- **DON'T:**
-- Don't forget to upload both TDF and stimulus files together
-- Don't use special characters in filenames
-- Don't set time limits too short (students need time to think!)
-- Don't skip the testing phase
-- Don't assume missing media will silently fallback
+Do not:
 
----
-
-## Troubleshooting
-
-Use the canonical troubleshooting page: [Troubleshooting](Troubleshooting).
-
----
-
-## See Also
-
-- [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Complete field reference
-- [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow) - Assign to students
-- [Trial Types Reference](Trial-Types-Reference) - Understanding d, t, s, m, n, i, f trial types
-- [Stimulus Files](Stimulus-files-(content)) - Media and question types
-- [Glossary](Glossary) - Canonical terminology
-
-
-
+- assume missing media will silently fall back
+- skip student-view verification
+- treat this page as the full field reference
+- make the first lesson more complex than necessary

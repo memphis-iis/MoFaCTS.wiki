@@ -711,7 +711,7 @@ clientConsole(2, 'Inserted', templates.length, 'unitTemplates');
 
 - [Assessment Sessions](assessmentsession-(assessment-units)) - Pretest/posttest design
 - [Stimulus Files](Stimulus-files-(content)) - Question content and media
-- [Content Creation and Posting](Content-Creation-and-Posting) - Authoring hub
+- [Quick Start: Content Creation](Quick-Start-Content-Creation) - Default authoring path
 - [Troubleshooting](Troubleshooting) - Issue triage
 
 

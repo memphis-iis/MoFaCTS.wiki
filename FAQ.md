@@ -64,7 +64,7 @@ See:
 
 ### How do I create my first lesson?
 
-Start with [Quick Start: Content Creation](Quick-Start-Content-Creation), then use [Content Creation and Posting](Content-Creation-and-Posting) for full reference.
+Start with [Quick Start: Content Creation](Quick-Start-Content-Creation), then use [Content Creation Reference Tables](Content-Creation-Reference-Tables) when you need the full field reference.
 
 ### What is the difference between TDF and stimulus files?
 
@@ -125,4 +125,3 @@ For all operational and technical issue triage, use:
 Then escalate to:
 
 - [GitHub Issues](https://github.com/memphis-iis/mofacts/issues)
-

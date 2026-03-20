@@ -40,7 +40,7 @@ Use [Troubleshooting](Troubleshooting) for symptom-level triage and [Class Setup
 ## See Also
 
 - [Researcher Guide](Researcher-Guide)
-- [Developer Architecture](Developer-Architecture)
+- [Developer Reference Guide](Developer-Reference-Guide)
 - [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow)
 - [Settings.json Reference](Settings-json-Reference)
 - [Troubleshooting](Troubleshooting)

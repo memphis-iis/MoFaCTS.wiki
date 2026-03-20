@@ -1,36 +1,33 @@
-﻿# Teacher: First Hour
+# Teacher: First Hour
 
-**Last Updated:** 2026-03-04 | **For:** Teachers and content creators
+**Last Updated:** 2026-03-20 | **For:** Teachers and content creators
 
-This page is an orientation map for your first hour. It links to the right task pages without duplicating full reference docs.
+Use this page for the default teacher path. If you can finish the checklist below, you are through the initial setup stage.
 
-## Start Here (Suggested Order)
+## First-Hour Checklist
 
-1. Create your first package: [Quick Start: Content Creation](Quick-Start-Content-Creation)
-2. Upload and review content details: [Content Creation and Posting](Content-Creation-and-Posting)
-3. Assign content to a class and verify learner view: [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow)
-4. Check common issues: [Troubleshooting](Troubleshooting)
+1. Build or import one lesson.
+2. Upload it successfully.
+3. Assign it to the correct class or section.
+4. Confirm a real student can see and launch it.
+5. Confirm one attempt appears in data export.
 
-## First-Hour Milestones
+## Do This in Order
 
-- You can upload at least one package successfully.
-- You can assign that package to a class/section.
-- You can verify what students will see.
-- You know where to export data and where to troubleshoot.
+1. Create your first lesson:
+   [Quick Start: Content Creation](Quick-Start-Content-Creation)
+2. If your source is Anki:
+   [Anki Import Guide](Anki-Import-Guide)
+3. Assign and verify:
+   [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow)
+4. Check exported activity:
+   [Data Output](Data-Output)
+5. If something fails:
+   [Troubleshooting](Troubleshooting)
 
-## First-Hour Quality Checks
+## Quality Checks Before Students Use It
 
-1. Confirm media references resolve for at least one item with audio/image/video (if used).
-2. Confirm class-selection/sign-in context shows the lesson for a real student account.
+1. Confirm media references resolve for at least one item with audio, image, or video.
+2. Confirm the lesson appears in the correct class-selection or sign-in context.
 3. Confirm a test attempt appears in Data Output after launch.
-4. If using condition-root assignments, confirm expected condition labels appear in export output.
-
-## See Also
-
-- [Quick Start: Content Creation](Quick-Start-Content-Creation)
-- [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow)
-- [Data Output](Data-Output)
-- [Audio & Speech Settings](Audio-and-Speech-Settings)
-- [Glossary](Glossary)
-- [Troubleshooting](Troubleshooting)
-
+4. If using condition-root assignments, confirm the expected condition labels appear in export output.

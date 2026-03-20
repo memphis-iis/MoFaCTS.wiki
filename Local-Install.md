@@ -215,8 +215,7 @@ For most local testing, prefer the Docker local path above. Use the native Meteo
 
 ## See Also
 
-- [Developer Documentation Map](Developer-Documentation-Map)
-- [Developer Architecture](Developer-Architecture)
+- [Developer Reference Guide](Developer-Reference-Guide)
 - [Settings.json Reference](Settings-json-Reference)
 - [Remote Install](Remote-Install)
 - [Troubleshooting](Troubleshooting)

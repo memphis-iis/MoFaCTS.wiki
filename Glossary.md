@@ -46,7 +46,7 @@ This page is the canonical source for wiki terminology.
 ## Related Pages
 
 - [Quick Start: Content Creation](Quick-Start-Content-Creation)
-- [Content Creation and Posting](Content-Creation-and-Posting)
+- [Content Creation Reference Tables](Content-Creation-Reference-Tables)
 - [Stimulus Files (Content)](Stimulus-files-(content))
 - [Audio & Speech Settings](Audio-and-Speech-Settings)
 - [Student Overview](Student-Overview)

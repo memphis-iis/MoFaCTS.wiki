@@ -164,7 +164,7 @@ Branch-specific follow-up:
 - [Building Mofacts using Docker Compose](Building-Mofacts-using-Docker-Compose)
 - [Settings.json Reference](Settings-json-Reference)
 - [Admin Reference](Admin-Reference)
-- [Content Creation and Posting](Content-Creation-and-Posting)
+- [Quick Start: Content Creation](Quick-Start-Content-Creation)
 - [Audio and Speech Settings](Audio-and-Speech-Settings)
 
 ## When to Open an Issue
@@ -177,4 +177,3 @@ If unresolved, open a GitHub issue with:
 5. reproducible steps
 
 - [GitHub Issues](https://github.com/memphis-iis/mofacts/issues)
-

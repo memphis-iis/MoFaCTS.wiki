@@ -172,6 +172,5 @@ Everything in `public` is readable by clients.
 - [Deployment Guide](Deployment-Guide.md)
 - [Local Install](Local-Install)
 - [Remote Install](Remote-Install)
-- [Developer Data Model](Developer-Data-Model)
+- [Developer Reference Guide](Developer-Reference-Guide)
 - [Troubleshooting](Troubleshooting)
-
