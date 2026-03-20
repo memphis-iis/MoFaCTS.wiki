@@ -1,7 +1,7 @@
 
 # MoFaCTS Deployment Guide
 
-**Last Updated:** 2026-03-19 | **For:** Administrators, developers, all users | **Level:** All
+**Last Updated:** 2026-03-20 | **For:** Administrators, developers, all users | **Level:** All
 
 This is the single, canonical guide for onboarding and deploying MoFaCTS in all environments: local development, staging, and production.
 
@@ -74,7 +74,7 @@ Then confirm app URL loads and login works.
 | Compose File          | `docker-compose.local.yml`        | `docker-compose.yml`                 |
 | .env File             | `.env.local`                      | `.env.production` or `.env`          |
 | Settings File         | `settings.local.json`             | `settings.json`                      |
-| ROOT_URL              | `http://localhost:3000`           | `https://mofacts.optimallearning.org`|
+| ROOT_URL              | `http://localhost:3000` (standard) / `https://<LAN-IP>:3000` (advanced phone testing) | `https://mofacts.optimallearning.org`|
 | Email/OAuth           | Disabled/test                     | Enabled/real                         |
 | MTurk Sandbox         | true                              | false                                |
 | Secrets               | Local/test only                   | Real secrets, never committed        |
@@ -90,66 +90,74 @@ Then confirm app URL loads and login works.
 1. Clone repository:
    ```bash
    git clone https://github.com/memphis-iis/mofacts.git
-   cd mofacts/svelte-app/mofacts
+   cd mofacts/svelte-app/mofacts/.deploy
    ```
-2. Install dependencies:
+2. Use the local config files:
+   - `.env.local`
+   - `settings.local.json`
+   - `docker-compose.local.yml`
+3. Start standard local Docker:
    ```bash
-   npm ci
+   docker compose --env-file .env.local -f docker-compose.yml -f docker-compose.local.yml up --build -d
    ```
-3. Create local settings:
+4. Open:
+   - `http://localhost:3000`
+5. Stop when finished:
    ```bash
-   cp example.settings.json settings.local.json
-   # Edit as needed for local dev
+   docker compose --env-file .env.local -f docker-compose.yml -f docker-compose.local.yml down
    ```
-4. Copy and edit .env:
-   ```bash
-   cd .deploy
-   cp .env.example .env.local
-   # Edit as needed for local dev
-   ```
-5. Start with Docker Compose:
-   ```bash
-   docker compose -f docker-compose.local.yml --env-file .env.local up -d
-   ```
-   Or, for native Meteor:
-   ```bash
-   meteor run --settings settings.local.json
-   ```
+
+For a more detailed local walkthrough, including the optional native Meteor path, see [Local Install](Local-Install).
 
 ---
 
-### Windows-Specific LAN Access & Firewall Checklist
+### Windows Advanced Option: LAN HTTPS for Phones and Speech Recognition
 
-If you want to access your MoFaCTS server from other devices on your LAN (not just localhost) on Windows:
+Use this only when another device on your LAN must open MoFaCTS directly and use microphone-dependent features such as speech recognition.
 
-1. **Docker Compose Configuration**
-   - Ensure your `docker-compose.local.yml` includes:
-     - A `mofacts` service with `build`, `ports: ["3000:3000"]`, and correct `environment`.
-     - A `mongodb` service and a shared `networks` section.
+Why this exists:
 
-2. **Firewall Configuration**
-   - Open Windows Defender Firewall with Advanced Security (`wf.msc`).
-   - Create an inbound rule for TCP port 3000, allowing all profiles (Domain, Private, Public) and all remote addresses.
-   - Check for and disable any "Block" rules for Docker (for example, "Docker Desktop Backend" rules). These can override your allow rule and block LAN access.
+- `http://localhost:3000` is enough for same-machine development.
+- `http://<LAN-IP>:3000` is often enough for simple page loading from another device.
+- microphone APIs on phones generally require a secure context, so LAN speech-recognition testing needs `https`.
 
-3. **Network Profile**
-   - Set your active network to "Private" in Windows network settings.
+Recommended pattern:
 
-4. **VPN/Security Software**
-   - Disconnect from VPNs and temporarily disable third-party security software if LAN access fails.
+- Caddy handles HTTPS on `https://<LAN-IP>:3000`
+- Docker app runs behind it on local port `3100`
 
-5. **Restart Docker Compose**
-   - From the `.deploy` directory, run:
-     ```
-     docker compose -f docker-compose.local.yml down
-     docker compose -f docker-compose.local.yml up -d
-     ```
+Current local helper files:
 
-6. **Test LAN Access**
-   - Access from another device on your LAN using:  
-     `http://<your-windows-ip>:3000` (e.g., http://192.168.50.44:3000)
+- `Caddyfile.local`
+- `start-lan-https.ps1`
+- `stop-lan-https.ps1`
 
-If you still have issues, check for router "AP isolation" or "client isolation" settings, and confirm you can ping your Windows machine from another LAN device.
+Start:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\start-lan-https.ps1
+```
+
+Stop:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\stop-lan-https.ps1
+```
+
+Test from another device:
+
+- `https://<your-windows-ip>:3000`
+
+Certificate trust is required on phones and tablets. Install and trust Caddy's local root certificate before testing speech input:
+
+- `C:\Users\<your-user>\AppData\Roaming\Caddy\pki\authorities\local\root.crt`
+
+If LAN HTTPS still fails:
+
+1. Set the active Windows network profile to Private.
+2. Disconnect VPNs or security software that intercepts local traffic.
+3. Confirm the device can reach your Windows host on the local network.
+4. Check for router AP isolation / client isolation.
 
 ---
 
