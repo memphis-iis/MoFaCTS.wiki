@@ -1,6 +1,6 @@
 ﻿# Learning Sessions (Learning Units)
 
-**Last Updated:** 2026-03-04 | **For:** Teachers & Content Creators | **Level:** Advanced
+**Last Updated:** 2026-03-22 | **For:** Teachers & Content Creators | **Level:** Advanced
 
 ---
 
@@ -35,6 +35,15 @@ This creates an optimized learning experience where students practice what they 
 ##  Learning Session Configuration
 
 > Prerequisites: understand [Stimulus Files](Stimulus-files-(content)), [Trial Types Reference](Trial-Types-Reference), and [Learning Algorithms Reference](Learning-Algorithms-Reference) before customizing adaptive behavior.
+
+## Resume and Persistence Behavior
+
+Learning sessions now resume from committed history rather than a persisted per-card cache.
+
+- After each completed trial, the canonical saved record is the history row for that trial.
+- On resume, MoFaCTS reconstructs learning state from history and recomputes probabilities fresh.
+- The next card shown after resume may differ from the card that was on screen before reload if forgetting or other time-sensitive model inputs have changed.
+- If a card was displayed but not answered before reload, there is no new committed history for that card, so the unit restarts from its deterministic unit-start state and current history.
 
 Learning sessions are configured in a unit using the `learningsession` tag:
 
@@ -85,8 +94,8 @@ Learning sessions are configured in a unit using the `learningsession` tag:
 | Cluster metrics | p.syllablesArray | stimSyllableData.syllables | Syllable tokens for the current answer. |
 | Cluster metrics | p.stimParameters | stimCluster.stims[stimIndex].params.split(',').map((x) => _.floatval(x)) | Parsed numeric params for the current stim. |
 | Cluster metrics | p.stimOutcomeHistory | JSON.parse(JSON.stringify(stim.outcomeStack)) | Outcome history for the current stim version. |
-| Cluster metrics | p.overallOutcomeHistory | Session.get('overallOutcomeHistory') | Session-level outcome history. |
-| Cluster metrics | p.overallStudyHistory | Session.get('overallStudyHistory') | Practice order array with 1 for studies and 0 for drills. |
+| Cluster metrics | p.overallOutcomeHistory | Session-derived from committed history | Outcome history available to the probability model at runtime. |
+| Cluster metrics | p.overallStudyHistory | Session-derived from committed history | Practice order array with 1 for studies and 0 for drills. |
 
 Also: allow prob function to disable stim item in the probability function set p.available to false to disable it.
 

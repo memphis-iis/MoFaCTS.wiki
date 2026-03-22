@@ -1,6 +1,6 @@
 # Developer Reference Guide
 
-**Last Updated:** 2026-03-20 | **For:** Developers working in `C:\dev\mofacts`
+**Last Updated:** 2026-03-22 | **For:** Developers working in `C:\dev\mofacts`
 
 This is the canonical developer doc for the wiki. It replaces the previous map, architecture, data model, API-contract, API-index, and card/state-machine reference pages.
 
@@ -44,19 +44,30 @@ Key patterns:
 
 - Meteor methods handle writes and business logic.
 - Publications handle reactive reads.
-- Shared collections are defined in `mofacts/common/Collections.js`.
+- Shared collections are defined in `mofacts/common/Collections.ts`.
 - The experiment runtime is still centered on the Blaze-based card flow, with Svelte work alongside it rather than replacing it everywhere.
+
+### History-First Resume Architecture
+
+The current experiment runtime uses a history-first persistence model:
+
+- `Histories` is the canonical committed interaction log for learning, assessment, hidden-item actions, and video checkpoint question progress.
+- Learning resume reconstructs model state from history, then recomputes the next best card at resume time instead of restoring a persisted per-card cache.
+- Assessment resume derives question position from completed history count plus the persisted schedule artifact.
+- Video resume derives checkpoint position from completed history count plus checkpoint metadata in the TDF.
+- `GlobalExperimentStates` is now sparse control-plane state only: unit bootstrap, mapping/signature setup, schedule artifact storage, and other non-trial resume metadata.
+- Ordinary per-trial or per-question experiment-state writes are intentionally avoided.
 
 ## Main Runtime Files
 
 Use these first when you need to understand behavior:
 
 - `mofacts/server/methods.ts`
-- `mofacts/server/publications.js`
-- `mofacts/common/Collections.js`
-- `mofacts/client/views/experiment/card.js`
-- `mofacts/client/views/experiment/unitEngine.js`
-- `mofacts/client/views/experiment/modules/cardStore.js`
+- `mofacts/server/publications.ts`
+- `mofacts/common/Collections.ts`
+- `mofacts/client/views/experiment/svelte/components/CardScreen.svelte`
+- `mofacts/client/views/experiment/unitEngine.ts`
+- `mofacts/client/views/experiment/modules/cardStore.ts`
 - `mofacts/client/views/experimentSetup/contentUpload.ts`
 - `mofacts/client/views/experimentSetup/apkgWizard.ts`
 
@@ -65,7 +76,7 @@ Use these first when you need to understand behavior:
 Primary collection groups:
 
 - learning and course data: `Tdfs`, `Items`, `Histories`, `Assignments`, `Courses`, `Sections`, `SectionUserMap`
-- experiment/session state: `ComponentStates`, `GlobalExperimentStates`, `UserTimesLog`, `UserMetrics`, `UserDashboardCache`
+- experiment/session state: `GlobalExperimentStates`, `UserTimesLog`, `UserMetrics`, `UserDashboardCache`
 - content/assets/config: `Stims`, `itemSourceSentences`, `DynamicAssets`, `DynamicSettings`, `DynamicConfig`
 - security/audit/utility: `PasswordResetTokens`, `AuditLog`, `ErrorReports`, `UserUploadQuota`, `ScheduledTurkMessages`, `ClozeEditHistory`
 
@@ -74,7 +85,7 @@ Important relationships:
 - course -> section -> assignment
 - TDF -> items -> histories
 - user <-> section through `SectionUserMap`
-- per-user runtime state lives separately from lesson definition data
+- per-user runtime control state lives separately from lesson definition data, but committed trial/question behavior should be recoverable from `Histories`
 
 Notes:
 
@@ -113,7 +124,7 @@ High-value methods to know:
 Important publication groups:
 
 - content listing and editing: `allTdfsListing`, `dashboardTdfsListing`, `tdfForEdit`, `ownedTdfs`
-- runtime/session: `userComponentStates`, `userExperimentState`, `currentTdf`
+- runtime/session: `userExperimentState`, `currentTdf`
 - assets/settings/theme: `assets`, `settings`, `theme`, `themeLibrary`
 
 When documenting or changing a method, capture:

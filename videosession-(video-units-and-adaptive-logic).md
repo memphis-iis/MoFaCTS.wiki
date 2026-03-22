@@ -1,6 +1,6 @@
 ﻿# Video Units and Adaptive Logic
 
-**Last Updated:** 2026-03-04 | **For:** Teachers, researchers, and developers | **Level:** Advanced
+**Last Updated:** 2026-03-22 | **For:** Teachers, researchers, and developers | **Level:** Advanced
 
 ## Overview
 
@@ -31,6 +31,16 @@ This page covers:
 ## Basic Video Units
 
 A simple video unit shows a video with **fixed questions** at predetermined times (all students see the same questions).
+
+## Resume and Persistence Behavior
+
+Video sessions now follow the same history-first rule as other unit types.
+
+- Committed checkpoint-question history is the canonical record of video question progress.
+- Resume position is derived from completed checkpoint-question count plus the checkpoint order and times defined in the TDF.
+- Video playback resumes from the last committed checkpoint time, with the next unanswered checkpoint derived from history.
+- Ordinary checkpoint-question display state is not persisted after each question.
+- If a checkpoint question was displayed but not answered before reload, there is no new committed history, so resume returns to that same checkpoint position.
 
 ### Example: Static Video Unit
 
@@ -151,7 +161,7 @@ When a unit with an `adaptive` property finishes:
 3. Either:
    - **Creates new units** from templates (mode `t`)
    - **Modifies existing units** (mode `f`)
-4. Updates the experiment state
+4. Updates canonical experiment control state for the new unit sequence
 5. Moves to the next unit in the sequence
 
 ### Required Properties
