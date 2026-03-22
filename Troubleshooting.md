@@ -161,7 +161,6 @@ Branch-specific follow-up:
 
 - [Deployment Guide](Deployment-Guide.md)
 - [Remote Install](Remote-Install)
-- [Building Mofacts using Docker Compose](Building-Mofacts-using-Docker-Compose)
 - [Settings.json Reference](Settings-json-Reference)
 - [Admin Reference](Admin-Reference)
 - [Quick Start: Content Creation](Quick-Start-Content-Creation)

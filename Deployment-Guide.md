@@ -181,6 +181,53 @@ If LAN HTTPS still fails:
 
 ---
 
+## Advanced: Build a Custom Image
+
+Use this only when you need to build and optionally push a deployable image yourself instead of using a published one.
+
+From `svelte-app/mofacts/.deploy`:
+
+1. Copy the env template:
+   ```bash
+   cp .env.example .env
+   ```
+2. Set at minimum:
+   - `DOCKER_REGISTRY`
+   - `IMAGE_NAME`
+   - `IMAGE_TAG`
+   - `MONGO_URL=mongodb://mongodb:27017/MoFACT-meteor3`
+   - `EXPECTED_MONGO_DB_NAME=MoFACT-meteor3`
+3. Prepare runtime settings:
+   ```bash
+   cd ..
+   cp example.settings.json .deploy/settings.json
+   cd .deploy
+   ```
+4. Build:
+   ```bash
+   docker compose build --no-cache
+   ```
+5. Optional push:
+   ```bash
+   docker login
+   docker compose push
+   ```
+6. Verify:
+   ```bash
+   docker compose up -d
+   docker compose ps
+   docker compose logs --tail 100 mofacts
+   docker compose logs --tail 100 mongodb
+   ```
+
+Notes:
+
+- Build context is the repository root relative to `.deploy`.
+- The app startup validates that `MONGO_URL` points to `MoFACT-meteor3`.
+- Keep tags meaningful and avoid relying on mutable tags alone for promotion.
+
+---
+
 ## Settings Reference
 - See [Settings.json Reference](Settings-json-Reference) for all field meanings, required/optional keys, and security notes.
 
