@@ -173,6 +173,7 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 |correctprompt|0|Time in ms the system presents the "you got it right" message|
 |feedbackType|default| defaults to unelaborated feedback, also refutational and dialog modes if setup with full MoFaCTS|
 |purestudy|0|Time in ms the system presents the item when it is a study-only trial|
+|studyFirst|0|Probability from `0` to `1` that an item's first introduction will be shown as a study trial instead of a normal drill. `0` means never, `1` means always, and intermediate values such as `0.5` apply that rate across newly introduced items. The choice is made once at first introduction, so items that drill first are not repeatedly forced back into a later study introduction.|
 |drill|0|Time in ms the system waits before timeout, resets for each keypress|
 |reviewstudy|0|Time in ms the system presents the item after failure in a drill|
 |practiceseconds|0|The duration of practice for a learning session|

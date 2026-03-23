@@ -55,6 +55,10 @@ Learning sessions are configured in a unit using the `learningsession` tag:
 |displayminseconds |0 (which implies no minimum)| This is the minimum time the student may use the learning session before they may skip to the next unit by pressing continue (to ensure some practice)
 |displaymaxseconds| 0 (which implies no maximum)| This is the maximum time the student may use the practice (to standardize practice amount for the unit)
 
+Learning-session `deliveryparams` are documented in [Content Creation Reference Tables](Content-Creation-Reference-Tables#deliveryparams).
+
+For first-introduction behavior, `deliveryparams.studyFirst` can be set to a probability from `0` to `1` to control how often newly introduced items begin with a study trial instead of a normal drill trial. `0` means never, `1` means always, and values such as `0.1`, `0.5`, or `0.9` give that proportion of first introductions a study trial.
+
 - If a calculateProbability is used, you can rely on these values to compute the final probability used for selection.
 
 | Description | Variable | Assignment | Explanation |
@@ -126,6 +130,7 @@ Example of Learning session unit:
 					"autostopTimeoutThreshold": "2",
 					"allowFeedbackTypeSelect": "true",
 					"feedbackType": "refutational",
+					"studyFirst": "0.5",
 					"refutationstudy": "25000",
 					"drill": "30000",
 					"purestudy": "16000",
