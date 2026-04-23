@@ -1,6 +1,6 @@
 ﻿# Stimulus Files (Content)
 
-**Last Updated:** 2026-03-04 | **For:** Teachers & Content Creators | **Level:** Intermediate
+**Last Updated:** 2026-04-23 | **For:** Teachers & Content Creators | **Level:** Intermediate
 
 >  **New to content creation?** Start with the [Quick Start Guide](Quick-Start-Content-Creation) for a beginner-friendly introduction!
 
@@ -26,6 +26,7 @@ Stimulus files should be generated using the format of one of the example files.
 * audioSrc
 * imgSrc
 * videoSrc
+* attribution
 
 ### Media reference rules
 
@@ -33,6 +34,28 @@ Stimulus files should be generated using the format of one of the example files.
 2. Do not rely on non-canonical filename fallbacks.
 3. Keep media references scoped to the correct package/content set.
 4. If a referenced media asset is unresolved, runtime can hard-fail instead of continuing with missing media.
+5. If a prompt image requires attribution, place it in `display.attribution` so runtime can render a linked caption beneath the image.
+
+### Prompt image attribution
+
+Use `display.attribution` for prompt media that requires creator/source/license credit.
+
+```json
+{
+  "display": {
+    "imgSrc": "https://upload.wikimedia.org/wikipedia/commons/2/2c/India_in_its_region_%28undisputed%29.svg",
+    "attribution": {
+      "creatorName": "TUBS",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:India_in_its_region_(undisputed).svg",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  }
+}
+```
+
+MoFaCTS renders the visible caption from `creatorName`, `sourceName`, and `licenseName`. The caption links to `sourceUrl`.
 
 Example of 2 stimuli clusters, one cloze (but essentially just text) and one image based.
 ```json
