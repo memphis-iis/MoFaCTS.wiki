@@ -15,8 +15,10 @@ The system works in any web browser and supports multiple question types includi
 Whether you're using MoFaCTS for classroom learning, homework assignments, or research experiments, the system adapts to fit your needs.
 
 ### Learning Dashboard
+<Example" src="https://github.com/user-attachments/assets/a2574e9a-d24d-4437-ba2e-517170ce4544" />
+<img width="3122" height="1488" alt="Screenshot 2026-04-23 164831" src="https://github.com/user-attachments/assets/a2574e9a-d24d-4437-ba2e-517170ce4544" />
 
-![Annotated student dashboard](images/workflows/practice-dashboard-annotated.svg)
+![Annotated student dashboard](![alt](url))
 
 Annotations:
 1. Lesson search bar
