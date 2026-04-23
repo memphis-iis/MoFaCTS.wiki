@@ -1,6 +1,6 @@
 ﻿# Settings.json Reference
 
-**Last Updated:** 2026-03-09 | **For:** Administrators and developers
+**Last Updated:** 2026-04-23 | **For:** Administrators and developers
 
 This page describes runtime `settings.json` used by Meteor/MoFaCTS.
 
@@ -71,7 +71,7 @@ Everything in `public` is readable by clients.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `public.systemName` | string | Recommended | Product/system name shown in the navbar, sign-in/reset pages, footer, and document title. |
+| `public.systemName` | string | Recommended | Default product/system name shown in the navbar, sign-in/reset pages, footer, and document title when the active theme does not set a Brand Label. |
 | `public.forceSSL` | boolean | Recommended | Redirect HTTP to HTTPS on client startup. |
 | `public.admin` | string | Recommended | Contact/admin email shown in UI. |
 | `public.enableDeleteAllButton` | boolean | Optional | Enables destructive admin UI deletion button. |
