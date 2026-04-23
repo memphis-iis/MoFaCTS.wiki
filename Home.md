@@ -10,7 +10,6 @@ MoFaCTS is an adaptive learning platform for lessons, quizzes, and experiment-st
 
 - [Student Overview](Student-Overview)
 - [FAQ](FAQ)
-- [Troubleshooting](Troubleshooting)
 
 ### Teachers and Content Authors
 

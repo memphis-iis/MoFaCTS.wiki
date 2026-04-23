@@ -6,7 +6,6 @@
 
 - [Student Overview](Student-Overview)
 - [FAQ](FAQ)
-- [Troubleshooting](Troubleshooting)
 
 ---
 

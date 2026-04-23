@@ -1,11 +1,11 @@
 ﻿# Student Overview
 
-**Last Updated:** 2026-03-11 | **For:** Students
+**Last Updated:** 2026-04-23 | **For:** Students
 
 ## Start Here
 
 1. Practice now: [Student Dashboard and Practice Basics](#learning-dashboard)
-2. If something is broken: [Troubleshooting](Troubleshooting)
+2. If something is broken: contact your teacher or site administrator.
 
 ## What is the MoFaCTS system?
 
@@ -81,7 +81,6 @@ Once enabled, select a practice lesson and speak your answer clearly when each q
 ## See Also
 
 - [FAQ](FAQ) - Frequently asked questions
-- [Troubleshooting](Troubleshooting) - Common issue triage
 - [Glossary](Glossary) - Canonical terminology
 - [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow) - Instructor-side assignment checks
 
