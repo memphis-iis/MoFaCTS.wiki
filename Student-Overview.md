@@ -17,12 +17,6 @@ Whether you're using MoFaCTS for classroom learning, homework assignments, or re
 ### Learning Dashboard
 <img alt="Screenshot 2026-04-23 164831" src="https://github.com/user-attachments/assets/a2574e9a-d24d-4437-ba2e-517170ce4544" />
 
-Annotations:
-1. Lesson search bar
-2. Lesson metrics table
-3. Start/Continue action buttons
-4. Audio/TTS availability icons
-
 The Learning Dashboard is your home base for all practice activities. When you open it, you'll see a search bar at the top where you can find lessons quickly by name or tag, and below that, a table listing all your available lessons.
 
 Your dashboard can include lessons from several sources at the same time:
