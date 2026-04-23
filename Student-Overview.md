@@ -2,10 +2,6 @@
 
 **Last Updated:** 2026-04-23 | **For:** Students
 
-## Start Here
-
-Practice now: [Student Dashboard and Practice Basics](#learning-dashboard)
-
 ## What is the MoFaCTS system?
 
 MoFaCTS (Mobile Fact and Concept Training System) is like smart flashcards that adapt to help you learn better and remember longer. Instead of making individual flashcards, choosing content, and deciding what order to practice them, your teacher creates the lessons and MoFaCTS handles the rest.
