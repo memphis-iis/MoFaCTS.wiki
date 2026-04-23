@@ -140,6 +140,7 @@ Branch-specific follow-up:
 - Fix:
   - Verify target TDF owner.
   - Use the authorized owner account.
+  - For lockout reminders, confirm the learner is in experiment login mode and matches the target experiment.
   - Re-run status check before retrying sends.
 
 ### Symptom: MTurk scheduled messages fail repeatedly

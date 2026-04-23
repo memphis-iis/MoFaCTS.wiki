@@ -25,11 +25,10 @@ In learning sessions, the most important selection mode is `distance`, which pic
 If a unit does not provide its own `calculateProbability`, MoFaCTS uses a default logistic model (`defaultProbFunction`):
 
 ```text
-y = -2
-  + 0.458 * logitdec(recent outcomes, decay=0.974)
-  + 0.29  * stimSuccessCount
-  - 0.09  * stimFailureCount
-  + 6.14  * recency(stimSecsSinceLastShown, d=0.2)
+y = -0.77
+  + 0.665 * logitdec(recent outcomes, decay=0.966)
+  + 0.51  * stimSuccessCount
+  + 11.1  * recency(stimSecsSinceLastShown, d=0.443)
 
 probability = 1 / (1 + exp(-y))
 ```

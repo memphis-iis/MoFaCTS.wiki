@@ -1,116 +1,147 @@
 # Data Output and Reports
 
-**Last Updated:** 2026-03-20 | **For:** Teachers, Researchers, Content Owners | **Level:** Advanced
+**Last Updated:** 2026-04-22 | **For:** Teachers, Researchers, Content Owners | **Level:** Advanced
 
 ## Overview
 
-Use Data Download to export detailed student activity for TDFs you own.
+The current Svelte-branch data export is a tab-separated values download (`.tsv`), not a CSV workflow.
 
 Where to download:
 
 - Main menu -> Data Download
 - admin UI reference: [Admin Reference](Admin-Reference#data-download)
 
-Current export behavior is owner-scoped:
+What the current code actually does:
 
-- TDF ownership controls who can export
-- condition-root exports can include the selected owned root plus owned condition variants tied to that root
-- export validation should confirm both row count and expected condition labels
+- Only TDFs you own are listed in the Data Download page.
+- `Download all data for TDFs you own` exports history for every TDF whose `ownerId` is your user id.
+- Per-row downloads are also owner-only. Shared accessors and public visibility do not grant export permission in this flow.
+- Class-based export is not available in this flow.
+- Rows are sorted by student, then by client `Time`, then by `recordedServerTime`, then by `eventId`.
+- Export text is whitespace-normalized and trimmed to DataShop-style length limits before writing the TSV.
 
-## Default Workflow
+## Current Download Behavior
 
-1. export the owned lesson you care about
-2. confirm the file contains the expected lesson and condition labels
-3. spot-check one recent student attempt
-4. use the column reference below only after the export itself looks correct
+- The page shows one row per owned TDF.
+- If a TDF root has `setspec.condition`, the row also shows a sitemap button.
+- In the current UI, both the normal row button and the sitemap button call the same `downloadDataByFile` method whenever the TDF has a `content.fileName`.
+- That means a normal row download for a root TDF already includes the root plus any condition-child TDFs referenced by `setspec.condition` that are also owned by the same user.
+- Referenced condition children that are not owned by the current user are not included.
+- If a TDF is missing `content.fileName`, the standard row button falls back to `downloadDataById`, which exports only that TDF id.
 
-Common questions this page helps answer:
+## Export Format
 
-- did the student actually launch the lesson?
-- was the answer correct or incorrect?
-- how long did the trial take?
-- which unit, condition, or input mode produced the row?
+- Files download as `.tsv`.
+- The header row is generated from `outputFields` in code.
+- The exported header repeats the generic labels `Condition Name` and `Condition Type` four times. Internally these map to A-D condition slots.
+- No extra dynamic `CF (...)` columns are appended by the current export path.
 
-### Export screenshot
+## Columns Actually Exported
 
-![Annotated data export workflow](images/workflows/export-data-annotated.svg)
+### Identity and condition columns
 
-Annotations:
-1. Owned TDF selector
-2. Export format selector
-3. Download button
-4. Output preview / downloaded CSV columns
+| Header in TSV | Current behavior |
+| --- | --- |
+| `Anon Student Id` | Username from the logged-in learner record. |
+| `Session Id` | Not a simple integer. Svelte trial/video rows use a string built from trial start time plus current TDF name; instruction rows use the Meteor connection session id. |
+| `Condition Name` (1st pair) | Fixed label `tdf file`. |
+| `Condition Type` (1st pair) | Current TDF name. |
+| `Condition Name` (2nd pair) | Fixed label `xcondition`. |
+| `Condition Type` (2nd pair) | `experimentXCond` or blank/null. |
+| `Condition Name` (3rd pair) | Fixed label `schedule condition`. |
+| `Condition Type` (3rd pair) | Parsed schedule condition for schedule units; `N/A` for video control rows; blank when unavailable. |
+| `Condition Name` (4th pair) | Fixed label `how answered`. |
+| `Condition Type` (4th pair) | Input source such as `keyboard`, `button`, `timeout`, `SR`, `simulation`, or video action names like `play`, `pause`, `seek`. |
 
-### Notation used in this page
+### Unit, response, and feedback columns
 
-`d(x, y)` means: use value `x` if present; otherwise use fallback `y`.
+| Header in TSV | Current behavior |
+| --- | --- |
+| `Level (Unit)` | Current unit number. |
+| `Level (Unitname)` | Current unit `unitname`. |
+| `Level (Unittype)` | Current unit type such as `schedule`, `model`, `video`, or `Instruction`. |
+| `Problem Name` | JSON-stringified value of the original display value used for the prompt. |
+| `Step Name` | Same value as `Problem Name` in the current Svelte history logger. |
+| `Time` | DataShop transaction timestamp. Answer rows use response-start time; timeout rows use timeout time; study rows use study exposure start; video rows use wall-clock control-action time; instruction rows use continue time. |
+| `Problem Start Time` | Trial/problem exposure start for card rows, captured when trial content begins its fade-in. Instruction rows use instruction render time. Video rows use the video-session start timestamp when available. |
+| `Selection` | `answer` for normal text/SR answer rows, `multiple choice` for button rows, `video` for video control rows, and `instruction` for instruction rows. |
+| `Action` | `respond` for answer/timeout rows, `study` for study rows, the video control action for video rows, and `continue` for instruction rows. |
+| `Input` | Learner answer for normal trials; video rows store the action name here too. |
+| `Outcome` | Exported as `STUDY`, `CORRECT`, or `INCORRECT` for standard trial rows. Video and instruction rows leave outcome blank. |
+| `Student Response Type` | `HINT_REQUEST` for study rows, `ATTEMPT` otherwise, `N/A` for video control rows. |
+| `Student Response Subtype` | Simplified prompt-type code built from the display: combinations of `T`, `I`, `A`, `C`, `V`, or `NA`. |
+| `Tutor Response Type` | `HINT_MSG` for study rows, `RESULT` otherwise, `N/A` for video control rows. |
+| `Tutor Response Subtype` | Always blank in the current export mapper. |
+| `Feedback Classification` | `deliveryParams.feedbackType` for standard rows; blank for video and instruction rows. |
+| `Feedback Text` | Built from the Svelte feedback-text builder for normal trials; for video rows it is the current `#UserInteraction` text content. |
+| `KC (Default)` | Stored default KC for the current stimulus when present. |
+| `KC Category(Default)` | Always blank. |
+| `KC (Cluster)` | Cluster KC from the current stimulus cluster, or `N/A` for video control rows. |
+| `KC Category(Cluster)` | Always blank. |
+| `Event Type` | `instruct` for instruction rows; blank for standard trial and video rows. |
 
-## DataShop Export Columns
+Older stored trial rows did not have separate `Problem Start Time`, `Selection`, or `Action` fields. The export mapper derives those where possible: `Problem Start Time` falls back to the old stored `time`, `Time` is inferred as `Problem Start Time + CF (Start Latency)` when that latency is available, button rows infer `Selection = multiple choice` from `CF (Button Order)`, study rows infer `Action = study`, and instruction/video rows infer their row descriptors from their stored unit/video fields.
 
-`*` indicates fields that are also emitted for instruction-only rows. Most learning/assessment rows include the full set.
+### Custom-field columns
 
-| Column Header | Default / Typical Value | Plain-English Description |
-| --- | --- | --- |
-| * **Anon Student Id** | student login | User identifier for the row. |
-| * **Session ID** | incrementing integer | Which attempt/run of the lesson this row belongs to for that student. |
-| * **Condition Namea** | TDF filename | Source lesson package identifier. |
-| * **Condition Typea** | `tdf file` | DataShop-required type label for Condition A. |
-| * **Condition Nameb** | condition index | Long-term retention/randomized condition assigned to the student. |
-| * **Condition Typeb** | `xcondition` | DataShop-required type label for Condition B. |
-| **Condition Namec** | schedule condition | Assessment schedule condition. |
-| **Condition Typec** | `schedule condition` | DataShop-required type label for Condition C. |
-| **Condition Named** | input mode | How the response was entered. |
-| **Condition Typed** | `how answered` | DataShop-required type label for Condition D. |
-| * **Level (Unit)** | unit index | Unit order within the lesson run. |
-| * **Level (Unitname)** | unit name | Human-readable unit label. |
-| **Problem Name** | prompt text or filename | Item identifier used for the current prompt. |
-| **Step Name** | problem + sequence marker | Step identifier for repeated appearances of the same item. |
-| * **Time** | client timestamp | Trial start time captured on the client. |
-| **Selection** | empty | DataShop-required reserved field. |
-| **Action** | empty | DataShop-required reserved field. |
-| **Input** | learner response | Raw answer submitted by the learner. |
-| **Outcome** | `CORRECT` / `INCORRECT` | Scoring result for the response. |
-| **Student Response Type** | `HINT_REQUEST` or `ATTEMPT` | DataShop response category for learner action. |
-| **Student Response Subtype** | qtype | Additional response subtype metadata. |
-| **Tutor Response Type** | `HINT_MSG` or `RESULT` | DataShop response category for system output. |
-| **Tutor Response Subtype** | empty | DataShop-required reserved field. |
-| **KC (Default)** | item KC | Knowledge component label for the exact item. |
-| **KC Category (Default)** | empty | DataShop-required reserved field. |
-| **KC (Cluster)** | cluster KC | Knowledge component label for the related item group or cluster. |
-| **KC Category (Cluster)** | empty | DataShop-required reserved field. |
-| **CF (GUI Source)** | input mode | Custom field for UI source/channel metadata. |
-| **CF (Audio Input Enabled)** | true/false | Whether speech recognition mode was enabled on this trial. |
-| **CF (Audio Output Enabled)** | true/false | Whether text-to-speech/audio output mode was enabled on this trial. |
-| **CF (Display Order)** | integer | Position of this trial within the unit run. |
-| **CF (Stim File Index)** | integer | Cluster index from the stimulus file. |
-| **CF (Set Shuffled Index)** | integer | Post-shuffle cluster index when shuffled ordering is used. |
-| **CF (Alternate Display Index)** | integer | Which alternate display variant was used. |
-| **CF (Stimulus Version)** | integer | Which stim variant in the cluster was shown. |
-| **CF (Correct Answer)** | text | Expected correct response for drill/test rows. |
-| **CF (Correct Answer Syllables)** | comma-delimited text | Correct answer segmented into syllables. |
-| **CF (Correct Answer Syllables Count)** | integer | Number of syllables in the correct answer. |
-| **CF (Display Syllable Indices)** | index list | Syllable positions currently shown as hints. |
-| **CF (Overlearning)** | true/false | Indicates overlearning selection state in adaptive modes. |
-| **CF (Response Time)** | client timestamp | End-of-response time used for latency calculations. |
-| **CF (Start Latency)** | milliseconds | Time from trial start to first learner input. |
-| **CF (Response Latency)** | milliseconds | Time from first input to submitted response. |
-| * **CF (Review Latency)** | milliseconds | Time spent in review/study/feedback phase. |
-| **CF (Review Entry)** | text/flag | Forced-correction or review entry marker/value. |
-| **CF (Button Order)** | order string | Button option order shown for button-based trials. |
-| **CF (Note)** | text | Error log or runtime note field. |
-| * **Feedback Text** | text or asset path | Feedback text or referenced media file shown after response. |
+| Header in TSV | Current behavior |
+| --- | --- |
+| `CF (Audio Input Enabled)` | `true` only when the learner has audio input enabled and the TDF has `audioInputEnabled === 'true'`. |
+| `CF (Audio Output Enabled)` | Value from `Session.get('enableAudioPromptAndFeedback')`. |
+| `CF (Display Order)` | Current displayed question order. |
+| `CF (Stim File Index)` | Original cluster index, or schedule item cluster index for schedule units. |
+| `CF (Set Shuffled Index)` | Shuffled schedule/item index currently in play. |
+| `CF (Alternate Display Index)` | Alternate display index when used; otherwise blank/null. |
+| `CF (Stimulus Version)` | `whichStim` from the current card info. |
+| `CF (Correct Answer)` | First answer token before any `~` split. |
+| `CF (Overlearning)` | Always `false` in the current export mapper. |
+| `CF (Response Duration)` | Duration from response start to response submit/end. |
+| `CF (Start Latency)` | Start latency for drill/test rows; `-1` for study rows; blank/null for video control rows. |
+| `CF (End Latency)` | Total trial latency for drill rows; `0` for test rows; `-1` for study rows; blank/null for video control rows. |
+| `CF (Feedback Latency)` | Feedback/review timing for standard rows. It starts at feedback/study fade-in start and ends at the pre-fade finalization cutoff used for the export row. It intentionally does not wait for fade-out end, because history/model finalization must complete before fade-out so the next trial can commit immediately with no blank transition gap. For test rows it is `-1`; blank/null for video control rows. |
+| `CF (Review Entry)` | Review-entry marker/value passed from the card flow. |
+| `CF (Button Order)` | Comma-separated `buttonValue` order for button trials. |
+| `CF (Item Removed)` | `true` if the learner reported the item for removal. |
+| `CF (Note)` | Always blank in the current export mapper. |
+| `CF (Entry Point)` | Learner login entry point. |
+| `CF (Video TimeStamp)` | Current player time for video control rows. Blank for normal card rows. |
+| `CF (Video Seek Start)` | Prior seek start time for video seek rows. |
+| `CF (Video Seek End)` | Seek destination time for video seek rows. |
+| `CF (Video Current Speed)` | Current playback speed for video control rows. |
+| `CF (Video Current Volume)` | Current playback volume for video control rows. |
+| `CF (Video Previous Speed)` | Previous playback speed for video control rows. |
+| `CF (Video Previous Volume)` | Previous playback volume for video control rows. |
+| `CF (Video Is Playing)` | Player `playing` state for video control rows. |
 
-Additional custom timing fields:
+## Important Current Quirks
 
-- `CF_Self_Paced_Pretrial`: delay between trial load and learner-triggered audio playback
-- `CF_Self_Paced_Posttrial`: delay between response and second playback trigger; often `-1` when not applicable
+- The page historically described `Condition Namea/Typea` style headers, but the actual TSV header row collapses those to repeated `Condition Name` / `Condition Type` labels.
+- The current export stores section/entry-point information internally as a fifth condition pair, but `Condition Namee` / `Condition Typee` are not included in the exported TSV.
+- The current export includes `Level (Unittype)` and `Feedback Classification`, which older docs often omitted.
+- Stored standard-trial outcomes may remain lower-case for internal app compatibility, but the TSV export normalizes them to DataShop-style uppercase values.
+- `CF (Response Time)` is no longer exported because it was an absolute submit timestamp with a misleading custom-field name. Use `Time`, `Problem Start Time`, and the latency/duration fields instead.
 
-## Condition-Root Export Checks
+## Fields Documented Elsewhere But Not In The Current TSV
 
-Use this checklist when exporting reports that span condition-root families:
+The following items are not part of the current Svelte-branch TSV export and should not be treated as current Data Download columns:
 
-1. confirm the selected target includes the intended root and condition set
-2. confirm the export includes the expected condition labels
-3. spot-check at least one known participant per condition branch
-4. verify timestamps and response fields for recent activity
-5. if expected branches are missing, re-check root-TDF ownership and whether those condition children are also owned under that root
+- `CF (GUI Source)`
+- `CF (Correct Answer Syllables)`
+- `CF (Correct Answer Syllables Count)`
+- `CF (Display Syllable Indices)`
+- Separate `CF (Review Latency)` column
+- `CF_Self_Paced_Pretrial`
+- `CF_Self_Paced_Posttrial`
+
+## Code References
+
+Current behavior documented above comes from these code paths:
+
+- Download UI: `C:\dev\mofacts\svelte-app\mofacts\client\views\experimentReporting\dataDownload.html`
+- Download UI logic: `C:\dev\mofacts\svelte-app\mofacts\client\views\experimentReporting\dataDownload.ts`
+- Download methods: `C:\dev\mofacts\svelte-app\mofacts\server\methods.ts`
+- Export builder: `C:\dev\mofacts\svelte-app\mofacts\server\experiment_times.ts`
+- Export field list: `C:\dev\mofacts\svelte-app\mofacts\common\Definitions.ts`
+- Export field mapping: `C:\dev\mofacts\svelte-app\mofacts\server\orm.ts`
+- Svelte trial history rows: `C:\dev\mofacts\svelte-app\mofacts\client\views\experiment\svelte\services\historyLogging.ts`
+- Video control history rows: `C:\dev\mofacts\svelte-app\mofacts\client\views\experiment\svelte\components\VideoSessionMode.svelte`

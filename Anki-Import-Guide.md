@@ -1,6 +1,6 @@
 # Anki Import Guide
 
-**Last Updated:** 2026-03-20 | **For:** Teachers and researchers
+**Last Updated:** 2026-04-07 | **For:** Teachers and researchers
 
 This is the canonical Anki workflow page. It covers import, upload, assignment, and QA in one place.
 
@@ -36,7 +36,7 @@ Open **Content Manager** -> **Import from Anki (.apkg)** -> **Configure Anki Imp
 
 Select a `.apkg` file. The wizard reads `collection.anki21` or `collection.anki2`.
 
-### Step 2: Preview
+### Step 2: Setup
 
 Review:
 
@@ -45,16 +45,26 @@ Review:
 - detected field types
 - sample previews
 
-### Step 3: Configure
-
 For each generated TDF:
 
 1. set the TDF name
 2. select the prompt field
 3. select the response field
-4. make sure prompt and response are different fields
+4. optionally limit the source notes with zero-based ranges like `0-999` or `0-499 1000-1499`
+5. make sure prompt and response are different fields
 
-### Step 4: Generate and Upload
+### Step 3: Edit Draft
+
+The wizard opens the generated draft in a workspace with:
+
+- `TDF` tab for lesson parameters and structure
+- `Content` tab for generated stimuli content
+- `Reset to generated defaults`
+- `Save and Continue`
+
+The draft `Content` tab uses a windowed cluster editor so large imports stay responsive. The full draft remains in memory, but only a small cluster range is rendered at one time.
+
+### Step 4: Package and Upload
 
 Generate the package, then either:
 
@@ -80,6 +90,8 @@ Use [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow) i
 - final upload goes through the standard package pipeline
 - file collection allows `.zip` and `.apkg`
 - non-teacher/admin users can be constrained by quota and size policies
+- very large drafts are edited through a windowed cluster view instead of rendering every generated item at once
+- large decks can be split during setup by applying note-range filters per generated TDF
 
 ## Media Handling Rules
 

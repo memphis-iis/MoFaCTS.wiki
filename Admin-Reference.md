@@ -243,13 +243,15 @@ This functionality is designed to make the content generation process straightfo
 
 ## <a id="MTurk-Operations"></a>MTurk Operations and Security
 
-MTurk messaging and status features are restricted by role and TDF ownership.
+MTurk operator features are restricted by role and TDF ownership. Runtime lockout reminder scheduling is limited to admins, TDF owners, or the matching experiment participant for their own session.
 
 ### Access rules
 
 1. Admins can operate across TDFs.
-2. Non-admin users must own the target TDF.
-3. Methods fail when owner profile or AWS credentials are missing.
+2. Non-admin operators must own the target TDF.
+3. AWS credential/profile updates require teacher or admin role.
+4. Participant-triggered lockout reminders require a matching experiment target or existing state for the target TDF.
+5. Methods fail when owner profile or AWS credentials are missing.
 
 ### Credential handling rules
 

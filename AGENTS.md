@@ -22,3 +22,5 @@
 - Prefer targeted edits over broad rewrites when possible.
 - Preserve internal links, image paths, and `_Sidebar.md` consistency.
 - Include exact field names and concrete steps for operationally important behavior.
+- If a file is necessary to complete the task correctly, work in it even if it was not part of the initially expected file set.
+- Do not comment on unrelated local diffs, pre-existing modified files, or surprising worktree state unless they materially conflict with the task or create real risk.

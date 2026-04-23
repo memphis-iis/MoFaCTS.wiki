@@ -119,7 +119,10 @@ High-value methods to know:
 - `getTdfsAssignedToStudent`
 - `getAllCourseAssignmentsForInstructor`
 - `insertHistory`
-- `getHistoryByTDFID`
+
+Server-internal reporting helper:
+
+- `getHistoryByTDFID` is exported for server-only reporting code and should not be treated as a public Meteor method.
 
 Important publication groups:
 
