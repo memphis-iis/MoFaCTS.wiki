@@ -4,8 +4,7 @@
 
 ## Start Here
 
-1. Practice now: [Student Dashboard and Practice Basics](#learning-dashboard)
-2. If something is broken: contact your teacher or site administrator.
+Practice now: [Student Dashboard and Practice Basics](#learning-dashboard)
 
 ## What is the MoFaCTS system?
 
