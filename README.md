@@ -1,5 +1,7 @@
 # MoFaCTS Wiki
 
+**Last Updated:** 2026-04-24
+
 This repository is the canonical documentation repo for MoFaCTS behavior, setup, workflows, and operational guidance.
 
 ## Workspace Repos

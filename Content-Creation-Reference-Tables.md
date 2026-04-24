@@ -1,6 +1,6 @@
 ﻿# Content Creation Reference Tables
 
-**Last Updated:** 2026-03-04 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+**Last Updated:** 2026-04-24 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
 This page is the field-level lookup companion to [Quick Start: Content Creation](Quick-Start-Content-Creation).
 

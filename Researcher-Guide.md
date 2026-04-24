@@ -1,6 +1,6 @@
 # Researcher Guide
 
-**Last Updated:** 2026-03-20 | **For:** Researchers
+**Last Updated:** 2026-04-24 | **For:** Researchers
 
 This is the canonical researcher page. It replaces the old overview, consent/privacy, and citation stub pages.
 

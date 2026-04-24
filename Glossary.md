@@ -1,6 +1,6 @@
 ﻿# Glossary
 
-**Last Updated:** 2026-03-04 | **For:** Students, Teachers, Admins, Developers
+**Last Updated:** 2026-04-24 | **For:** Students, Teachers, Admins, Developers
 
 This page is the canonical source for wiki terminology.
 

@@ -1,6 +1,6 @@
 # Welcome to MoFaCTS
 
-**Last Updated:** 2026-03-20
+**Last Updated:** 2026-04-24
 
 MoFaCTS, the Mobile Fact and Concept Training System, is a web-based adaptive learning system for practice, assessment, and research. It supports adaptive practice through cognitive memory models, Tutor Definition Files (TDFs), multiple stimulus types, and response modalities including multiple choice, fill-in-the-blank, and speech-recognition-based responses.
 

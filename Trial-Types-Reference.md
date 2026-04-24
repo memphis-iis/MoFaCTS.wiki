@@ -1,6 +1,6 @@
 ﻿# MoFaCTS Trial Types Reference
 
-**Last Updated:** 2026-03-04 | **For:** Teachers & Content Creators | **Level:** Intermediate
+**Last Updated:** 2026-04-24 | **For:** Teachers & Content Creators | **Level:** Intermediate
 
 ---
 

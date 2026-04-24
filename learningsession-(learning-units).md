@@ -1,6 +1,6 @@
 ﻿# Learning Sessions (Learning Units)
 
-**Last Updated:** 2026-03-22 | **For:** Teachers & Content Creators | **Level:** Advanced
+**Last Updated:** 2026-04-24 | **For:** Teachers & Content Creators | **Level:** Advanced
 
 ---
 

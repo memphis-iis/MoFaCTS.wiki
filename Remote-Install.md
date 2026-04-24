@@ -1,6 +1,6 @@
 # Remote Install (Production Server)
 
-**Last Updated:** 2026-03-07 | **For:** System administrators | **Version:** Current
+**Last Updated:** 2026-04-24 | **For:** System administrators | **Version:** Current
 
 This is the authoritative production cutover runbook for MoFaCTS image deployment on AWS EC2.
 

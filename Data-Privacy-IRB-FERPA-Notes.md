@@ -1,7 +1,7 @@
 ﻿# MoFaCTS Data Privacy, IRB, and FERPA Notes
 
 **Status:** Reference
-**Last Reviewed:** 2026-02-15
+**Last Updated:** 2026-04-24
 **Source:** Current wiki guidance aligned with the public repository docs.
 
 ## Purpose

@@ -1,5 +1,7 @@
 # MoFaCTS Wiki Agent Guide
 
+**Last Updated:** 2026-04-24
+
 ## Purpose
 - Repository: `C:\Users\ppavl\OneDrive\Active projects\mofacts.wiki`
 - Canonical user and developer documentation for MoFaCTS behavior, workflows, setup, and operational guidance.

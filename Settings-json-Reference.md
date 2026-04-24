@@ -1,6 +1,6 @@
 ﻿# Settings.json Reference
 
-**Last Updated:** 2026-04-23 | **For:** Administrators and developers
+**Last Updated:** 2026-04-24 | **For:** Administrators and developers
 
 This page describes runtime `settings.json` used by Meteor/MoFaCTS.
 

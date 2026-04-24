@@ -1,6 +1,6 @@
 ﻿# Admin Features Reference
 
-**Last Updated:** 2026-03-11 | **For:** Administrators, Teachers, Content Owners | **Level:** Advanced
+**Last Updated:** 2026-04-24 | **For:** Administrators, Teachers, Content Owners | **Level:** Advanced
 
 ## Start Here
 

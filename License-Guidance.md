@@ -1,7 +1,7 @@
 ﻿# License Guidance
 
 **Status:** Reference
-**Last Reviewed:** 2026-04-24
+**Last Updated:** 2026-04-24
 **Source:** repository root `LICENSE`, `CITATION.cff`, and `mofacts/package.json`
 
 ## MoFaCTS Project License
