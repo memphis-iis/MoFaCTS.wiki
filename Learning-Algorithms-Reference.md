@@ -15,8 +15,8 @@ In learning sessions, the most important selection mode is `distance`, which pic
 
 ## Where This Lives in Code
 
-- Probability calculation and item selection: `mofacts/client/views/experiment/unitEngine.js`
-- Author-facing tooltip definitions for `unitMode` and `calculateProbability`: `mofacts/client/lib/tooltipContent.js`
+- Probability calculation and item selection: `mofacts/client/views/experiment/unitEngine.ts`
+- Author-facing tooltip definitions for `unitMode` and `calculateProbability`: `mofacts/client/lib/tooltipContent.ts`
 
 ## 1) Probability Model
 

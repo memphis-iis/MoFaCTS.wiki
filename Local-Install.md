@@ -40,7 +40,7 @@ Use this when you want the simplest local setup on one machine and do not need L
 
 ```bash
 git clone https://github.com/memphis-iis/mofacts.git
-cd mofacts/svelte-app/mofacts/.deploy
+cd mofacts/mofacts/.deploy
 ```
 
 2. Use the shared local Docker files:
@@ -91,7 +91,7 @@ Current advanced setup:
 
 ### Files used by the LAN HTTPS path
 
-From `mofacts/svelte-app/mofacts/.deploy`:
+From `mofacts/mofacts/.deploy`:
 
 - `.env.local`
 - `settings.local.json`
@@ -135,51 +135,17 @@ Without this trust step:
 - secure microphone access may still fail,
 - speech recognition may appear unavailable even though the app loads.
 
-## Native Meteor Path (Optional / Advanced)
+## Baseline Checks
 
-Keep this for code-level experimentation only. If you use it, start from `mofacts/svelte-app/mofacts`:
-
-1. Clone repository:
-
-```bash
-git clone https://github.com/memphis-iis/mofacts.git
-cd mofacts/svelte-app/mofacts
-```
-
-2. Install dependencies:
+From `mofacts/mofacts`:
 
 ```bash
 npm ci
-```
-
-3. Create local settings:
-
-```bash
-cp example.settings.json settings.json
-```
-
-Do not commit `settings.json`.
-
-4. Start app:
-
-```bash
-meteor run --settings settings.json
-```
-
-5. Open:
-
-- `http://localhost:3000`
-
-## Baseline Checks
-
-From `mofacts/svelte-app/mofacts`:
-
-```bash
 npm run lint
-npm run test:ci
+npm run typecheck
 ```
 
-The lint command may report pre-existing issues; focus on new issues from your change.
+The full TypeScript check is required for TypeScript-bearing app changes. The lint command may report pre-existing issues; focus on new issues from your change.
 
 ## First Safe Change Workflow
 
@@ -194,24 +160,17 @@ Pre-commit hooks run staged linting and secret checks.
 
 ## Common Local Issues
 
-### Meteor command not found
-
-Meteor is not installed or not on PATH.
-
 ### Wrong Node version
 
 Use Node 22 before install/run.
 
 ### App starts but behavior is odd
 
-```bash
-rm -rf .meteor/local
-meteor run --settings settings.json
-```
+Restart the Docker Compose stack from `mofacts/mofacts/.deploy`, then inspect container logs.
 
 ### Docker vs native confusion
 
-For most local testing, prefer the Docker local path above. Use the native Meteor path only when you specifically need to debug the Meteor development workflow itself.
+For local testing, use the Docker local path above. Local Meteor CLI workflows are not release-confidence substitutes for the supported Docker Compose workflow under `mofacts/.deploy/`.
 
 ## See Also
 

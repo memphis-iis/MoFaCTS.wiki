@@ -55,7 +55,7 @@ Use all of the following in serious research documentation:
 1. record the exact version or commit hash used in the study
 2. cite the relevant learning-model literature from [Learning Algorithms Reference](Learning-Algorithms-Reference#references)
 3. record the deployment date and settings context
-4. use [`svelte-app/CITATION.cff`](https://github.com/memphis-iis/mofacts/blob/staging/svelte-app/CITATION.cff) when you need machine-readable software citation data
+4. use [`CITATION.cff`](https://github.com/memphis-iis/mofacts/blob/main/CITATION.cff) when you need machine-readable software citation data
 
 ## Experiment Routes
 

@@ -4,9 +4,9 @@
 
 ## What is the MoFaCTS system?
 
-MoFaCTS (Mobile Fact and Concept Training System) is like smart flashcards that adapt to help you learn better and remember longer. Instead of making individual flashcards, choosing content, and deciding what order to practice them, your teacher creates the lessons and MoFaCTS handles the rest.
+MoFaCTS, the Mobile Fact and Concept Training System, is a web-based adaptive learning system. For students, it can feel like smart flashcards that adapt to help you learn better and remember longer. Instead of making individual flashcards, choosing content, and deciding what order to practice them, your teacher creates the lessons and MoFaCTS handles the rest.
 
-The system works in any web browser and supports multiple question types including multiple choice and fill-in-the-blank, with audio, video, or image content. When you answer incorrectly, you get immediate feedback. The system uses AI to learn from your performance and automatically picks the optimal question to show you next, considering your correct and incorrect responses, how long you take to answer, when you last saw each question, and how much you've forgotten over time. Your progress saves automatically between sessions so you can always pick up where you left off.
+The system works in any web browser and supports multiple question types including multiple choice and fill-in-the-blank, with audio, video, or image content. When you answer incorrectly, you get immediate feedback. The system uses AI-style adaptive learning models to learn from your performance and automatically pick the optimal question to show you next, considering your correct and incorrect responses, how long you take to answer, when you last saw each question, and how much you've forgotten over time. Your progress saves automatically between sessions so you can always pick up where you left off.
 
 Whether you're using MoFaCTS for classroom learning, homework assignments, or research experiments, the system adapts to fit your needs.
 

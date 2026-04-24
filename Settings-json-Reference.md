@@ -6,8 +6,8 @@ This page describes runtime `settings.json` used by Meteor/MoFaCTS.
 
 Primary source files:
 
-- `svelte-app/mofacts/example.settings.json`
-- `svelte-app/mofacts/server/methods.ts`
+- `mofacts/example.settings.json`
+- `mofacts/server/methods.ts`
 
 ## Where `settings.json` Is Used
 
@@ -15,15 +15,15 @@ In Docker deployments, `settings.json` is baked into the app image and loaded by
 
 Relevant deployment files:
 
-- `svelte-app/mofacts/.deploy/docker-compose.yml`
-- `svelte-app/mofacts/.deploy/src/docker/entrypoint.sh`
+- `mofacts/.deploy/docker-compose.yml`
+- `mofacts/.deploy/src/docker/entrypoint.sh`
 
 ## Quick Start
 
 1. Copy example file:
 
 ```bash
-cd mofacts/svelte-app/mofacts
+cd mofacts/mofacts
 cp example.settings.json .deploy/settings.json
 ```
 

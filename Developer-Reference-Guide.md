@@ -1,33 +1,32 @@
 # Developer Reference Guide
 
-**Last Updated:** 2026-03-22 | **For:** Developers working in `C:\dev\mofacts`
+**Last Updated:** 2026-04-24 | **For:** Developers working in `C:\dev\MoFaCTS\mofacts`
 
 This is the canonical developer doc for the wiki. It replaces the previous map, architecture, data model, API-contract, API-index, and card/state-machine reference pages.
 
 ## Start Here
 
 1. Use [Local Install](Local-Install) for the default local setup.
-2. Read the code in `svelte-app/mofacts` before changing runtime behavior.
+2. Read the code in `mofacts/` before changing runtime behavior.
 3. Use this page as the stable reference for architecture, data model, runtime boundaries, and high-risk areas.
 
 ## Source of Truth
 
 - The wiki is canonical for stable contributor guidance.
 - The code is canonical for exact runtime behavior.
-- `svelte-app/docs` is for planning and working notes, not for parallel user-facing documentation.
+- Public release-facing docs live in the repository root `docs/` folder; longer operational/user guidance lives in this wiki.
 
 ## Codebase Map
 
-MoFaCTS currently lives under `svelte-app/mofacts`.
+MoFaCTS application source lives under `mofacts/`.
 
 ```text
-svelte-app/
-  mofacts/
-    client/    UI, routing, experiment runtime, reactive state
-    server/    Meteor methods, publications, auth, migrations, HTTP endpoints
-    common/    shared collections, constants, helpers
-    packages/  custom Meteor packages
-    .deploy/   Docker-based local and production deployment assets
+mofacts/
+  client/    UI, routing, experiment runtime, reactive state
+  server/    Meteor methods, publications, auth, migrations, HTTP endpoints
+  common/    shared collections, constants, helpers
+  packages/  custom Meteor packages
+  .deploy/   Docker Compose local and production deployment assets
 ```
 
 ## Runtime Architecture
@@ -201,7 +200,7 @@ If you need a new state value, prefer:
 - use `npm ci`, not `npm install`, for reproducible installs
 - keep dependency updates focused
 - prefer explicit image/version tags over floating `latest`
-- run `npm run lint` and `npm run test:ci` before merging when possible
+- run `npm run lint` and `npm run typecheck` before merging TypeScript-bearing app changes
 - treat auth, upload, export, and runtime-trial changes as high-verification areas
 
 ## Contribution Targeting

@@ -20,11 +20,11 @@ This page helps you choose the right installation path and walks you through all
 
 ## Current Deployment Model
 
-MoFaCTS deploys from `svelte-app/mofacts/.deploy` in the main repository.
+MoFaCTS deploys from `mofacts/.deploy` in the main repository. This Docker Compose workflow is the canonical build and deployment path for release-confidence validation.
 
 - Main repo: https://github.com/memphis-iis/mofacts
 - Runtime settings reference: [Settings-json-Reference](Settings-json-Reference)
-- Security policy: https://github.com/memphis-iis/mofacts/blob/main/svelte-app/SECURITY.md
+- Security policy: https://github.com/memphis-iis/mofacts/blob/main/SECURITY.md
 
 ## Minimum Prerequisites
 
@@ -36,7 +36,7 @@ MoFaCTS deploys from `svelte-app/mofacts/.deploy` in the main repository.
 ## High-Level Checklist
 
 1. Clone repository to host.
-2. Configure `svelte-app/mofacts/.deploy/.env`.
+2. Configure `mofacts/.deploy/.env`.
     - Keep `MONGO_URL` on the canonical `MoFACT-meteor3` database name. Current deploy startup rejects other DB names to avoid accidental extra Mongo databases.
 3. Create `.deploy/settings.json` from `example.settings.json`.
 4. Optionally set `METEOR_SETTINGS_PATH` override (otherwise app uses `/app/settings.json`).
@@ -46,7 +46,7 @@ MoFaCTS deploys from `svelte-app/mofacts/.deploy` in the main repository.
 
 ## Verification
 
-From `svelte-app/mofacts/.deploy`:
+From `mofacts/.deploy`:
 
 ```bash
 docker compose ps
@@ -90,7 +90,7 @@ Then confirm app URL loads and login works.
 1. Clone repository:
    ```bash
    git clone https://github.com/memphis-iis/mofacts.git
-   cd mofacts/svelte-app/mofacts/.deploy
+   cd mofacts/mofacts/.deploy
    ```
 2. Use the local config files:
    - `.env.local`
@@ -185,7 +185,7 @@ If LAN HTTPS still fails:
 
 Use this only when you need to build and optionally push a deployable image yourself instead of using a published one.
 
-From `svelte-app/mofacts/.deploy`:
+From `mofacts/.deploy`:
 
 1. Copy the env template:
    ```bash

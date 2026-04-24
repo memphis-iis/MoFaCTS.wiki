@@ -9,7 +9,7 @@ This page is the canonical source for wiki terminology.
 | Term | Canonical Definition |
 |---|---|
 | Lesson | The learner-facing content item shown on the dashboard. In authoring/upload terms, a lesson is the uploaded **TDF package** (TDF + stimulus file + optional assets such as images/audio/video). |
-| TDF | Training/Tutor Definition File. JSON configuration that defines lesson structure and behavior (`setspec`, `units`, `deliveryparams`, etc.). |
+| TDF | Tutor Definition File. JSON configuration that defines lesson structure and behavior (`setspec`, `units`, `deliveryparams`, etc.). |
 | TDF package | The ZIP upload bundle containing at minimum a TDF and its referenced stimulus file, plus optional assets. |
 | Root TDF | The primary TDF entry for a lesson that can include randomized condition variants (sub-TDFs). |
 | Sub-TDF | A condition variant under a root TDF, typically tracked for assignment/counts rather than shown as a separate lesson. |

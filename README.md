@@ -4,7 +4,7 @@ This repository is the canonical documentation repo for MoFaCTS behavior, setup,
 
 ## Workspace Repos
 
-- `C:\dev\mofacts`
+- `C:\dev\MoFaCTS`
 - `C:\Users\ppavl\OneDrive\Active projects\mofacts_config`
 - `C:\Users\ppavl\OneDrive\Active projects\mofacts.wiki`
 

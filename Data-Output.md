@@ -137,11 +137,11 @@ The following items are not part of the current Svelte-branch TSV export and sho
 
 Current behavior documented above comes from these code paths:
 
-- Download UI: `C:\dev\mofacts\svelte-app\mofacts\client\views\experimentReporting\dataDownload.html`
-- Download UI logic: `C:\dev\mofacts\svelte-app\mofacts\client\views\experimentReporting\dataDownload.ts`
-- Download methods: `C:\dev\mofacts\svelte-app\mofacts\server\methods.ts`
-- Export builder: `C:\dev\mofacts\svelte-app\mofacts\server\experiment_times.ts`
-- Export field list: `C:\dev\mofacts\svelte-app\mofacts\common\Definitions.ts`
-- Export field mapping: `C:\dev\mofacts\svelte-app\mofacts\server\orm.ts`
-- Svelte trial history rows: `C:\dev\mofacts\svelte-app\mofacts\client\views\experiment\svelte\services\historyLogging.ts`
-- Video control history rows: `C:\dev\mofacts\svelte-app\mofacts\client\views\experiment\svelte\components\VideoSessionMode.svelte`
+- Download UI: `C:\dev\MoFaCTS\mofacts\client\views\experimentReporting\dataDownload.html`
+- Download UI logic: `C:\dev\MoFaCTS\mofacts\client\views\experimentReporting\dataDownload.ts`
+- Download methods: `C:\dev\MoFaCTS\mofacts\server\methods.ts`
+- Export builder: `C:\dev\MoFaCTS\mofacts\server\experiment_times.ts`
+- Export field list: `C:\dev\MoFaCTS\mofacts\common\Definitions.ts`
+- Export field mapping: `C:\dev\MoFaCTS\mofacts\server\orm.ts`
+- Svelte trial history rows: `C:\dev\MoFaCTS\mofacts\client\views\experiment\svelte\services\historyLogging.ts`
+- Video control history rows: `C:\dev\MoFaCTS\mofacts\client\views\experiment\svelte\components\VideoSessionMode.svelte`

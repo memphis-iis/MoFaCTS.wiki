@@ -10,7 +10,7 @@
 
 **Stimulus files** contain the actual questions, answers, and media for your MoFaCTS lessons. They work in conjunction with TDF files to create complete learning experiences.
 
-Stimulus format/schema reference is available [here](https://github.com/memphis-iis/mofacts/blob/main/svelte-app/mofacts/public/stimSchema.json)
+Stimulus format/schema reference is available [here](https://github.com/memphis-iis/mofacts/blob/main/mofacts/public/stimSchema.json)
 
 ---
 

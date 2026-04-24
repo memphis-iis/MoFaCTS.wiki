@@ -38,7 +38,6 @@
 
 - [Deployment Guide](Deployment-Guide)
 - [Remote Install](Remote-Install)
-- [Production Upgrade Checklist](Production-Upgrade-Checklist)
 - [Runtime Settings Reference](Settings-json-Reference)
 - [Admin Features Reference](Admin-Reference)
 - [Troubleshooting](Troubleshooting)

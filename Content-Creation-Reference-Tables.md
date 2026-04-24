@@ -25,14 +25,14 @@ For first-lesson walkthroughs and minimal starter examples, use [Quick Start: Co
 
 To set up content for students, yourself, or someone else, you must create **2 files**:
 
-1. **TDF (Training/Tutor Definition File)** - Controls lesson behavior and structure
+1. **Tutor Definition File (TDF)** - Controls lesson behavior and structure
 2. **Stimulus File** - Contains the actual questions and answers
 
 Type/serialization note: many deployments store config values as JSON strings (for example `"true"` and `"30000"`). Follow existing package conventions in your environment.
 
 ---
 
-# Training/Tutor Definition File (TDF)
+# Tutor Definition File (TDF)
 
 The file has a JSON structure and the required first grouping is `setspec`.
 
@@ -41,7 +41,7 @@ All TDFs contain a `setspec` object that applies to all units.
 
 ### Canonical `setspec` fields
 
-These names align with `tooltipContent.js` and [Audio & Speech Settings](Audio-and-Speech-Settings).
+These names align with `mofacts/client/lib/tooltipContent.ts` and [Audio & Speech Settings](Audio-and-Speech-Settings).
 
 | Field | Type / Format | Default | Notes |
 |---|---|---|---|

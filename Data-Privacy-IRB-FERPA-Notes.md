@@ -2,7 +2,7 @@
 
 **Status:** Reference
 **Last Reviewed:** 2026-02-15
-**Source:** `svelte-app/docs/DATA_PRIVACY_IRB_FERPA.md`
+**Source:** Current wiki guidance aligned with the public repository docs.
 
 ## Purpose
 
@@ -18,7 +18,7 @@ It is written for graduate-student researchers and instructors who may not be fu
 
 ## What Data MoFaCTS Handles
 
-MoFaCTS stores learning and course operations data in MongoDB collections (see `DATA_MODEL.md` and `mofacts/common/Collections.js`), including:
+MoFaCTS stores learning and course operations data in MongoDB collections (see `mofacts/common/Collections.ts`), including:
 
 - Account and roster linkage data (user and section/course membership).
 - Learning interaction logs (`history`, `userTimesLog`, state collections).
@@ -28,7 +28,7 @@ MoFaCTS stores learning and course operations data in MongoDB collections (see `
 Data export paths are implemented in:
 
 - `mofacts/server/methods.ts` (`downloadDataByTeacher`, `downloadDataByClass`, `downloadDataByFile`, `downloadDataById`)
-- `mofacts/server/experiment_times.js` (DataShop-style tab-delimited export formatting)
+- `mofacts/server/experiment_times.ts` (DataShop-style tab-delimited export formatting)
 
 ## Data Lifecycle Checklist for IRB Protocols
 

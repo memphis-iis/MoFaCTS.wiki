@@ -5,11 +5,11 @@
 - Canonical user and developer documentation for MoFaCTS behavior, workflows, setup, and operational guidance.
 
 ## Sibling Repositories In This Workspace
-- `C:\dev\mofacts` (main codebase; `svelte-app` is the modern app area)
+- `C:\dev\MoFaCTS` (main codebase; application source lives under `mofacts/`)
 - `C:\Users\ppavl\OneDrive\Active projects\mofacts_config` (config and content definitions)
 
 ## When To Inspect Siblings
-- If user-facing behavior or workflows change in code, inspect `mofacts` and update wiki pages accordingly.
+- If user-facing behavior or workflows change in code, inspect `C:\dev\MoFaCTS\mofacts` and update wiki pages accordingly.
 - If configuration requirements, field names, schemas, or setup steps change, inspect `mofacts_config` and keep docs aligned.
 
 ## Cross-Repo Coordination Is Expected

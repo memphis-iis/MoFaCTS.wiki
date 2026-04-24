@@ -6,14 +6,14 @@
 
 ##  What is a Learning Session?
 
-A **learning session** is a unit where MoFaCTS uses artificial intelligence to adaptively select which question to show the student next. Unlike assessment sessions (which have a fixed sequence), learning sessions continuously adapt based on:
+A **learning session** is a unit where MoFaCTS uses AI-style adaptive scheduling, implemented through configurable cognitive memory models and probability calculations, to select which question to show the student next. Unlike assessment sessions (which have a fixed sequence), learning sessions continuously adapt based on:
 
 - Student's correct and incorrect answers
 - Time since last seeing each question
 - Overall performance trends
 - Spacing and retention intervals
 
-This creates an optimized learning experience where students practice what they need most, when they need it most.
+This supports the testing effect by giving learners repeated retrieval practice and concentrating practice on items that the model predicts need more work.
 
 ---
 
@@ -51,7 +51,7 @@ Learning sessions are configured in a unit using the `learningsession` tag:
 |---------------------|----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | clusterlist         | not specified | This is a consecutive list of x-y pairs indicating the sequential chunks of clusters. All stimuli in each cluster are always used in learning sessions. For example, 0-6 12-17 would indicate the first 7 items, followed by items 13 to item 18. The example 12-17 0-6 is invalid, since it is nonsequential.                              |
 | unitMode            | unspecified    | This is the selection algorithm that specifies a method to select the next item to display for the learning session. Thresholdceiling and distance are current options described below.                                                                                                 |
-| calculateProbability| not specified | This is a JavaScript code block that may define functions, but must ultimately return a value, typically a probability (p), that may be used in the selection algorithms. The code block will have access to a variety of state and history information for the user. The list of variables available is listed in the calculateSingleProb function in unitEngine.js file. |
+| calculateProbability| not specified | This is a JavaScript code block that may define functions, but must ultimately return a value, typically a probability (p), that may be used in the selection algorithms. The code block will have access to a variety of state and history information for the user. The list of variables available is listed in the `calculateSingleProb` function in `mofacts/client/views/experiment/unitEngine.ts`. |
 |displayminseconds |0 (which implies no minimum)| This is the minimum time the student may use the learning session before they may skip to the next unit by pressing continue (to ensure some practice)
 |displaymaxseconds| 0 (which implies no maximum)| This is the maximum time the student may use the practice (to standardize practice amount for the unit)
 

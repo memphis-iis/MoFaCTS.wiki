@@ -21,11 +21,11 @@ After this guide:
 - TLS: Certbot (`python3-certbot-apache`).
 - Traffic switch: Elastic IP reassociation.
 
-Core assets:
+Core assets from the canonical deployment workflow:
 
-- Compose: `svelte-app/mofacts/.deploy/docker-compose.yml`
-- Env template: `svelte-app/mofacts/.deploy/.env.example`
-- Deploy validator: `svelte-app/mofacts/.deploy/server-deploy-validate.sh`
+- Compose: `mofacts/.deploy/docker-compose.yml`
+- Env template: `mofacts/.deploy/.env.example`
+- Deploy validator: `mofacts/.deploy/server-deploy-validate.sh`
 
 ## Critical Sequencing
 
@@ -267,6 +267,5 @@ If production fails:
 
 ## See Also
 
-- [Production Upgrade Checklist](Production-Upgrade-Checklist)
 - [Settings.json Reference](Settings-json-Reference)
 - [Troubleshooting](Troubleshooting)

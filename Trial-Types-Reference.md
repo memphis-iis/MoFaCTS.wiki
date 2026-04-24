@@ -6,7 +6,7 @@
 
 ## Overview
 
-MoFaCTS supports 7 different trial types that control how questions are presented and how learners interact with them. Trial types are specified in TDF (Tutor Definition File) assessment sessions.
+MoFaCTS supports 7 different trial types that control how questions are presented and how learners interact with them. Trial types are specified in Tutor Definition File (TDF) assessment sessions.
 
 ---
 
