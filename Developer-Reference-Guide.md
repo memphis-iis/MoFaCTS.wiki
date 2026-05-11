@@ -1,6 +1,6 @@
 # Developer Reference Guide
 
-**Last Updated:** 2026-04-24 | **For:** Developers working in `C:\dev\MoFaCTS\mofacts`
+**Last Updated:** 2026-05-07 | **For:** Developers working in `C:\dev\MoFaCTS\mofacts`
 
 This is the canonical developer doc for the wiki. It replaces the previous map, architecture, data model, API-contract, API-index, and card/state-machine reference pages.
 
@@ -140,6 +140,8 @@ When documenting or changing a method, capture:
 ## Card Runtime and State Machine
 
 The experiment card flow is a high-risk area. Treat changes here as architectural work, not routine UI polish.
+
+Runtime unit resolution recognizes `assessmentsession` as a schedule unit, `learningsession` as a model/adaptive unit, `videosession` as a video unit, and instruction-only units when instruction fields exist without a session object. Do not treat learning and assessment sessions as the only unit types.
 
 Core flow:
 

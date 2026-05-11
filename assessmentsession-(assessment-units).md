@@ -1,6 +1,6 @@
 ﻿# Assessment Sessions (Assessment Units)
 
-**Last Updated:** 2026-03-22 | **For:** Teachers & Content Creators | **Level:** Advanced
+**Last Updated:** 2026-05-07 | **For:** Teachers & Content Creators | **Level:** Advanced
 
 ---
 
@@ -39,6 +39,8 @@ An **assessment session** is a unit with a fixed, predetermined sequence of ques
 Assessment sessions are configured with the `assessmentsession` object in a unit. This object defines how the fixed schedule is generated.
 
 > Prerequisites: understand `clusterlist` ranges in [Stimulus Files](Stimulus-files-(content)) and trial mode/type codes in [Trial Types Reference](Trial-Types-Reference).
+
+A unit can include `unitinstructions` before the fixed schedule. For instructions without assessment questions, use an instruction-only unit with no `assessmentsession` object.
 
 ## Resume and Persistence Behavior
 

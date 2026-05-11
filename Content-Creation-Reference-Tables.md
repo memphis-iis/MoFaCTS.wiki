@@ -1,6 +1,6 @@
 ﻿# Content Creation Reference Tables
 
-**Last Updated:** 2026-04-24 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+**Last Updated:** 2026-05-07 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
 This page is the field-level lookup companion to [Quick Start: Content Creation](Quick-Start-Content-Creation).
 
@@ -134,8 +134,9 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 | buttonorder | fixed | Fixed or random order of the buttons for all trials for this unit (avoids hardcoding in stimuli)
 | deliveryparams | n/a | Set of values described below related to content delivery
 | buttontrial | False | Whether the trials are displayed on the button interface if it is a learning session
-| assessmentsession | n/a  | Set of values describing unit if it is a designed pattern of trials (not optimization), this is one of two current fundamental types of units.
-| learningsession |n/a  | Set of values describing control by a selection algorithm, the other fundamental type of unit.
+| assessmentsession | n/a  | Set of values describing a fixed schedule/pattern of trials for an assessment unit.
+| learningsession |n/a  | Set of values describing adaptive selection by a learning model for a learning unit.
+| videosession | n/a | Set of values describing video playback and optional checkpoint questions for a video unit.
 | buttonOptions |n/a  | If option for buttontrial is true, this is a comma delimited list of possible options
 | instructionminseconds | 0 | This is the minimum time the student may may view the instructions (to better ensure reading)
 | instructionmaxseconds | 0 (which implies no maximum) | This is the maximum time the student may may view the instructions (to standardize instruction)
@@ -144,6 +145,8 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 | turkbonus |n/a  | Amount of the Amazon Turk bonus triggered if unit is reached
 | picture |n/a  | image presented with the unit instructions
 | countcompletion     | n/a | Sets where the participant count iterates at the unit level. Any unit with this tag will increment the participant count for the root TDF. Requires `setspec.loadbalancing` to be 'min' or 'max and `setspec.countcompletion` is not used.                           |  
+
+Session-bearing unit types are `learningsession`, `assessmentsession`, and `videosession`. A unit with instruction fields such as `unitinstructions`, `unitinstructionsquestion`, or `picture` and no session object is an instruction-only unit.
    
 ## deliveryparams
 "deliveryparams" is designated within each unit if it gives practices or quiz items of some type.

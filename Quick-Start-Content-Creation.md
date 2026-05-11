@@ -1,6 +1,6 @@
 # Quick Start: Content Creation
 
-**Last Updated:** 2026-03-20 | **For:** Teachers & Content Creators
+**Last Updated:** 2026-05-07 | **For:** Teachers & Content Creators
 
 This is the canonical getting-started page for lesson authoring.
 
@@ -126,9 +126,10 @@ This is a subset of the fields most authors need. Use [Content Creation Referenc
 
 Most authors need only these unit ideas:
 
-- instruction unit: shows text and a continue button
-- learning session: adaptive practice
-- assessment session: fixed quiz or test
+- instruction-only unit: shows `unitinstructions`, optional `unitinstructionsquestion`, or `picture`, then continues to the next unit
+- learning session (`learningsession`): adaptive practice
+- assessment session (`assessmentsession`): fixed quiz or test
+- video session (`videosession`): video playback with optional checkpoint questions
 
 Example instruction unit:
 
@@ -138,6 +139,27 @@ Example instruction unit:
   "unitinstructions": "<p>Welcome. Click Continue when ready.</p>"
 }
 ```
+
+Use this form when the unit is only an instruction screen. To show instructions before practice or video playback, put the same `unitinstructions` field on a learning, assessment, or video unit.
+
+Example bundled instructions before a session:
+
+```json
+{
+  "unitname": "Practice",
+  "unitinstructions": "<p>Answer each prompt. The system may repeat difficult items.</p>",
+  "learningsession": {
+    "clusterlist": "0-9",
+    "unitMode": "distance"
+  },
+  "deliveryparams": {
+    "drill": "30000",
+    "correctprompt": "1000"
+  }
+}
+```
+
+The same `unitinstructions` pattern can be used on `assessmentsession` and `videosession` units.
 
 ## Common Delivery Parameters
 
@@ -239,6 +261,7 @@ Set `buttontrial: "true"` in the unit and provide `response.responses` in the st
 - [Content Creation Reference Tables](Content-Creation-Reference-Tables)
 - [Learning Sessions](learningsession-(learning-units))
 - [Assessment Sessions](assessmentsession-(assessment-units))
+- [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic))
 - [Stimulus Files](Stimulus-files-(content))
 - [Audio and Speech Settings](Audio-and-Speech-Settings)
 

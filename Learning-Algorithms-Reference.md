@@ -1,8 +1,10 @@
 ﻿# Learning Algorithms Reference
 
-**Last Updated:** 2026-04-24 | **For:** Developers and advanced content authors
+**Last Updated:** 2026-05-07 | **For:** Developers and advanced content authors
 
 This page explains the learning-session scheduling logic currently implemented in MoFaCTS and ties it to relevant literature.
+
+This page applies only to `learningsession` model units. It does not describe assessment schedules, video sessions, or instruction-only units.
 
 ## Practical Summary
 

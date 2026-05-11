@@ -1,6 +1,6 @@
 ﻿# Learning Sessions (Learning Units)
 
-**Last Updated:** 2026-04-24 | **For:** Teachers & Content Creators | **Level:** Advanced
+**Last Updated:** 2026-05-07 | **For:** Teachers & Content Creators | **Level:** Advanced
 
 ---
 
@@ -14,6 +14,8 @@ A **learning session** is a unit where MoFaCTS uses AI-style adaptive scheduling
 - Spacing and retention intervals
 
 This supports the testing effect by giving learners repeated retrieval practice and concentrating practice on items that the model predicts need more work.
+
+A learning unit may also include `unitinstructions`; these display before adaptive practice. For a screen with only instructions and no practice items, omit `learningsession` and use an instruction-only unit instead.
 
 ---
 
@@ -56,6 +58,8 @@ Learning sessions are configured in a unit using the `learningsession` tag:
 |displaymaxseconds| 0 (which implies no maximum)| This is the maximum time the student may use the practice (to standardize practice amount for the unit)
 
 Learning-session `deliveryparams` are documented in [Content Creation Reference Tables](Content-Creation-Reference-Tables#deliveryparams).
+
+`learningsession` is for units that should generate adaptive practice trials. If the intended unit is only a transition, explanation, consent, or completion screen, use an instruction-only unit with instruction fields and no `learningsession` object.
 
 For first-introduction behavior, `deliveryparams.studyFirst` can be set to a probability from `0` to `1` to control how often newly introduced items begin with a study trial instead of a normal drill trial. `0` means never, `1` means always, and values such as `0.1`, `0.5`, or `0.9` give that proportion of first introductions a study trial.
 

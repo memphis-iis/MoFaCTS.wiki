@@ -1,12 +1,12 @@
 ﻿# Video Units and Adaptive Logic
 
-**Last Updated:** 2026-03-22 | **For:** Teachers, researchers, and developers | **Level:** Advanced
+**Last Updated:** 2026-05-07 | **For:** Teachers, researchers, and developers | **Level:** Advanced
 
 ## Overview
 
 > Prerequisites: understand [Stimulus Files](Stimulus-files-(content)), [Assessment Sessions](assessmentsession-(assessment-units)), and [Trial Types Reference](Trial-Types-Reference).
 
-MoFaCTS supports embedding YouTube videos (or local video files) into learning units with the ability to pause the video at specific timestamps and ask questions. The **adaptive logic** system allows you to dynamically insert or modify video units based on student performance on previous assessments.
+MoFaCTS supports embedding YouTube videos (or local video files) as video units, with the ability to pause the video at specific timestamps and ask questions. The **adaptive logic** system allows you to dynamically insert or modify video units based on student performance on previous assessments.
 
 This page covers:
 - Basic video units (`videosession`)
@@ -30,7 +30,9 @@ This page covers:
 
 ## Basic Video Units
 
-A simple video unit shows a video with **fixed questions** at predetermined times (all students see the same questions).
+A video unit plays a video and may include checkpoint questions. A simple video unit with fixed checkpoint questions pauses at predetermined times, so all students see the same questions.
+
+Video units may also include `unitinstructions`; these display before video playback. If the unit should only show text and continue without video playback, use an instruction-only unit instead of `videosession`.
 
 ## Resume and Persistence Behavior
 
@@ -86,7 +88,7 @@ Use canonical asset references for local media and validate runtime resolution b
 
 ### Empty Questions (Continuous Playback)
 
-To show a video without interruptions:
+To show a video without checkpoint questions:
 ```json
 "videosession": {
   "videosource": "https://www.youtube.com/watch?v=TitrRpMUt0I",
@@ -94,6 +96,8 @@ To show a video without interruptions:
   "questiontimes": []
 }
 ```
+
+`questions: []` and `questiontimes: []` mean continuous playback with no checkpoint questions. The `videosource` is still required.
 
 ---
 
