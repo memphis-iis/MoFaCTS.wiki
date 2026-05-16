@@ -1,6 +1,6 @@
 ﻿# Video Units and Adaptive Logic
 
-**Last Updated:** 2026-05-07 | **For:** Teachers, researchers, and developers | **Level:** Advanced
+**Last Updated:** 2026-05-15 | **For:** Teachers, researchers, and developers | **Level:** Advanced
 
 ## Overview
 
@@ -55,7 +55,7 @@ Video sessions now follow the same history-first rule as other unit types.
     "questions": [25, 26, 27, 28],
     "questiontimes": [66, 92, 387, 458]
   },
-  "deliveryparams": {
+  "deliverySettings": {
     "drill": 2000000,
     "correctprompt": 2000,
     "reviewstudy": 12000
@@ -124,7 +124,7 @@ Templates are defined at the top level of your TDF in `setspec`:
             "questions": [],
             "questiontimes": []
           },
-          "deliveryparams": { ... }
+          "deliverySettings": { ... }
         },
         {
           "unitname": "Video 2: Consumers",
@@ -134,7 +134,7 @@ Templates are defined at the top level of your TDF in `setspec`:
             "questions": [],
             "questiontimes": []
           },
-          "deliveryparams": { ... }
+          "deliverySettings": { ... }
         }
       ]
     },
@@ -440,7 +440,7 @@ NOT C2S0 OR NOT C4S0   Student got cluster 2 OR cluster 4 wrong (or both)
             "questions": [],
             "questiontimes": []
           },
-          "deliveryparams": {
+          "deliverySettings": {
             "drill": 2000000,
             "correctprompt": 2000,
             "reviewstudy": 12000
@@ -454,7 +454,7 @@ NOT C2S0 OR NOT C4S0   Student got cluster 2 OR cluster 4 wrong (or both)
             "questions": [],
             "questiontimes": []
           },
-          "deliveryparams": {
+          "deliverySettings": {
             "drill": 2000000,
             "correctprompt": 2000,
             "reviewstudy": 12000
@@ -495,7 +495,7 @@ NOT C2S0 OR NOT C4S0   Student got cluster 2 OR cluster 4 wrong (or both)
             "IF NOT C4S0 THEN C19S0 AT 373"
           ]
         },
-        "deliveryparams": {
+        "deliverySettings": {
           "drill": 2000000,
           "correctprompt": 2000,
           "reviewstudy": 2000

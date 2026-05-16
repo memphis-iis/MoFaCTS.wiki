@@ -72,7 +72,7 @@ What the current code actually does:
 | `Student Response Subtype` | Simplified prompt-type code built from the display: combinations of `T`, `I`, `A`, `C`, `V`, or `NA`. |
 | `Tutor Response Type` | `HINT_MSG` for study rows, `RESULT` otherwise, `N/A` for video control rows. |
 | `Tutor Response Subtype` | Always blank in the current export mapper. |
-| `Feedback Classification` | `deliveryParams.feedbackType` for standard rows; blank for video and instruction rows. |
+| `Feedback Classification` | Stored `feedbackType` history metadata for standard rows when present; blank for video and instruction rows. |
 | `Feedback Text` | Built from the Svelte feedback-text builder for normal trials; for video rows it is the current `#UserInteraction` text content. |
 | `KC (Default)` | Stored default KC for the current stimulus when present. |
 | `KC Category(Default)` | Always blank. |
@@ -139,7 +139,7 @@ Current behavior documented above comes from these code paths:
 
 - Download UI: `C:\dev\MoFaCTS\mofacts\client\views\experimentReporting\dataDownload.html`
 - Download UI logic: `C:\dev\MoFaCTS\mofacts\client\views\experimentReporting\dataDownload.ts`
-- Download methods: `C:\dev\MoFaCTS\mofacts\server\methods.ts`
+- Download methods: `C:\dev\MoFaCTS\mofacts\server\methods\analyticsMethods.ts`
 - Export builder: `C:\dev\MoFaCTS\mofacts\server\experiment_times.ts`
 - Export field list: `C:\dev\MoFaCTS\mofacts\common\Definitions.ts`
 - Export field mapping: `C:\dev\MoFaCTS\mofacts\server\orm.ts`

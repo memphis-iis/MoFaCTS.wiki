@@ -1,6 +1,6 @@
 ﻿# Assessment Sessions (Assessment Units)
 
-**Last Updated:** 2026-05-07 | **For:** Teachers & Content Creators | **Level:** Advanced
+**Last Updated:** 2026-05-15 | **For:** Teachers & Content Creators | **Level:** Advanced
 
 ---
 
@@ -87,15 +87,13 @@ Example of assessment session unit:
 {
 				"unitname": "Posttest",
 				"unitinstructions": "<p>Thank you for continuing with the experiment. You have now reached the posttest.<br><br> In the posttest, you will be presented with the 117 Chinese character components. Some of these you may not have seen in session 1 since not all items are introduced for all participants. Your task is to type the corresponding English meaning for each component. The timing and feedback will follow the same format as Part 1.</p>",
-				"deliveryparams": {
+				"deliverySettings": {
 					"drill": "10000",
 					"purestudy": "16000",
 					"skipstudy": "false",
 					"reviewstudy": "6000",
 					"correctprompt": "1000",
-					"fontsize": "3",
-					"correctscore": "1",
-					"incorrectscore": "0"
+					"fontsize": "24"
 				},
 				"assessmentsession": {
 					"conditiontemplatesbygroup": {
@@ -121,7 +119,7 @@ Example of assessment session unit:
 
 - [Trial Types Reference](Trial-Types-Reference) - d, t, s, m, n, i, f trial types (essential)
 - [Learning Sessions](learningsession-(learning-units)) - Adaptive practice sessions
-- [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Delivery parameters
+- [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Delivery settings
 - [Stimulus Files](Stimulus-files-(content)) - Question content and media
 - [Troubleshooting](Troubleshooting) - Canonical issue triage
 

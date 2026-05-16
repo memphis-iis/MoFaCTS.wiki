@@ -1,6 +1,6 @@
 # Quick Start: Content Creation
 
-**Last Updated:** 2026-05-07 | **For:** Teachers & Content Creators
+**Last Updated:** 2026-05-15 | **For:** Teachers & Content Creators
 
 This is the canonical getting-started page for lesson authoring.
 
@@ -34,10 +34,25 @@ Minimal TDF:
 
 ```json
 {
-  "setspec": {
-    "lessonname": "My First Lesson",
-    "userselect": "true",
-    "stimulusfile": "my-questions.json"
+  "tutor": {
+    "setspec": {
+      "lessonname": "My First Lesson",
+      "userselect": "true",
+      "stimulusfile": "my-questions.json"
+    },
+    "unit": [
+      {
+        "unitname": "Practice",
+        "learningsession": {
+          "clusterlist": "0-0",
+          "unitMode": "distance"
+        },
+        "deliverySettings": {
+          "drill": "30000",
+          "correctprompt": "1000"
+        }
+      }
+    ]
   }
 }
 ```
@@ -106,7 +121,7 @@ Keep these boundaries straight:
 
 - `setspec` is lesson-wide configuration
 - `unit` controls one section of the lesson
-- `deliveryparams` controls timing and behavior
+- `deliverySettings` controls timing, feedback, answer controls, and display behavior
 - the stimulus file contains the actual prompt and response content
 
 ## Common TDF Fields
@@ -152,7 +167,7 @@ Example bundled instructions before a session:
     "clusterlist": "0-9",
     "unitMode": "distance"
   },
-  "deliveryparams": {
+  "deliverySettings": {
     "drill": "30000",
     "correctprompt": "1000"
   }
@@ -161,16 +176,18 @@ Example bundled instructions before a session:
 
 The same `unitinstructions` pattern can be used on `assessmentsession` and `videosession` units.
 
-## Common Delivery Parameters
+## Common Delivery Settings
 
-This is a subset of the most-used parameters. Use [Content Creation Reference Tables](Content-Creation-Reference-Tables) for the full reference.
+This is a subset of the most-used settings. Use [Content Creation Reference Tables](Content-Creation-Reference-Tables) for the full reference.
 
-| Parameter | Description | Example |
+| Setting | Description | Example |
 |-----------|-------------|---------|
 | `drill` | answer time limit in ms | `30000` |
 | `correctprompt` | correct-message duration in ms | `1000` |
 | `reviewstudy` | review duration after wrong answer | `6000` |
-| `fontsize` | CSS font size | `3` |
+| `fontsize` | stimulus font size in pixels | `24` |
+| `displayTimeoutBar` | show timeout progress bar | `true` |
+| `displayPerformance` | show performance/status block | `true` |
 
 ## Common Prompt Types
 
@@ -221,16 +238,18 @@ Set `buttontrial: "true"` in the unit and provide `response.responses` in the st
 ### Spelling-Tolerant Lesson
 
 ```json
-"deliveryparams": {
-  "allowPhoneticMatching": "true",
+"setspec": {
   "lfparameter": "0.85"
+},
+"deliverySettings": {
+  "allowPhoneticMatching": "true"
 }
 ```
 
 ### Timed Quiz
 
 ```json
-"deliveryparams": {
+"deliverySettings": {
   "drill": "15000",
   "reviewstudy": "3000",
   "correctprompt": "500"
@@ -240,7 +259,7 @@ Set `buttontrial: "true"` in the unit and provide `response.responses` in the st
 ### Self-Paced Study
 
 ```json
-"deliveryparams": {
+"deliverySettings": {
   "drill": "0",
   "skipstudy": "true",
   "correctprompt": "1000"

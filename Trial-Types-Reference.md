@@ -1,6 +1,6 @@
 ﻿# MoFaCTS Trial Types Reference
 
-**Last Updated:** 2026-04-24 | **For:** Teachers & Content Creators | **Level:** Intermediate
+**Last Updated:** 2026-05-15 | **For:** Teachers & Content Creators | **Level:** Intermediate
 
 ---
 
@@ -103,8 +103,8 @@ MoFaCTS supports 7 different trial types that control how questions are presente
 {
   "unit": [
     {
-      "deliveryparams": {
-        "forcecorrectprompt": "Remember: [helpful hint here]",
+      "deliverySettings": {
+        "forceCorrectPrompt": "Remember: [helpful hint here]",
         "forcecorrecttimeout": "3000"
       }
     }
@@ -184,7 +184,7 @@ s -> n -> n -> d -> m -> t
 
 ### Where this is configured (UI vs TDF)
 
-- **Primary source of truth:** TDF (`assessmentsession` templates and relevant `deliveryparams`).
+- **Primary source of truth:** TDF (`assessmentsession` templates and relevant `deliverySettings`).
 - **Teacher/Admin UI:** selects and assigns uploaded TDF packages to classes; it does not redefine trial-type logic.
 - **Implication:** if trial behavior is wrong, fix the TDF package first, then re-upload/re-assign.
 
@@ -229,7 +229,7 @@ Both 'm' and 'n' types use the force correction system:
 
 **Type 'n':**
 - `isForceCorrectTrial = true` (triggers force correction UI)
-- Shows custom prompt from `forcecorrectprompt` parameter
+- Shows custom prompt from `forceCorrectPrompt` setting
 - Uses `forcecorrecttimeout` parameter for auto-advance
 - Does NOT require re-entry
 
@@ -276,13 +276,12 @@ f -> f -> t
 ## Related TDF Parameters
 
 ### For 'n' type (timed prompts):
-- `forcecorrectprompt`: Custom hint text to display
+- `forceCorrectPrompt`: Custom hint text to display
 - `forcecorrecttimeout`: Duration in milliseconds to show hint
 
 ### For all drill types (d, m, n):
 - `correctprompt`: Timeout after correct answer (ms)
-- `incorrectprompt`: Timeout after incorrect answer (ms)
-- `feedbackType`: Can be "dialogue" for interactive feedback
+- `reviewstudy`: Review duration after an incorrect answer (ms)
 
 ### For all types:
 - `forceCorrection`: When true, any type can require correction (overrides default behavior)
@@ -292,7 +291,7 @@ f -> f -> t
 ## See Also
 
 - [Assessment Sessions](assessmentsession-(assessment-units)) - Create tests and quizzes with trial types
-- [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Delivery parameters
+- [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Delivery settings
 - [Learning Sessions](learningsession-(learning-units)) - Adaptive learning units
 - [Stimulus Files](Stimulus-files-(content)) - Question content and media
 

@@ -48,7 +48,7 @@ On server startup, MoFaCTS reads role assignments from the site configuration fi
 - Role assignment logic will NOT remove users from roles on startup - only add them
 - Server-side methods handle actual security enforcement
 - Client-side role checks are for UI convenience only (not security)
-- See `server/methods.ts` for security implementation details
+- See `mofacts/server/methods/` for server-side security implementation details
 
 ### Available Roles
 

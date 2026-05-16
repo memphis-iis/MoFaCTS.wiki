@@ -9,7 +9,7 @@ Primary implementation files:
 - UI entry point: `mofacts/client/views/experimentSetup/contentUpload.html`
 - Wizard logic: `mofacts/client/views/experimentSetup/apkgWizard.ts`
 - APKG conversion core: `mofacts/client/lib/apkgProcessor.ts`
-- Package ingestion method: `mofacts/server/methods.ts` (`processPackageUpload`)
+- Package ingestion method: `mofacts/server/methods/packageMethods.ts` (`processPackageUpload`)
 
 ## What This Does
 

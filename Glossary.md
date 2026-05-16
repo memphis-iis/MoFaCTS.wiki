@@ -1,6 +1,6 @@
 ﻿# Glossary
 
-**Last Updated:** 2026-04-24 | **For:** Students, Teachers, Admins, Developers
+**Last Updated:** 2026-05-15 | **For:** Students, Teachers, Admins, Developers
 
 This page is the canonical source for wiki terminology.
 
@@ -9,7 +9,7 @@ This page is the canonical source for wiki terminology.
 | Term | Canonical Definition |
 |---|---|
 | Lesson | The learner-facing content item shown on the dashboard. In authoring/upload terms, a lesson is the uploaded **TDF package** (TDF + stimulus file + optional assets such as images/audio/video). |
-| TDF | Tutor Definition File. JSON configuration that defines lesson structure and behavior (`setspec`, `units`, `deliveryparams`, etc.). |
+| TDF | Tutor Definition File. JSON configuration that defines lesson structure and behavior (`tutor.setspec`, `tutor.unit`, `deliverySettings`, session objects, etc.). |
 | TDF package | The ZIP upload bundle containing at minimum a TDF and its referenced stimulus file, plus optional assets. |
 | Root TDF | The primary TDF entry for a lesson that can include randomized condition variants (sub-TDFs). |
 | Sub-TDF | A condition variant under a root TDF, typically tracked for assignment/counts rather than shown as a separate lesson. |
@@ -31,8 +31,8 @@ This page is the canonical source for wiki terminology.
 
 | Term | Canonical Definition |
 |---|---|
-| `deliveryparams` | Timing, sequencing, scoring, and behavior controls for a unit's trial delivery (for example `drill`, `correctprompt`, `reviewstudy`, spelling/phonetic matching). |
-| `uiSettings` | Presentation-only controls for UI layout/text/visibility (for example timer display mode, button labels, prompt positioning/colors). |
+| `deliverySettings` | Unified learner-runtime settings for timing, sequencing, feedback, answer controls, prompt presentation, and related lesson behavior. It can appear at `tutor.deliverySettings`, `tutor.unit[].deliverySettings`, and `tutor.setspec.unitTemplate[].deliverySettings`. |
+| Legacy delivery setting names | Older content and historical docs may use `deliveryparams` and `uiSettings`. New authoring should use `deliverySettings`. |
 | `d(x, y)` | Data-export helper notation meaning: use `x` if present; otherwise use fallback `y`. |
 
 ## Audio/API Flow Terms

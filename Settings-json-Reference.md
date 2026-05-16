@@ -7,7 +7,7 @@ This page describes runtime `settings.json` used by Meteor/MoFaCTS.
 Primary source files:
 
 - `mofacts/example.settings.json`
-- `mofacts/server/methods.ts`
+- `mofacts/server/startup/meteorSettingsWorkaround.ts`
 
 ## Where `settings.json` Is Used
 

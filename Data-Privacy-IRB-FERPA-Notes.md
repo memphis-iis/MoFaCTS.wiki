@@ -27,7 +27,7 @@ MoFaCTS stores learning and course operations data in MongoDB collections (see `
 
 Data export paths are implemented in:
 
-- `mofacts/server/methods.ts` (`downloadDataByTeacher`, `downloadDataByClass`, `downloadDataByFile`, `downloadDataById`)
+- `mofacts/server/methods/analyticsMethods.ts` (`downloadDataByTeacher`, `downloadDataByClass`, `downloadDataByFile`, `downloadDataById`)
 - `mofacts/server/experiment_times.ts` (DataShop-style tab-delimited export formatting)
 
 ## Data Lifecycle Checklist for IRB Protocols

@@ -1,12 +1,12 @@
 ﻿# Audio & Speech Settings
 
-**Last Updated:** 2026-03-04 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+**Last Updated:** 2026-05-15 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
 ---
 
 ## Overview
 
-The tables below summarize every JSON tag that controls speech recognition (SR) or text-to-speech (TTS) behaviour in `mofacts_config` tutor files. All settings live inside the tutor `setspec` unless otherwise noted. Values are stored as strings in JSON (e.g. `"true"`).
+The tables below summarize the JSON fields that control speech recognition (SR) and text-to-speech (TTS) behavior in TDF files. API keys, language, voice, and learner-audio defaults live in `tutor.setspec`; card-delivery timing lives in `deliverySettings`.
 
 ---
 
@@ -16,10 +16,10 @@ The tables below summarize every JSON tag that controls speech recognition (SR) 
 |---------|----------|---------|---------|-------------|
 | `speechAPIKey` | `setspec` | Google Cloud Speech API key | _unset_ | Required for SR; without a key the microphone toggle is hidden. |
 | `audioInputEnabled` | `setspec` | `"true"` \| `"false"` | `"false"` | Enables SR for the lesson. Must be `"true"` _and_ the user must toggle the mic on in the UI. |
-| `audioInputSensitivity` | `setspec` | `0`-`60` (integer) | `20` | Microphone energy threshold presented on the profile slider. Higher values ignore quieter audio. |
+| `audioInputSensitivity` | `setspec` | `20`-`80` (integer) | `60` in profile defaults | Microphone energy threshold presented on the profile slider. Higher values ignore quieter audio. |
 | `speechIgnoreOutOfGrammarResponses` | `setspec` | `"true"` \| `"false"` | `"false"` | When `"true"`, SR ignores transcripts that are not in the current answer set. |
 | `speechOutOfGrammarFeedback` | `setspec` | string | `"Response not in answer set"` | Message shown when an out-of-grammar transcript is discarded. |
-| `autostopTranscriptionAttemptLimit` | `deliveryparams` | integer (count) | _unset_ | Maximum number of SR attempts before the system stops listening automatically. |
+| `autostopTranscriptionAttemptLimit` | `deliverySettings` | integer (count) | `3` | Maximum number of SR attempts before the system stops retrying transcription for the card. |
 
 ---
 
@@ -44,9 +44,8 @@ The tables below summarize every JSON tag that controls speech recognition (SR) 
 
 | Setting | Location | Options | Default | Description |
 |---------|----------|---------|---------|-------------|
-| `timeuntilaudio` | `deliveryparams` | integer (ms) | `0` | Delay before playing question audio/TTS for a prompt. |
-| `timeuntilaudiofeedback` | `deliveryparams` | integer (ms) | `0` | Delay before playing feedback audio after a response. |
-| `prestimulusdisplaytime` | `deliveryparams` | integer (ms) | _unset_ | Optional pre-stimulus display period before SR/TTS begins. |
+| `timeuntilaudio` | `deliverySettings` | integer (ms) | `0` | Delay before playing question audio/TTS for a prompt. |
+| `prestimulusdisplaytime` | `deliverySettings` | integer (ms) | `0` | Optional pre-stimulus display period before SR/TTS begins. |
 
 ---
 
@@ -72,7 +71,7 @@ In the normal profile flow (`useEmbeddedAPIKeys` remains `false`):
 
 ### Important Reminders
 
-- **All settings are case-sensitive** and must remain strings (`"true"`, not `true`).
+- **Field names are case-sensitive.** Many legacy TDF values are serialized as strings, but current delivery display settings also accept booleans/numbers where the schema defines them.
 - **When no `textToSpeechAPIKey` is present**, MoFaCTS falls back to the browser's built-in `speechSynthesis` for any enabled prompts.
 - **Learners can override** prompt modes (`silent`, `question`, `feedback`, `all`) and mic use during a session; the values above only establish the starting configuration.
 - **Runtime behavior depends on valid media references**; unresolved audio/media references can fail delivery instead of silently skipping.
@@ -149,9 +148,9 @@ In the normal profile flow (`useEmbeddedAPIKeys` remains `false`):
     "speechIgnoreOutOfGrammarResponses": "true",
     "speechOutOfGrammarFeedback": "That answer is not in the expected set. Please try again."
   },
-  "units": [
+  "unit": [
     {
-      "deliveryparams": {
+      "deliverySettings": {
         "autostopTranscriptionAttemptLimit": 3
       }
     }

@@ -14,7 +14,7 @@ Stimulus format/schema reference is available [here](https://github.com/memphis-
 
 ---
 
-As can be seen in this example, there is an array of parameters associated with each stimulus. The second value is reserved as an item individualized optimal difficulty threshold. optimalThreshold in deliveryparams overrides this.
+As can be seen in this example, there is an array of parameters associated with each stimulus. The second value is reserved as an item individualized optimal difficulty threshold. `deliverySettings.optimalThreshold` overrides this.
 
 ## setspec
 

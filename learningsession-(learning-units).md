@@ -1,6 +1,6 @@
 ﻿# Learning Sessions (Learning Units)
 
-**Last Updated:** 2026-05-07 | **For:** Teachers & Content Creators | **Level:** Advanced
+**Last Updated:** 2026-05-15 | **For:** Teachers & Content Creators | **Level:** Advanced
 
 ---
 
@@ -54,14 +54,14 @@ Learning sessions are configured in a unit using the `learningsession` tag:
 | clusterlist         | not specified | This is a consecutive list of x-y pairs indicating the sequential chunks of clusters. All stimuli in each cluster are always used in learning sessions. For example, 0-6 12-17 would indicate the first 7 items, followed by items 13 to item 18. The example 12-17 0-6 is invalid, since it is nonsequential.                              |
 | unitMode            | unspecified    | This is the selection algorithm that specifies a method to select the next item to display for the learning session. Thresholdceiling and distance are current options described below.                                                                                                 |
 | calculateProbability| not specified | This is a JavaScript code block that may define functions, but must ultimately return a value, typically a probability (p), that may be used in the selection algorithms. The code block will have access to a variety of state and history information for the user. The list of variables available is listed in the `calculateSingleProb` function in `mofacts/client/views/experiment/unitEngine.ts`. |
-|displayminseconds |0 (which implies no minimum)| This is the minimum time the student may use the learning session before they may skip to the next unit by pressing continue (to ensure some practice)
-|displaymaxseconds| 0 (which implies no maximum)| This is the maximum time the student may use the practice (to standardize practice amount for the unit)
+| `displayMinSeconds` | 0 | Set this in `deliverySettings`; minimum time before the learner may continue from a timed learning unit. |
+| `displayMaxSeconds` | 0 | Set this in `deliverySettings`; maximum time before a timed learning unit advances automatically. |
 
-Learning-session `deliveryparams` are documented in [Content Creation Reference Tables](Content-Creation-Reference-Tables#deliveryparams).
+Learning-session `deliverySettings` are documented in [Content Creation Reference Tables](Content-Creation-Reference-Tables#deliverysettings).
 
 `learningsession` is for units that should generate adaptive practice trials. If the intended unit is only a transition, explanation, consent, or completion screen, use an instruction-only unit with instruction fields and no `learningsession` object.
 
-For first-introduction behavior, `deliveryparams.studyFirst` can be set to a probability from `0` to `1` to control how often newly introduced items begin with a study trial instead of a normal drill trial. `0` means never, `1` means always, and values such as `0.1`, `0.5`, or `0.9` give that proportion of first introductions a study trial.
+For first-introduction behavior, `deliverySettings.studyFirst` can be set to a probability from `0` to `1` to control how often newly introduced items begin with a study trial instead of a normal drill trial. `0` means never, `1` means always, and values such as `0.1`, `0.5`, or `0.9` give that proportion of first introductions a study trial.
 
 - If a calculateProbability is used, you can rely on these values to compute the final probability used for selection.
 
@@ -129,22 +129,15 @@ Example of Learning session unit:
 					"unitMode": "distance",
 					"calculateProbability": "var intercept;\n if (p.hintLevel==0) {intercept=.65} else if (p.hintLevel==1) {intercept=1.27} else {intercept=1.81}\n var clozeProbability =p.stim.tags ? (p.stim.tags.clozeProbability || 0) : 0;\n var sentenceWeight =p.stim.tags ? (p.stim.tags.sentenceWeight || 0) : 0;\n p.y = intercept +\n .867 * pFunc.logitdec(\n p.overallOutcomeHistory.slice(Math.max(p.overallOutcomeHistory.length-60,1),\n p.overallOutcomeHistory.length), .9476214) +\n 3.1 * pFunc.recency(p.stimSecsSinceLastShown, .2397691) +\n 1.64 * pFunc.recency(p.responseSecsSinceLastShown, .01779432) +\n .0823*Math.log(parseFloat(clozeProbability))+\n -.0722*Math.log(parseFloat(sentenceWeight))+\n -.50* Math.log(p.answerText.length)+.14 * arrSum(p.stimOutcomeHistory) -.19 * arrSum(errlist(p.stimOutcomeHistory));\n p.probability = 1.0 / (1.0 + Math.exp(-p.y)); \n return p\n"
 				},
-				"deliveryparams": {
+				"deliverySettings": {
 					"allowPhoneticMatching": "true",
-					"autostopTimeoutThreshold": "2",
-					"allowFeedbackTypeSelect": "true",
-					"feedbackType": "refutational",
 					"studyFirst": "0.5",
-					"refutationstudy": "25000",
 					"drill": "30000",
 					"purestudy": "16000",
 					"skipstudy": "false",
 					"reviewstudy": "6000",
 					"correctprompt": "750",
-					"fontsize": "3",
-					"correctscore": "1",
-					"incorrectscore": "0",
-					"allowstimulusdropping": "true"
+					"fontsize": "24"
 				}
 			}
 ```
@@ -161,7 +154,7 @@ Pick the item closest to the optimal probability, but below
 ## See Also
 
 - [Learning Algorithms Reference](Learning-Algorithms-Reference) - Probability model and unitMode details
-- [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Delivery parameters
+- [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Delivery settings
 - [Assessment Sessions](assessmentsession-(assessment-units)) - Fixed-order tests and quizzes
 - [Trial Types Reference](Trial-Types-Reference) - Understanding d, t, s, m, n, i, f trial types
 - [Troubleshooting](Troubleshooting) - Canonical issue triage

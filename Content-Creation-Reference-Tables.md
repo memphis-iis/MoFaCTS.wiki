@@ -1,6 +1,6 @@
 ﻿# Content Creation Reference Tables
 
-**Last Updated:** 2026-05-07 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+**Last Updated:** 2026-05-15 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
 This page is the field-level lookup companion to [Quick Start: Content Creation](Quick-Start-Content-Creation).
 
@@ -12,8 +12,7 @@ This page is the field-level lookup companion to [Quick Start: Content Creation]
 2. [TDF File Structure](#trainingtutor-definition-file-tdf)
    - [Setspec (Lesson Settings)](#setspec)
    - [Units](#unit)
-   - [Delivery Parameters](#deliveryparams)
-   - [UI Settings](#mofacts-ui-settings)
+   - [Delivery Settings](#deliverysettings)
 3. [Related Guides](#see-also)
 
 ---
@@ -34,7 +33,7 @@ Type/serialization note: many deployments store config values as JSON strings (f
 
 # Tutor Definition File (TDF)
 
-The file has a JSON structure and the required first grouping is `setspec`.
+The current TDF authoring structure is rooted at `tutor`. The required lesson metadata lives in `tutor.setspec`; lesson and unit delivery behavior lives in `deliverySettings`.
 
 ## setspec
 All TDFs contain a `setspec` object that applies to all units.
@@ -75,7 +74,7 @@ Use canonical spellings exactly:
 | `speechAPIKey` | string | unset | Google Speech key; see [Audio & Speech Settings](Audio-and-Speech-Settings). |
 | `textToSpeechAPIKey` | string | unset | Google TTS key. |
 | `audioInputEnabled` | `"true"` \| `"false"` | `"false"` | Enables SR availability for lesson. |
-| `audioInputSensitivity` | integer/string `0..60` | `20` | Mic threshold. |
+| `audioInputSensitivity` | integer/string `20..80` | `60` in profile defaults | Mic threshold. |
 | `speechIgnoreOutOfGrammarResponses` | `"true"` \| `"false"` | `"false"` | Ignore transcripts outside answer set. |
 | `speechOutOfGrammarFeedback` | string | `"Response not in answer set"` | Message for ignored transcripts. |
 | `enableAudioPromptAndFeedback` | `"true"` \| `"false"` | `"false"` | Advertises TTS support in UI. |
@@ -98,27 +97,30 @@ Use canonical spellings exactly:
 | Dynamic asset links | `/dynamic-assets/<assetId>` serves bearer-link media only for assets explicitly marked public by upload/export flows. |
 | Runtime behavior on unresolved media | Expect fail-fast behavior rather than silent substitution/skips. |
 
-### Reference `setspec` snippet
+### Reference TDF snippet
 
 This mirrors current package usage (for example `Countries of the World`, `AllConditions_Fixed`) without embedding real keys.
 
 ```json
 {
-  "setspec": {
-    "name": "countries_top200",
-    "lessonname": "Countries of the World",
-    "stimulusfile": "Countries_of_the_World_top200_2025.json",
-    "userselect": "true",
-    "lfparameter": "0.85",
-    "shuffleclusters": "0-199",
-    "experimentTarget": "flashcardtest",
-    "audioInputEnabled": "true",
-    "enableAudioPromptAndFeedback": "true",
-    "audioPromptMode": "feedback",
-    "speechIgnoreOutOfGrammarResponses": "true",
-    "uiSettings": {
+  "tutor": {
+    "setspec": {
+      "name": "countries_top200",
+      "lessonname": "Countries of the World",
+      "stimulusfile": "Countries_of_the_World_top200_2025.json",
+      "userselect": "true",
+      "lfparameter": "0.85",
+      "shuffleclusters": "0-199",
+      "experimentTarget": "flashcardtest",
+      "audioInputEnabled": "true",
+      "enableAudioPromptAndFeedback": "true",
+      "audioPromptMode": "feedback",
+      "speechIgnoreOutOfGrammarResponses": "true"
+    },
+    "deliverySettings": {
       "experimentLoginText": "Turk ID"
-    }
+    },
+    "unit": []
   }
 }
 ```
@@ -132,7 +134,7 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 | unitname | n/a | For tracking of data
 | unitinstructions |n/a  | Displayed with continue button
 | buttonorder | fixed | Fixed or random order of the buttons for all trials for this unit (avoids hardcoding in stimuli)
-| deliveryparams | n/a | Set of values described below related to content delivery
+| deliverySettings | n/a | Unified timing, feedback, answer-control, and presentation settings for lesson delivery
 | buttontrial | False | Whether the trials are displayed on the button interface if it is a learning session
 | assessmentsession | n/a  | Set of values describing a fixed schedule/pattern of trials for an assessment unit.
 | learningsession |n/a  | Set of values describing adaptive selection by a learning model for a learning unit.
@@ -148,51 +150,82 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 
 Session-bearing unit types are `learningsession`, `assessmentsession`, and `videosession`. A unit with instruction fields such as `unitinstructions`, `unitinstructionsquestion`, or `picture` and no session object is an instruction-only unit.
    
-## deliveryparams
-"deliveryparams" is designated within each unit if it gives practices or quiz items of some type.
+## deliverySettings
 
-`deliveryparams` vs `uiSettings`:
-- Use `deliveryparams` for trial behavior and timing (what the system does and when).
-- Use `uiSettings` for presentation-only controls (how the interface looks/text labels/visibility).
-- `deliveryparams` affects learning flow and scoring behavior; `uiSettings` should not change correctness or scheduling.
-- Canonical definitions are maintained in [Glossary](Glossary).
+`deliverySettings` is the unified settings object for learner-runtime behavior. It replaces the old split between delivery parameters and UI settings.
+
+Supported scopes:
+
+| Scope | Use |
+|---|---|
+| `tutor.deliverySettings` | Lesson-wide defaults for delivery timing, feedback, prompt presentation, and experiment-login prompt text. |
+| `tutor.unit[].deliverySettings` | Unit-level overrides. A unit may also use an array of delivery settings for condition-specific delivery. |
+| `tutor.setspec.unitTemplate[].deliverySettings` | Defaults for reusable adaptive/video unit templates. |
+
+Keep `setspec` for lesson metadata, audio API keys, language/voice settings, and non-delivery lesson setup. Use `deliverySettings` for timing, feedback, answer controls, and learner-facing presentation controls.
         
-### Delivery Parameters Table
+### Delivery Settings Table
 
-#### General and Display Settings
+#### Timing, Scheduling, and Answer Controls
 |Fields|Default|Explanation|
 |---|---|---|
-|showhistory|false|Enables scrolling history during practice|
-|fontsize|3|CSS font size|
-|initialview|0|Allows 2 stimuli parts for an item; the first of which is shown for initialview ms|
-|readyPromptString||Display string between trials|
-|readyPromptStringDisplayTime||Display time for the ready prompt string in ms|
-|forceSpacing| True |Ensures a spacing of 2 in learningsessions, regardless of model, False: allows the unit to gracefully end when there are no available stimuli.|
-|resetStudentPerformance | False | The user's displayed progress will be reset, historical data is preserved.|
-#### Feedback, Timing, and Scoring
-|Fields|Default|Explanation|
-|---|---|---|
-|forceCorrection|false|Forces the student to type the correct response after feedback|
-|scoringEnabled|isLearningSession|Enables or disables scoring in learning session|
-|correctprompt|0|Time in ms the system presents the "you got it right" message|
-|feedbackType|default| defaults to unelaborated feedback, also refutational and dialog modes if setup with full MoFaCTS|
-|purestudy|0|Time in ms the system presents the item when it is a study-only trial|
-|studyFirst|0|Probability from `0` to `1` that an item's first introduction will be shown as a study trial instead of a normal drill. `0` means never, `1` means always, and intermediate values such as `0.5` apply that rate across newly introduced items. The choice is made once at first introduction, so items that drill first are not repeatedly forced back into a later study introduction.|
-|drill|0|Time in ms the system waits before timeout, resets for each keypress|
-|reviewstudy|0|Time in ms the system presents the item after failure in a drill|
-|practiceseconds|0|The duration of practice for a learning session|
-|correctscore|1|Amount score increases for correct response|
-|incorrectscore|0|Amount score decreases for incorrect response|
+| `forceCorrection` | `false` | Requires the learner to type the correct response after feedback before proceeding. |
+| `forceSpacing` | `false` | Requires at least one intervening trial before the adaptive scheduler can repeat the same item. |
+| `optimalThreshold` | `0.9` | Target recall probability used by adaptive scheduling. |
+| `studyFirst` | `0` | Probability from `0` to `1` that an item's first introduction is a study trial. |
+| `purestudy` | `0` | Study-only trial duration in ms. |
+| `drill` | `0` | Answer timeout in ms; `0` means no timeout. |
+| `practicetimer` | blank | Practice timing mode; `"clock-based"` uses `practiceseconds`. |
+| `practiceseconds` | `0` | Elapsed seconds before clock-based practice advances. |
+| `displayMinSeconds` | `0` | Minimum elapsed seconds before continuing from a timed learning or video unit. |
+| `displayMaxSeconds` | `0` | Maximum elapsed seconds before automatic advance; `0` disables automatic advance. |
+| `reviewstudy` | `0` | Incorrect-review duration in ms. |
+| `correctprompt` | `0` | Correct-feedback duration in ms. |
+| `skipstudy` | `false` | Allows study trials to be skipped from the learner interface. |
+| `lockoutminutes` | `0` | Minutes a learner must wait before proceeding to the next unit. |
+| `readyPromptStringDisplayTime` | `0` | Ready-prompt phase duration in ms. |
+| `forceCorrectPrompt` | blank | Message shown during force-correction after an incorrect answer. |
+| `forcecorrecttimeout` | `0` | Force-correction phase timeout in ms. |
+| `falseAnswerLimit` | unset | Maximum incorrect responses allowed for each button trial. |
+| `checkOtherAnswers` | `false` | Prevents edit-distance matching from accepting a near-match that exactly matches another current answer. |
+| `allowPhoneticMatching` | `false` | Enables Double Metaphone phonetic matching after exact/edit-distance checks fail. |
+| `branchingEnabled` | `false` | Enables semicolon-separated branched answer definitions. |
+| `resetStudentPerformance` | `false` | Resets displayed progress for the unit while preserving historical data. |
+| `allowRevisitUnit` | `false` | Allows instruction screens to expose the current-unit revisit path. |
 
-#### User Control and Advanced Features
+#### Prompt Display and Feedback Presentation
 |Fields|Default|Explanation|
 |---|---|---|
-|skipstudy|false|If true, study trials can be skipped by pressing the spacebar|
-|lockoutminutes|0|The number of minutes waited before the system allows the student to proceed|
-|falseAnswerLimit|9999999|The number of incorrect responses provided for each button trial|
-|allowPhoneticMatching|false|Enables Double Metaphone phonetic matching|
-|autostopTimeoutThreshold|0|count the number of timeouts in a row. If we have seen that many (or more) timeouts in a row, then we leave the page.|
-|optimalThreshold|none| Overrides any stimulus file optimum values (p.stimParameters[1]) with a probability to be used in learningsession selections|
+| `fontsize` | `24` | Numeric pixel size for stimulus display. |
+| `stimuliPosition` | `"top"` | Prompt position: `"top"` or `"left"`. |
+| `displayCorrectFeedback` | `true` | Shows feedback after correct answers. Correct answers still count if feedback is hidden. |
+| `displayIncorrectFeedback` | `true` | Shows feedback after incorrect answers and timeouts. Incorrect outcomes still count if feedback is hidden. |
+| `correctLabelText` | `"Correct."` | Leading label for correct-answer feedback. |
+| `incorrectLabelText` | `"Incorrect."` | Leading label for incorrect-answer and timeout feedback. |
+| `correctColor` | `var(--success-color)` | CSS color for correct-answer feedback. |
+| `incorrectColor` | `var(--alert-color)` | CSS color for incorrect-answer feedback. |
+| `displayUserAnswerInFeedback` | `"onIncorrect"` | Shows the learner answer in feedback: `"onIncorrect"`, `"onCorrect"`, `true`, or `false`. |
+| `feedbackLayout` | `"stacked"` | Feedback arrangement: `"stacked"` or `"inline"`. |
+| `displayCorrectAnswerInIncorrectFeedback` | `true` | Includes the expected answer in incorrect-answer feedback when available. |
+| `displayPerformance` | `false` | Shows the performance/status block. |
+| `displayTimeoutBar` | `false` | Shows timeout progress as a visual bar. |
+| `displayTimeoutCountdown` | `false` | Shows timeout text/countdown. |
+| `choiceButtonCols` | `1` | Multiple-choice button column count. |
+| `inputPlaceholderText` | `"Type your answer here..."` | Placeholder text for typed-answer inputs. |
+| `continueButtonText` | `"Continue"` | Text shown on Continue controls. |
+| `skipStudyButtonText` | `"Skip"` | Text shown on the Skip Study button. |
+| `caseSensitive` | `false` | Compares typed answers with case preserved. |
+| `displayQuestionNumber` | `false` | Shows the current question number. |
+| `experimentLoginText` | blank | Prompt text shown in experiment-login username fields. |
+
+#### Audio-Related Delivery Settings
+|Fields|Default|Explanation|
+|---|---|---|
+| `autostopTranscriptionAttemptLimit` | `3` | Maximum speech-recognition attempts before retry stops for the card. |
+| `timeuntilaudio` | `0` | Delay in ms before question audio or prompt TTS. |
+| `prestimulusdisplaytime` | `0` | Prestimulus display duration in ms. |
+| `studyOnlyFields` | blank | Comma-delimited display fields used on study-only trials. |
+| `drillFields` | blank | Comma-delimited display fields used on drill/test trials and review feedback. |
 
 ### Operational validation before assignment
 
@@ -207,60 +240,10 @@ Session-bearing unit types are `learningsession`, `assessmentsession`, and `vide
 |---|---|---|
 | `useSpellingCorrection` | Deprecated | Do not use in new lessons. Use `lfparameter` for tolerance and optionally `allowPhoneticMatching` for pronunciation-style matching. |
 | `audioPromptSpeakingRate` | Legacy fallback | Prefer `audioPromptQuestionSpeakingRate` and `audioPromptFeedbackSpeakingRate` for explicit per-channel control. |
-
-# MoFaCTS UI Settings
-
-MoFaCTS reads `uiSettings` from the tutor definition file. Most options can be supplied globally in `setspec.uiSettings` and overridden per unit; the login prompt text is lesson-only and comes strictly from `setspec`.
-
-## Lesson-Level Only (setspec.uiSettings)
-| uiSetting Name | Options | Default | Description |
-|----------------|---------|---------|-------------|
-| `experimentLoginText` | string | "Amazon Turk ID" | Supplies the prompt text shown on the experiment login screen before any units run. Retrieved exclusively from `setspec.uiSettings`. |
-
-## Shared Lesson/Unit Settings
-The following settings can be defined in `setspec.uiSettings` for a lesson-wide default or overridden within individual units via `unit.uiSettings`.
-
-### Main Trial Interface (question on screen)
-| uiSetting Name | Options | Default | Description |
-|----------------|---------|---------|-------------|
-| `displayCardTimeoutAsBarOrText` | "both" \| "bar" \| "text" \| "false" | "both" | Controls the countdown shown while the main prompt is visible. |
-| `displayTimeOutDuringStudy` | true \| false | true | Shows or hides the main-prompt timer during study trials. |
-| `displayPerformanceDuringStudy` | true \| false | false | Toggles live performance indicators during study trials. |
-| `displayPerformanceDuringTrial` | true \| false | true | Toggles live performance indicators during drill/test trials. |
-| `stimuliPosition` | "top" \| "left" | "top" | Sets the placement of the prompt relative to the response area. |
-| `choiceButtonCols` | number | 1 | Sets the number of columns used for multiple-choice options. |
-| `showStimuliBox` | true \| false | true | Adds or removes the background frame around the prompt. |
-| `stimuliBoxColor` | CSS color \| Bootstrap class | "alert-bg" | Defines the color/class applied to the prompt frame. |
-| `inputPlaceholderText` | string | "Type your answer here..." | Sets placeholder text inside open-response inputs. |
-
-### Pre-Trial & Navigation Controls (before advancing)
-| uiSetting Name | Options | Default | Description |
-|----------------|---------|---------|-------------|
-| `displayReadyPromptTimeoutAsBarOrText` | "text" \| "false" | "false" | Shows or hides the ready-prompt countdown text. (Progress bar support removed.) |
-| `displayConfirmButton` | true \| false | false | Adds a confirm button that must be enabled before moving past the current prompt. |
-| `continueButtonText` | string | "Continue" | Provides the label used on Continue/Confirm buttons. |
-| `skipStudyButtonText` | string | "Skip" | Labels the optional Skip Study button when present. |
-| `instructionsTitleDisplay` | "headerOnly" \| true \| false | "headerOnly" | Controls the header shown on instruction screens preceding units. |
-| `lastVideoModalText` | string | "This is the last video, do not progress unless finished with this lesson." | Overrides the message that appears in the final video modal before returning to prompts. |
-
-### Feedback & Review Interface (after answering)
-| uiSetting Name | Options | Default | Description |
-|----------------|---------|---------|-------------|
-| `displayReviewTimeoutAsBarOrText` | "both" \| "bar" \| "text" \| "false" | "both" | Chooses how the review countdown is shown after incorrect answers. |
-| `displayUserAnswerInFeedback` | "onCorrect" \| "onIncorrect" \| true \| false | "onIncorrect" | Appends the learner's submitted response to the feedback label for the specified outcomes. When combined with simple feedback, the learner answer only shows if another element (such as the centered answer panel) is visible. |
-| `displayCorrectAnswerInCenter` | true \| false | false | Moves the correct answer into the dedicated panel between the prompt and response area; helpful when the feedback label itself is kept short. |
-| `singleLineFeedback` | true \| false | false | Keeps the feedback label on one line by stripping extra line breaks; set to false when the answer should drop beneath the Correct/Incorrect text. |
-| `feedbackDisplayPosition` | "top" \| "middle" \| "bottom" | "middle" | Chooses whether the feedback label renders in the top prompt area, the center overlay, or the lower panel, changing where the Correct/Incorrect text (and any appended answer) appears. |
-| `onlyShowSimpleFeedback` | "onCorrect" \| "onIncorrect" \| true \| false | "onCorrect" | Replaces the full feedback sentence with a colorized 'Correct.'/'Incorrect.' label for the selected outcomes; combine with the centered answer panel if you still need the answer visible. |
-| `suppressFeedbackDisplay` | true \| false | false | Hides the feedback interface entirely, immediately advancing after an answer. |
-| `incorrectColor` | HTML color | "darkorange" | Color used for "Incorrect" labels in feedback. |
-| `correctColor` | HTML color | "green" | Color used for "Correct" labels in feedback. |
-
-#### Feedback Interactions
-- Turning on `onlyShowSimpleFeedback` keeps the top/bottom label concise; enable `displayCorrectAnswerInCenter` if you still want the full answer visible beneath the prompt.
-- `singleLineFeedback` = true keeps the label inline, while false adds a break so the answer text can appear on the next line inside the same container.
-- `feedbackDisplayPosition` swaps which DOM container receives the label: top (`UserInteraction`), middle (`feedbackOverride` overlay), or bottom (`userLowerInteraction`).
-- `displayUserAnswerInFeedback` appends the learner response unless simple feedback replaces the message; pair it with the centered answer panel when you want both.
+| `deliveryparams` / `uiSettings` | Legacy input names | Do not use in new authoring. Use `deliverySettings` at the supported scopes above. |
+| `correctscore`, `incorrectscore`, `scoringEnabled`, `onlyShowSimpleFeedback` | Removed | Do not use in new lessons. |
+| `singleLineFeedback` | Renamed | Use `feedbackLayout`: `"inline"` for the old true behavior, `"stacked"` otherwise. |
+| `forcecorrectprompt` | Renamed | Use `forceCorrectPrompt`. |
 
 ---
 

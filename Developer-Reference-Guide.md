@@ -61,7 +61,7 @@ The current experiment runtime uses a history-first persistence model:
 
 Use these first when you need to understand behavior:
 
-- `mofacts/server/methods.ts`
+- `mofacts/server/methods/`
 - `mofacts/server/publications.ts`
 - `mofacts/common/Collections.ts`
 - `mofacts/client/views/experiment/svelte/components/CardScreen.svelte`
@@ -192,7 +192,7 @@ If you need a new state value, prefer:
 
 ## Current Structural Risks
 
-- `methods.ts` is still large and change-dense
+- server methods are split under `mofacts/server/methods/`, but runtime-facing method changes are still high-risk
 - `card.js` remains one of the highest-risk files in the codebase
 - Blaze and Svelte coexist, which makes contribution targeting non-obvious
 - some older planning docs in the repo describe future intent, not current truth
