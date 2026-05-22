@@ -1,6 +1,6 @@
 ﻿# Content Creation Reference Tables
 
-**Last Updated:** 2026-05-22 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+**Last Updated:** 2026-05-15 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
 This page is the field-level lookup companion to [Quick Start: Content Creation](Quick-Start-Content-Creation).
 
@@ -139,7 +139,6 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 | assessmentsession | n/a  | Set of values describing a fixed schedule/pattern of trials for an assessment unit.
 | learningsession |n/a  | Set of values describing adaptive selection by a learning model for a learning unit.
 | videosession | n/a | Set of values describing video playback and optional checkpoint questions for a video unit.
-| autotutorsession | n/a | One-question conversational AutoTutor unit. The unit points at a stimulus cluster and uses structured `stim.autoTutor` content; see [AutoTutor Units](AutoTutor-Units).
 | buttonOptions |n/a  | If option for buttontrial is true, this is a comma delimited list of possible options
 | instructionminseconds | 0 | This is the minimum time the student may may view the instructions (to better ensure reading)
 | instructionmaxseconds | 0 (which implies no maximum) | This is the maximum time the student may may view the instructions (to standardize instruction)
