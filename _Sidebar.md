@@ -67,6 +67,7 @@
 
 - [Glossary](Glossary)
 - [FAQ](FAQ)
+- [Screenshots](Screenshots)
 - [License Guidance](License-Guidance)
 - [GitHub Repository](https://github.com/memphis-iis/mofacts)
 - [GitHub Issues](https://github.com/memphis-iis/mofacts/issues)
