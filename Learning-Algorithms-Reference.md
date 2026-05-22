@@ -1,6 +1,6 @@
 ﻿# Learning Algorithms Reference
 
-**Last Updated:** 2026-05-07 | **For:** Developers and advanced content authors
+**Last Updated:** 2026-05-22 | **For:** Developers and advanced content authors
 
 This page explains the learning-session scheduling logic currently implemented in MoFaCTS and ties it to relevant literature.
 
@@ -17,7 +17,10 @@ In learning sessions, the most important selection mode is `distance`, which pic
 
 ## Where This Lives in Code
 
-- Probability calculation and item selection: `mofacts/client/views/experiment/unitEngine.ts`
+- Unit-engine app facade: `mofacts/client/views/experiment/unitEngine.ts`
+- Learning-session engine: `learning-components/units/learning-session/LearningSessionUnitEngine.ts`
+- Probability calculation: `learning-components/models/probability/probabilityCalculation.ts`
+- Selection policies: `learning-components/models/selection/selectionPolicy.ts`
 - Author-facing tooltip definitions for `unitMode` and `calculateProbability`: `mofacts/client/lib/tooltipContent.ts`
 
 ## 1) Probability Model

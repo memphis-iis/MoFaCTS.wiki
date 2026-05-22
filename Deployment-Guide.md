@@ -1,7 +1,7 @@
 
 # MoFaCTS Deployment Guide
 
-**Last Updated:** 2026-04-24 | **For:** Administrators, developers, all users | **Level:** All
+**Last Updated:** 2026-05-22 | **For:** Administrators, developers, all users | **Level:** All
 
 This is the single, canonical guide for onboarding and deploying MoFaCTS in all environments: local development, staging, and production.
 
@@ -20,7 +20,7 @@ This page helps you choose the right installation path and walks you through all
 
 ## Current Deployment Model
 
-MoFaCTS deploys from `mofacts/.deploy` in the main repository. This Docker Compose workflow is the canonical build and deployment path for release-confidence validation.
+MoFaCTS deploys from root `deploy/` in the main repository. This Docker Compose workflow is the canonical build and deployment path for release-confidence validation.
 
 - Main repo: https://github.com/memphis-iis/mofacts
 - Runtime settings reference: [Settings-json-Reference](Settings-json-Reference)
@@ -36,9 +36,9 @@ MoFaCTS deploys from `mofacts/.deploy` in the main repository. This Docker Compo
 ## High-Level Checklist
 
 1. Clone repository to host.
-2. Configure `mofacts/.deploy/.env`.
+2. Configure `deploy/.env`.
     - Keep `MONGO_URL` on the canonical `MoFACT-meteor3` database name. Current deploy startup rejects other DB names to avoid accidental extra Mongo databases.
-3. Create `.deploy/settings.json` from `example.settings.json`.
+3. Create private `deploy/settings.json` using the fields in [Settings-json Reference](Settings-json-Reference).
 4. Optionally set `METEOR_SETTINGS_PATH` override (otherwise app uses `/app/settings.json`).
 5. Start containers with `docker compose`.
 6. Put reverse proxy + TLS in front of app.
@@ -46,7 +46,7 @@ MoFaCTS deploys from `mofacts/.deploy` in the main repository. This Docker Compo
 
 ## Verification
 
-From `mofacts/.deploy`:
+From root `deploy/`:
 
 ```bash
 docker compose ps
@@ -90,7 +90,7 @@ Then confirm app URL loads and login works.
 1. Clone repository:
    ```bash
    git clone https://github.com/memphis-iis/mofacts.git
-   cd mofacts/mofacts/.deploy
+   cd mofacts/deploy
    ```
 2. Use the local config files:
    - `.env.local`
@@ -185,11 +185,11 @@ If LAN HTTPS still fails:
 
 Use this only when you need to build and optionally push a deployable image yourself instead of using a published one.
 
-From `mofacts/.deploy`:
+From root `deploy/`:
 
-1. Copy the env template:
+1. Create the runtime env file:
    ```bash
-   cp .env.example .env
+   cp .env.local .env
    ```
 2. Set at minimum:
    - `DOCKER_REGISTRY`
@@ -199,9 +199,8 @@ From `mofacts/.deploy`:
    - `EXPECTED_MONGO_DB_NAME=MoFACT-meteor3`
 3. Prepare runtime settings:
    ```bash
-   cd ..
-   cp example.settings.json .deploy/settings.json
-   cd .deploy
+   # Create settings.json with the required fields from Settings-json Reference.
+   # Do not commit this file.
    ```
 4. Build:
    ```bash
@@ -222,7 +221,7 @@ From `mofacts/.deploy`:
 
 Notes:
 
-- Build context is the repository root relative to `.deploy`.
+- Build context is the repository root relative to `deploy/`.
 - The app startup validates that `MONGO_URL` points to `MoFACT-meteor3`.
 - Keep tags meaningful and avoid relying on mutable tags alone for promotion.
 
@@ -241,5 +240,5 @@ Notes:
 ## Related Guides
 - For deeper local development setup, see [Local Install](Local-Install).
 - For the full production server runbook, see [Remote Install](Remote-Install).
-- For advanced Docker image building, see scripts in `.deploy/`.
+- For advanced Docker image building, see scripts in `deploy/`.
 - For custom settings paths, set `METEOR_SETTINGS_PATH` in your `.env` file.

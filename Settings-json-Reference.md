@@ -1,12 +1,11 @@
 ﻿# Settings.json Reference
 
-**Last Updated:** 2026-04-24 | **For:** Administrators and developers
+**Last Updated:** 2026-05-22 | **For:** Administrators and developers
 
 This page describes runtime `settings.json` used by Meteor/MoFaCTS.
 
-Primary source files:
+Primary implementation files:
 
-- `mofacts/example.settings.json`
 - `mofacts/server/startup/meteorSettingsWorkaround.ts`
 
 ## Where `settings.json` Is Used
@@ -15,20 +14,21 @@ In Docker deployments, `settings.json` is baked into the app image and loaded by
 
 Relevant deployment files:
 
-- `mofacts/.deploy/docker-compose.yml`
-- `mofacts/.deploy/src/docker/entrypoint.sh`
+- `deploy/docker-compose.yml`
+- `deploy/docker/entrypoint.sh`
 
 ## Quick Start
 
-1. Copy example file:
+1. Create the private deployment settings file:
 
 ```bash
-cd mofacts/mofacts
-cp example.settings.json .deploy/settings.json
+cd mofacts/deploy
+# Create settings.json with the required fields below.
+# Do not commit this file.
 ```
 
 2. Fill required values.
-3. Keep `.deploy/settings.json` private (never commit secrets).
+3. Keep `deploy/settings.json` private (never commit secrets).
 4. Default runtime settings path is `/app/settings.json`.
 5. To override runtime settings file, set `METEOR_SETTINGS_PATH`; app reads it via `METEOR_SETTINGS_WORKAROUND`.
 
@@ -130,7 +130,7 @@ Everything in `public` is readable by clients.
 6. Verification email delivery succeeds for a test signup.
 7. Breached-password screening can reach the HIBP range API from the deployment network.
 8. `auth.argon2Enabled` is an intentional choice for this deployment and matches capacity planning.
-9. `.deploy/settings.json` is excluded from git and restricted by filesystem permissions.
+9. `deploy/settings.json` is excluded from git and restricted by filesystem permissions.
 
 ## Auth Notes
 
@@ -162,7 +162,7 @@ Everything in `public` is readable by clients.
 
 ## Common Mistakes
 
-- Mismatch between `ROOT_URL` in `.env` and `.deploy/settings.json`.
+- Mismatch between `ROOT_URL` in `.env` and `deploy/settings.json`.
 - Invalid SMTP URL encoding (special characters in password not URL-encoded).
 - Changing `encryptionKey` after data has already been encrypted.
 - Putting secrets under `public` (client-visible).

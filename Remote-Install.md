@@ -1,6 +1,6 @@
 # Remote Install (Production Server)
 
-**Last Updated:** 2026-04-24 | **For:** System administrators | **Version:** Current
+**Last Updated:** 2026-05-22 | **For:** System administrators | **Version:** Current
 
 This is the authoritative production cutover runbook for MoFaCTS image deployment on AWS EC2.
 
@@ -23,9 +23,9 @@ After this guide:
 
 Core assets from the canonical deployment workflow:
 
-- Compose: `mofacts/.deploy/docker-compose.yml`
-- Env template: `mofacts/.deploy/.env.example`
-- Deploy validator: `mofacts/.deploy/server-deploy-validate.sh`
+- Compose: `deploy/docker-compose.yml`
+- Env template: `deploy/.env.local` for local examples; production servers use a private `.env`
+- Deploy validator: `deploy/server-deploy-validate.sh`
 
 ## Critical Sequencing
 

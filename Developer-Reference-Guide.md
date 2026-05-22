@@ -1,6 +1,6 @@
 # Developer Reference Guide
 
-**Last Updated:** 2026-05-07 | **For:** Developers working in `C:\dev\MoFaCTS\mofacts`
+**Last Updated:** 2026-05-22 | **For:** Developers working in `C:\dev\MoFaCTS`
 
 This is the canonical developer doc for the wiki. It replaces the previous map, architecture, data model, API-contract, API-index, and card/state-machine reference pages.
 
@@ -18,15 +18,16 @@ This is the canonical developer doc for the wiki. It replaces the previous map, 
 
 ## Codebase Map
 
-MoFaCTS application source lives under `mofacts/`.
+MoFaCTS application source still lives primarily under `mofacts/`, while contributor-facing learning-system code is being extracted to root `learning-components/`.
 
 ```text
-mofacts/
-  client/    UI, routing, experiment runtime, reactive state
-  server/    Meteor methods, publications, auth, migrations, HTTP endpoints
-  common/    shared collections, constants, helpers
-  packages/  custom Meteor packages
-  .deploy/   Docker Compose local and production deployment assets
+MoFaCTS/
+  mofacts/              Meteor app shell, UI, server, common collections, custom Meteor packages
+  learning-components/  unit engines, adaptive model code, content interpretation, runtime contracts
+  examples/             typed contributor examples
+  deploy/               canonical Docker Compose, hotfix, and deployment workflow
+  app/                  target app-shell architecture map during migration
+  packages/             target public API packages during migration
 ```
 
 ## Runtime Architecture
@@ -65,7 +66,11 @@ Use these first when you need to understand behavior:
 - `mofacts/server/publications.ts`
 - `mofacts/common/Collections.ts`
 - `mofacts/client/views/experiment/svelte/components/CardScreen.svelte`
-- `mofacts/client/views/experiment/unitEngine.ts`
+- `mofacts/client/views/experiment/unitEngine.ts` (Meteor-facing compatibility facade)
+- `learning-components/units/createUnitEngine.ts`
+- `learning-components/units/UnitEngineRegistry.ts`
+- `learning-components/models/selection/selectionPolicy.ts`
+- `learning-components/models/probability/probabilityCalculation.ts`
 - `mofacts/client/views/experiment/modules/cardStore.ts`
 - `mofacts/client/views/experimentSetup/contentUpload.ts`
 - `mofacts/client/views/experimentSetup/apkgWizard.ts`
@@ -147,7 +152,7 @@ Core flow:
 
 1. `prepareCard()` selects and prepares the next trial
 2. content preloads and display state is set up
-3. the question fades in and `allowUserInput()` opens the response path
+3. the question starts fading in; trial timers are anchored here, before input may open
 4. input is processed through `handleUserInput()`
 5. feedback/study/transition logic runs
 6. `cardEnd()` returns to the next-trial path
@@ -170,6 +175,8 @@ Use these rules when editing trial behavior:
 - input should only be accepted in input-accepting states
 - speech recognition should not restart during feedback or transition phases
 - fade-out/fade-in boundaries are part of runtime correctness, not just animation
+- response timeout resets are explicit user-activity events, such as text input activity, voice start, and speech-recognition retry/error activity
+- TTS may extend an expired timer until active playback completes, but it must not restart a full configured timer
 - duplicated cleanup and fallback guards in `card.js` should be verified against real execution flow before keeping them
 
 ## Card State Ownership
@@ -195,6 +202,7 @@ If you need a new state value, prefer:
 - server methods are split under `mofacts/server/methods/`, but runtime-facing method changes are still high-risk
 - `card.js` remains one of the highest-risk files in the codebase
 - Blaze and Svelte coexist, which makes contribution targeting non-obvious
+- root `learning-components/` is now executable TypeScript, but some public API packages remain migration targets rather than stable extension APIs
 - some older planning docs in the repo describe future intent, not current truth
 
 ## Dependency and Change Policy
@@ -203,6 +211,7 @@ If you need a new state value, prefer:
 - keep dependency updates focused
 - prefer explicit image/version tags over floating `latest`
 - run `npm run lint` and `npm run typecheck` before merging TypeScript-bearing app changes
+- root `learning-components/**/*.ts` and `examples/**/*.ts` are included in the repository checks
 - treat auth, upload, export, and runtime-trial changes as high-verification areas
 
 ## Contribution Targeting

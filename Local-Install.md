@@ -1,6 +1,6 @@
 ﻿# Local Install (Development)
 
-**Last Updated:** 2026-04-24 | **For:** Developers and local testing | **Version:** Current
+**Last Updated:** 2026-05-22 | **For:** Developers and local testing | **Version:** Current
 
 Use this workflow when you are writing or testing code locally.
 
@@ -15,9 +15,11 @@ Use this workflow when you are writing or testing code locally.
 
 MoFaCTS has three main app areas:
 
-- `client/`: browser UI
-- `server/`: methods/publications and backend logic
-- `common/`: shared collections/constants
+- `mofacts/client/`: browser UI
+- `mofacts/server/`: methods/publications and backend logic
+- `mofacts/common/`: shared collections/constants
+- `learning-components/`: contributor-facing unit engines, adaptive model pieces, content interpretation, and examples-in-progress
+- `deploy/`: canonical Docker Compose and hotfix workflows
 
 For first contributions, keep changes narrow and validate quickly.
 
@@ -40,7 +42,7 @@ Use this when you want the simplest local setup on one machine and do not need L
 
 ```bash
 git clone https://github.com/memphis-iis/mofacts.git
-cd mofacts/mofacts/.deploy
+cd mofacts/deploy
 ```
 
 2. Use the shared local Docker files:
@@ -91,7 +93,7 @@ Current advanced setup:
 
 ### Files used by the LAN HTTPS path
 
-From `mofacts/mofacts/.deploy`:
+From root `deploy/`:
 
 - `.env.local`
 - `settings.local.json`
@@ -166,11 +168,11 @@ Use Node 22 before install/run.
 
 ### App starts but behavior is odd
 
-Restart the Docker Compose stack from `mofacts/mofacts/.deploy`, then inspect container logs.
+Restart the Docker Compose stack from root `deploy/`, then inspect container logs.
 
 ### Docker vs native confusion
 
-For local testing, use the Docker local path above. Local Meteor CLI workflows are not release-confidence substitutes for the supported Docker Compose workflow under `mofacts/.deploy/`.
+For local testing, use the Docker local path above. Local Meteor CLI workflows are not release-confidence substitutes for the supported Docker Compose workflow under root `deploy/`.
 
 ## See Also
 
