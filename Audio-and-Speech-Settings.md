@@ -47,6 +47,13 @@ The tables below summarize the JSON fields that control speech recognition (SR) 
 | `timeuntilaudio` | `deliverySettings` | integer (ms) | `0` | Delay before playing question audio/TTS for a prompt. |
 | `prestimulusdisplaytime` | `deliverySettings` | integer (ms) | `0` | Optional pre-stimulus display period before SR/TTS begins. |
 
+Timing behavior:
+
+- Trial timers begin when the card content starts fading in. Fade-in and fade-out are part of the configured duration.
+- Pre-recorded prompt audio and `timeuntilaudio` are included in the configured response window. Avoid very short `drill` values when prompt media must play before a learner can reasonably answer.
+- Generated TTS can push an expired timer forward only until active playback finishes; it does not restart the timer from the beginning.
+- Text-entry activity and speech-recognition activity reset the response timeout.
+
 ---
 
 ## API Key Usage

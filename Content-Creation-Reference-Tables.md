@@ -194,6 +194,16 @@ Keep `setspec` for lesson metadata, audio API keys, language/voice settings, and
 | `resetStudentPerformance` | `false` | Resets displayed progress for the unit while preserving historical data. |
 | `allowRevisitUnit` | `false` | Allows instruction screens to expose the current-unit revisit path. |
 
+#### Runtime Timer Contract
+
+Delivery timers are measured as the learner-visible presentation envelope, not just the static fully visible period.
+
+- `drill`, `purestudy`, `reviewstudy`, and `correctprompt` begin when the trial content starts its fade-in.
+- Fade-in and fade-out time are included in the configured duration.
+- Pre-recorded question audio and `timeuntilaudio` count against the configured response window; authors should choose `drill` values that leave enough response time when media is present.
+- Generated TTS may extend an expired response/study/feedback timer only until active playback completes. It does not restart a fresh full-duration timer.
+- Typed input activity, voice start, and speech-recognition retry/error activity reset the response timeout for drill/test-style response windows.
+
 #### Prompt Display and Feedback Presentation
 |Fields|Default|Explanation|
 |---|---|---|
