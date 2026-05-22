@@ -1,6 +1,6 @@
 # Data Output and Reports
 
-**Last Updated:** 2026-04-24 | **For:** Teachers, Researchers, Content Owners | **Level:** Advanced
+**Last Updated:** 2026-05-22 | **For:** Teachers, Researchers, Content Owners | **Level:** Advanced
 
 ## Overview
 
@@ -59,26 +59,26 @@ What the current code actually does:
 | --- | --- |
 | `Level (Unit)` | Current unit number. |
 | `Level (Unitname)` | Current unit `unitname`. |
-| `Level (Unittype)` | Current unit type such as `schedule`, `model`, `video`, or `Instruction`. |
+| `Level (Unittype)` | Current unit type such as `schedule`, `model`, `video`, `autotutor`, or `Instruction`. |
 | `Problem Name` | JSON-stringified value of the original display value used for the prompt. |
 | `Step Name` | Same value as `Problem Name` in the current Svelte history logger. |
 | `Time` | DataShop transaction timestamp. Answer rows use response-start time; timeout rows use timeout time; study rows use study exposure start; video rows use wall-clock control-action time; instruction rows use continue time. |
 | `Problem Start Time` | Trial/problem exposure start for card rows, captured when trial content begins its fade-in. Instruction rows use instruction render time. Video rows use the video-session start timestamp when available. |
-| `Selection` | `answer` for normal text/SR answer rows, `multiple choice` for button rows, `video` for video control rows, and `instruction` for instruction rows. |
-| `Action` | `respond` for answer/timeout rows, `study` for study rows, the video control action for video rows, and `continue` for instruction rows. |
-| `Input` | Learner answer for normal trials; video rows store the action name here too. |
-| `Outcome` | Exported as `STUDY`, `CORRECT`, or `INCORRECT` for standard trial rows. Video and instruction rows leave outcome blank. |
+| `Selection` | `answer` for normal text/SR answer rows, `multiple choice` for button rows, `video` for video control rows, `autotutor-chat` for AutoTutor rows, and `instruction` for instruction rows. |
+| `Action` | `respond` for answer/timeout rows, `study` for study rows, the video control action for video rows, `autotutor-turn` or `autotutor-complete` for AutoTutor rows, and `continue` for instruction rows. |
+| `Input` | Learner answer for normal trials; AutoTutor rows store the learner chat message; video rows store the action name here too. |
+| `Outcome` | Exported as `STUDY`, `CORRECT`, or `INCORRECT` for standard trial rows. AutoTutor rows export `INCORRECT` for incomplete turns and `CORRECT` for the completion turn. Video and instruction rows leave outcome blank. |
 | `Student Response Type` | `HINT_REQUEST` for study rows, `ATTEMPT` otherwise, `N/A` for video control rows. |
-| `Student Response Subtype` | Simplified prompt-type code built from the display: combinations of `T`, `I`, `A`, `C`, `V`, or `NA`. |
-| `Tutor Response Type` | `HINT_MSG` for study rows, `RESULT` otherwise, `N/A` for video control rows. |
+| `Student Response Subtype` | Simplified prompt-type code built from the display: combinations of `T`, `I`, `A`, `C`, `V`, or `NA`; `autotutor` for AutoTutor rows. |
+| `Tutor Response Type` | `HINT_MSG` for study rows and incomplete AutoTutor turns, `RESULT` otherwise, `N/A` for video control rows. |
 | `Tutor Response Subtype` | Always blank in the current export mapper. |
-| `Feedback Classification` | Stored `feedbackType` history metadata for standard rows when present; blank for video and instruction rows. |
-| `Feedback Text` | Built from the Svelte feedback-text builder for normal trials; for video rows it is the current `#UserInteraction` text content. |
+| `Feedback Classification` | Stored `feedbackType` history metadata for standard rows when present; AutoTutor rows store `autotutor` or `correct`; blank for video and instruction rows. |
+| `Feedback Text` | Built from the Svelte feedback-text builder for normal trials; for AutoTutor rows it is the tutor chat reply; for video rows it is the current `#UserInteraction` text content. |
 | `KC (Default)` | Stored default KC for the current stimulus when present. |
 | `KC Category(Default)` | Always blank. |
 | `KC (Cluster)` | Cluster KC from the current stimulus cluster, or `N/A` for video control rows. |
 | `KC Category(Cluster)` | Always blank. |
-| `Event Type` | `instruct` for instruction rows; blank for standard trial and video rows. |
+| `Event Type` | `instruct` for instruction rows; `autotutor-turn` for AutoTutor rows; blank for standard trial and video rows. |
 
 Older stored trial rows did not have separate `Problem Start Time`, `Selection`, or `Action` fields. The export mapper derives those where possible: `Problem Start Time` falls back to the old stored `time`, `Time` is inferred as `Problem Start Time + CF (Start Latency)` when that latency is available, button rows infer `Selection = multiple choice` from `CF (Button Order)`, study rows infer `Action = study`, and instruction/video rows infer their row descriptors from their stored unit/video fields.
 
@@ -88,12 +88,12 @@ Older stored trial rows did not have separate `Problem Start Time`, `Selection`,
 | --- | --- |
 | `CF (Audio Input Enabled)` | `true` only when the learner has audio input enabled and the TDF has `audioInputEnabled === 'true'`. |
 | `CF (Audio Output Enabled)` | Value from `Session.get('enableAudioPromptAndFeedback')`. |
-| `CF (Display Order)` | Current displayed question order. |
-| `CF (Stim File Index)` | Original cluster index, or schedule item cluster index for schedule units. |
+| `CF (Display Order)` | Current displayed question order; AutoTutor rows use the conversation turn count. |
+| `CF (Stim File Index)` | Original cluster index, schedule item cluster index for schedule units, or AutoTutor cluster index. |
 | `CF (Set Shuffled Index)` | Shuffled schedule/item index currently in play. |
 | `CF (Alternate Display Index)` | Alternate display index when used; otherwise blank/null. |
 | `CF (Stimulus Version)` | `whichStim` from the current card info. |
-| `CF (Correct Answer)` | First answer token before any `~` split. |
+| `CF (Correct Answer)` | First answer token before any `~` split; AutoTutor rows use the authored `idealAnswer`. |
 | `CF (Overlearning)` | Always `false` in the current export mapper. |
 | `CF (Response Duration)` | Duration from response start to response submit/end. |
 | `CF (Start Latency)` | Start latency for drill/test rows; `-1` for study rows; blank/null for video control rows. |
@@ -102,7 +102,7 @@ Older stored trial rows did not have separate `Problem Start Time`, `Selection`,
 | `CF (Review Entry)` | Review-entry marker/value passed from the card flow. |
 | `CF (Button Order)` | Comma-separated `buttonValue` order for button trials. |
 | `CF (Item Removed)` | `true` if the learner reported the item for removal. |
-| `CF (Note)` | Always blank in the current export mapper. |
+| `CF (Note)` | Optional JSON/text note. AutoTutor rows store a JSON summary of expectation coverage, misconception flags, selected move, progress, cost, model, completion, and stop state. |
 | `CF (Entry Point)` | Learner login entry point. |
 | `CF (Video TimeStamp)` | Current player time for video control rows. Blank for normal card rows. |
 | `CF (Video Seek Start)` | Prior seek start time for video seek rows. |

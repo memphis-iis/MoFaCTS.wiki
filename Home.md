@@ -27,6 +27,7 @@ MoFaCTS unit types include learning sessions, assessment sessions, video session
 - [Learning Sessions](learningsession-(learning-units))
 - [Assessment Sessions](assessmentsession-(assessment-units))
 - [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic))
+- [AutoTutor Units](AutoTutor-Units)
 - [Stimulus Files](Stimulus-files-(content))
 - [Audio and Speech Settings](Audio-and-Speech-Settings)
 

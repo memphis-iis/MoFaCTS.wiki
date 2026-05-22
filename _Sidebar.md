@@ -29,6 +29,7 @@
 - [Learning Units](learningsession-(learning-units))
 - [Assessment Units](assessmentsession-(assessment-units))
 - [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic))
+- [AutoTutor Units](AutoTutor-Units)
 
 **Operations**
 - [Data Output and Reports](Data-Output)
