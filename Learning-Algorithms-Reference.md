@@ -19,8 +19,8 @@ In learning sessions, the most important selection mode is `distance`, which pic
 
 - Unit-engine app facade: `mofacts/client/views/experiment/unitEngine.ts`
 - Learning-session engine: `learning-components/units/learning-session/LearningSessionUnitEngine.ts`
-- Probability calculation: `learning-components/models/probability/probabilityCalculation.ts`
-- Selection policies: `learning-components/models/selection/selectionPolicy.ts`
+- Probability calculation: `learning-components/units/learning-session/model/probabilityCalculation.ts`
+- Selection policies: `learning-components/units/learning-session/model/selectionPolicy.ts`
 - Author-facing tooltip definitions for `unitMode` and `calculateProbability`: `mofacts/client/lib/tooltipContent.ts`
 
 ## 1) Probability Model

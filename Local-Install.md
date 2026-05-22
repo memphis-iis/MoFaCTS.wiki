@@ -45,13 +45,13 @@ git clone https://github.com/memphis-iis/mofacts.git
 cd mofacts/deploy
 ```
 
-2. Use the shared local Docker files:
+2. Create local Docker config from the tracked templates:
 
-- `.env.local`
+- copy `.env.local.example` to ignored `.env.local`
 - `settings.local.json`
 - `docker-compose.local.yml`
 
-These are the local-only config files for the Docker development path.
+These are the local-only config files for the Docker development path. Keep machine-specific values in ignored local files.
 
 3. Start local Docker:
 
@@ -105,6 +105,7 @@ From root `deploy/`:
 ### Start the LAN HTTPS path
 
 ```powershell
+$env:MOFACTS_CADDY_EXE = 'C:\Path\To\caddy.exe'
 powershell -ExecutionPolicy Bypass -File .\start-lan-https.ps1
 ```
 

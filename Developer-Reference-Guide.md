@@ -69,8 +69,8 @@ Use these first when you need to understand behavior:
 - `mofacts/client/views/experiment/unitEngine.ts` (Meteor-facing compatibility facade)
 - `learning-components/units/createUnitEngine.ts`
 - `learning-components/units/UnitEngineRegistry.ts`
-- `learning-components/models/selection/selectionPolicy.ts`
-- `learning-components/models/probability/probabilityCalculation.ts`
+- `learning-components/units/learning-session/model/selectionPolicy.ts`
+- `learning-components/units/learning-session/model/probabilityCalculation.ts`
 - `mofacts/client/views/experiment/modules/cardStore.ts`
 - `mofacts/client/views/experimentSetup/contentUpload.ts`
 - `mofacts/client/views/experimentSetup/apkgWizard.ts`
@@ -202,7 +202,7 @@ If you need a new state value, prefer:
 - server methods are split under `mofacts/server/methods/`, but runtime-facing method changes are still high-risk
 - `card.js` remains one of the highest-risk files in the codebase
 - Blaze and Svelte coexist, which makes contribution targeting non-obvious
-- root `learning-components/` is now executable TypeScript, but some public API packages remain migration targets rather than stable extension APIs
+- root `learning-components/` is executable TypeScript; unit engines are the most mature extension boundary, while trial and adapter APIs remain planned extraction targets
 - some older planning docs in the repo describe future intent, not current truth
 
 ## Dependency and Change Policy

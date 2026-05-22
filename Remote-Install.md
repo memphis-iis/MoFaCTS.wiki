@@ -24,7 +24,7 @@ After this guide:
 Core assets from the canonical deployment workflow:
 
 - Compose: `deploy/docker-compose.yml`
-- Env template: `deploy/.env.local` for local examples; production servers use a private `.env`
+- Env template: `deploy/.env.local.example` for local examples; production servers use a private `.env`
 - Deploy validator: `deploy/server-deploy-validate.sh`
 
 ## Critical Sequencing
@@ -47,7 +47,7 @@ Do **not** move Elastic IP before step 2 is complete.
   - `443` from anywhere
 - SSH key for instance login.
 - Domain in DNS (`mofacts.optimallearning.org`).
-- Docker image pushed to registry (for example `ppavlikmemphis/mofacts-mini:<tag>`).
+- Docker image pushed to the deployment registry, for example `<registry>/mofacts-mini:<tag>`.
 
 ## Host Bootstrap (One-Time Per New Server)
 
@@ -79,9 +79,9 @@ Required at `/var/www/mofacts`:
 Minimal `.env`:
 
 ```dotenv
-DOCKER_REGISTRY=ppavlikmemphis
+DOCKER_REGISTRY=<registry>
 IMAGE_NAME=mofacts-mini
-IMAGE_TAG=upgrades
+IMAGE_TAG=<tag>
 ROOT_URL=https://mofacts.optimallearning.org
 PORT=3000
 MONGO_URL=mongodb://mongodb:27017/MoFACT-meteor3
@@ -199,7 +199,7 @@ From server:
 
 ```bash
 cd /var/www/mofacts
-bash ./server-deploy-validate.sh --image ppavlikmemphis/mofacts-mini:<tag>
+bash ./server-deploy-validate.sh --image <registry>/mofacts-mini:<tag>
 ```
 
 What this does:
