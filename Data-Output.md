@@ -1,6 +1,6 @@
 # Data Output and Reports
 
-**Last Updated:** 2026-04-24 | **For:** Teachers, Researchers, Content Owners | **Level:** Advanced
+**Last Updated:** 2026-05-23 | **For:** Teachers, Researchers, Content Owners | **Level:** Advanced
 
 ## Overview
 
@@ -10,6 +10,8 @@ Where to download:
 
 - Main menu -> Data Download
 - admin UI reference: [Admin Reference](Admin-Reference#data-download)
+
+![Data Download page](images/screenshots/09-data-download.png)
 
 What the current code actually does:
 

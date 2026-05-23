@@ -1,6 +1,6 @@
 ﻿# Frequently Asked Questions (FAQ)
 
-**Last Updated:** 2026-03-16 | **Version:** Current
+**Last Updated:** 2026-05-23 | **Version:** Current
 
 ## Table of Contents
 
@@ -46,6 +46,20 @@ Safari and iPhone WebKit browsers are supported for lesson audio features when t
 3. Choose a lesson and click Start/Continue.
 
 See [Student Overview](Student-Overview).
+
+![MoFaCTS sign-in screen](images/screenshots/01-sign-in.png)
+
+### How do I create an account?
+
+Use the sign-up link on the sign-in page when your MoFaCTS site allows public account creation. Some deployments create accounts through instructors, administrators, or experiment links instead.
+
+![MoFaCTS sign-up screen](images/screenshots/02-sign-up.png)
+
+### What if I forget my password?
+
+Use **Forgot password?** from the sign-in page. Enter the email address for your account and follow the reset link sent by the system.
+
+![MoFaCTS password reset screen](images/screenshots/03-password-reset.png)
 
 ### Why do repeated questions appear?
 

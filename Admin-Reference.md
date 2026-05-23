@@ -1,6 +1,6 @@
 ﻿# Admin Features Reference
 
-**Last Updated:** 2026-04-24 | **For:** Administrators, Teachers, Content Owners | **Level:** Advanced
+**Last Updated:** 2026-05-23 | **For:** Administrators, Teachers, Content Owners | **Level:** Advanced
 
 ## Start Here
 
@@ -78,6 +78,10 @@ MoFaCTS has three primary roles:
 
 See the [function table](#overview) above for detailed role-based feature access.
 
+Users who try to open a role-restricted page without the required role see an access-denied page instead of the protected tool:
+
+![Access denied page](images/screenshots/15-access-denied.png)
+
 ---
 
 ## <a id="Lessons"></a>Lessons
@@ -128,6 +132,8 @@ Lessons also include several functions for admins:
 
 Content Upload is a content-access workspace, not a role-override workspace.
 
+![Content Manager page](images/screenshots/07-content-upload.png)
+
 - Any authenticated user can open Content Upload.
 - The list shows lessons the current user owns and lessons explicitly shared with the current user through content accessors.
 - Admins do not bypass this rule.
@@ -143,6 +149,8 @@ Main functions:
 ## <a id="Data-Download"></a>Data Download
 
 Data Download is owner-scoped export, not role-scoped reporting.
+
+![Data Download page](images/screenshots/09-data-download.png)
 
 1. The page is available to any authenticated user.
 2. The list only shows TDFs owned by the current user.

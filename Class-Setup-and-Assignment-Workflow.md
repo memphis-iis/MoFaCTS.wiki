@@ -1,6 +1,6 @@
 ﻿# Class Setup and Assignment Workflow
 
-**Last Updated:** 2026-03-11 | **For:** Instructors and administrators
+**Last Updated:** 2026-05-23 | **For:** Instructors and administrators
 
 This is the end-to-end operational flow for: create class/section -> upload package -> assign to class -> verify student view -> export data.
 
@@ -36,6 +36,8 @@ Annotations:
 - Confirm any intended shared lesson was explicitly shared to the target account.
 - Confirm `Start`/`Continue` behavior and basic trial rendering.
 - Verify media/audio if used.
+
+![Teacher and class selection](images/screenshots/06-class-selection.png)
 
 5. Export data
 - Open Data Download / Data Output.

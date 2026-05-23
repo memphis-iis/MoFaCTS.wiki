@@ -1,12 +1,18 @@
 ﻿# Audio & Speech Settings
 
-**Last Updated:** 2026-05-15 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+**Last Updated:** 2026-05-23 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
 ---
 
 ## Overview
 
 The tables below summarize the JSON fields that control speech recognition (SR) and text-to-speech (TTS) behavior in TDF files. API keys, language, voice, and learner-audio defaults live in `tutor.setspec`; card-delivery timing lives in `deliverySettings`.
+
+![Audio Settings page](images/screenshots/10-audio-settings.png)
+
+On mobile, the same controls stack vertically:
+
+![Audio Settings mobile layout](images/screenshots/14-audio-settings-mobile.png)
 
 ---
 

@@ -1,6 +1,6 @@
 ﻿# Student Overview
 
-**Last Updated:** 2026-04-24 | **For:** Students
+**Last Updated:** 2026-05-23 | **For:** Students
 
 ## What is the MoFaCTS system?
 
@@ -10,8 +10,15 @@ The system works in any web browser and supports multiple question types includi
 
 Whether you're using MoFaCTS for classroom learning, homework assignments, or research experiments, the system adapts to fit your needs.
 
+### Sign In
+
+![MoFaCTS sign-in screen](images/screenshots/01-sign-in.png)
+
+Use the sign-in page your teacher, researcher, or site administrator gives you. Some courses use normal email/password accounts, while some research studies use experiment-specific sign-in links.
+
 ### Learning Dashboard
-<img alt="Screenshot 2026-04-23 164831" src="https://github.com/user-attachments/assets/a2574e9a-d24d-4437-ba2e-517170ce4544" />
+
+![Learning dashboard](images/screenshots/05-learning-dashboard.png)
 
 The Learning Dashboard is your home base for all practice activities. When you open it, you'll see a search bar at the top where you can find lessons quickly by name or tag, and below that, a table listing all your available lessons.
 
@@ -26,6 +33,10 @@ For each lesson, the dashboard shows how many questions you've answered (Total T
 Lessons you haven't started yet show a green **Start** button. Once you begin, that changes to a blue **Continue** button and all your statistics become visible. The dashboard automatically sorts your recently practiced lessons to the top, making it easy to jump right back in.
 
 If you do not see an expected lesson, confirm that your enrollment and assignment were recorded for the correct class/section. Public lessons and explicitly shared lessons can appear without any class assignment.
+
+On narrow screens, the dashboard changes from a table into stacked lesson cards:
+
+![Learning dashboard on mobile](images/screenshots/12-learning-dashboard-mobile.png)
 
 ### What is optimal learning?
 
@@ -49,6 +60,8 @@ MoFaCTS supports two main question types: multiple choice and short answer.
 
 ### Speech Recognition
 
+![Audio settings](images/screenshots/10-audio-settings.png)
+
 MoFaCTS lets you answer questions and navigate using your voice alone. To get started, go to your profile page and toggle on the speech recognition option at the top of your screen.
 
 **Setting up your API key** (first time only):
@@ -63,6 +76,12 @@ This API-key setup applies to the normal profile flow. If your class uses an exp
 Once enabled, select a practice lesson and speak your answer clearly when each question appears. The system will process your audio, tell you whether you were correct, and automatically move to the next question. For best results, speak clearly at a normal pace in a quiet environment, and make sure your microphone is working and allowed in your browser.
 
 >  **For Teachers:** See the **[Audio & Speech Settings](Audio-and-Speech-Settings)** guide for detailed configuration options for speech recognition and text-to-speech in your lessons.
+
+### Help Page
+
+![Student help page](images/screenshots/11-help.png)
+
+The Help page collects student-facing setup notes and links back to the wiki when you need more detail.
 
 ---
 

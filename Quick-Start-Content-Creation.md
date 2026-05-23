@@ -1,6 +1,6 @@
 # Quick Start: Content Creation
 
-**Last Updated:** 2026-05-15 | **For:** Teachers & Content Creators
+**Last Updated:** 2026-05-23 | **For:** Teachers & Content Creators
 
 This is the canonical getting-started page for lesson authoring.
 
@@ -27,6 +27,8 @@ The easiest starting point is to download an existing example package and modify
 ### Step 1: Download an Example
 
 Log into your MoFaCTS instance and download a demo TDF package from Content Upload.
+
+![Content Manager page](images/screenshots/07-content-upload.png)
 
 ### Step 2: Start with the Smallest Possible Lesson
 
@@ -100,6 +102,14 @@ Annotations:
 2. Selected zip package contents
 3. Successful upload confirmation
 
+The same Content Manager page also includes the guided content creator:
+
+![Manual content creator](images/screenshots/08-content-create.png)
+
+On mobile, the content creator keeps the same step order in a narrower layout:
+
+![Manual content creator on mobile](images/screenshots/13-content-create-mobile.png)
+
 ### Step 5: Test the Lesson
 
 1. find the lesson on the dashboard
@@ -114,6 +124,8 @@ Annotations:
 1. Lesson row
 2. Start or Continue action
 3. Practice statistics
+
+![Learning dashboard lesson list](images/screenshots/05-learning-dashboard.png)
 
 ## Minimal Mental Model
 
