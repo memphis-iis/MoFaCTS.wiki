@@ -1,8 +1,15 @@
 ﻿# Troubleshooting
 
-**Last Updated:** 2026-03-10 | **Scope:** Students, teachers, administrators, developers
+**Last Updated:** 2026-05-27 | **Scope:** Students, teachers, researchers, administrators, developers
 
 Canonical triage page using: **symptom -> likely cause -> fix**.
+
+## Pick Your Lane
+
+- Students: start with login, assignment visibility, browser, microphone, and progress symptoms. Do not use deployment commands.
+- Teachers and content authors: start with package upload, lesson visibility, class setup, media, speech, and export symptoms. Escalate deployment symptoms to an administrator.
+- Experimenters and researchers: start with experiment launch, assignment context, route, data export, and privacy/compliance symptoms.
+- Administrators and developers: use the deployment and local development branches below.
 
 ## Step 0: Pick Your Deployment Branch
 

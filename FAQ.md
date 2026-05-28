@@ -91,30 +91,21 @@ See [Data Output](Data-Output).
 
 ## For Administrators
 
+This section is for site operators, not students. Students should use the student questions above or ask their instructor/site support contact.
+
 ### What are minimum infrastructure requirements?
 
-See:
-
-- [Deployment Guide](Deployment-Guide.md)
-- [Deployment Guide](Deployment-Guide.md#production-deployment)
+See the administrator/deployer lane in the sidebar for deployment and production requirements.
 
 ### Where is current deployment guidance?
 
-Use:
-
-- [Remote Install](Remote-Install)
-- [Deployment Guide](Deployment-Guide.md)
-
-Canonical pages:
-
-- [Remote Install](Remote-Install)
-- [Settings.json Reference](Settings-json-Reference)
+Use the administrator/deployer lane in the sidebar. The canonical pages are Remote Install, Deployment Guide, and Settings.json Reference.
 
 ### Where does `settings.json` live in current deployments?
 
 - Default runtime behavior uses `/app/settings.json` in the app image.
 - Operators can override with `METEOR_SETTINGS_PATH` in `.env`.
-- See [Settings.json Reference](Settings-json-Reference) and [Deployment Guide](Deployment-Guide.md#production-deployment).
+- See the Settings.json Reference and Deployment Guide in the administrator/deployer lane.
 
 ### Is there a health endpoint for uptime checks?
 
@@ -124,7 +115,7 @@ Yes. Use:
 curl -fsS https://your-domain.example.edu/health
 ```
 
-See [Deployment Guide](Deployment-Guide.md#production-deployment) for monitoring baseline guidance.
+See the Deployment Guide in the administrator/deployer lane for monitoring baseline guidance.
 
 ### How should backups be handled?
 

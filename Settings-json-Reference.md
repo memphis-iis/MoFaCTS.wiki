@@ -60,7 +60,7 @@ cd mofacts/deploy
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `auth.allowPublicSignup` | boolean | Yes | Controls visibility/availability of public native signup. No fallback default is used; missing value is a startup/runtime config error. |
+| `auth.allowPublicSignup` | boolean | Yes | Controls visibility/availability of public native signup. No implicit default is used; missing value is a startup/runtime config error. |
 | `auth.requireEmailVerification` | boolean | Yes | If `true`, normal password accounts receive verification email links and cannot sign in until their email is verified. |
 | `auth.enableBreachedPasswordScreening` | boolean | Yes | If `true`, password signup and reset flows screen passwords against the HIBP Pwned Passwords range API and fail closed if screening cannot complete. |
 | `auth.argon2Enabled` | boolean | Yes | Explicitly selects the Meteor Accounts password-hash runtime. `false` keeps the legacy bcrypt runtime; `true` enables Meteor's Argon2 path for new/refreshed password hashes. Roll out only after checking runtime memory/CPU budget. |

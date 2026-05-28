@@ -1,10 +1,12 @@
 ﻿# Learning Algorithms Reference
 
-**Last Updated:** 2026-05-22 | **For:** Developers and advanced content authors
+**Last Updated:** 2026-05-27 | **For:** Experimenters, researchers, and developers
+
+Audience: Experimenters/researchers who need to interpret adaptive behavior, and developers who maintain it. Teachers usually need [Learning Sessions](learningsession-(learning-units)) instead.
 
 This page explains the learning-session scheduling logic currently implemented in MoFaCTS and ties it to relevant literature.
 
-This page applies only to `learningsession` model units. It does not describe assessment schedules, video sessions, or instruction-only units.
+This page applies only to `learningsession` model units. It does not describe assessment schedules, video sessions, AutoTutor sessions, H5P trial displays, or instruction-only units.
 
 ## Practical Summary
 
@@ -22,6 +24,8 @@ In learning sessions, the most important selection mode is `distance`, which pic
 - Probability calculation: `learning-components/units/learning-session/model/probabilityCalculation.ts`
 - Selection policies: `learning-components/units/learning-session/model/selectionPolicy.ts`
 - Author-facing tooltip definitions for `unitMode` and `calculateProbability`: `mofacts/client/lib/tooltipContent.ts`
+
+Runtime boundary note: current learning, assessment, video, instruction, and AutoTutor unit types register through learning-component manifests under `learning-components/`. Manifest capability checks fail clearly when required runtime capabilities are missing; the app-owned Meteor/Svelte layer supplies routing, persistence, UI, and server-method integration.
 
 ## 1) Probability Model
 
@@ -105,6 +109,8 @@ MoFaCTS currently operationalizes this as a pragmatic, configurable engineering 
 ## See Also
 
 - [Learning Sessions](learningsession-(learning-units))
+- [AutoTutor Sessions](AutoTutor-Sessions)
+- [H5P Trial Displays](H5P-Trial-Displays)
 - [Developer Reference Guide](Developer-Reference-Guide)
 - [Content Creation Reference Tables](Content-Creation-Reference-Tables)
 - [Settings.json Reference](Settings-json-Reference)

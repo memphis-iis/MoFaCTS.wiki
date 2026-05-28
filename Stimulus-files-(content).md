@@ -18,7 +18,7 @@ As can be seen in this example, there is an array of parameters associated with 
 
 ## setspec
 
-Stimulus files should be generated using the format of one of the example files. "stims" field indicates a cluster of related stimuli (1 or more). A selection of clusters of items are specified as the "clusterlist", e.g., 0-5 to specify the first 6 groups. All items of each cluster are used for learningsessions and may be specified in the sequence for assessment sessions.
+Stimulus files should be generated using the format of one of the example files. "stims" field indicates a cluster of related stimuli (1 or more). A selection of clusters of items are specified as the "clusterlist", e.g., 0-5 to specify the first 6 groups. All items of each cluster are used for learningsessions and may be specified in the sequence for assessment sessions. AutoTutor sessions read the first stim in their configured cluster for `display.text` and the structured `autoTutor` script. H5P activities are configured as `display.h5p` on individual stims.
 
 ### Supported display tags are
 * clozeText - clozeText only matters for partial answers when hints present
@@ -31,7 +31,7 @@ Stimulus files should be generated using the format of one of the example files.
 ### Media reference rules
 
 1. Use canonical media references produced by package upload/conversion.
-2. Do not rely on non-canonical filename fallbacks.
+2. Do not rely on non-canonical filename recovery behavior.
 3. Keep media references scoped to the correct package/content set.
 4. If a referenced media asset is unresolved, runtime can hard-fail instead of continuing with missing media.
 5. If a prompt image requires attribution, place it in `display.attribution` so runtime can render a linked caption beneath the image.
@@ -150,5 +150,7 @@ In button trials where `responseType == "image"` the responses are interpreted a
 - [Content Creation Reference Tables](Content-Creation-Reference-Tables) - TDF field reference
 - [Learning Sessions](learningsession-(learning-units)) - Adaptive learning configuration
 - [Assessment Sessions](assessmentsession-(assessment-units)) - Tests and quizzes
+- [AutoTutor Sessions](AutoTutor-Sessions) - Conversational tutoring scripts
+- [H5P Trial Displays](H5P-Trial-Displays) - H5P activity display and event history
 
 

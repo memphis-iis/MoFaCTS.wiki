@@ -1,0 +1,124 @@
+# AutoTutor Sessions
+
+**Last Updated:** 2026-05-27 | **For:** Teachers, content authors, experimenters, and researchers | **Level:** Advanced
+
+Audience: Advanced authors and researchers. AutoTutor sessions require structured content authoring, an OpenRouter model configuration, and study/privacy review before learner use.
+
+## Overview
+
+An **AutoTutor session** is a conversational unit configured with `autotutorsession`. Instead of selecting ordinary cards, MoFaCTS shows an AutoTutor chat surface where the learner answers in their own words and the tutor guides them toward authored expectations while detecting authored misconceptions.
+
+Use AutoTutor when you need:
+
+- open-ended conceptual explanation rather than short-answer recall
+- a dialogue that can ask hints, prompts, corrections, and repair questions
+- researcher-visible turn history with expectation/misconception state
+- a bounded conversational activity with explicit completion criteria
+
+Do not use AutoTutor for simple flashcards, fixed pre/post tests, or video checkpoints. Use [Learning Sessions](learningsession-(learning-units)), [Assessment Sessions](assessmentsession-(assessment-units)), or [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic)) for those.
+
+## Configuration Shape
+
+AutoTutor configuration is split across the TDF and stimulus file:
+
+- TDF `tutor.setspec.openRouterApiKey`: OpenRouter key used by AutoTutor.
+- TDF `tutor.setspec.openRouterModel`: lesson-level model identifier.
+- TDF `tutor.unit[].autotutorsession`: unit-level AutoTutor settings.
+- Stimulus `setspec.clusters[].stims[0].display.text`: learner-facing opening prompt.
+- Stimulus `setspec.clusters[].stims[0].autoTutor`: structured curriculum script.
+
+Minimal TDF shape:
+
+```json
+{
+  "tutor": {
+    "setspec": {
+      "lessonname": "AutoTutor Example",
+      "name": "autotutor_example",
+      "stimulusfile": "AutoTutor_Example_stims.json",
+      "userselect": "true",
+      "openRouterApiKey": "YOUR_OPENROUTER_KEY",
+      "openRouterModel": "openai/gpt-5.4-nano"
+    },
+    "unit": [
+      {
+        "unitname": "Concept AutoTutor",
+        "autotutorsession": {
+          "cluster": 0,
+          "maxTurns": 20,
+          "graduation": {
+            "requiredExpectationCount": 3,
+            "maxActiveMisconceptions": 0
+          }
+        }
+      }
+    ]
+  }
+}
+```
+
+## AutoTutor Session Fields
+
+| Field | Required? | Meaning |
+|---|---:|---|
+| `cluster` | yes | Stimulus cluster whose first stim contains the opening prompt and `autoTutor` script. |
+| `maxTurns` | yes | Maximum learner turns before the session ends. This is a limit, not a mastery rule. |
+| `graduation.requiredExpectationCount` | yes | Number of required expectations that must be covered for mastery. |
+| `graduation.maxActiveMisconceptions` | yes | Maximum active misconceptions allowed at completion. |
+| `openRouterModel` | no | Unit-level model override. If omitted, `tutor.setspec.openRouterModel` is used. |
+| `utteranceTemperature` | no | Tutor wording temperature from `0` to `2`; default is `0.45`. |
+| `requireFinalAnswerPrompt` | no | When true, asks the learner for one final integrated answer before summary. |
+
+## AutoTutor Script Fields
+
+The first stim in the referenced cluster must include `autoTutor` with:
+
+| Field | Meaning |
+|---|---|
+| `id` | Stable script identifier used for saved history consistency. |
+| `topic` | Human-readable topic. |
+| `learningGoal` | What the learner should be able to explain. |
+| `idealAnswer` | Full target explanation. |
+| `expectations` | Atomic concepts the learner should cover. |
+| `misconceptions` | Authored misconceptions, detection cues, corrections, and repair questions. |
+| `dialogPolicy.requiredExpectations` | Expectation IDs required for graduation. |
+| `summary` | Final summary shown when the conversation completes. |
+
+Each expectation should include an `id`, `label`, `proposition`, `hints`, `prompts`, and `assertion`. Each misconception should include an `id`, `label`, `misconception`, `detectionCues`, `contrastWithExpectations`, `correction`, and `repairQuestion`.
+
+## Runtime Behavior
+
+AutoTutor uses a dedicated chat surface. The runtime:
+
+1. loads the opening prompt and structured script from the configured cluster
+2. scores each learner answer against authored expectations and misconceptions
+3. chooses a tutor move such as hint, prompt, assertion, correction, answer-question, final-answer prompt, or summary
+4. writes each turn through the canonical history path with `eventType: "autotutor-turn"`
+5. resumes from saved AutoTutor history for the same user, TDF, unit, and script ID
+
+Completion can end by mastery, maximum turns, or the configured cost cap. If saved history does not match the current script or end-state shape, AutoTutor fails clearly rather than continuing with mismatched state.
+
+## Data and Research Notes
+
+AutoTutor history rows include learner text, tutor response text, turn timing, unit context, and an AutoTutor note in `CFNote` with state/progress metadata. Researchers should treat AutoTutor data as open-ended text data and review [Data Privacy, IRB, and FERPA Notes](Data-Privacy-IRB-FERPA-Notes) before collecting identifiable responses.
+
+For exports and analysis, also see:
+
+- [Data Output](Data-Output)
+- [Learning Algorithms Reference](Learning-Algorithms-Reference)
+- [Experiment Routes](Experiment-Routes)
+
+## Operational Validation
+
+1. Validate that the TDF has `openRouterApiKey` and an effective `openRouterModel`.
+2. Validate the referenced cluster exists and its first stim has `display.text` and `autoTutor`.
+3. Check `graduation.requiredExpectationCount` does not exceed `dialogPolicy.requiredExpectations`.
+4. Check `graduation.maxActiveMisconceptions` does not exceed authored misconceptions.
+5. Run a short learner test and confirm AutoTutor turn rows appear in Data Output.
+
+## See Also
+
+- [Stimulus Files](Stimulus-files-(content))
+- [TDF Field Reference](TDF-Field-Reference)
+- [Data Privacy, IRB, and FERPA Notes](Data-Privacy-IRB-FERPA-Notes)
+- [Developer Reference Guide](Developer-Reference-Guide)

@@ -157,6 +157,9 @@ Most authors need only these unit ideas:
 - learning session (`learningsession`): adaptive practice
 - assessment session (`assessmentsession`): fixed quiz or test
 - video session (`videosession`): video playback with optional checkpoint questions
+- AutoTutor session (`autotutorsession`): conversational tutoring using an authored `autoTutor` script
+
+H5P activities are not a unit type. Add them as `display.h5p` inside stimulus items, then use them inside a learning or assessment unit.
 
 Example instruction unit:
 
@@ -293,6 +296,8 @@ Set `buttontrial: "true"` in the unit and provide `response.responses` in the st
 - [Learning Sessions](learningsession-(learning-units))
 - [Assessment Sessions](assessmentsession-(assessment-units))
 - [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic))
+- [AutoTutor Sessions](AutoTutor-Sessions)
+- [H5P Trial Displays](H5P-Trial-Displays)
 - [Stimulus Files](Stimulus-files-(content))
 - [Audio and Speech Settings](Audio-and-Speech-Settings)
 

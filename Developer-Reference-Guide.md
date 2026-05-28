@@ -1,6 +1,8 @@
 # Developer Reference Guide
 
-**Last Updated:** 2026-05-22 | **For:** Developers working in `C:\dev\MoFaCTS`
+**Last Updated:** 2026-05-27 | **For:** Developers working in `C:\dev\MoFaCTS`
+
+Audience: Developers only. Students, teachers, and researchers should use the role guides from [Home](Home) unless they are also contributing code.
 
 This is the canonical developer doc for the wiki. It replaces the previous map, architecture, data model, API-contract, API-index, and card/state-machine reference pages.
 
@@ -146,7 +148,7 @@ When documenting or changing a method, capture:
 
 The experiment card flow is a high-risk area. Treat changes here as architectural work, not routine UI polish.
 
-Runtime unit resolution recognizes `assessmentsession` as a schedule unit, `learningsession` as a model/adaptive unit, `videosession` as a video unit, and instruction-only units when instruction fields exist without a session object. Do not treat learning and assessment sessions as the only unit types.
+Runtime unit resolution recognizes `assessmentsession` as a schedule unit, `learningsession` as a model/adaptive unit, `videosession` as a video unit, `autotutorsession` as an AutoTutor unit, and instruction-only units when instruction fields exist without a session object. Do not treat learning and assessment sessions as the only unit types. H5P is not a unit type; it registers as the `h5p` trial-display adapter and appears under stimulus `display.h5p`.
 
 Core flow:
 
@@ -177,7 +179,7 @@ Use these rules when editing trial behavior:
 - fade-out/fade-in boundaries are part of runtime correctness, not just animation
 - response timeout resets are explicit user-activity events, such as text input activity, voice start, and speech-recognition retry/error activity
 - TTS may extend an expired timer until active playback completes, but it must not restart a full configured timer
-- duplicated cleanup and fallback guards in `card.js` should be verified against real execution flow before keeping them
+- duplicated cleanup and recovery guards in `card.js` should be verified against real execution flow before keeping them
 
 ## Card State Ownership
 
@@ -202,7 +204,8 @@ If you need a new state value, prefer:
 - server methods are split under `mofacts/server/methods/`, but runtime-facing method changes are still high-risk
 - `card.js` remains one of the highest-risk files in the codebase
 - Blaze and Svelte coexist, which makes contribution targeting non-obvious
-- root `learning-components/` is executable TypeScript; unit engines are the most mature extension boundary, while trial and adapter APIs remain planned extraction targets
+- root `learning-components/` is executable TypeScript; unit engines and the H5P trial-display adapter register through explicit learning-component manifests
+- canonical history rows carry `historySchemaVersion: 1`; standard cards and H5P rows use the shared history service, AutoTutor writes through its history runtime capability, and app-owned history persistence validates the canonical envelope before storage
 - some older planning docs in the repo describe future intent, not current truth
 
 ## Dependency and Change Policy

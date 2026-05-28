@@ -172,7 +172,7 @@ The User Administration functionality is a part of MoFaCTS, designed to provide 
 
 2. **Reset Teacher Secret Keys**: This feature allows administrators to reset all teacher secret keys. This can be useful in scenarios where a key has been compromised or lost.
 
-3. **User List**: This feature displays a list of all users in the system. The list can be filtered by a specified string to make it easier to find specific users. For each user in the list, the following information and actions are available:
+3. **User List**: This feature displays a list of every user in the system. The list can be filtered by a specified string to make it easier to find specific users. For each user in the list, the following information and actions are available:
 
    - **Username**: The username of the user.
    - **Admin Status**: Indicates whether the user is an admin. Administrators have the option to remove a user from the admin role or add a user to the admin role.

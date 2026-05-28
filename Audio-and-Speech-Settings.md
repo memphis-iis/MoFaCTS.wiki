@@ -34,7 +34,7 @@ On mobile, the same controls stack vertically:
 | Setting | Location | Options | Default | Description |
 |---------|----------|---------|---------|-------------|
 | `enableAudioPromptAndFeedback` | `setspec` | `"true"` \| `"false"` | `"false"` | Advertises that the lesson supports audio prompts/feedback (shows the headphone icon). |
-| `textToSpeechAPIKey` | `setspec` | Google Cloud TTS key | _unset_ | If set, server-side TTS is used; otherwise the browser fallback voice handles prompts. |
+| `textToSpeechAPIKey` | `setspec` | Google Cloud TTS key | _unset_ | If set, server-side TTS is used; otherwise the browser speech voice handles prompts. |
 | `audioPromptMode` | `setspec` | `"silent"` \| `"question"` \| `"feedback"` \| `"all"` | `"silent"` | Default prompt mode applied when a learner opens the lesson. Users can toggle modes in the Audio dialog. |
 | `audioPromptVoice` | `setspec` | Google/SSML voice id | `"en-US-Standard-A"` | Voice used for question prompts (when TTS is available). |
 | `audioPromptFeedbackVoice` | `setspec` | Google/SSML voice id | `"en-US-Standard-A"` | Voice used for feedback prompts. |
@@ -75,7 +75,7 @@ In experiment logins (and other routes that set `useEmbeddedAPIKeys` to `true`),
 ### Normal Profile Flow
 
 In the normal profile flow (`useEmbeddedAPIKeys` remains `false`):
-- **Text-to-Speech** still uses the embedded `textToSpeechAPIKey` when present; if the call fails the browser's `speechSynthesis` API is used as a fallback.
+- **Text-to-Speech** still uses the embedded `textToSpeechAPIKey` when present; if the call fails the browser's `speechSynthesis` API handles speech output.
 - **Speech Recognition** first tries the learner's saved key (`Meteor.user().speechAPIKey`). If none is stored, prompt the learner to enter one or switch to a flow that enables `useEmbeddedAPIKeys`; otherwise SR requests only reach Google automatically during experiment sessions.
 
 ---

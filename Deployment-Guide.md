@@ -1,9 +1,11 @@
 
 # MoFaCTS Deployment Guide
 
-**Last Updated:** 2026-05-22 | **For:** Administrators, developers, all users | **Level:** All
+**Last Updated:** 2026-05-27 | **For:** Administrators and deployers; developers who support deployments | **Level:** Advanced
 
-This is the single, canonical guide for onboarding and deploying MoFaCTS in all environments: local development, staging, and production.
+Audience: Administrators and deployers. This is not a student, teacher, or researcher workflow page.
+
+This is the canonical guide for deploying MoFaCTS in staging and production. Developers doing local source work should start with [Local Install](Local-Install) and use this page only when they are responsible for deployment behavior.
 
 ---
 
@@ -13,8 +15,7 @@ This page helps you choose the right installation path and walks you through all
 
 ### Choose Your Path
 
-- **Local development & production deployment:** Use this guide for all local, development, and production deployment scenarios. It covers:
-   - Fast edit/run/test cycles on one machine
+- **Production and staging deployment:** Use this guide for hosted deployments and deployment validation. It covers:
    - Stable hosted deployment with HTTPS and backups
    - Building custom images from source
 

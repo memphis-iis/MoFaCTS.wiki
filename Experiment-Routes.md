@@ -1,6 +1,8 @@
 ﻿# Experiment Routes
 
-**Last Updated:** 2026-03-09 | **For:** Researchers and developers
+**Last Updated:** 2026-05-27 | **For:** Experimenters, researchers, and developers
+
+Audience: Researchers can use this page to diagnose launch context without source-code access. Developers can use it with the route implementation when code changes are needed.
 
 This page summarizes route behavior that affects experiment launch, sign-in, and assignment context.
 

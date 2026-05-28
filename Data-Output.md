@@ -1,6 +1,8 @@
 # Data Output and Reports
 
-**Last Updated:** 2026-05-23 | **For:** Teachers, Researchers, Content Owners | **Level:** Advanced
+**Last Updated:** 2026-05-27 | **For:** Teachers, content owners, experimenters, and researchers | **Level:** Advanced
+
+Audience: teachers use this for class and lesson exports; experimenters/researchers use it for per-trial study records. Students should not use this page.
 
 ## Overview
 
@@ -61,7 +63,7 @@ What the current code actually does:
 | --- | --- |
 | `Level (Unit)` | Current unit number. |
 | `Level (Unitname)` | Current unit `unitname`. |
-| `Level (Unittype)` | Current unit type such as `schedule`, `model`, `video`, or `Instruction`. |
+| `Level (Unittype)` | Current unit type such as `schedule`, `model`, `video`, `autotutor`, or `Instruction`. |
 | `Problem Name` | JSON-stringified value of the original display value used for the prompt. |
 | `Step Name` | Same value as `Problem Name` in the current Svelte history logger. |
 | `Time` | DataShop transaction timestamp. Answer rows use response-start time; timeout rows use timeout time; study rows use study exposure start; video rows use wall-clock control-action time; instruction rows use continue time. |
