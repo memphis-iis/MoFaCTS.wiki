@@ -19,9 +19,10 @@ Do not use AutoTutor for simple flashcards, fixed pre/post tests, or video check
 
 ## Configuration Shape
 
-AutoTutor configuration is split across the TDF and stimulus file:
+AutoTutor configuration is split across the Profile, TDF, and stimulus file:
 
-- TDF `tutor.setspec.openRouterApiKey`: OpenRouter key used by AutoTutor.
+- Profile OpenRouter API key: user-owned key used by AutoTutor when present. The key is stored encrypted on the MoFaCTS server and returned to the browser for client-side OpenRouter requests.
+- TDF `tutor.setspec.openRouterApiKey`: provider-supplied alternate key used only when the current user has no saved Profile OpenRouter key.
 - TDF `tutor.setspec.openRouterModel`: lesson-level model identifier.
 - TDF `tutor.unit[].autotutorsession`: unit-level AutoTutor settings.
 - Stimulus `setspec.clusters[].stims[0].display.text`: learner-facing opening prompt.
@@ -37,7 +38,6 @@ Minimal TDF shape:
       "name": "autotutor_example",
       "stimulusfile": "AutoTutor_Example_stims.json",
       "userselect": "true",
-      "openRouterApiKey": "YOUR_OPENROUTER_KEY",
       "openRouterModel": "openai/gpt-5.4-nano"
     },
     "unit": [
@@ -80,11 +80,26 @@ The first stim in the referenced cluster must include `autoTutor` with:
 | `learningGoal` | What the learner should be able to explain. |
 | `idealAnswer` | Full target explanation. |
 | `expectations` | Atomic concepts the learner should cover. |
+| `expectationRelationships` | Optional expectation relationship graph used by the planner for traversal. |
 | `misconceptions` | Authored misconceptions, detection cues, corrections, and repair questions. |
 | `dialogPolicy.requiredExpectations` | Expectation IDs required for graduation. |
 | `summary` | Final summary shown when the conversation completes. |
 
 Each expectation should include an `id`, `label`, `proposition`, `hints`, `prompts`, and `assertion`. Each misconception should include an `id`, `label`, `misconception`, `detectionCues`, `contrastWithExpectations`, `correction`, and `repairQuestion`.
+
+`expectationRelationships` is an adjacency object keyed by expectation ID. Each nested key is a related expectation ID and each value is a number from `0` to `1`. AI-created AutoTutor content generates this graph as an authoring-time content artifact by embedding each expectation once, normalizing the vectors, and computing local cosine similarities. The preferred OpenRouter embedding model is `google/gemini-embedding-001`; if that request cannot complete, MoFaCTS falls back to `openai/text-embedding-3-large`.
+
+The generated graph is stored in the lesson content and shared with users of that TDF. It is not private learner inference and is not recomputed during ordinary learner turns.
+
+`expectationRelationshipProvenance` records the graph version, generation timestamp, model that produced the graph, attempted models, metric, score transform, source key type (`tdf` or `user`), and cache key. It never stores the OpenRouter key.
+
+The planner uses these stored relationships to compute:
+
+- `centrality`: the mean relationship strength from one expectation to the other expectations
+- `coherence`: the relationship between the current candidate expectation and the current or last covered expectation
+- `frontier`: `(1 - expectation coverage) * coherence`
+
+These planner values are not scored from the learner answer. The AI scorer estimates learner coverage and misconception state; traversal comes from the authored relationship graph. The stored `expectationRelationships` matrix is the auditable runtime contract.
 
 ## Runtime Behavior
 
@@ -110,11 +125,12 @@ For exports and analysis, also see:
 
 ## Operational Validation
 
-1. Validate that the TDF has `openRouterApiKey` and an effective `openRouterModel`.
+1. Validate that the user has a Profile OpenRouter key or the TDF has `tutor.setspec.openRouterApiKey`, and that the TDF has an effective `openRouterModel`.
 2. Validate the referenced cluster exists and its first stim has `display.text` and `autoTutor`.
-3. Check `graduation.requiredExpectationCount` does not exceed `dialogPolicy.requiredExpectations`.
-4. Check `graduation.maxActiveMisconceptions` does not exceed authored misconceptions.
-5. Run a short learner test and confirm AutoTutor turn rows appear in Data Output.
+3. Check every `expectationRelationships` source and target ID references an authored expectation and every value is from `0` to `1`.
+4. Check `graduation.requiredExpectationCount` does not exceed `dialogPolicy.requiredExpectations`.
+5. Check `graduation.maxActiveMisconceptions` does not exceed authored misconceptions.
+6. Run a short learner test and confirm AutoTutor turn rows appear in Data Output.
 
 ## See Also
 
