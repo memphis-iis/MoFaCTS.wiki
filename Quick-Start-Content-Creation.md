@@ -1,6 +1,6 @@
 # Quick Start: Content Creation
 
-**Last Updated:** 2026-05-23 | **For:** Teachers & Content Creators
+**Last Updated:** 2026-06-03 | **For:** Teachers & Content Creators
 
 This is the canonical getting-started page for lesson authoring.
 
@@ -109,6 +109,8 @@ The same Content Manager page also includes the guided content creator:
 On mobile, the content creator keeps the same step order in a narrower layout:
 
 ![Manual content creator on mobile](images/screenshots/13-content-create-mobile.png)
+
+Use **AI Content Creator** for browser-side assisted authoring. Add an OpenRouter API key and default model in **Profile**, then paste source material or describe what you want to teach, choose whether to start with a learning session, assessment session, AutoTutor session, or a combination, and press **Create**. The browser sends the request directly to OpenRouter using your Profile key, validates the compact generated content, imports new uniquely named MoFaCTS packages, and returns you to Content Manager so the new content appears with your uploaded lessons. When you do not specify a size, the creator asks the AI to choose a sensible default: about 50 practice items, about 20 assessment items, or about 5 AutoTutor expectations when the source supports that many. Generated content stays private unless the AI classifies it as general knowledge, original wording, public-domain/openly licensed material, or otherwise clearly shareable; source attribution is added to stimulus metadata only when it is actually warranted. The OpenRouter key is stored encrypted on the MoFaCTS server and returned to the browser for client-side OpenRouter requests.
 
 ### Step 5: Test the Lesson
 

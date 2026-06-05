@@ -42,7 +42,10 @@ This page is the canonical source for wiki terminology.
 | Term | Canonical Definition |
 |---|---|
 | Embedded API keys | Lesson-embedded `speechAPIKey` / `textToSpeechAPIKey` from TDF `setspec`; used directly when route/config enables embedded-key mode. |
-| Profile flow | Standard logged-in learner flow where speech recognition normally uses the learner profile key (`Meteor.user().speechAPIKey`) unless embedded-key mode is enabled. |
+| Account menu | The top-right authenticated user menu that shows avatar, display name, role, and user actions such as Profile, Audio settings, theme selection, and Log out. |
+| Profile | User settings page reached from the Account menu; stores private account name, public display name/avatar, and personal OpenRouter settings. |
+| Profile flow | Standard logged-in learner flow where speech recognition normally uses the learner personal speech key (`Meteor.user().speechAPIKey`) unless embedded-key mode is enabled. |
+| OpenRouter profile settings | Personal OpenRouter API key and default model managed from Profile for AutoTutor and AI-assisted content creation workflows. The key is stored encrypted on the MoFaCTS server and returned to the browser for client-side OpenRouter requests. |
 | Experiment logins | Login/entry routes that enable embedded-key mode (`useEmbeddedAPIKeys = true`) so lesson-embedded keys are used directly. |
 
 ## Related Pages
@@ -51,5 +54,6 @@ This page is the canonical source for wiki terminology.
 - [Content Creation Reference Tables](Content-Creation-Reference-Tables)
 - [Stimulus Files (Content)](Stimulus-files-(content))
 - [Audio & Speech Settings](Audio-and-Speech-Settings)
+- [Profile and Account Menu](Profile-and-Account-Menu)
 - [Student Overview](Student-Overview)
 

@@ -7,6 +7,7 @@
 ## For Students
 
 - [Student Overview](Student-Overview)
+- [Profile and Account Menu](Profile-and-Account-Menu)
 - [FAQ](FAQ)
 
 ---

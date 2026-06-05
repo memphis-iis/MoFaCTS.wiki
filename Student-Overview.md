@@ -58,18 +58,24 @@ MoFaCTS supports two main question types: multiple choice and short answer.
 
 **Short answer** questions (also called "cloze" or fill-in-the-blank) require you to type your response. The system handles this complexity by accepting synonyms, accounting for spelling errors, and managing variations in how you might phrase your answer.
 
+### Profile and Account Menu
+
+Use the Account menu in the top-right corner to open your Profile. Profile lets you set your display name, choose an avatar using initials, an icon, or an uploaded picture, and manage your personal OpenRouter settings for later AI-assisted content creation.
+
+Your email is used for login. Your display name and avatar are the public identity shown in the Account menu. See [Profile and Account Menu](Profile-and-Account-Menu).
+
 ### Speech Recognition
 
 ![Audio settings](images/screenshots/10-audio-settings.png)
 
-MoFaCTS lets you answer questions and navigate using your voice alone. To get started, go to your profile page and toggle on the speech recognition option at the top of your screen.
+MoFaCTS lets you answer questions and navigate using your voice alone. To get started, open **Audio settings** from the Account menu and enable voice input.
 
 **Setting up your API key** (first time only):
 
 1. Log in to your Google account and visit your [Google API credentials page](https://console.cloud.google.com/apis/credentials)
 2. Click "Create Credentials" then "API Key"
-3. Copy your API key and return to your MoFaCTS profile page
-4. Click "Set up API Key" and paste your key, then click "Save changes"
+3. Copy your API key and return to MoFaCTS Audio settings
+4. Paste your key in the Google Speech API key field, then save
 
 This API-key setup applies to the normal profile flow. If your class uses an experiment login with embedded API keys, your lesson may work without storing a personal key. See [Audio & Speech Settings: API Key Usage](Audio-and-Speech-Settings#api-key-usage), [Experiment Logins](Audio-and-Speech-Settings#experiment-logins-embedded-keys), and [Normal Profile Flow](Audio-and-Speech-Settings#normal-profile-flow).
 

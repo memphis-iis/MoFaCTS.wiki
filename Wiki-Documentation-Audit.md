@@ -4,7 +4,7 @@
 
 Audience: Internal maintenance. This page is not a normal student, teacher, researcher, administrator, or developer reading path.
 
-This audit classifies every Markdown page in the MoFaCTS wiki by audience, navigation placement, and documentation status. It records code/config evidence checked in `C:\dev\MoFaCTS` and `C:\Users\ppavl\OneDrive\Active projects\mofacts_config` where current behavior matters.
+This audit classifies every Markdown page in the MoFaCTS wiki by audience, navigation placement, and documentation status. It records code/config evidence checked in `C:\dev\MoFaCTS` and `C:\dev\mofacts_config` where current behavior matters.
 
 ## Evidence Checked
 

@@ -3,12 +3,12 @@
 **Last Updated:** 2026-04-24
 
 ## Purpose
-- Repository: `C:\Users\ppavl\OneDrive\Active projects\mofacts.wiki`
+- Repository: `C:\dev\MoFaCTS.wiki`
 - Canonical user and developer documentation for MoFaCTS behavior, workflows, setup, and operational guidance.
 
 ## Sibling Repositories In This Workspace
 - `C:\dev\MoFaCTS` (main codebase; application source lives under `mofacts/`)
-- `C:\Users\ppavl\OneDrive\Active projects\mofacts_config` (config and content definitions)
+- `C:\dev\mofacts_config` (config and content definitions)
 
 ## When To Inspect Siblings
 - If user-facing behavior or workflows change in code, inspect `C:\dev\MoFaCTS\mofacts` and update wiki pages accordingly.
