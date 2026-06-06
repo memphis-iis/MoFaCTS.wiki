@@ -87,7 +87,7 @@ The first stim in the referenced cluster must include `autoTutor` with:
 
 Each expectation should include an `id`, `label`, `proposition`, `hints`, `prompts`, and `assertion`. Each misconception should include an `id`, `label`, `misconception`, `detectionCues`, `contrastWithExpectations`, `correction`, and `repairQuestion`.
 
-`expectationRelationships` is an adjacency object keyed by expectation ID. Each nested key is a related expectation ID and each value is a number from `0` to `1`. AI-created AutoTutor content generates this graph as an authoring-time content artifact by embedding each expectation once, normalizing the vectors, and computing local cosine similarities. The preferred OpenRouter embedding model is `google/gemini-embedding-001`; if that request cannot complete, MoFaCTS falls back to `openai/text-embedding-3-large`.
+`expectationRelationships` is an adjacency object keyed by expectation ID. Each nested key is a related expectation ID and each value is a number from `0` to `1`. AI-created AutoTutor content generates this graph as an authoring-time content artifact by embedding each expectation once, normalizing the vectors, and computing local cosine similarities. The preferred OpenRouter embedding model is `google/gemini-embedding-001`; if that request cannot complete, MoFaCTS tries the configured secondary embedding model, `openai/text-embedding-3-large`, as an intentional authoring-time multi-model retry.
 
 The generated graph is stored in the lesson content and shared with users of that TDF. It is not private learner inference and is not recomputed during ordinary learner turns.
 
@@ -111,7 +111,13 @@ AutoTutor uses a dedicated chat surface. The runtime:
 4. writes each turn through the canonical history path with `eventType: "autotutor-turn"`
 5. resumes from saved AutoTutor history for the same user, TDF, unit, and script ID
 
-Completion can end by mastery, maximum turns, or the configured cost cap. If saved history does not match the current script or end-state shape, AutoTutor fails clearly rather than continuing with mismatched state.
+Completion can end by mastery, maximum turns, or the runtime cost cap. Saved history must match the current script, end-state flags, operational phase, pedagogical state, and transition shape; otherwise AutoTutor fails clearly rather than continuing with mismatched state.
+
+### Runtime State Map
+
+The map below summarizes the AutoTutor runtime state transitions and the control variables that determine learner-turn routing, target selection, completion, and end-state resolution.
+
+![AutoTutor state transition map](images/workflows/autotutor-state-transition-map.svg)
 
 ## Data and Research Notes
 
