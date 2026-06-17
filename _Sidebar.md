@@ -21,6 +21,8 @@
 - [Anki Import Guide](Anki-Import-Guide)
 
 **Authoring Reference**
+- [Introduction to TutorScript](Introduction-to-TutorScript)
+- [TutorScript SPARC Authoring Catalog](TutorScript-SPARC-Authoring-Catalog)
 - [Content Creation Reference Tables](Content-Creation-Reference-Tables)
 - [Stimulus Files (Content)](Stimulus-files-(content))
 - [Trial Types Reference](Trial-Types-Reference)
