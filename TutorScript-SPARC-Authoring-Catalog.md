@@ -163,6 +163,38 @@ Correctness feedback should normally include:
 
 This is the path that powers green/red learner-facing highlighting and visible feedback.
 
+## Visual Rule Authoring
+
+The SPARC visual editor exposes node-centered rule authoring. Select a rendered node, then use **Node Rules** above the insert palette to create or edit rules attached to that node. The panel generates executable top-level `productionRules`; it does not write descriptive `behavior.authoredProductionRules`.
+
+Current author-facing templates include:
+
+| Template | Typical use |
+|----------|-------------|
+| Correct answer | Classify the selected node response as correct, write node state, show feedback, and optionally credit a KC |
+| Specific wrong answer | Give targeted feedback for one known wrong answer |
+| Default wrong answer | Catch answers that do not match the configured expression |
+| Buggy misconception | Mark a known misconception path as `buggy` |
+| Hint request | Emit a hint message and write hint state |
+| Procedural step | Check a step answer, assert a model fact, write node state, and credit a procedural KC |
+| Reveal or update node | Write state on this node or another node |
+| Credit/model update | Record model practice or KC credit for a node action |
+
+Formula matches use the same `SparcRuleExpression` AST as hand-authored rules. The editor stores formulas as `literal`, `variable`, or `function` expressions, not as raw text. Supported functions are the production-rule functions listed above.
+
+When a formula references variables, the Node Rules panel must bind those variables through fact patterns. For example, a fraction LCD rule that checks `lcm(d1, d2)` must bind `d1` and `d2` from a `problem` fact before the test runs. The editor validates generated rules and blocks drafts with unbound variables.
+
+The fraction presets are convenience templates over the same rule language. They cover common fraction-addition steps such as:
+
+- least common denominator: `lcm(d1, d2)`
+- common-denominator product: `multiply(d1, d2)`
+- added-denominators misconception: `add(d1, d2)`
+- converted numerator: `multiply(n, divide(D, d))`
+- added converted numerators
+- reduced denominator using `gcd`
+
+Existing node-attached rules can be loaded back into the Node Rules panel for template-level edits when they match the common generated shape. The raw Production Rules tab remains the advanced editor for arbitrary fact patterns, tests, and effects.
+
 ## Reactive Conditions
 
 Reactive conditions are separate from production-rule fact patterns. They are used by `reactiveRules` and by node-level `visibleWhen` or `enabledWhen`.
