@@ -1,6 +1,6 @@
 # Welcome to MoFaCTS
 
-**Last Updated:** 2026-05-27
+**Last Updated:** 2026-06-18
 
 MoFaCTS, the Mobile Fact and Concept Training System, is a web-based adaptive learning system for practice, assessment, and research. It supports adaptive practice through cognitive memory models, Tutor Definition Files (TDFs), multiple stimulus types, and response modalities including multiple choice, fill-in-the-blank, and speech-recognition-based responses.
 
@@ -28,8 +28,10 @@ Teacher pages focus on classes, assignments, lesson creation, testing, troublesh
 
 Advanced authoring:
 
-MoFaCTS unit types include learning sessions, assessment sessions, video sessions, AutoTutor sessions, and standalone instruction units. Unit-level instructions can also be attached to learning, assessment, video, or AutoTutor units. H5P is documented separately because it is a trial display that can appear inside learning or assessment trials, not a unit type.
+MoFaCTS unit types include learning sessions, assessment sessions, video sessions, AutoTutor sessions, SPARC sessions, and standalone instruction units. Unit-level instructions can also be attached to learning, assessment, video, AutoTutor, or SPARC units. H5P is documented separately because it is a trial display that can appear inside learning or assessment trials, not a unit type.
 
+- [Introduction to TutorScript](Introduction-to-TutorScript)
+- [TutorScript SPARC Authoring Catalog](TutorScript-SPARC-Authoring-Catalog)
 - [Learning Sessions](learningsession-(learning-units))
 - [Assessment Sessions](assessmentsession-(assessment-units))
 - [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic))
@@ -71,6 +73,8 @@ Developer pages assume code access and local development workflows. They are not
 - [Deployment Guide](Deployment-Guide)
 - [Settings-json Reference](Settings-json-Reference)
 - [Learning Algorithms Reference](Learning-Algorithms-Reference)
+- [Introduction to TutorScript](Introduction-to-TutorScript)
+- [TutorScript SPARC Authoring Catalog](TutorScript-SPARC-Authoring-Catalog)
 - [AutoTutor Sessions](AutoTutor-Sessions)
 - [H5P Trial Displays](H5P-Trial-Displays)
 

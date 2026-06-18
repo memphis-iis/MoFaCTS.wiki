@@ -1,6 +1,6 @@
 # Introduction to TutorScript
 
-**Last Updated:** 2026-06-17 | **For:** Content Creators & Developers | **Level:** Intermediate
+**Last Updated:** 2026-06-18 | **For:** Content Creators & Developers | **Level:** Intermediate
 
 TutorScript is the JSON authoring language used by MoFaCTS TDF and stimulus packages. A complete package usually has:
 
@@ -139,6 +139,8 @@ Top-level SPARC display fields commonly include:
 | `behavior` | SAI response mapping and step structure |
 | `workingMemoryFacts` | Initial facts available to rules |
 | `productionRules` | Executable rule objects |
+| `stimulusRegistry` | Model-practice identities available to SPARC rules and progress reporters |
+| `progressReporter` | Optional request for document or sidebar model-progress display |
 | `response` | Scoring/evaluation metadata |
 
 Nodes have stable ids:
@@ -179,6 +181,9 @@ Current authored node styles include:
 | `atomType: "select"` | Legacy select input recognized by the SPARC bridge |
 | `atomType: "checkbox"` | Checkbox input |
 | `atomType: "panel-selector"` | Tabbed selector that displays one panel at a time |
+| `atomType: "learning-progress"` | Inline model-backed progress display |
+| `atomType: "skill-bar"` | Static authored progress-style display |
+| `atomType: "fraction-box"` / `"fraction-input"` | Renderer-recognized fraction cells that are normalized into `groupType: "fraction"` pairs when authored as adjacent numerator/denominator atoms |
 
 Semantic multiple choice is the clean authoring form for multiple-choice questions:
 
@@ -208,6 +213,30 @@ At runtime, that semantic node is expanded into a group with a prompt, an answer
 
 Converted OLI content currently produces concrete SPARC groups for sections, examples/OLI groups, multiple choice, select-many TargetedCATA, dropdown exercises, text-input exercises, short-answer exercises, answer lists, checkbox rows, dropdown rows, text-input rows, and panel selectors for alternative tool directions such as Excel, R, and calculator panels.
 
+SPARC can also report live adaptive-model progress when the document is connected to model-practice identities. The authored display may place an inline progress node:
+
+```json
+{
+  "id": "node-learning-progress",
+  "nodeType": "atomic",
+  "atomType": "learning-progress",
+  "label": "Progress"
+}
+```
+
+or request the shared sidebar progress panel:
+
+```json
+{
+  "progressReporter": {
+    "placement": "sidebar",
+    "label": "Progress"
+  }
+}
+```
+
+`progressReporter.placement` must be `"document"` or `"sidebar"`. An inline `learning-progress` node requests document placement even when `progressReporter` is omitted. A sidebar request keeps the shared progress panel enabled; otherwise SPARC disables the sidebar panel and relies on document placement when requested.
+
 ## Page 4: Behavior and Production Rules
 
 SPARC behavior currently uses SAI-style response mapping:
@@ -236,7 +265,9 @@ SPARC behavior currently uses SAI-style response mapping:
 }
 ```
 
-`behavior.steps.responses` maps learner actions on nodes into rule facts. The executable rules live in top-level `productionRules`, not in descriptive `behavior.authoredProductionRules`.
+`behavior.steps.responses` maps learner actions on nodes into rule facts. This is the path for preserving CTAT-style SAI labels, authored paths, and focused-selection hint behavior. Native SPARC controls can also emit direct node-id actions such as `ButtonPressed`, `UpdateTextField`, `UpdateComboBox`, and `UpdateCheckbox`; use explicit behavior mappings when authored rules need legacy SAI names or path-specific selections.
+
+The executable rules live in top-level `productionRules`, not in descriptive `behavior.authoredProductionRules`. Current runtime validation fails clearly when `behavior.authoredProductionRules` is present because that field is not executable.
 
 The production-rule condition language is fact-pattern based. It is separate from the reactive `visibleWhen`/`enabledWhen` condition language used for state/model conditions on nodes and reactive rules.
 
@@ -318,6 +349,7 @@ Supported production-rule effect types include:
 | `write-state` | Write addressed node state |
 | `assert-fact` | Add a working-memory fact |
 | `credit` | Credit a KC |
+| `model-practice` | Write adaptive model-practice history for a resolved model target |
 | `append-node` | Add or replace a node at a frontier/box |
 | `append-node-if-missing` | Add a node only if that id is not already present |
 | `append-text` | Append text to an existing text node |
@@ -359,6 +391,45 @@ For progressive feedback, use `append-node-if-missing` once and then `append-tex
 
 This creates one growing remediation paragraph instead of a new paragraph for every wrong answer.
 
+For model-backed SPARC practice, rules use `model-practice` effects. The target must resolve through display-level `stimulusRegistry` and either an explicit `stimulusId` on the effect or exactly one stimulus attachment on the addressed node. Missing registry entries, duplicate stimulus ids, ambiguous node attachments, and node-only `modelTarget` usage fail before model history is written.
+
+```json
+{
+  "type": "model-practice",
+  "outcome": "correct",
+  "stimulusId": "determine-lcd",
+  "nodeId": {
+    "type": "variable",
+    "name": "node"
+  },
+  "responseValue": {
+    "type": "variable",
+    "name": "input"
+  },
+  "input": {
+    "type": "variable",
+    "name": "input"
+  }
+}
+```
+
+A registry entry uses the same shared model identity fields as card practice:
+
+```json
+{
+  "stimulusId": "determine-lcd",
+  "label": "Determine least common denominator",
+  "stimuliSetId": "sparc-fractions-addition",
+  "stimulusKC": "fractions.lcd",
+  "clusterKC": "fractions.addition",
+  "KCId": "fractions.lcd",
+  "KCDefault": "fractions.lcd",
+  "KCCluster": "fractions.addition"
+}
+```
+
+This is how current SPARC Fractions Addition content drives adaptive probabilities without making SPARC nodes themselves into model stimuli.
+
 ## Page 5: Authoring Workflow and Checklist
 
 Use this workflow for TutorScript packages:
@@ -371,8 +442,9 @@ Use this workflow for TutorScript packages:
 6. Use `behavior.steps.responses` to map learner node actions into SAI facts.
 7. Use `message` effects for transient correctness, hints, buggy messages, and feedback.
 8. Use progressive operations for document growth at the frontier.
-9. Validate JSON before upload.
-10. Upload the package and smoke-test one or two representative learner actions.
+9. For model-backed SPARC practice, define `stimulusRegistry`, use `model-practice` effects, and add `learning-progress` or `progressReporter` only when model targets are valid.
+10. Validate JSON before upload.
+11. Upload the package and smoke-test one or two representative learner actions.
 
 Common mistakes:
 
@@ -380,6 +452,8 @@ Common mistakes:
 - `sparcsession.clusterlist` points at a cluster that is missing
 - a rule message targets the wrong `nodeId`
 - a learner input node has no matching `behavior.steps.responses` entry
+- a `model-practice` effect names a stimulus that is absent from `stimulusRegistry`
+- a SPARC progress reporter is added without valid model-practice configuration
 - remediations create many new nodes when one growing feedback paragraph is intended
 - authored descriptive rule notes are left in `behavior.authoredProductionRules`, which is not executable
 - layout is treated like fixed CTAT regions instead of SPARC boxes, glue, nodes, and frontiers

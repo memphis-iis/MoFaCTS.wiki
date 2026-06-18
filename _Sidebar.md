@@ -1,4 +1,4 @@
-<!-- Last Updated: 2026-05-27 -->
+<!-- Last Updated: 2026-06-18 -->
 
 ## [Home](Home)
 
@@ -71,6 +71,8 @@
 - [Local Install](Local-Install)
 - [Developer Reference Guide](Developer-Reference-Guide)
 - [Learning Algorithms Reference](Learning-Algorithms-Reference)
+- [Introduction to TutorScript](Introduction-to-TutorScript)
+- [TutorScript SPARC Authoring Catalog](TutorScript-SPARC-Authoring-Catalog)
 - [AutoTutor Sessions](AutoTutor-Sessions)
 - [H5P Trial Displays](H5P-Trial-Displays)
 - [Runtime Settings Reference](Settings-json-Reference)
