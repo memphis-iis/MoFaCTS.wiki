@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns"
+         xmlns:java="http://www.yworks.com/xml/yfiles-common/1.0/java"
+         xmlns:sys="http://www.yworks.com/xml/yfiles-common/markup/primitives/2.0"
+         xmlns:x="http://www.yworks.com/xml/yfiles-common/markup/2.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns:y="http://www.yworks.com/xml/graphml"
+         xmlns:yed="http://www.yworks.com/xml/yed/3"
+         xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://www.yworks.com/xml/schema/graphml/1.1/ygraphml.xsd">
+  <key attr.name="Description" attr.type="string" for="graph" id="d0"/>
+  <key for="port" id="d1" yfiles.type="portgraphics"/>
+  <key for="port" id="d2" yfiles.type="portgeometry"/>
+  <key for="port" id="d3" yfiles.type="portuserdata"/>
+  <key attr.name="url" attr.type="string" for="node" id="d4"/>
+  <key attr.name="description" attr.type="string" for="node" id="d5"/>
+  <key for="node" id="d6" yfiles.type="nodegraphics"/>
+  <key for="graphml" id="d7" yfiles.type="resources"/>
+  <key attr.name="url" attr.type="string" for="edge" id="d8"/>
+  <key attr.name="description" attr.type="string" for="edge" id="d9"/>
+  <key for="edge" id="d10" yfiles.type="edgegraphics"/>
+  <graph edgedefault="directed" id="G">
+    <data key="d0">Concise NSF reviewer architecture diagram for MoFaCTS open-source software.</data>
+    <node id="title">
+      <data key="d6">
+        <y:ShapeNode>
+          <y:Geometry height="36.0" width="620.0" x="40.0" y="20.0"/>
+          <y:Fill color="#FFFFFF" transparent="true"/>
+          <y:BorderStyle color="#FFFFFF" type="line" width="0.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Arial" fontSize="18" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#1F2933" visible="true">MoFaCTS Open-Source Architecture</y:NodeLabel>
+          <y:Shape type="rectangle"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="content">
+      <data key="d6">
+        <y:ShapeNode>
+          <y:Geometry height="82.0" width="150.0" x="40.0" y="95.0"/>
+          <y:Fill color="#E8F2FF" transparent="false"/>
+          <y:BorderStyle color="#3B6EA8" type="line" width="1.5"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Arial" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#1F2933" visible="true">TDF Content&#10;lessons, stimuli&#10;responses, schedule</y:NodeLabel>
+          <y:Shape type="roundrectangle"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="app">
+      <data key="d6">
+        <y:ShapeNode>
+          <y:Geometry height="96.0" width="170.0" x="265.0" y="88.0"/>
+          <y:Fill color="#EAF7EA" transparent="false"/>
+          <y:BorderStyle color="#4F8A4F" type="line" width="1.5"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Arial" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#1F2933" visible="true">Meteor / Svelte App&#10;learner and admin UI&#10;auth, methods, data</y:NodeLabel>
+          <y:Shape type="roundrectangle"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="components">
+      <data key="d6">
+        <y:ShapeNode>
+          <y:Geometry height="82.0" width="155.0" x="505.0" y="95.0"/>
+          <y:Fill color="#FFF4D6" transparent="false"/>
+          <y:BorderStyle color="#B38600" type="line" width="1.5"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Arial" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#1F2933" visible="true">Learning Components&#10;units, displays&#10;model policies</y:NodeLabel>
+          <y:Shape type="roundrectangle"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="governance">
+      <data key="d6">
+        <y:ShapeNode>
+          <y:Geometry height="82.0" width="190.0" x="65.0" y="235.0"/>
+          <y:Fill color="#F5F3FF" transparent="false"/>
+          <y:BorderStyle color="#7466B8" type="line" width="1.5"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Arial" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#1F2933" visible="true">Open Contribution&#10;docs, issues, PR review&#10;lint, types, tests</y:NodeLabel>
+          <y:Shape type="roundrectangle"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="deployment">
+      <data key="d6">
+        <y:ShapeNode>
+          <y:Geometry height="82.0" width="190.0" x="445.0" y="235.0"/>
+          <y:Fill color="#FCEFE8" transparent="false"/>
+          <y:BorderStyle color="#B75B24" type="line" width="1.5"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Arial" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" modelName="internal" modelPosition="c" textColor="#1F2933" visible="true">Secure Deployment&#10;Docker Compose, settings&#10;license, backup, readiness</y:NodeLabel>
+          <y:Shape type="roundrectangle"/>
+        </y:ShapeNode>
+      </data>
+    </node>
+    <edge id="e_content_app" source="content" target="app">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
+          <y:LineStyle color="#5F6B7A" type="line" width="1.5"/>
+          <y:Arrows source="none" target="standard"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" borderDistance="2.0" configuration="AutoFlippingLabel" fontFamily="Arial" fontSize="10" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" textColor="#374151" visible="true">drives practice</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e_components_app" source="components" target="app">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
+          <y:LineStyle color="#5F6B7A" type="line" width="1.5"/>
+          <y:Arrows source="none" target="standard"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" borderDistance="2.0" configuration="AutoFlippingLabel" fontFamily="Arial" fontSize="10" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" textColor="#374151" visible="true">extends runtime</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e_governance_app" source="governance" target="app">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
+          <y:LineStyle color="#5F6B7A" type="line" width="1.5"/>
+          <y:Arrows source="none" target="standard"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" borderDistance="2.0" configuration="AutoFlippingLabel" fontFamily="Arial" fontSize="10" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" textColor="#374151" visible="true">reviewed changes</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e_app_deployment" source="app" target="deployment">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
+          <y:LineStyle color="#5F6B7A" type="line" width="1.5"/>
+          <y:Arrows source="none" target="standard"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" borderDistance="2.0" configuration="AutoFlippingLabel" fontFamily="Arial" fontSize="10" hasBackgroundColor="true" hasLineColor="false" modelName="centered" modelPosition="center" preferredPlacement="anywhere" textColor="#374151" visible="true">released to sites</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+  </graph>
+  <data key="d7">
+    <y:Resources/>
+  </data>
+</graphml>
