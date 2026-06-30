@@ -67,7 +67,6 @@ Minimal TDF shape:
 | `graduation.maxActiveMisconceptions` | yes | Maximum active misconceptions allowed at completion. |
 | `openRouterModel` | no | Unit-level model override. If omitted, `tutor.setspec.openRouterModel` is used. |
 | `utteranceTemperature` | no | Tutor wording temperature from `0` to `2`; default is `0.45`. |
-| `requireFinalAnswerPrompt` | no | When true, asks the learner for one final integrated answer before summary. |
 
 ## AutoTutor Script Fields
 
@@ -107,7 +106,7 @@ AutoTutor uses a dedicated chat surface. The runtime:
 
 1. loads the opening prompt and structured script from the configured cluster
 2. scores each learner answer against authored expectations and misconceptions
-3. chooses a tutor move such as hint, prompt, assertion, correction, answer-question, final-answer prompt, or summary
+3. chooses a tutor move such as hint, prompt, assertion, correction, answer-question, or summary
 4. writes each turn through the canonical history path with `eventType: "autotutor-turn"`
 5. resumes from saved AutoTutor history for the same user, TDF, unit, and script ID
 
