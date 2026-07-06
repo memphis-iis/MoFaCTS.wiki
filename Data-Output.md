@@ -17,11 +17,13 @@ Where to download:
 
 What the current code actually does:
 
+- `Download your history across all TDFs` creates a one-time download URL and streams the current learner's history as TSV instead of returning the full file through a Meteor method.
 - Only TDFs you own are listed in the Data Download page.
 - `Download all data for TDFs you own` exports history for every TDF whose `ownerId` is your user id.
 - Per-row downloads are also owner-only. Shared accessors and public visibility do not grant export permission in this flow.
 - Class-based export is not available in this flow.
-- Rows are sorted by student, then by client `Time`, then by `recordedServerTime`, then by `eventId`.
+- Owned-TDF export rows are sorted by student, then by client `Time`, then by `recordedServerTime`, then by `eventId`.
+- The streamed current-learner own-history export is ordered by `recordedServerTime`, then client `time`, then `eventId`.
 - Export text is whitespace-normalized and trimmed to DataShop-style length limits before writing the TSV.
 
 ## Current Download Behavior
