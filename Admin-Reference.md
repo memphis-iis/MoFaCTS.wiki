@@ -142,7 +142,7 @@ Content Upload is a content-access workspace, not a role-override workspace.
 Main functions:
 
 - **Assets / lesson list**: Shows root TDFs the current user owns or that were explicitly shared with the current user. Root TDFs control multiple randomized conditions called sub-TDFs. Content Upload displays the root TDF and summarizes its condition branches.
-- **Upload Package**: Upload a packaged zip file containing TDFs, stimulus files, and optional assets. Uploaded content is owned by the current user account.
+- **Upload Package**: Select or drag one or more packaged zip files containing TDFs, stimulus files, and optional assets. Multiple packages are queued and processed one at a time. Uploaded content is owned by the current user account.
 - **Public toggle**: Public learner visibility is controlled by `content.tdfs.tutor.setspec.userselect`. When this value is `"true"`, the lesson appears on learner dashboards for authenticated users.
 - **Accessor management**: Owners can explicitly share content without transferring ownership. Shared users can access that content in Content Upload, but ownership controls remain owner-only.
 

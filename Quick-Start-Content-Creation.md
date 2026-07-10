@@ -110,7 +110,7 @@ On mobile, the content creator keeps the same step order in a narrower layout:
 
 ![Manual content creator on mobile](images/screenshots/13-content-create-mobile.png)
 
-Use **AI Content Creator** for browser-side assisted authoring. Add an OpenRouter API key and default model in **Profile**, then paste source material or describe what you want to teach, choose whether to start with a learning session, assessment session, AutoTutor session, or a combination, and press **Create**. The browser sends the request directly to OpenRouter using your Profile key, validates the compact generated content, imports new uniquely named MoFaCTS packages, and returns you to Content Manager so the new content appears with your uploaded lessons. When you do not specify a size, the creator asks the AI to choose a sensible default: about 50 practice items, about 20 assessment items, or about 5 AutoTutor expectations when the source supports that many. Generated content stays private unless the AI classifies it as general knowledge, original wording, public-domain/openly licensed material, or otherwise clearly shareable; source attribution is added to stimulus metadata only when it is actually warranted. The OpenRouter key is stored encrypted on the MoFaCTS server and returned to the browser for client-side OpenRouter requests.
+Use **AI Content Creator** for browser-side assisted authoring. Add an OpenRouter API key and default model in **Profile**, then paste source material or describe what you want to teach, choose whether to start with a learning session, assessment session, SPARC AutoTutor session, or a combination, and press **Create**. The browser sends the request directly to OpenRouter using your Profile key, validates the compact generated content, imports new uniquely named MoFaCTS packages, and returns you to Content Manager so the new content appears with your uploaded lessons. When you do not specify a size, the creator asks the AI to choose a sensible default: about 50 practice items, about 20 assessment items, or about 5 SPARC AutoTutor expectations when the source supports that many. Generated content stays private unless the AI classifies it as general knowledge, original wording, public-domain/openly licensed material, or otherwise clearly shareable; source attribution is added to stimulus metadata only when it is actually warranted. The OpenRouter key is stored encrypted on the MoFaCTS server and returned to the browser for client-side OpenRouter requests.
 
 ### Step 5: Test the Lesson
 
@@ -149,7 +149,7 @@ This is a subset of the fields most authors need. Use [Content Creation Referenc
 | `stimulusfile` | Yes | Filename of the stimulus file |
 | `lfparameter` | No | Open-response match tolerance |
 | `audioInputEnabled` | No | Enable speech recognition |
-| `enableAudioPromptAndFeedback` | No | Enable text-to-speech |
+| `audioPromptMode` | No | Generated spoken-audio mode: `silent`, `question`, `feedback`, or `all` |
 
 ## Units
 

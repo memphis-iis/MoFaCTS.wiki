@@ -121,8 +121,7 @@ Branch-specific follow-up:
 
 - Likely cause: TTS config disabled or invalid key/voice.
 - Fix:
-  - Verify `enableAudioPromptAndFeedback` is `"true"`.
-  - Verify `audioPromptMode` is not `"silent"`.
+  - Verify `audioPromptMode` is `"question"`, `"feedback"`, or `"all"` for the speech you expect.
   - Verify `textToSpeechAPIKey` and voice IDs.
 
 ### Symptom: Students cannot log in

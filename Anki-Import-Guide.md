@@ -34,7 +34,7 @@ Open **Content Manager** -> **Import from Anki (.apkg)** -> **Configure Anki Imp
 
 ### Step 1: Upload
 
-Select a `.apkg` file. The wizard reads `collection.anki21` or `collection.anki2`.
+Select a `.apkg` file. The wizard reads legacy exports with `collection.anki21` or `collection.anki2`, and modern Anki exports with compressed `collection.anki21b` plus compressed media maps.
 
 ### Step 2: Setup
 
@@ -135,7 +135,7 @@ Multi-config generation bundles multiple such pairs into one package zip.
 
 ## Troubleshooting
 
-- `No collection database found in .apkg file`: the export is incomplete or unsupported
+- `No collection database found in .apkg file`: the export is incomplete or has an unsupported APKG archive layout
 - many skipped cards: the selected mapping likely includes empties or missing media refs
 - upload succeeds but content looks wrong: re-run mapping with different prompt/response fields
 - overwrite prompt appears: rename the TDF config and regenerate if overwrite is not intended

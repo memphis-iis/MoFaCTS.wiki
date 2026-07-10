@@ -67,7 +67,7 @@ These names align with `mofacts/client/lib/tooltipContent.ts` and [Audio & Speec
 
 Use canonical spellings exactly:
 - `speechIgnoreOutOfGrammarResponses` (not `speechIgnoreOutOf GrammarResponses`)
-- `enableAudioPromptAndFeedback` (not `enableAudio PromptAndFeedback`)
+- `audioPromptMode`
 
 | Field | Type / Format | Default | Notes |
 |---|---|---|---|
@@ -77,8 +77,7 @@ Use canonical spellings exactly:
 | `audioInputSensitivity` | integer/string `20..80` | `60` in profile defaults | Mic threshold. |
 | `speechIgnoreOutOfGrammarResponses` | `"true"` \| `"false"` | `"false"` | Ignore transcripts outside answer set. |
 | `speechOutOfGrammarFeedback` | string | `"Response not in answer set"` | Message for ignored transcripts. |
-| `enableAudioPromptAndFeedback` | `"true"` \| `"false"` | `"false"` | Advertises TTS support in UI. |
-| `audioPromptMode` | `"silent"` \| `"question"` \| `"feedback"` \| `"all"` | `"silent"` | Default prompt playback mode. |
+| `audioPromptMode` | `"silent"` \| `"question"` \| `"feedback"` \| `"all"` | `"silent"` | Default generated spoken-audio mode. |
 | `audioPromptVoice` | string | `"en-US-Standard-A"` | Question voice ID. |
 | `audioPromptFeedbackVoice` | string | `"en-US-Standard-A"` | Feedback voice ID. |
 | `audioPromptQuestionSpeakingRate` | number/string `0.25..4.0` | `1` | Question speed multiplier. |
@@ -113,7 +112,6 @@ This mirrors current package usage (for example `Countries of the World`, `AllCo
       "shuffleclusters": "0-199",
       "experimentTarget": "flashcardtest",
       "audioInputEnabled": "true",
-      "enableAudioPromptAndFeedback": "true",
       "audioPromptMode": "feedback",
       "speechIgnoreOutOfGrammarResponses": "true"
     },

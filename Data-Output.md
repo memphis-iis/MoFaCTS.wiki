@@ -93,7 +93,7 @@ Older stored trial rows did not have separate `Problem Start Time`, `Selection`,
 | Header in TSV | Current behavior |
 | --- | --- |
 | `CF (Audio Input Enabled)` | `true` only when the learner has audio input enabled and the TDF has `audioInputEnabled === 'true'`. |
-| `CF (Audio Output Enabled)` | Value from `Session.get('enableAudioPromptAndFeedback')`. |
+| `CF (Audio Output Enabled)` | `true` when the effective generated spoken-audio mode is not `silent`. |
 | `CF (Display Order)` | Current displayed question order. |
 | `CF (Stim File Index)` | Original cluster index, or schedule item cluster index for schedule units. |
 | `CF (Set Shuffled Index)` | Shuffled schedule/item index currently in play. |

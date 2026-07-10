@@ -33,9 +33,8 @@ On mobile, the same controls stack vertically:
 
 | Setting | Location | Options | Default | Description |
 |---------|----------|---------|---------|-------------|
-| `enableAudioPromptAndFeedback` | `setspec` | `"true"` \| `"false"` | `"false"` | Advertises that the lesson supports audio prompts/feedback (shows the headphone icon). |
 | `textToSpeechAPIKey` | `setspec` | Google Cloud TTS key | _unset_ | If set, server-side TTS is used; otherwise the browser speech voice handles prompts. |
-| `audioPromptMode` | `setspec` | `"silent"` \| `"question"` \| `"feedback"` \| `"all"` | `"silent"` | Default prompt mode applied when a learner opens the lesson. Users can toggle modes in the Audio dialog. |
+| `audioPromptMode` | `setspec` | `"silent"` \| `"question"` \| `"feedback"` \| `"all"` | `"silent"` | Default generated spoken-audio mode applied when a learner opens the lesson. Users can toggle modes in the Audio dialog. |
 | `audioPromptVoice` | `setspec` | Google/SSML voice id | `"en-US-Standard-A"` | Voice used for question prompts (when TTS is available). |
 | `audioPromptFeedbackVoice` | `setspec` | Google/SSML voice id | `"en-US-Standard-A"` | Voice used for feedback prompts. |
 | `audioPromptQuestionSpeakingRate` | `setspec` | 0.25-4.0 (float) | `1` | Speed multiplier for question prompts. |
@@ -102,7 +101,6 @@ In the normal profile flow (`useEmbeddedAPIKeys` remains `false`):
     "speechAPIKey": "YOUR_GOOGLE_SPEECH_API_KEY",
     "speechIgnoreOutOfGrammarResponses": "true",
     "speechOutOfGrammarFeedback": "Please say one of the possible answers",
-    "enableAudioPromptAndFeedback": "true",
     "textToSpeechAPIKey": "YOUR_GOOGLE_TTS_API_KEY",
     "audioPromptMode": "question",
     "audioPromptVoice": "en-US-Standard-B",
@@ -131,7 +129,6 @@ In the normal profile flow (`useEmbeddedAPIKeys` remains `false`):
 ```json
 {
   "setspec": {
-    "enableAudioPromptAndFeedback": "true",
     "textToSpeechAPIKey": "YOUR_API_KEY",
     "audioPromptMode": "question",
     "audioPromptQuestionSpeakingRate": "1.0"
@@ -145,7 +142,6 @@ In the normal profile flow (`useEmbeddedAPIKeys` remains `false`):
   "setspec": {
     "speechAPIKey": "YOUR_SPEECH_API_KEY",
     "audioInputEnabled": "true",
-    "enableAudioPromptAndFeedback": "true",
     "textToSpeechAPIKey": "YOUR_TTS_API_KEY",
     "audioPromptMode": "all"
   }
