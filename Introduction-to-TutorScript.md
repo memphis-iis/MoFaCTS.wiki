@@ -104,19 +104,22 @@ A SPARC unit uses `sparcsession`:
 }
 ```
 
-The matching stimulus item uses `display.type: "sparc"`:
+The matching stimulus file declares the selected page once in `setspec.sparcPages`:
 
 ```json
 {
-  "stimulusid": 0,
-  "display": {
-    "type": "sparc",
-    "documentId": "sparc-american-history-progressive",
-    "schema": "tutorscript-sparc/1.0",
-    "unitType": "sparc-progressive-chapter",
-    "nodes": [],
-    "behavior": {},
-    "productionRules": []
+  "setspec": {
+    "sparcPages": [{
+      "pageId": "sparc-american-history-progressive",
+      "display": {
+        "type": "sparc",
+        "schema": "tutorscript-sparc/1.0",
+        "unitType": "sparc-progressive-chapter",
+        "nodes": [],
+        "behavior": {},
+        "productionRules": []
+      }
+    }]
   }
 }
 ```
@@ -127,11 +130,14 @@ The TDF selects clusters. The stimulus file supplies the authored objects inside
 
 SPARC TutorScript is a declarative document tree. Authors describe nodes, groups, layout intent, learner actions, and rules. The runtime renders and executes that document.
 
+The enclosing `sparcPages[].pageId` is the single authored page identity. Runtime
+derives the neutral `pageKey` used in state addresses from that `pageId`; authors
+must not add a separate `display.pageKey`.
+
 Top-level SPARC display fields commonly include:
 
 | Field | Meaning |
 |-------|---------|
-| `documentId` | Stable id for the SPARC document |
 | `schema` | Authored schema name, currently seen as `tutorscript-sparc/1.0` |
 | `unitType` | Author-facing kind of SPARC activity |
 | `layout` | Document layout, zones, and frontiers |
@@ -293,9 +299,9 @@ Example correct multiple-choice rule:
     {
       "factType": "interface-event",
       "slots": {
-        "documentId": {
+        "pageKey": {
           "type": "bind",
-          "variable": "documentId"
+          "variable": "pageKey"
         },
         "selection": {
           "type": "literal",
@@ -322,9 +328,9 @@ Example correct multiple-choice rule:
       "messageType": "success",
       "template": "Correct.",
       "target": {
-        "documentId": {
+        "pageKey": {
           "type": "variable",
-          "name": "documentId"
+          "name": "pageKey"
         },
         "nodeId": {
           "type": "literal",

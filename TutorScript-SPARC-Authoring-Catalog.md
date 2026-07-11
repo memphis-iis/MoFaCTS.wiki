@@ -133,7 +133,7 @@ Allowed slot pattern forms:
 | `bind` | Bind a slot value to a variable |
 | `bound` | Require a slot to match an already-bound variable |
 
-Common generated OLI learner events use `factType: "interface-event"` with slots such as `documentId`, `selection`, `action`, and `input`.
+Common generated OLI learner events use `factType: "interface-event"` with slots such as `pageKey`, `selection`, `action`, and `input`.
 
 ## Production Rule Tests
 
