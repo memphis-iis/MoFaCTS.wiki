@@ -25,13 +25,17 @@ Do not treat converted OLI output as a separate runtime. It is SPARC TutorScript
 
 SPARC AutoTutor dialogue pages use the SPARC document runtime for the learner-facing dialogue UI, while target content is supplied through a clean display-level AutoTutor target view.
 
+SPARC 2.0 AutoTutor pages explicitly select `instructionalController.adapterId: "sparc-autotutor-v1"` and `policyId: "progressive-scaffolding-v1"` version 1. Their five move-selection productions are `dialogue.completion.summary`, `dialogue.scaffold.pump`, `dialogue.scaffold.prompt`, `dialogue.scaffold.hint`, and `dialogue.scaffold.assertion`. Pump, Prompt, Hint, and Assertion operate on the same general instructional-target, progress, focus-episode, and scaffold-state facts for expectations and misconceptions; target kind changes utterance content rather than rule progression.
+
+The v2 runtime does not load or convert v1 SPARC content or histories. All authored SPARC configuration must be converted before deployment.
+
 For `unitType: "sparc-autotutor-dialogue"`:
 
 - expectation targets are addressed by `clusterKC`
 - expectation text comes from cluster cases
 - misconception targets are addressed by `id`
 - misconception text comes from `misconceptionTable.misconceptions` or the normalized `autoTutorTargets.misconceptions` view
-- `clusterTargets` may still map numeric `clusterIndex` values to `clusterKC` for legacy SPARC model-practice compatibility
+- `clusterTargets` maps numeric `clusterIndex` values to `clusterKC` for SPARC model-practice identity
 
 Do not author duplicated AutoTutor target facts such as `learningTarget.source`, `diagnostic.misconceptionSource`, or `dialogue.moveContent`. SPARC AutoTutor runtime rejects those old target-source structures and builds tutor utterance context from the selected runtime move plus the clean expectation or misconception text.
 

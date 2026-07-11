@@ -113,7 +113,7 @@ The matching stimulus file declares the selected page once in `setspec.sparcPage
       "pageId": "sparc-american-history-progressive",
       "display": {
         "type": "sparc",
-        "schema": "tutorscript-sparc/1.0",
+        "schema": "tutorscript-sparc/2.0",
         "unitType": "sparc-progressive-chapter",
         "nodes": [],
         "behavior": {},
@@ -138,7 +138,7 @@ Top-level SPARC display fields commonly include:
 
 | Field | Meaning |
 |-------|---------|
-| `schema` | Authored schema name, currently seen as `tutorscript-sparc/1.0` |
+| `schema` | Required authored schema name: `tutorscript-sparc/2.0` |
 | `unitType` | Author-facing kind of SPARC activity |
 | `layout` | Document layout, zones, and frontiers |
 | `nodes` | Authored document nodes |
