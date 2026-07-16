@@ -73,7 +73,6 @@ For first-introduction behavior, `deliverySettings.studyFirst` can be set to a p
 | | p.pFunc | pFunc | The current probability function. |
 | Top-level metrics | p.userTotalResponses | cardProbabilities. numQuestionsAnswered | The total number of questions answered by the user. |
 | | p.userCorrectResponses | cardProbabilities.numCorrectAnswers | The total number of correct answers given by the user. |
-| Instruction metrics | p.instructionQuestionResult | card.instructionQuestionResult | The result of the instruction question. |
 | Card/cluster metrics | p.questionSuccessCount | card.priorCorrect | The count of successful questions. |
 | | p.questionFailureCount | card.priorIncorrect | The count of failed questions. |
 | | p.questionTotalTests | p.questionSuccessCount + p.questionFailureCount | The total number of question tests. |

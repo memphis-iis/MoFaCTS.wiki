@@ -155,7 +155,7 @@ This is a subset of the fields most authors need. Use [Content Creation Referenc
 
 Most authors need only these unit ideas:
 
-- instruction-only unit: shows `unitinstructions`, optional `unitinstructionsquestion`, or `picture`, then continues to the next unit
+- instruction-only unit: shows `unitinstructions` or `picture`, then continues to the next unit
 - learning session (`learningsession`): adaptive practice
 - assessment session (`assessmentsession`): fixed quiz or test
 - video session (`videosession`): video playback with optional checkpoint questions
