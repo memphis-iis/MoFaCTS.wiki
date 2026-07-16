@@ -25,12 +25,15 @@ Do not treat converted OLI output as a separate runtime. It is SPARC TutorScript
 
 SPARC AutoTutor dialogue pages use the SPARC document runtime for the learner-facing dialogue UI, while target content is supplied through a clean display-level AutoTutor target view.
 
-SPARC 2.0 AutoTutor pages explicitly select `instructionalController.adapterId: "sparc-autotutor-v1"` and `policyId: "progressive-scaffolding-v1"` version 1. Their five move-selection productions are `dialogue.completion.summary`, `dialogue.scaffold.pump`, `dialogue.scaffold.prompt`, `dialogue.scaffold.hint`, and `dialogue.scaffold.assertion`. Pump, Prompt, Hint, and Assertion operate on the same general instructional-target, progress, focus-episode, and scaffold-state facts for expectations and misconceptions; target kind changes utterance content rather than rule progression.
+SPARC 2.0 AutoTutor pages explicitly select `instructionalController.adapterId: "sparc-autotutor-v1"` and `policyId: "progressive-scaffolding-v1"` version 1. Their seven move-selection productions are `dialogue.completion.summary`, `dialogue.question.defer`, `dialogue.question.scope-refusal`, `dialogue.scaffold.pump`, `dialogue.scaffold.prompt`, `dialogue.scaffold.hint`, and `dialogue.scaffold.assertion`. Pump, Prompt, Hint, and Assertion operate on the same general instructional-target, progress, focus-episode, and scaffold-state facts for expectations and misconceptions; target kind changes utterance content rather than rule progression. Learner-question productions take priority over ordinary scaffolding. A legitimate lesson question fires the nonterminal `dialogue.question.defer`, contributes a brief deferral modifier and a current-turn no-progress outcome, and then continues forward chaining into the normally eligible scaffold move; an off-topic or inappropriate question still terminates with a brief scope refusal.
 
 The v2 runtime does not load or convert v1 SPARC content or histories. All authored SPARC configuration must be converted before deployment.
 
 For `unitType: "sparc-autotutor-dialogue"`:
 
+- the dialogue thread must contain `opening-tutor-message` with a nonblank `value`; this is the authored problem statement passed unchanged to both learner-response scoring and tutor-utterance generation
+- `dialogue.graduation.maxTurns` is the total learner-submission budget; authored values are authoritative, and omission uses a runtime default of 50
+- `dialogue.graduation.maxActiveMisconceptions` is enforced together with required expectation coverage; reaching `maxTurns` still ends with a partial-progress summary and a learner-controlled Continue action
 - expectation targets are addressed by `clusterKC`
 - expectation text comes from cluster cases
 - misconception targets are addressed by `id`
