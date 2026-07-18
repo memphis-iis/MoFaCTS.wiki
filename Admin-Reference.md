@@ -221,19 +221,20 @@ The Instructor Reporting function provides a detailed report of student performa
 
 ## <a id="Admin-Controls"></a>Admin Controls
 
-The Admin Control Panel functionality is a part of MoFaCTS, specifically designed for users with 'admin' roles. It provides these users with the ability to manage the verbosity level of the system logs. The Admin Control Panel functionality provides the following features:
-1. **Server Status**: The admin can see how full the server hard drive is.
-2. **Themer**: The admin can set the colors for the CSS and control the name of the system presented on the top banner. A logo URL will be supported.
+The Admin Control Panel is available to users with the `admin` role. It provides server status information, a display-cache maintenance action, and persisted logging controls.
 
-1. **Log Verbosity Control**: On the Admin Controls page, users can control the verbosity level of the system logs. The verbosity level determines the amount of detail included in the logs. Users can select the verbosity level from the following options:
+1. **Server Status**: Shows server storage utilization.
+2. **Server Logging**: Controls MoFaCTS `serverConsole` output across server processes.
+   - **Off**: Suppresses `serverConsole` output.
+   - **Routine Server Logs**: Shows normal operational diagnostics. This is the default.
+   - **Detailed Server Logs**: Includes routine diagnostics and level-2 trace messages.
+3. **Browser Console Logging**: Controls MoFaCTS `clientConsole` output in authenticated browsers.
+   - **Off**: Suppresses `clientConsole` output.
+   - **Important Diagnostics**: Shows level-1 diagnostics.
+   - **Detailed Trace**: Shows level-1 and level-2 diagnostics.
+4. **Display Cache Maintenance**: Rebuilds the stimulus display-type cache.
 
-   - **Server Logs Only**: This option enables logging of server events only.
-   - **Function Times Only**: This option enables logging of function execution times only.
-   - **Server Logs and Function Times**: This option enables logging of both server events and function execution times.
-
-   Users can select the verbosity level by clicking on the corresponding radio button. The selected verbosity level is saved and applied to the system logs.
-
-2. **Client Log Verbosity Control**: On the Admin Controls page, users can also control the verbosity level of the client-side logs. The options for client-side logs are similar to those for server logs.
+Logging selections are saved immediately. While a save is pending, that radio group is disabled and displays inline status. A successful save displays confirmation; a failed save restores the previous selection and displays the error.
 
 ## <a id="Content-Generation"></a>Content Generation
 
