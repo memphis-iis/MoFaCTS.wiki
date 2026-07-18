@@ -110,9 +110,21 @@ On mobile, the content creator keeps the same step order in a narrower layout:
 
 ![Manual content creator on mobile](images/screenshots/13-content-create-mobile.png)
 
-Use **AI Content Creator** for assisted authoring. Add an OpenRouter API key and default model in **Profile**, then paste source material or describe what you want to teach, choose a learning or assessment session, and press **Create**. You can also provide your own visual source material by dropping any number of supported image files, a folder, or a ZIP archive onto the image target. The browser converts supported JPEG, PNG, WebP, GIF, BMP, and AVIF files to WebP, preserves their proportions, limits their width to 1280 pixels without enlarging smaller images, and shows the converted files for review before creation. Uploaded images are sent to the selected vision-capable model and packaged with the generated stimuli under local asset filenames. Remove an image from the review list if it should not be included.
+Use **AI Content Creator** for assisted authoring. Add an OpenRouter API key and default model in **Profile**, then paste source material or describe what you want to teach, choose a learning or assessment session, and press **Create**. MoFaCTS interprets the requested item count and prompt/response modalities, generates the item set, and resolves explicitly requested prompt images before opening a simple review.
 
-Images are opt-in. A text-stimulus request remains text-only unless you explicitly request images or upload image files; the creator does not add illustrations merely because a topic could be visual. When you do not specify a size, the creator asks the AI to choose a sensible default: about 50 practice items or about 20 assessment items when the source supports that many. MoFaCTS resolves the configured OpenRouter key on the server, validates the compact generated content, imports new uniquely named packages, and returns you to Content Manager so the new content appears with your uploaded lessons. Generated content stays private unless it is general knowledge, original wording, public-domain/openly licensed material, or otherwise clearly shareable; source attribution is added only when warranted.
+The review shows only each **Prompt** and **Response**. You can edit text, remove an item, or replace an image. If MoFaCTS cannot find a licensed image that meets the request, the prompt remains visible as a blank image slot with the reason and an **Upload image** control. The draft is saved automatically and resumes after a page reload, browser restart, or return to Content Upload. Final save remains unavailable until every retained item has a usable prompt and response and every required image slot is resolved. Removing an item is an explicit choice to save fewer than the originally requested number.
+
+Only one active AI draft is kept per owner. If one already exists, resume it or use **Discard and start over**. A failed final save retains the reviewed draft and replacement images so that saving can be retried. Inactive drafts and their private staged images expire after 30 days.
+
+Images are opt-in. A text-stimulus request remains text-only unless you explicitly request images or upload image files; the creator does not add illustrations merely because a topic could be visual. When you specify an item count, MoFaCTS requires that many unique usable items before image resolution and uses bounded repair requests when generation is short or invalid. Generated content stays private unless it is general knowledge, original wording, public-domain/openly licensed material, or otherwise clearly shareable; resolved Wikimedia media retains its attribution.
+
+Keep source formats and persisted uploads distinct:
+
+- **Upload Package** persists MoFaCTS `.zip` packages only.
+- **Import from Anki** analyzes `.apkg` in the browser and persists only the generated MoFaCTS `.zip`.
+- **Import from Canvas/Common Cartridge** analyzes `.imscc` in the browser and persists only the generated MoFaCTS `.zip`.
+- **Manage media** uploads image, audio, or video files directly into a specific lesson and stimulus set.
+- AI replacement images are private staged files tied to the active owner, draft, item, and image slot until final save.
 
 ### Step 5: Test the Lesson
 

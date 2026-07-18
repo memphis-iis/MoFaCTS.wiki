@@ -88,7 +88,7 @@ Use [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow) i
 
 - wizard analysis and conversion run client-side in the browser
 - final upload goes through the standard package pipeline
-- file collection allows `.zip` and `.apkg`
+- the wizard reads `.apkg` locally; persistent package storage accepts only the generated MoFaCTS `.zip`
 - non-teacher/admin users can be constrained by quota and size policies
 - very large drafts are edited through a windowed cluster view instead of rendering every generated item at once
 - large decks can be split during setup by applying note-range filters per generated TDF
