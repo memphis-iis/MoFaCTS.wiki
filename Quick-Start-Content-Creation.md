@@ -1,6 +1,6 @@
 # Quick Start: Content Creation
 
-**Last Updated:** 2026-07-16 | **For:** Teachers & Content Creators
+**Last Updated:** 2026-07-19 | **For:** Teachers & Content Creators
 
 This is the canonical getting-started page for lesson authoring.
 
@@ -110,13 +110,13 @@ On mobile, the content creator keeps the same step order in a narrower layout:
 
 ![Manual content creator on mobile](images/screenshots/13-content-create-mobile.png)
 
-Use **AI Content Creator** for assisted authoring. Add an OpenRouter API key and default model in **Profile**, then paste source material or describe what you want to teach, choose a learning or assessment session, and press **Create**. MoFaCTS interprets the requested item count and prompt/response modalities, generates the item set, and resolves explicitly requested prompt images before opening a simple review.
+Use **AI Content Creator** for assisted authoring. Add an OpenRouter API key and default model in **Profile**, then enter authoring instructions separately from any source material and source URL. Choose the exact item count and lesson settings when they matter, select a learning or assessment session, and press **Create**. MoFaCTS first presents a complete target-and-item blueprint for approval, then fills every approved slot and opens review.
 
-The review shows only each **Prompt** and **Response**. You can edit text, remove an item, or replace an image. If MoFaCTS cannot find a licensed image that meets the request, the prompt remains visible as a blank image slot with the reason and an **Upload image** control. The draft is saved automatically and resumes after a page reload, browser restart, or return to Content Upload. Final save remains unavailable until every retained item has a usable prompt and response and every required image slot is resolved. Removing an item is an explicit choice to save fewer than the originally requested number.
+The review shows each **Prompt** and **Response** and lets you replace an image. Planned items cannot be deleted or silently omitted. If a required image is unresolved, its blank slot and reason remain visible, but final save is blocked until every planned item and required image is complete.
 
-Only one active AI draft is kept per owner. If one already exists, resume it or use **Discard and start over**. A failed final save retains the reviewed draft and replacement images so that saving can be retried. Inactive drafts and their private staged images expire after 30 days.
+The creator keeps one overwrite-only working record and its images in this browser's IndexedDB. The server does not store AI drafts, revisions, or draft images; it is used to authenticate model calls and to process the final explicit save. The browser-local record resumes after reload and is cleared after a successful save or explicit discard.
 
-Images are opt-in. A text-stimulus request remains text-only unless you explicitly request images or upload image files; the creator does not add illustrations merely because a topic could be visual. When you specify an item count, MoFaCTS requires that many unique usable items before image resolution and uses bounded repair requests when generation is short or invalid. Generated content stays private unless it is general knowledge, original wording, public-domain/openly licensed material, or otherwise clearly shareable; resolved Wikimedia media retains its attribution.
+Images are opt-in. Uploaded images are sent as first-class visual inputs. Retained uploads and Wikimedia candidates are converted to WebP in the browser, and the configured vision model verifies the target is actually visible, labels do not reveal the answer, and the blueprint's visual constraints are met. Wikimedia discovery admits only supported open licenses and does not treat article context alone as a match.
 
 Keep source formats and persisted uploads distinct:
 
@@ -124,7 +124,7 @@ Keep source formats and persisted uploads distinct:
 - **Import from Anki** analyzes `.apkg` in the browser and persists only the generated MoFaCTS `.zip`.
 - **Import from Canvas/Common Cartridge** analyzes `.imscc` in the browser and persists only the generated MoFaCTS `.zip`.
 - **Manage media** uploads image, audio, or video files directly into a specific lesson and stimulus set.
-- AI replacement images are private staged files tied to the active owner, draft, item, and image slot until final save.
+- AI working images remain only in browser-local storage until the final package save.
 
 ### Step 5: Test the Lesson
 
