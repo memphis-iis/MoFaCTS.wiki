@@ -1,6 +1,6 @@
 # Profile and Account Menu
 
-**Last Updated:** 2026-06-02 | **For:** Students, Teachers, Admins
+**Last Updated:** 2026-07-27 | **For:** Students, Teachers, Admins
 
 The Account menu is the top-right menu in the authenticated MoFaCTS app. Use **Profile** from that menu to manage your visible account identity and your personal OpenRouter configuration.
 
@@ -32,7 +32,12 @@ Profile includes personal OpenRouter settings for AutoTutor and AI-assisted cont
 
 - OpenRouter API key
 - default OpenRouter model
+- reasoning controls supported by the selected model
 - configuration test
+
+Reasoning controls follow the selected model's capabilities. Models with an on/off reasoning mode show a checkbox, models with selectable reasoning effort show only their supported effort choices, and models without an editable reasoning setting show no control.
+
+OpenRouter may use another compatible provider for the selected model when the first provider is unavailable. This keeps the selected model unchanged while improving request availability.
 
 The API key field is password-style. The key is stored encrypted on the MoFaCTS server and returned to the browser for client-side OpenRouter requests. You can replace it by entering a new key and saving, or delete it from Profile.
 
