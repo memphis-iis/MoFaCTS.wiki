@@ -86,6 +86,8 @@ Use canonical spellings exactly:
 | `audioPromptFeedbackVolume` | number/string `-6..6` | `0` | Gain (dB) applied to feedback prompts. |
 | `audioPromptSpeakingRate` | number/string `0.25..4.0` | `1` | Legacy shared speaking rate. |
 
+Units may override `audioInputEnabled` and `audioPromptMode` as top-level unit fields. An omitted unit field inherits the corresponding `setspec` value; see [Audio & Speech Settings](Audio-and-Speech-Settings#unit-overrides).
+
 ### Media and asset resolution constraints
 
 | Rule | Requirement |

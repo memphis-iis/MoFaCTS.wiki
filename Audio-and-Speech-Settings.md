@@ -1,12 +1,12 @@
 ﻿# Audio & Speech Settings
 
-**Last Updated:** 2026-05-23 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+**Last Updated:** 2026-07-28 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
 ---
 
 ## Overview
 
-The tables below summarize the JSON fields that control speech recognition (SR) and text-to-speech (TTS) behavior in TDF files. API keys, language, voice, and learner-audio defaults live in `tutor.setspec`; card-delivery timing lives in `deliverySettings`.
+The tables below summarize the JSON fields that control speech recognition (SR) and text-to-speech (TTS) behavior in TDF files. API keys, language, voice, and learner-audio defaults live in `tutor.setspec`; units can override whether SR is enabled and which TTS mode is used; card-delivery timing lives in `deliverySettings`.
 
 ![Audio Settings page](images/screenshots/10-audio-settings.png)
 
@@ -22,6 +22,7 @@ On mobile, the same controls stack vertically:
 |---------|----------|---------|---------|-------------|
 | `speechAPIKey` | `setspec` | Google Cloud Speech API key | _unset_ | Required for SR; without a key the microphone toggle is hidden. |
 | `audioInputEnabled` | `setspec` | `"true"` \| `"false"` | `"false"` | Enables SR for the lesson. Must be `"true"` _and_ the user must toggle the mic on in the UI. |
+| `audioInputEnabled` | `unit` | `"true"` \| `"false"` | inherited | Overrides the lesson SR setting for this unit. Omitting it inherits `setspec.audioInputEnabled`. |
 | `audioInputSensitivity` | `setspec` | `20`-`80` (integer) | `60` in profile defaults | Microphone energy threshold presented on the profile slider. Higher values ignore quieter audio. |
 | `speechIgnoreOutOfGrammarResponses` | `setspec` | `"true"` \| `"false"` | `"false"` | When `"true"`, SR ignores transcripts that are not in the current answer set. |
 | `speechOutOfGrammarFeedback` | `setspec` | string | `"Response not in answer set"` | Message shown when an out-of-grammar transcript is discarded. |
@@ -35,6 +36,7 @@ On mobile, the same controls stack vertically:
 |---------|----------|---------|---------|-------------|
 | `textToSpeechAPIKey` | `setspec` | Google Cloud TTS key | _unset_ | If set, server-side TTS is used; otherwise the browser speech voice handles prompts. |
 | `audioPromptMode` | `setspec` | `"silent"` \| `"question"` \| `"feedback"` \| `"all"` | `"silent"` | Default generated spoken-audio mode applied when a learner opens the lesson. Users can toggle modes in the Audio dialog. |
+| `audioPromptMode` | `unit` | `"silent"` \| `"question"` \| `"feedback"` \| `"all"` | inherited | Overrides the lesson TTS mode for this unit. Omitting it inherits `setspec.audioPromptMode`; `"silent"` explicitly disables unit TTS. |
 | `audioPromptVoice` | `setspec` | Google/SSML voice id | `"en-US-Standard-A"` | Voice used for question prompts (when TTS is available). |
 | `audioPromptFeedbackVoice` | `setspec` | Google/SSML voice id | `"en-US-Standard-A"` | Voice used for feedback prompts. |
 | `audioPromptQuestionSpeakingRate` | `setspec` | 0.25-4.0 (float) | `1` | Speed multiplier for question prompts. |
@@ -42,6 +44,23 @@ On mobile, the same controls stack vertically:
 | `audioPromptQuestionVolume` | `setspec` | -6 to 6 (dB) | `0` | Gain applied to question prompts. |
 | `audioPromptFeedbackVolume` | `setspec` | -6 to 6 (dB) | `0` | Gain applied to feedback prompts. |
 | `audioPromptSpeakingRate` | `setspec` | 0.25-4.0 (float) | `1` | Legacy overall speaking rate; used if voice-specific rates are omitted. |
+
+---
+
+## Unit Overrides
+
+Use top-level unit fields to vary audio behavior within one lesson:
+
+```json
+{
+  "unitname": "Spoken practice",
+  "audioInputEnabled": "true",
+  "audioPromptMode": "all",
+  "learningsession": { "clusterlist": "0-9" }
+}
+```
+
+Unit values override the matching lesson values. Personal microphone and spoken-audio choices remain gates: a unit cannot force a learner to use a disabled audio feature. Language, credentials, voices, rates, volume, grammar behavior, and sensitivity continue to come from lesson or profile settings.
 
 ---
 

@@ -95,6 +95,10 @@ Minimal stimulus file:
 3. click **Upload Package**
 4. wait for processing to complete
 
+MoFaCTS assigns each uploaded TDF a stable `tdfId` automatically. Authors do not add or edit this field. A hand-authored package without IDs always creates new content, even when its JSON filenames match an existing lesson. Use the package downloaded from MoFaCTS for later updates: current-package downloads include the assigned IDs, and reuploading one asks for a single confirmation before updating the matching lesson and condition TDFs.
+
+An ID-bearing package cannot update content the uploader is not allowed to manage. Filenames remain package labels and condition references; they are not lesson identity.
+
 ![Annotated upload workflow](images/workflows/upload-package-annotated.svg)
 
 Annotations:
