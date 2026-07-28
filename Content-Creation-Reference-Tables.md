@@ -1,6 +1,6 @@
 ﻿# Content Creation Reference Tables
 
-**Last Updated:** 2026-05-15 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+**Last Updated:** 2026-07-28 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
 This page is the field-level lookup companion to [Quick Start: Content Creation](Quick-Start-Content-Creation).
 
@@ -51,7 +51,7 @@ These names align with `mofacts/client/lib/tooltipContent.ts` and [Audio & Speec
 | `lfparameter` | number/string `0..1` | `1` | String-match threshold for open responses. |
 | `hintsEnabled` | `"true"` \| `"false"` | `"true"` | Enables upload-time hint generation. |
 | `tags` | string array | n/a | Search/filter labels. |
-| `experimentTarget` | string path | n/a | Direct experiment path segment. |
+| `experimentTarget` | string path | n/a | Direct experiment path segment. For Prolific automatic sign-in, use the Prolific study ID. |
 | `shuffleclusters` | range string | n/a | Shuffle within ranges (for example `0-3 4-7`). |
 | `swapclusters` | range string | n/a | Shuffle order of non-overlapping ranges. |
 | `randomizedDelivery` | integer/string | n/a | Number of retention-interval conditions. |
@@ -122,6 +122,16 @@ This mirrors current package usage (for example `Countries of the World`, `AllCo
   }
 }
 ```
+
+### Prolific automatic experiment sign-in
+
+After Prolific creates the study, copy its 24-character study ID into `setspec.experimentTarget`. Configure the Prolific external study URL with that same value in the path and Prolific's participant and study placeholders:
+
+```text
+https://your-mofacts-host/experiment/<STUDY_ID>?PROLIFIC_PID={{%PROLIFIC_PID%}}&STUDY_ID={{%STUDY_ID%}}
+```
+
+Replace `<STUDY_ID>` in the path with the actual study ID; keep the two `{{%...%}}` placeholders unchanged. MoFaCTS automatically signs in or resumes the participant only when both identifiers are valid and the query `STUDY_ID` matches the path. Missing, malformed, or mismatched parameters leave the existing manual experiment-login form available. `SESSION_ID` is not required or stored.
 
 ## unit
 
