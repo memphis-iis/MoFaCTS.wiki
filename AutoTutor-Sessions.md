@@ -100,6 +100,10 @@ The planner uses these stored relationships to compute:
 
 These planner values are not scored from the learner answer. The AI scorer estimates learner coverage and misconception state; traversal comes from the authored relationship graph. The stored `expectationRelationships` matrix is the auditable runtime contract.
 
+Once the planner selects an instructional target, that expectation or misconception remains the active focus until it reaches its release criterion. An expectation is released when its coverage reaches the configured coverage threshold. A misconception is released when its support falls below `1 - coverageThreshold` (for a coverage threshold of `0.8`, support must fall below `0.2`). Prompts, hints, assertions, and corrections address only that active target; graph priority is used to choose the next target after the current focus is released, not to switch among unfinished targets.
+
+The progressive scaffold moves from pump to prompt to hint to assertion when the learner does not make progress. A pump names the active concept in learner-facing language and then invites open elaboration within that concept. Assertion is the bottom-out stage: while the target remains unresolved, subsequent turns remain assertions with direct content and focused uptake checks instead of cycling back to a pump. Reaching the target criterion releases the focus and starts the next target at its normal opening stage.
+
 ## Runtime Behavior
 
 AutoTutor uses a dedicated chat surface. The runtime:
