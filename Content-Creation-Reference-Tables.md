@@ -159,7 +159,7 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 | picture |n/a  | image presented with the unit instructions
 | countcompletion     | n/a | Sets where the participant count iterates at the unit level. Any unit with this tag will increment the participant count for the root TDF. Requires `setspec.loadbalancing` to be 'min' or 'max and `setspec.countcompletion` is not used.                           |  
 
-Session-bearing unit types are `learningsession`, `assessmentsession`, `videosession`, and `autotutorsession`. A unit with instruction fields such as `unitinstructions` or `picture` and no session object is an instruction-only unit. H5P activities are authored in stimulus `display.h5p` objects and used inside learning or assessment trials.
+Session-bearing unit types are `learningsession`, `assessmentsession`, `videosession`, and `autotutorsession`. A unit with instruction fields such as `unitinstructions` or `picture` and no session object is an instruction-only unit. H5P display configuration is unsupported and is rejected by authoring and package upload.
    
 ## deliverySettings
 

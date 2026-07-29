@@ -28,7 +28,7 @@ Teacher pages focus on classes, assignments, lesson creation, testing, troublesh
 
 Advanced authoring:
 
-MoFaCTS unit types include learning sessions, assessment sessions, video sessions, AutoTutor sessions, SPARC sessions, and standalone instruction units. Unit-level instructions can also be attached to learning, assessment, video, AutoTutor, or SPARC units. H5P is documented separately because it is a trial display that can appear inside learning or assessment trials, not a unit type.
+MoFaCTS unit types include learning sessions, assessment sessions, video sessions, AutoTutor sessions, SPARC sessions, and standalone instruction units. Unit-level instructions can also be attached to learning, assessment, video, AutoTutor, or SPARC units.
 
 - [Introduction to TutorScript](Introduction-to-TutorScript)
 - [TutorScript SPARC Authoring Catalog](TutorScript-SPARC-Authoring-Catalog)

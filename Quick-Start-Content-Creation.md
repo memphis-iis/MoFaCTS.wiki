@@ -97,7 +97,11 @@ Minimal stimulus file:
 
 MoFaCTS assigns each uploaded TDF a stable `tdfId` automatically. Authors do not add or edit this field. A hand-authored package without IDs always creates new content, even when its JSON filenames match an existing lesson. Use the package downloaded from MoFaCTS for later updates: current-package downloads include the assigned IDs, and reuploading one asks for a single confirmation before updating the matching lesson and condition TDFs.
 
-An ID-bearing package cannot update content the uploader is not allowed to manage. Filenames remain package labels and condition references; they are not lesson identity.
+An ID-bearing package cannot update content the uploader is not allowed to manage. Filenames remain display and ZIP-layout labels; they are not lesson or relationship identity.
+
+For a condition experiment, the package owns the whole family. The root has ordered `condition` and `conditionTdfIds` arrays and no `tutor.unit`; each child has a nonempty runnable `unit`. These relationship fields are hidden/read-only in the JSON editor. Download the current package before changing the family, then reupload the complete package. You may add or reorder conditions, but you cannot remove an established member or delete a referenced child separately. Whole-family deletion remains available through its explicit confirmation.
+
+If Content Manager reports that a lesson requires identity repair, do not add IDs by guessing or rename files to work around it. The root remains unavailable until the server's bounded identity migration resolves every member uniquely or an administrator applies an explicit dry-run-validated repair mapping.
 
 ![Annotated upload workflow](images/workflows/upload-package-annotated.svg)
 
@@ -179,7 +183,7 @@ Most authors need only these unit ideas:
 - video session (`videosession`): video playback with optional checkpoint questions
 - AutoTutor session (`autotutorsession`): conversational tutoring using an authored `autoTutor` script
 
-H5P activities are not a unit type. Add them as `display.h5p` inside stimulus items, then use them inside a learning or assessment unit.
+H5P content is no longer accepted for authoring or package upload. Historical H5P learner records remain readable and exportable, but H5P activities cannot be launched.
 
 Example instruction unit:
 

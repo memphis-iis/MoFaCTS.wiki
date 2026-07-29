@@ -1,5 +1,7 @@
 # H5P Trial Displays
 
+> **Historical reference only.** H5P authoring, package upload, playback, and trial runtime are no longer supported. Existing H5P database records, stored files, and learner-history envelopes are not deleted or migrated; historical learner records remain readable and exportable. New content containing `display.h5p` is rejected explicitly.
+
 **Last Updated:** 2026-05-27 | **For:** Teachers, content authors, experimenters, and researchers | **Level:** Advanced
 
 Audience: Advanced authors and researchers. H5P is a trial display and interaction contract, not a separate MoFaCTS session type.
