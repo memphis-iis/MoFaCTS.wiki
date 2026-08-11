@@ -144,7 +144,7 @@ Top-level SPARC display fields commonly include:
 | `nodes` | Authored document nodes |
 | `behavior` | SAI response mapping and step structure |
 | `workingMemoryFacts` | Initial facts available to rules |
-| `productionRules` | Executable rule objects |
+| `productionRules` | Executable rule objects for authored-rule SPARC pages; omit for SPARC AutoTutor pages, whose selected controller policy supplies runtime-owned rules |
 | `stimulusRegistry` | Model-practice identities available to SPARC rules and progress reporters |
 | `progressReporter` | Optional request for document or sidebar model-progress display |
 | `response` | Scoring/evaluation metadata |
@@ -273,7 +273,7 @@ SPARC behavior currently uses SAI-style response mapping:
 
 `behavior.steps.responses` maps learner actions on nodes into rule facts. This is the path for preserving CTAT-style SAI labels, authored paths, and focused-selection hint behavior. Native SPARC controls can also emit direct node-id actions such as `ButtonPressed`, `UpdateTextField`, `UpdateComboBox`, and `UpdateCheckbox`; use explicit behavior mappings when authored rules need legacy SAI names or path-specific selections.
 
-The executable rules live in top-level `productionRules`, not in descriptive `behavior.authoredProductionRules`. Current runtime validation fails clearly when `behavior.authoredProductionRules` is present because that field is not executable.
+For authored-rule SPARC pages, executable rules live in top-level `productionRules`, not in descriptive `behavior.authoredProductionRules`. Current runtime validation fails clearly when `behavior.authoredProductionRules` is present because that field is not executable. SPARC AutoTutor is the explicit exception: its generic controller productions are runtime-owned, and an AutoTutor display that supplies top-level `productionRules` is rejected instead of overriding the selected controller policy.
 
 The production-rule condition language is fact-pattern based. It is separate from the reactive `visibleWhen`/`enabledWhen` condition language used for state/model conditions on nodes and reactive rules.
 
@@ -444,7 +444,7 @@ Use this workflow for TutorScript packages:
 2. Give every meaningful object a stable `id`.
 3. Keep TDF structure in the TDF file and screen/content behavior in the stimulus file.
 4. For SPARC, author declarative nodes and semantic objects; let runtime expansion create concrete subnodes where supported.
-5. Put executable SPARC rules in top-level `productionRules`.
+5. Put executable rules for authored-rule SPARC pages in top-level `productionRules`; omit that field for SPARC AutoTutor pages because their controller rules are runtime-owned.
 6. Use `behavior.steps.responses` to map learner node actions into SAI facts.
 7. Use `message` effects for transient correctness, hints, buggy messages, and feedback.
 8. Use progressive operations for document growth at the frontier.
