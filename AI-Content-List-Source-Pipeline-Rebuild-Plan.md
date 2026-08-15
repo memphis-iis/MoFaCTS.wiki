@@ -2,26 +2,28 @@
 
 **Status:** Implemented on 2026-08-15. Source, focused fixtures, typecheck, lint, diff hygiene, documentation, old-pipeline removal audits, and an authenticated Prompt Lab smoke run through filename-pattern inference are complete. Full end-to-end processing of the live 50-state run and the full Meteor CI suite remain outside the verified boundary described below.
 
-**Purpose:** Replace the former pair-generation and broad Wikimedia traversal paths with one list-source pipeline whose items and navigation originate in retrieved Wikipedia data. Wikimedia filenames are either retrieved directly or predicted by one exact two-seed rule and accepted only after canonical Wikimedia resolution.
+**Purpose:** Maintain one shared AI Content pipeline with an explicit early branch between bounded text-table creation and authoritative Wikipedia retrieval. Wikimedia filenames are either retrieved directly or predicted by one exact two-seed rule and accepted only after canonical Wikimedia resolution.
 
 This plan supersedes the pipeline assumptions in `ai-content-creator-cleanup-plan.md`, `ai-content-image-procurement-plan.md`, and the current `ai-content-creator-audit.md`. Those documents must be removed or rewritten during implementation so that the repository has one current architectural account.
 
 ## Implementation outcome
 
 - The Creator and Prompt Lab call the same `runAiContentPipeline` orchestrator. The proven Prompt Lab retains its Admin Tests capability method and explicit stage caller unchanged; the Creator reaches the same request builder and server executor through a scoped adapter. The Creator retains only its distinct author-input, browser persistence, editable review/localization, and save responsibilities.
-- Wikipedia search results, one selected page containing the requested list, one selected structural region, and its extracted entries define the item set. The page title does not need to begin with `List of`; page and region evaluators must choose one application-supplied opaque ID.
-- Text runs use either one validated definition call per source entry or one bounded source-field selection followed by deterministic row mapping. Image runs expose and trace the direct-list-image and linked-detail-page branches.
+- The interpretation stage selects one terminal route. Generated and author-supplied text tables make one bounded strict-schema call and never query Wikipedia. Explicit sources, canonical external coverage, source-based definitions, and images use the Wikipedia path.
+- Wikipedia search results, one selected page containing the requested list, one selected structural region, and its extracted entries define the retrieved item set. The page title does not need to begin with `List of`; page and region evaluators must choose one application-supplied opaque ID.
+- Text runs use generated-table, provided-table, per-source definition, or deterministic source-field mapping. Image runs expose and trace the direct-list-image and linked-detail-page branches.
 - Image runs resolve files individually and test each new successful canonical filename against earlier successes until one pair establishes an exact rule. They then batch-resolve later predicted `File:` titles canonically and individually retry only queued exceptions after the deterministic pass.
-- The Prompt Lab exposes editable author notes plus all eight live stage prompts, per-stage reasoning, visible-output budgets, strict schemas, exact call traces, recorded-stage retry, local named checkpoints, expandable checkpoint snapshots, and the configured Admin model as read-only. A reset control checkpoints the current draft and restores every stage from the Creator's code defaults without changing author notes or saved checkpoints. Existing seven-stage browser checkpoints acquire the source-field stage without discarding their saved edits.
+- The Prompt Lab exposes editable author notes plus all nine live stage prompts, including table generation/formatting, per-stage reasoning, visible-output budgets, strict schemas, exact call traces, recorded-stage retry, local named checkpoints, expandable checkpoint snapshots, and the configured Admin model as read-only. A reset control checkpoints the current draft and restores every stage from the Creator's code defaults without changing author notes or saved checkpoints. Existing browser checkpoints acquire missing stages without discarding their saved edits.
 - The Creator's green running-status region reports the current shared pipeline stage and item so a long list run remains observable outside the Lab.
-- The Creator derives its concise review/save title deterministically from the interpretation stage's structured subject, the authoritative extracted item count, and the selected session mode. The lesson name retains spaces; package filenames are sanitized independently so punctuation cannot produce a traversal-like filename.
+- The Creator derives its concise review/save title deterministically from the interpretation stage's structured subject, the actual retrieved or generated item count, and the selected session mode. The lesson name retains spaces; package filenames are sanitized independently so punctuation cannot produce a traversal-like filename.
 - Creator and Lab render the same shared pair-review template. Creator rows remain editable and support review-time image replacement; Lab rows are read-only previews of the same structure.
 - The v4 working record retains source provenance and explicit unresolved items. Older working-record versions are rejected rather than migrated.
 - The former generated-pair, topic-planning, broad traversal, dual-owner, initial-upload-generation, and separate Discovery Lab paths were removed rather than wrapped or archived.
-- Focused pure fixtures cover direct table images, linked detail-page images, mixed direct/detail routing, repeated seed-pair inference after a mismatch, normalized and redirected canonical file resolution, post-pass retry of a seed-collection failure, post-pass pattern exceptions, per-item definitions, source-field mappings, answer-leakage rejection, retry, source extraction, license/attribution rejection, v4 record rejection, and supplied-ID validation.
+- Focused pure fixtures cover bounded generated tables, supplied-table provenance and checkpoint migration, direct table images, linked detail-page images, mixed direct/detail routing, repeated seed-pair inference after a mismatch, normalized and redirected canonical file resolution, post-pass retry of a seed-collection failure, post-pass pattern exceptions, per-item definitions, source-field mappings, answer-leakage rejection, retry, source extraction, license/attribution rejection, v4 record rejection, and supplied-ID validation.
 - `npm.cmd run typecheck`, `npm.cmd run lint`, and `git diff --check` passed. Focused `knip` inspection reports no unused AI Content exports or exported types; the repository-wide command still reports unrelated existing findings.
 - The supported local hotfix server reported healthy watcher, HMR, bundle, and application readiness at `http://localhost:3200`. Authenticated Prompt Lab runs verified the model/reasoning display, editable author notes, trace descriptions, real list selection, image acquisition, and filename-pattern inference. A run in which Alabama and Alaska both succeeded exposed that a one-shot inference gate disabled the fast path when those two filenames disagreed; the gate was replaced with repeated deterministic inference after each new successful image. A bounded follow-up run verified an unresolved Alabama/Alaska inference, a successful Alabama/Arizona inference, canonical batch resolution, and subsequent pattern-resolved states without per-item AI evaluation. Full 50-item completion after that correction has not yet been browser-verified.
 - A later run showed that inference was still gated by the next item's successful semantic evaluation: Arizona's canonical filenames were already hydrated, but a failed `evaluate-detail-images` response prevented another inference attempt. Pattern discovery now compares those canonical response-bearing filenames with earlier validated images immediately after hydration and before the later semantic call. The Prompt Lab also omits raw page HTML from trace records, lazily renders individual trace JSON, and renders the complete run object only as an explicit snapshot. Typecheck, lint, diff hygiene, and hotfix readiness passed for this follow-up; the authenticated Lab itself was not re-run because the available browser session stopped at sign-in.
+- A later v4-compatible amendment added generated-table and provided-table strategies before Wikipedia routing. Both use one bounded strict call, trace-backed provenance, whole-result validation, and the shared Creator/Lab review. Existing Lab drafts acquire the ninth stage from code defaults. Per explicit instruction, this amendment received source and diff inspection only; automated checks and browser workflows were not run.
 - `npm run test:ci` was not run because the repository requires fresh explicit authorization for every invocation.
 
 ## Governing repository rules
@@ -41,10 +43,10 @@ Implementation must follow the root `AGENTS.md`, especially these consequences:
 
 1. A generation run has one universal prompt type: `text` or `image`. Mixed prompt types are not supported.
 2. The response type is always text.
-3. AI never generates the item list.
-4. The first pipeline stage finds and selects one pre-existing Wikipedia page containing the requested list. That page is the authoritative source of the item set and its title need not begin with `List of`.
-5. The selected list is assumed to define the correct set. The pipeline does not combine or reconcile multiple lists.
-6. A text run either generates one succinct answer-hiding definition per extracted response or selects existing prompt and response fields once and maps their exact row values deterministically.
+3. The first pipeline stage chooses one content strategy before any Wikipedia request.
+4. Generated and provided tables contain at most 250 text-to-text rows, use one strict AI call, and never switch to Wikipedia after failure.
+5. The Wikipedia route selects one pre-existing page containing the requested list. That page defines the externally grounded item set and its title need not begin with `List of`.
+6. A Wikipedia text run either generates one succinct answer-hiding definition per extracted response or selects existing prompt and response fields once and maps their exact row values deterministically.
 7. Image prompts use one shared, succinct image requirement derived from the author request.
 8. Each list entry is inspected for a structurally associated thumbnail or Wikimedia file link.
 9. A list-page thumbnail is accepted only when its filename, caption, alt text, surrounding entry text, metadata, and structural role support the requested image role.
@@ -56,9 +58,11 @@ Implementation must follow the root `AGENTS.md`, especially these consequences:
 
 ## Non-negotiable invariants
 
-### Grounded selection
+### Strategy ownership and grounded selection
 
-AI may interpret the author request, classify the universal prompt type, construct search intent, rank candidates, and select candidate IDs supplied by the application. AI may not originate an item, Wikipedia page, link, Wikimedia filename, URL, license, or attribution record. The application may predict a Wikimedia `File:` title only under the deterministic two-seed amendment below; the Wikimedia API remains authoritative for the canonical file record and rendition URL.
+AI may generate a bounded text table only after interpretation selects `generated-table`, or reformat author-supplied rows after selecting `provided-table`. Those rows carry trace-backed table provenance and a visible nonblocking review notice; they never receive fabricated Wikipedia provenance.
+
+On the Wikipedia route, AI may interpret the author request, construct search intent, rank candidates, and select candidate IDs supplied by the application. AI may not originate an item, Wikipedia page, link, Wikimedia filename, URL, license, or attribution record. The application may predict a Wikimedia `File:` title only under the deterministic two-seed amendment below; the Wikimedia API remains authoritative for the canonical file record and rendition URL.
 
 Every AI selection response must reference an opaque candidate ID from the request. The application copies the associated title, label, URL, filename, and metadata from its retrieved candidate object. A model-returned title or URL is never accepted as authority.
 
@@ -273,15 +277,17 @@ The save/package pair shape remains small, while the browser-local working recor
 
 ## End-to-end pipeline
 
-### Stage 1: interpret the author request and construct list search intent
+### Stage 1: interpret the author request and choose a content strategy
 
 Run one strict AI request using the author notes. It returns only:
 
 - universal `promptType`;
 - constant `responseType: "text"`;
 - succinct subject;
-- one Wikipedia list-search query;
-- one shared image requirement for image runs, or an empty string for text runs.
+- one text strategy: generated table, provided table, source definition, or source-field mapping;
+- one Wikipedia list-search query when retrieval is selected;
+- one shared image requirement for image runs;
+- table instructions, scope summary, exact or nullable expected count, and an explicit table issue field.
 
 This request does not return items, page titles, links, filenames, pairs, definitions, or images.
 
@@ -289,11 +295,19 @@ Validate that:
 
 - `promptType` is exactly `text` or `image`;
 - `responseType` is exactly `text`;
-- the search query is nonblank and is a list search rather than an item enumeration;
+- a table strategy has no search query or image requirement and contains no more than 250 expected rows;
+- a provided table has an exact row count and unambiguous column direction;
+- a Wikipedia strategy has a nonblank list search rather than an item enumeration;
 - image runs have a nonblank image requirement;
 - text runs have no image requirement.
 
-### Stage 2: search Wikipedia
+### Stage 2A: generate or format one text table
+
+For `generated-table` or `provided-table`, make one strict AI request and return immediately to review. The response contains a scope summary and an ordered array of prompt-response rows. Exact-count scopes constrain the schema to that count; open scopes accept 1–250 rows. The client rejects blank fields, duplicate normalized prompts, unsupported fields, count mismatches, and oversized tables as one terminal failure. It does not repair, retain a partial result, or search Wikipedia.
+
+Provided tables may be Markdown, CSV, TSV, or aligned text. Explicit instructions or unambiguous headers determine direction. Light spelling, capitalization, punctuation, and ordering cleanup is allowed, but adding, omitting, or semantically changing rows is prohibited.
+
+### Stage 2B: search Wikipedia
 
 The application submits the validated query to the English Wikipedia search API and builds at most three `WikipediaListCandidate` objects from returned pages. Page IDs, titles, URLs, snippets, and lead excerpts come from Wikipedia.
 
@@ -333,13 +347,16 @@ If the application cannot establish at least one source-anchored entry, the run 
 ### Stage 5: fork once on the universal prompt type
 
 ```text
-authoritative WikipediaListEntry[]
-  -> promptType = text
-       -> definition strategy: one definition request per entry
-       OR
-       -> source-field strategy: select two real fields once, then map rows deterministically
-  -> promptType = image
-       -> one image-source resolution per entry
+interpreted request
+  -> generated-table or provided-table
+       -> one bounded strict table call -> review
+  -> Wikipedia route
+       -> authoritative WikipediaListEntry[]
+            -> definition strategy: one definition request per entry
+            OR
+            -> source-field strategy: select two real fields once, then map rows deterministically
+            OR
+            -> image-source resolution per entry
 ```
 
 The fork applies to the entire run. Per-item direct/detail image routing is not mixed prompt modality.
@@ -456,6 +473,7 @@ The Lab exposes:
 - editable visible-output token budget per prompt stage;
 - editable system and user-instruction templates for:
   - request interpretation and list-search intent;
+  - generated or author-supplied table formatting;
   - Wikipedia list-page candidate selection;
   - list-region selection when needed;
   - prompt and response source-field selection;
@@ -693,6 +711,10 @@ Gate: code, tests, Prompt Lab, Creator behavior, and documentation describe one 
 
 ### Text branch
 
+- Division facts through products of 81 select `generated-table`, require exactly 81 rows, and make no Wikipedia request.
+- A complete two-column author table selects `provided-table`, preserves its row count and meanings, and carries no fabricated Wikipedia fields.
+- Ambiguous direction, unexplained extra columns, blank fields, duplicate normalized prompts, an incorrect exact count, or more than 250 rows rejects the complete table without repair or route switching.
+- An open-ended generated table accepts one through 250 valid rows and records the actual count.
 - A definition run gives every extracted item exactly one definition request.
 - A source-field run makes one field-selection request and no per-item definition requests.
 - English Delphic-maxim text maps deterministically to the exact Stobaeus `No.` value for all 147 rows.
@@ -750,9 +772,9 @@ Expected result: no active code or current documentation depends on the retired 
 - Verify that Creator and Prompt Lab import the same orchestrator.
 - Verify that no second list-discovery or image-selection implementation exists.
 - Verify that every model-selected value is an application-supplied candidate ID.
-- Verify that every final pair originates from a list entry.
+- Verify that every final pair originates from either a retrieved list entry or one complete validated table-generation trace.
 - Verify that every resolved Wikimedia image has a complete provenance chain.
-- Verify that the review iterates the authoritative item list, not successful outputs.
+- Verify that review preserves the complete authoritative Wikipedia item list or the complete validated table, rather than retaining only individually successful rows.
 - Verify that old working records are rejected rather than migrated through compatibility code.
 - Verify that deleted modules have no forwarding wrappers, deprecated exports, copied implementations, emitted JavaScript twins, or commented archival blocks.
 - Verify that old documentation is removed or rewritten.
@@ -774,10 +796,11 @@ The final handoff must name:
 
 The rebuild is complete only when all of the following are true:
 
-- One real Wikipedia list page defines the complete item set.
-- AI never originates an item, page, link, URL, or Wikimedia filename; the application may predict one exact title only after one validated image agrees with a response-bearing canonical filename observed on another authoritative item page, and Wikimedia canonical resolution is authoritative.
+- Interpretation selects exactly one terminal table or Wikipedia strategy before content retrieval or generation.
+- A table strategy uses one bounded strict call, validates the whole result, and never switches to Wikipedia after failure.
+- On the Wikipedia route, one real Wikipedia list page defines the complete item set. AI never originates an item, page, link, URL, or Wikimedia filename; the application may predict one exact title only after one validated image agrees with a response-bearing canonical filename observed on another authoritative item page, and Wikimedia canonical resolution is authoritative.
 - Prompt type is universal and response type is text.
-- Text runs either generate individual answer-hiding definitions or map two selected source fields deterministically without per-item AI calls.
+- Text runs generate or format one bounded table, generate individual answer-hiding definitions, or map two selected source fields deterministically.
 - Image items first follow the explicit direct-list-image or linked-detail-page branch; after one validated image agrees with a response-bearing canonical filename observed for another item, the current and remaining items may use the recorded deterministic filename-pattern path, with queued exceptions returning to individual resolution after the batch.
 - Image candidate decisions use only supplied IDs and textual/structural evidence.
 - Missing outputs remain visible for manual completion.
