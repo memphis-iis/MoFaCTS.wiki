@@ -9,16 +9,16 @@ This plan supersedes the pipeline assumptions in `ai-content-creator-cleanup-pla
 ## Implementation outcome
 
 - The Creator and Prompt Lab call the same `runAiContentPipeline` orchestrator. The proven Prompt Lab retains its Admin Tests capability method and explicit stage caller unchanged; the Creator reaches the same request builder and server executor through a scoped adapter. The Creator retains only its distinct author-input, browser persistence, editable review/localization, and save responsibilities.
-- Wikipedia search results, one selected list page, one selected structural region, and its extracted entries define the item set. Model-selected pages, regions, links, and images are constrained to application-supplied opaque IDs.
-- Text runs issue one validated definition call per source entry. Image runs expose and trace the direct-list-image and linked-detail-page branches.
+- Wikipedia search results, one selected page containing the requested list, one selected structural region, and its extracted entries define the item set. The page title does not need to begin with `List of`; page and region evaluators must choose one application-supplied opaque ID.
+- Text runs use either one validated definition call per source entry or one bounded source-field selection followed by deterministic row mapping. Image runs expose and trace the direct-list-image and linked-detail-page branches.
 - Image runs resolve files individually and test each new successful canonical filename against earlier successes until one pair establishes an exact rule. They then batch-resolve later predicted `File:` titles canonically and individually retry only queued exceptions after the deterministic pass.
-- The Prompt Lab exposes editable author notes plus all seven live stage prompts, per-stage reasoning, visible-output budgets, strict schemas, exact call traces, recorded-stage retry, local named checkpoints, expandable checkpoint snapshots, and the configured Admin model as read-only.
+- The Prompt Lab exposes editable author notes plus all eight live stage prompts, per-stage reasoning, visible-output budgets, strict schemas, exact call traces, recorded-stage retry, local named checkpoints, expandable checkpoint snapshots, and the configured Admin model as read-only. Existing seven-stage browser checkpoints acquire the source-field stage without discarding their saved edits.
 - The Creator's green running-status region reports the current shared pipeline stage and item so a long list run remains observable outside the Lab.
 - The Creator derives its concise review/save title deterministically from the interpretation stage's structured subject, the authoritative extracted item count, and the selected session mode. The lesson name retains spaces; package filenames are sanitized independently so punctuation cannot produce a traversal-like filename.
 - Creator and Lab render the same shared pair-review template. Creator rows remain editable and support review-time image replacement; Lab rows are read-only previews of the same structure.
 - The v4 working record retains source provenance and explicit unresolved items. Older working-record versions are rejected rather than migrated.
 - The former generated-pair, topic-planning, broad traversal, dual-owner, initial-upload-generation, and separate Discovery Lab paths were removed rather than wrapped or archived.
-- Focused pure fixture coverage passed 26 of 26 scenarios, including direct table images, linked detail-page images, mixed direct/detail routing, repeated seed-pair inference after a mismatch, normalized and redirected canonical file resolution, post-pass retry of a seed-collection failure, post-pass pattern exceptions, per-item definitions, answer-leakage rejection, retry, source extraction, license/attribution rejection, v4 record rejection, and supplied-ID validation.
+- Focused pure fixtures cover direct table images, linked detail-page images, mixed direct/detail routing, repeated seed-pair inference after a mismatch, normalized and redirected canonical file resolution, post-pass retry of a seed-collection failure, post-pass pattern exceptions, per-item definitions, source-field mappings, answer-leakage rejection, retry, source extraction, license/attribution rejection, v4 record rejection, and supplied-ID validation.
 - `npm.cmd run typecheck`, `npm.cmd run lint`, and `git diff --check` passed. Focused `knip` inspection reports no unused AI Content exports or exported types; the repository-wide command still reports unrelated existing findings.
 - The supported local hotfix server reported healthy watcher, HMR, bundle, and application readiness at `http://localhost:3200`. Authenticated Prompt Lab runs verified the model/reasoning display, editable author notes, trace descriptions, real list selection, image acquisition, and filename-pattern inference. A run in which Alabama and Alaska both succeeded exposed that a one-shot inference gate disabled the fast path when those two filenames disagreed; the gate was replaced with repeated deterministic inference after each new successful image. A bounded follow-up run verified an unresolved Alabama/Alaska inference, a successful Alabama/Arizona inference, canonical batch resolution, and subsequent pattern-resolved states without per-item AI evaluation. Full 50-item completion after that correction has not yet been browser-verified.
 - A later run showed that inference was still gated by the next item's successful semantic evaluation: Arizona's canonical filenames were already hydrated, but a failed `evaluate-detail-images` response prevented another inference attempt. Pattern discovery now compares those canonical response-bearing filenames with earlier validated images immediately after hydration and before the later semantic call. The Prompt Lab also omits raw page HTML from trace records, lazily renders individual trace JSON, and renders the complete run object only as an explicit snapshot. Typecheck, lint, diff hygiene, and hotfix readiness passed for this follow-up; the authenticated Lab itself was not re-run because the available browser session stopped at sign-in.
@@ -42,9 +42,9 @@ Implementation must follow the root `AGENTS.md`, especially these consequences:
 1. A generation run has one universal prompt type: `text` or `image`. Mixed prompt types are not supported.
 2. The response type is always text.
 3. AI never generates the item list.
-4. The first pipeline stage finds and selects one pre-existing Wikipedia list page. That page is the authoritative source of the item set.
+4. The first pipeline stage finds and selects one pre-existing Wikipedia page containing the requested list. That page is the authoritative source of the item set and its title need not begin with `List of`.
 5. The selected list is assumed to define the correct set. The pipeline does not combine or reconcile multiple lists.
-6. Text prompts are generated with one AI request per extracted item. Each prompt is a succinct but complete definition that does not contain the response term.
+6. A text run either generates one succinct answer-hiding definition per extracted response or selects existing prompt and response fields once and maps their exact row values deterministically.
 7. Image prompts use one shared, succinct image requirement derived from the author request.
 8. Each list entry is inspected for a structurally associated thumbnail or Wikimedia file link.
 9. A list-page thumbnail is accepted only when its filename, caption, alt text, surrounding entry text, metadata, and structural role support the requested image role.
@@ -52,7 +52,7 @@ Implementation must follow the root `AGENTS.md`, especially these consequences:
 11. Image evaluation is textual and structural. The model does not inspect image pixels.
 12. The pipeline does not evaluate visual coherence across the completed set. Coherence is assumed from using one authoritative list as the source of all entries.
 13. Items without a usable text prompt or image remain visible and unresolved for user review and manual completion.
-14. The production workflow and the AI Content Prompt Lab use the same orchestrator, prompts, contracts, and stage implementations.
+14. The production workflow and the AI Content Prompt Lab use the same orchestrator, contracts, schemas, and stage implementations. A Lab draft may intentionally override editable prompt settings for simulation; an unedited Lab draft uses the runtime defaults.
 
 ## Non-negotiable invariants
 
@@ -77,6 +77,9 @@ author request
   -> structural list entry
   -> response text
   -> text definition
+     OR
+  -> selected source prompt field + selected source response field
+  -> deterministic row mapping
      OR
   -> direct Wikimedia file
      OR
@@ -131,6 +134,7 @@ type AiContentAuthorRequest = {
 type AiContentIntent = {
   promptType: AiContentPromptType;
   responseType: 'text';
+  textPairingStrategy: 'definition' | 'source-field-mapping' | 'not-applicable';
   subject: string;
   listSearchQuery: string;
   imageRequirement: string; // empty for text runs
@@ -158,7 +162,7 @@ type WikipediaListDecision = {
 };
 ```
 
-The evaluator normally favors rank 1 and considers at most the first three real search results. It may select only a supplied `candidateId` or return `null`.
+The shared decision shape permits `null` for selectors that may legitimately decline a candidate. The authoritative list-page stage considers at most the first three real search results and requires one supplied `candidateId`, normally favoring rank 1.
 
 ### Structural list entries
 
@@ -169,6 +173,11 @@ type WikipediaListRegionCandidate = {
   heading: string;
   entryCount: number;
   sampleEntries: string[];
+  fields?: Array<{
+    fieldId: string;
+    label: string;
+    sampleValues: string[];
+  }>;
 };
 
 type WikipediaListEntry = {
@@ -181,6 +190,11 @@ type WikipediaListEntry = {
   normalizedResponseKey: string;
   directImageCandidateIds: string[];
   detailLinkCandidateIds: string[];
+  sourceFields?: Array<{
+    fieldId: string;
+    label: string;
+    value: string;
+  }>;
 };
 ```
 
@@ -246,7 +260,7 @@ type AiContentItemResolution = {
   itemId: string;
   response: string;
   promptType: AiContentPromptType;
-  sourcePath: 'text-definition' | 'list-page' | 'detail-page' | 'filename-pattern' | 'unresolved';
+  sourcePath: 'text-definition' | 'source-field-mapping' | 'list-page' | 'detail-page' | 'filename-pattern' | 'unresolved';
   prompt?: string;
   detailPageCandidateId?: string;
   selectedImageCandidateId?: string;
@@ -255,7 +269,7 @@ type AiContentItemResolution = {
 };
 ```
 
-The existing save/package pair shape may remain small, but the browser-local working record must retain the stage objects and provenance needed for review and diagnosis. The contract version must be incremented. Old v3 browser records must be rejected explicitly rather than reinterpreted through compatibility logic.
+The save/package pair shape remains small, while the browser-local working record retains the stage objects and provenance needed for review and diagnosis. These source-field additions remain optional in v4 persisted records, so the contract stays at version 4. Old v3 browser records are rejected explicitly rather than reinterpreted through compatibility logic.
 
 ## End-to-end pipeline
 
@@ -287,14 +301,14 @@ No AI-generated URL or page title is accepted. A failed API request is an explic
 
 ### Stage 3: select and retrieve one list page
 
-Run a strict AI evaluator over the real search candidates. It receives the author request, universal prompt type, requested subject or image role, and candidate objects. It returns one `selectedCandidateId` or `null`.
+Run a strict AI evaluator over the real search candidates. It receives the author request, universal prompt type, requested subject or image role, and candidate objects. When candidates exist, it must return exactly one supplied `selectedCandidateId`.
 
 Selection policy:
 
 1. Prefer the earliest search result.
 2. Depart from that order only when supplied title, snippet, or lead evidence shows a later result is a materially better list page.
 3. Never select a page outside the supplied candidates.
-4. If none is a plausible authoritative list, stop the run with a reviewable source-selection failure.
+4. An article containing the authoritative list remains eligible even when the article title does not begin with `List of` or the lead does not summarize its embedded table.
 
 The application then retrieves the selected page by page ID.
 
@@ -302,7 +316,7 @@ The application then retrieves the selected page by page ID.
 
 The application parses the selected page into bounded structural candidates: tables, semantic lists, and galleries. It excludes navigation boxes, references, unrelated sidebars, and page chrome before AI evaluation.
 
-If more than one plausible list region exists, a strict evaluator selects a supplied `regionId`. The application then materializes the entries from that region. AI does not write or normalize the member names.
+If more than one usable list region exists, a strict evaluator must select exactly one supplied `regionId`. The application then materializes the entries from that region. AI does not write or normalize the member names.
 
 Each entry records:
 
@@ -321,7 +335,9 @@ If the application cannot establish at least one source-anchored entry, the run 
 ```text
 authoritative WikipediaListEntry[]
   -> promptType = text
-       -> one definition request per entry
+       -> definition strategy: one definition request per entry
+       OR
+       -> source-field strategy: select two real fields once, then map rows deterministically
   -> promptType = image
        -> one image-source resolution per entry
 ```
@@ -330,7 +346,9 @@ The fork applies to the entire run. Per-item direct/detail image routing is not 
 
 ## Text branch
 
-For every authoritative list entry, run one strict AI definition request containing:
+The interpretation stage first chooses one text strategy for the whole run.
+
+For the definition strategy, run one strict AI definition request for every authoritative list entry containing:
 
 - the exact response term;
 - the author request;
@@ -348,6 +366,8 @@ Acceptance rules:
 - one result maps to exactly one `itemId`.
 
 A failed or rejected definition leaves that item unresolved and editable in review. Other items remain available.
+
+For the source-field strategy, table extraction preserves stable field IDs, exact header labels, sample values, and exact values for every row. One strict AI request selects a distinct prompt field ID and response field ID from those supplied fields. MoFaCTS then constructs every pair in authoritative row order without further AI calls. Empty selected values and duplicate prompt values remain explicitly unresolved; the model may not invent a value or transformation.
 
 ## Image branch
 
@@ -438,6 +458,7 @@ The Lab exposes:
   - request interpretation and list-search intent;
   - Wikipedia list-page candidate selection;
   - list-region selection when needed;
+  - prompt and response source-field selection;
   - per-item text definition;
   - direct image-candidate evaluation;
   - ambiguous detail-link evaluation;
@@ -593,10 +614,12 @@ Gate: every item can be traced to a source locator on the one selected page.
 
 ### Phase 3: text branch
 
-1. Implement one definition call per entry.
-2. Assign the response from the list entry, never from the model.
-3. Validate answer leakage and definition completeness.
-4. Preserve per-item failures as unresolved review rows.
+1. Implement one definition call per entry for definition runs.
+2. Preserve table header identities and exact row values for source-field runs.
+3. Select the source prompt and response fields once from supplied field IDs, then construct all row pairs deterministically.
+4. Assign responses from source entries, never from model-generated values.
+5. Validate answer leakage for definitions and empty or duplicate mapped fields.
+6. Preserve per-item failures as unresolved review rows.
 
 Gate: a model cannot add, remove, reorder, or rename list items.
 
@@ -664,13 +687,15 @@ Gate: code, tests, Prompt Lab, Creator behavior, and documentation describe one 
 
 - Search returns three real pages; evaluator selects only one supplied candidate ID.
 - Evaluator returns an invented ID, title, or URL; validation rejects it.
-- No search result is a plausible list; source selection fails explicitly.
+- The highest-ranked subject article contains the authoritative list but is not titled `List of ...`; it remains selectable.
 - A page contains content tables plus navigation tables; only the selected content region supplies items.
 - Entry labels with footnotes, abbreviations, and redirects preserve display text and separate normalized keys.
 
 ### Text branch
 
-- Every extracted item receives exactly one definition request.
+- A definition run gives every extracted item exactly one definition request.
+- A source-field run makes one field-selection request and no per-item definition requests.
+- English Delphic-maxim text maps deterministically to the exact Stobaeus `No.` value for all 147 rows.
 - Definitions cannot add, remove, rename, or reorder responses.
 - A definition containing the response term is rejected and left reviewable.
 - One failed definition does not erase successful items.
@@ -752,7 +777,7 @@ The rebuild is complete only when all of the following are true:
 - One real Wikipedia list page defines the complete item set.
 - AI never originates an item, page, link, URL, or Wikimedia filename; the application may predict one exact title only after one validated image agrees with a response-bearing canonical filename observed on another authoritative item page, and Wikimedia canonical resolution is authoritative.
 - Prompt type is universal and response type is text.
-- Text definitions are generated individually and do not reveal the response.
+- Text runs either generate individual answer-hiding definitions or map two selected source fields deterministically without per-item AI calls.
 - Image items first follow the explicit direct-list-image or linked-detail-page branch; after one validated image agrees with a response-bearing canonical filename observed for another item, the current and remaining items may use the recorded deterministic filename-pattern path, with queued exceptions returning to individual resolution after the batch.
 - Image candidate decisions use only supplied IDs and textual/structural evidence.
 - Missing outputs remain visible for manual completion.
