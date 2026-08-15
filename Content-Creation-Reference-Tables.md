@@ -58,10 +58,21 @@ These names align with `mofacts/client/lib/tooltipContent.ts` and [Audio & Speec
 | `prestimulusDisplay` | string | n/a | Intertrial prompt text. |
 | `progressReporterParams` | array[6] | `[0.7,30,60,30,90,60]` | Progress-report tuning values. |
 | `disableProgressReport` | `"true"` \| `"false"` | `"false"` | Hides progress report when `"true"`. |
-| `loadbalancing` | `"min"` \| `"max"` | n/a | Condition assignment strategy. |
+| `loadbalancing` | `"min"` \| `"max"` | n/a | Assigns a new participant to an experiment condition from the root TDF's condition counts. See [Condition load balancing](#condition-load-balancing). |
 | `countcompletion` | `"beginning"` \| `"end"` \| integer/string | n/a | When condition counts increment. |
 | `simTimeout` | integer/string (ms) | n/a | Simulation-only timing. |
 | `simCorrectProb` | number/string `0..1` | n/a | Simulation-only correctness probability. |
+
+### Condition load balancing
+
+Use `loadbalancing` on a root TDF that lists experiment conditions. It applies only when MoFaCTS assigns a condition to a participant who does not already have one; a returning participant keeps their previously assigned condition.
+
+MoFaCTS tracks one count per condition in the root TDF. That counter increments at the `countcompletion` milestone: `"beginning"` increments after assignment, `"end"` increments when the lesson finishes, and a number increments when the participant reaches that unit. Counts therefore do not necessarily mean completed participants.
+
+- `"min"` selects randomly among the condition or conditions with the **lowest** count. This is the usual choice when you want the most direct balancing. For counts `[3, 4, 4]`, it always assigns the next participant to the condition with count `3`.
+- `"max"` selects randomly among every condition whose count is **below the current highest** count. It deliberately excludes the condition or conditions tied for the highest count; it does *not* select the most-filled condition. For counts `[3, 4, 5]`, it selects randomly between the conditions with counts `3` and `4`, never the one with `5`.
+
+When every condition has the same count, both modes select randomly from all conditions. `"max"` can make several lower-count conditions eligible at once, while `"min"` limits selection to the least-filled condition or tied least-filled conditions.
 
 ### Audio/Speech fields in `setspec`
 
