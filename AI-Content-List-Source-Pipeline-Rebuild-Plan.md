@@ -316,7 +316,7 @@ The application then retrieves the selected page by page ID.
 
 The application parses the selected page into bounded structural candidates: tables, semantic lists, and galleries. It excludes navigation boxes, references, unrelated sidebars, and page chrome before AI evaluation.
 
-If more than one usable list region exists, a strict evaluator must select exactly one supplied `regionId`. The application then materializes the entries from that region. AI does not write or normalize the member names.
+For a source-field-mapping run, the application removes regions that do not expose at least two table fields before selection. If no compatible region remains, the run stops at this boundary. For other runs, every usable structural region remains eligible. If more than one eligible list region exists, a strict evaluator must select exactly one supplied `regionId`. The application then materializes the entries from that region. AI does not write or normalize the member names.
 
 Each entry records:
 
