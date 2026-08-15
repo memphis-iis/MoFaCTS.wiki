@@ -1,6 +1,6 @@
 ﻿# Student Overview
 
-**Last Updated:** 2026-05-23 | **For:** Students
+**Last Updated:** 2026-08-08 | **For:** Students
 
 ## What is the MoFaCTS system?
 
@@ -32,11 +32,21 @@ For each lesson, the dashboard shows how many questions you've answered (Total T
 
 Lessons you haven't started yet show a green **Start** button. Once you begin, that changes to a blue **Continue** button and all your statistics become visible. The dashboard automatically sorts your recently practiced lessons to the top, making it easy to jump right back in.
 
+The lesson **Settings** panel can also reset your own progress after an explicit confirmation. Reset removes your saved practice history and model state for that lesson and cannot be undone. MoFaCTS blocks this action for lessons tied to a course in which you are enrolled so shared course progress is not reset accidentally.
+
 If you do not see an expected lesson, confirm that your enrollment and assignment were recorded for the correct class/section. Public lessons and explicitly shared lessons can appear without any class assignment.
 
 On narrow screens, the dashboard changes from a table into stacked lesson cards:
 
 ![Learning dashboard on mobile](images/screenshots/12-learning-dashboard-mobile.png)
+
+### My Learning
+
+Open **My learning** directly below **Practice** in the learner menu to review study sets you have already practiced. Study sets without any recorded practice are not shown. The most recently practiced set is selected by default, and you can switch between the last 7 days, the last 30 days, and all recorded practice for that set.
+
+The page summarizes accuracy when correct/incorrect scoring applies, unique items practiced, active practice minutes, practice days, recent activity, attempts, and the last-practiced date. Model-backed study sets can also show an estimated probability of answering correctly, the challenge target, and counts above and below that target. These values are learning estimates, not grades. AutoTutor and other lesson types omit measures that do not apply rather than displaying zero or a substitute value.
+
+Use **Refresh** to recalculate the page from your current history, or **Continue practice** to return to the selected study set. The 28-day activity strip and modeled-status graphics include adjacent numerical detail so the information does not depend on color or hover.
 
 ### What is optimal learning?
 
