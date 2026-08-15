@@ -1,0 +1,21 @@
+# Blocks practice mode
+
+Blocks is an individual, game-shaped practice option available from the practice menu beside **Start** for eligible lessons. It uses the same learner response assessment, history logging, and adaptive-model updates as ordinary practice.
+
+## Eligibility
+
+Blocks appears only for available, incomplete, direct-practice TDF packages made entirely of conventional learning-session card units (instruction-only units may appear between them). It is not available for condition pools, multi-TDF lessons, SPARC, video, AutoTutor, assessment units, repair-required content, or completed lessons.
+
+## How a run works
+
+The learner places three fixed-orientation pieces on a 10 by 10 board. Full rows and columns clear and score points. After all three pieces are placed, the board locks and MoFaCTS shows the next ordinary practice question.
+
+- A correct answer writes normal learning evidence and awards a fresh tray of three pieces.
+- An incorrect answer writes normal learning evidence but awards no pieces; the board remains locked until a later question is answered correctly.
+- A run ends when none of the remaining pieces fits, or when the ordinary lesson sequence is complete.
+
+The board and score are intentionally in-memory only. Leaving, reloading, or starting a new Blocks run starts a new board, while already submitted learning evidence remains in the learner's history.
+
+## Attribution
+
+The puzzle mechanics are adapted from [viliceq/10block](https://github.com/viliceq/10block), commit `93dfa7eaf785043d038a4e5f20ba358d90f6edd9`, under the MIT License. MoFaCTS uses its own Svelte interface and learning integration.
