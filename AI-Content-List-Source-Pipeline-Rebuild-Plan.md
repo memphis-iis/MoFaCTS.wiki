@@ -8,7 +8,7 @@ This plan supersedes the pipeline assumptions in `ai-content-creator-cleanup-pla
 
 ## Implementation outcome
 
-- The Creator and Prompt Lab now call the same `runAiContentPipeline` orchestrator, retrieve the same Admin-configured AI Content capability, and use the orchestrator's one default strict stage caller. The Creator retains only its distinct author-input, browser persistence, editable review/localization, and save responsibilities.
+- The Creator and Prompt Lab call the same `runAiContentPipeline` orchestrator. The proven Prompt Lab retains its Admin Tests capability method and explicit stage caller unchanged; the Creator reaches the same request builder and server executor through a scoped adapter. The Creator retains only its distinct author-input, browser persistence, editable review/localization, and save responsibilities.
 - Wikipedia search results, one selected list page, one selected structural region, and its extracted entries define the item set. Model-selected pages, regions, links, and images are constrained to application-supplied opaque IDs.
 - Text runs issue one validated definition call per source entry. Image runs expose and trace the direct-list-image and linked-detail-page branches.
 - Image runs resolve files individually and test each new successful canonical filename against earlier successes until one pair establishes an exact rule. They then batch-resolve later predicted `File:` titles canonically and individually retry only queued exceptions after the deterministic pass.

@@ -118,7 +118,7 @@ On mobile, the content creator keeps the same step order in a narrower layout:
 
 ![Manual content creator on mobile](images/screenshots/13-content-create-mobile.png)
 
-Use **AI Content Creator** for assisted authoring. An administrator first configures the OpenRouter API key, model, and baseline reasoning level in the **Admin Control Panel**. Enter authoring notes, choose a learning or assessment session, and press **Submit**. One run creates either text prompts or image prompts; responses are always text. While it runs, the green status region names the current pipeline stage and item. The Creator uses the same AI Content pipeline, Admin-configured capability, and strict stage-request caller as the Admin Prompt Lab; its separate interface is retained for author input, review, image replacement, and save.
+Use **AI Content Creator** for assisted authoring. An administrator first configures the OpenRouter API key, model, and baseline reasoning level in the **Admin Control Panel**. Enter authoring notes, choose a learning or assessment session, and press **Submit**. One run creates either text prompts or image prompts; responses are always text. While it runs, the green status region names the current pipeline stage and item. The Creator uses the same AI Content pipeline and request semantics as the Admin Prompt Lab through a Creator-scoped adapter; the proven Lab call path remains unchanged. Its separate interface is retained for author input, review, image replacement, and save.
 
 The review shows each text stimulus or image slot and its **Correct response**. You can choose or drop a replacement image for an unresolved slot. Missing images remain visible with a reason, and final save is blocked until every required image is complete.
 
