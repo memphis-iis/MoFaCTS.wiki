@@ -124,7 +124,7 @@ The review shows each text stimulus or image slot and its **Correct response**. 
 
 The creator keeps one overwrite-only working record and its images in this browser's IndexedDB. The server does not store AI drafts, revisions, or draft images; it is used to authenticate model calls and to process the final explicit save. The browser-local record resumes after reload and is cleared after a successful save or explicit discard.
 
-MoFaCTS searches for a pre-existing Wikipedia page containing the requested list and uses one table, list, or gallery on that page as the complete item set; the article title does not have to begin with **List of**. Page and region selection must choose one of the candidates supplied by the application. The model does not generate members, URLs, or filenames.
+MoFaCTS deterministically constructs a concise list search from the model-interpreted core subject, searches for a pre-existing Wikipedia page containing the requested list, and uses one table, list, or gallery on that page as the complete item set; the article title does not have to begin with **List of**. Page and region selection must choose one of the candidates supplied by the application. The model does not generate search queries, members, URLs, or filenames.
 
 Text runs use one of two strategies. For a definition request, each source item remains the correct response and receives one succinct, answer-hiding definition. For a source-field request such as “show the state and answer with its capital” or “show the English Delphic maxim and answer with its number,” one bounded AI stage selects two real table columns and MoFaCTS constructs every pair deterministically from the exact row values. The mapping strategy makes no per-item definition calls.
 
