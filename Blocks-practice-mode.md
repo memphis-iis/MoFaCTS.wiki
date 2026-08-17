@@ -10,6 +10,8 @@ Blocks appears only for available, incomplete, direct-practice TDF packages made
 
 The learner places three fixed-orientation pieces on a 10 by 10 board. Full rows and columns clear and score points. After all three pieces are placed, the board locks and MoFaCTS shows the next ordinary practice question.
 
+On mobile, the board occupies the question area while pieces are available. Emptying the tray slides the board down to reveal the question; after a correct answer, the refreshed board slides back into place. This motion is suppressed when the learner requests reduced motion.
+
 - A correct answer writes normal learning evidence and awards a fresh tray of three pieces.
 - An incorrect answer writes normal learning evidence but awards no pieces; the board remains locked until a later question is answered correctly.
 - A run ends when none of the remaining pieces fits, or when the ordinary lesson sequence is complete.
