@@ -4,7 +4,7 @@
 
 MoFaCTS runs a periodic, observation-only confidentiality and account-compromise audit of `https://mofacts.optimallearning.org`. A red report is evidence for remediation. It does not stop services, change Caddy or UFW, block traffic, deploy code, or affect real accounts.
 
-The audit is deliberately separate from the application and its deployment process. MoFaCTS has no report-ingestion endpoint, audit database collection, audit administrator page, ingestion secret, or required source-revision build setting.
+The scanners are separate from application deployment, but their sanitized reports are delivered to MoFaCTS through one authenticated ingestion endpoint. Administrators review them at `/admin/security-audits`. The audit still has no authority to deploy, reconfigure, block, or remediate production.
 
 ## What runs
 
@@ -20,11 +20,14 @@ The Sidecar is not part of scheduled execution. It remains available only for ma
 
 ## Reports
 
-Every run creates a bounded, sanitized canonical JSON report. The runner encrypts it with RSA-OAEP-SHA256 and AES-256-GCM, uploads only the encrypted envelope as a 90-day Actions artifact, and deletes the plaintext and raw scanner output.
+Every run creates a bounded, sanitized canonical JSON report. The runner stores it in MoFaCTS and also encrypts it with RSA-OAEP-SHA256 and AES-256-GCM as a 90-day recovery artifact. Plaintext and raw scanner output are deleted from the runner.
 
 - A `FAIL` is a security finding. It does not make production unavailable and does not fail the workflow.
-- An `ERROR` means authoritative evidence could not be obtained. The encrypted report is uploaded, then the workflow fails so the execution problem is visible.
+- An `ERROR` means authoritative evidence could not be obtained. The report is stored and the encrypted copy is uploaded, then the workflow fails so the execution problem is visible.
+- Failure to store the report makes the workflow fail.
 - Workflow logs contain only generic messages and encrypted-artifact metadata.
+
+The admin page receives only report summaries. Full findings are available through five-minute, single-use JSON and escaped HTML downloads. Reports expire automatically after 90 days. Exposure reports show a stale warning after 36 hours; full reports show one after eight days.
 
 Download the artifact from its Actions run. From `C:\dev\MoFaCTS\mofacts`, decrypt it into a new file with the operator-held private key:
 
@@ -36,13 +39,14 @@ The decryptor authenticates the ciphertext and verifies the report's canonical S
 
 ## Protected setup
 
-The protected GitHub environment `production-security-audit` contains only the dedicated audit SSH host/user/key and known-hosts line, synthetic-account fixture JSON, and dedicated IMAPS password. `AUDIT_REPORT_ENCRYPTION_PUBLIC_KEY` is a protected environment variable containing the RSA public key; it is not secret.
+The protected GitHub environment `production-security-audit` contains the dedicated audit SSH host/user/key and known-hosts line, synthetic-account fixture JSON, dedicated IMAPS password, and `AUDIT_REPORT_INGEST_SECRET`. The production application receives the same value as `MOFACTS_SECURITY_AUDIT_INGEST_SECRET`. `AUDIT_REPORT_ENCRYPTION_PUBLIC_KEY` is a protected environment variable containing the RSA public key; it is not secret.
 
 The matching private key stays only with authorized operators. It must not be stored in GitHub, MoFaCTS settings, the production host, or source control. Generate a 3072-bit pair with:
 
 ```powershell
 openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out mofacts-security-audit-private.pem
 openssl pkey -in mofacts-security-audit-private.pem -pubout -out mofacts-security-audit-public.pem
+openssl rand -base64 48
 ```
 
 On the host, install `deploy/security-audit/host-exposure-audit.sh` as a root-owned forced command and `security-audit.conf.example` as `/etc/mofacts/security-audit.conf` with `root:root` ownership and mode `0600`. Configure exact management CIDRs and current service/container identities. The SSH key must permit no shell, PTY, forwarding, agent forwarding, X11 forwarding, or arguments.
@@ -57,6 +61,6 @@ Use a dedicated IMAPS mailbox for reset links. Retain the prior run's message lo
 
 ## First run
 
-Run the first manual `full` audit only after the forced host command, UFW management CIDRs, encryption public key, mailbox, and fixtures are installed. Expected initial findings may include anonymous login-token issuance for an existing passwordless participant, unauthenticated Redis, missing HSTS or CSP, session lifetime above 30 days, and authentication paths logging personal identifiers.
+Run the first manual `full` audit only after the forced host command, UFW management CIDRs, encryption public key, matching ingestion key, mailbox, and fixtures are installed. Expected initial findings may include anonymous login-token issuance for an existing passwordless participant, unauthenticated Redis, missing HSTS or CSP, session lifetime above 30 days, and authentication paths logging personal identifiers.
 
 Do not change those systems while interpreting the report. Open separately scoped remediation work, verify it, and let the next scheduled report record the result.
