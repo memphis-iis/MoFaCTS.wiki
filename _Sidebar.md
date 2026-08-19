@@ -58,6 +58,7 @@
 ## For Administrators and Deployers
 
 - [Deployment Guide](Deployment-Guide)
+- [Security Audit Operations](Security-Audit-Operations)
 - [Remote Install](Remote-Install)
 - [Runtime Settings Reference](Settings-json-Reference)
 - [Admin Features Reference](Admin-Reference)

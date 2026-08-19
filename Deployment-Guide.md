@@ -26,6 +26,7 @@ MoFaCTS deploys from root `deploy/` in the main repository. This Docker Compose 
 - Main repo: https://github.com/memphis-iis/mofacts
 - Runtime settings reference: [Settings-json-Reference](Settings-json-Reference)
 - Security policy: https://github.com/memphis-iis/mofacts/blob/main/SECURITY.md
+- Periodic production evidence: [Security Audit Operations](Security-Audit-Operations)
 
 ## Minimum Prerequisites
 
