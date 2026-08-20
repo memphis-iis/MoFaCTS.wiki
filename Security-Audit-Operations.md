@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-19 | **For:** Production administrators and security reviewers | **Level:** Advanced
 
-MoFaCTS runs a periodic, observation-only confidentiality and account-compromise audit of `https://mofacts.optimallearning.org`. A red report is evidence for remediation. It does not stop services, change Caddy or UFW, block traffic, deploy code, or affect real accounts.
+MoFaCTS runs a periodic, observation-only confidentiality and account-compromise audit of `https://mofacts.optimallearning.org`. A red report is evidence for remediation. It does not stop services, change the reverse proxy or UFW, block traffic, deploy code, or affect real accounts.
 
 The scanners are separate from application deployment, but their sanitized reports are delivered to MoFaCTS through one authenticated ingestion endpoint. Administrators review them at `/admin/security-audits`. The audit still has no authority to deploy, reconfigure, block, or remediate production.
 
@@ -12,7 +12,7 @@ The scanners are separate from application deployment, but their sanitized repor
 - Monday at 06:00 UTC: all four sections, adding authentication and repository/image controls.
 - Manual Actions runs: `exposure` or `full`.
 
-The external runner resolves every A/AAAA address, scans public TCP and selected UDP ports, validates redirects, certificates, TLS protocols/ciphers, WebSockets, and security headers. An exact UDP `open` result fails, only complete `closed` results pass, and `open|filtered` or incomplete evidence is an `ERROR`. TLS review evaluates enumerated cipher entries rather than matching normal `compressors: NULL` output. The forced host command checks sockets, Docker publications, UFW, Caddy routes, MongoDB, Redis, the running image digest, and Sidecar bindings. Full runs add deterministic Playwright/DDP tests with synthetic accounts and source/dependency/image checks.
+The external runner resolves every A/AAAA address, scans public TCP and selected UDP ports, validates redirects, certificates, TLS protocols/ciphers, WebSockets, and security headers. An exact UDP `open` result fails, only complete `closed` results pass, and `open|filtered` or incomplete evidence is an `ERROR`. TLS review evaluates enumerated cipher entries rather than matching normal `compressors: NULL` output. The forced host command checks sockets, Docker publications, UFW, the active Apache HTTPS virtual host and upstreams, MongoDB, Redis, the running image digest, and Sidecar bindings. Full runs add deterministic Playwright/DDP tests with synthetic accounts and source/dependency/image checks.
 
 The report's source revision identifies the audit workflow checkout. It does not claim that production was deployed from a clean working tree.
 
