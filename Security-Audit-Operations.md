@@ -12,7 +12,7 @@ The scanners are separate from application deployment, but their sanitized repor
 - Monday at 06:00 UTC: all four sections, adding authentication and repository/image controls.
 - Manual Actions runs: `exposure` or `full`.
 
-The external runner resolves every A/AAAA address, scans public TCP and selected UDP ports, validates redirects, certificates, TLS protocols/ciphers, WebSockets, and security headers. The forced host command checks sockets, Docker publications, UFW, Caddy routes, MongoDB, Redis, the running image digest, and Sidecar bindings. Full runs add deterministic Playwright/DDP tests with synthetic accounts and source/dependency/image checks.
+The external runner resolves every A/AAAA address, scans public TCP and selected UDP ports, validates redirects, certificates, TLS protocols/ciphers, WebSockets, and security headers. An exact UDP `open` result fails, only complete `closed` results pass, and `open|filtered` or incomplete evidence is an `ERROR`. TLS review evaluates enumerated cipher entries rather than matching normal `compressors: NULL` output. The forced host command checks sockets, Docker publications, UFW, Caddy routes, MongoDB, Redis, the running image digest, and Sidecar bindings. Full runs add deterministic Playwright/DDP tests with synthetic accounts and source/dependency/image checks.
 
 The report's source revision identifies the audit workflow checkout. It does not claim that production was deployed from a clean working tree.
 
@@ -57,10 +57,10 @@ The complete setup and configuration inventory are in the repository's [periodic
 
 Use a dedicated empty tenant containing two learners, two teachers, a synthetic audit administrator, reset, expiry, and lockout identities plus an existing incomplete passwordless-study participant. Provide only minimum synthetic course, history, dashboard, experiment, settings, route, and export state. Add recognizable canaries to synthetic records so cross-user leakage can be detected without retaining raw payloads.
 
-Use a dedicated IMAPS mailbox for reset links. Retain the prior run's message long enough to test token expiry. Brute-force probes run last and may affect only the lockout canary and unique synthetic throttle identifiers.
+Use a dedicated IMAPS mailbox for reset links. Retain the prior run's message long enough to test token expiry. Failed authorization probes appear under deterministic non-secret category-and-position IDs; reset-token and throttle failures use fixed subprobe IDs. Evidence is bounded and never includes fixture arguments, identities, tokens, or response bodies. Brute-force probes run last and may affect only the lockout canary and unique synthetic throttle identifiers.
 
 ## First run
 
-Run the first manual `full` audit only after the forced host command, UFW management CIDRs, encryption public key, matching ingestion key, mailbox, and fixtures are installed. Expected initial findings may include anonymous login-token issuance for an existing passwordless participant, unauthenticated Redis, missing HSTS or CSP, session lifetime above 30 days, and authentication paths logging personal identifiers.
+Run the first manual `full` audit only after the forced host command, UFW management CIDRs, encryption public key, matching ingestion key, mailbox, and fixtures are installed. Passwordless experiment sessions are expected to receive anonymous resume tokens; the audit tests that they remain contained to the sealed experiment target. Other initial findings may include unauthenticated Redis or missing CSP.
 
 Do not change those systems while interpreting the report. Open separately scoped remediation work, verify it, and let the next scheduled report record the result.
