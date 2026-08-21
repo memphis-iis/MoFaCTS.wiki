@@ -16,7 +16,7 @@ On mobile, the board occupies the question area while pieces are available. Empt
 - An incorrect answer writes normal learning evidence but awards no pieces; the board remains locked until a later question is answered correctly.
 - A run ends when none of the remaining pieces fits, or when the ordinary lesson sequence is complete.
 
-The board and score are intentionally in-memory only. Leaving, reloading, or starting a new Blocks run starts a new board, while already submitted learning evidence remains in the learner's history.
+The board and score are intentionally in-memory only. Reloading keeps the learner in the same lesson and Blocks mode but starts a new board. Leaving or starting another Blocks run also starts a new board, while already submitted learning evidence remains in the learner's history.
 
 ## Attribution
 
