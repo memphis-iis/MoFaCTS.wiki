@@ -165,9 +165,10 @@ Check `/etc/apache2/sites-enabled/000-default-le-ssl.conf` contains:
 ```apache
 RequestHeader set X-Forwarded-Proto "https"
 RequestHeader set X-Forwarded-Port "443"
+Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' wss://mofacts.optimallearning.org; media-src 'self' blob:; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
 
-ProxyPass /websocket ws://localhost:3000/websocket
-ProxyPassMatch ^/sockjs/(.*)/websocket ws://localhost:3000/sockjs/$1/websocket
+ProxyPass /websocket ws://127.0.0.1:3000/websocket
+ProxyPassMatch ^/sockjs/(.*)/websocket ws://127.0.0.1:3000/sockjs/$1/websocket
 
 ProxyPass / http://127.0.0.1:3000/
 ProxyPassReverse / http://127.0.0.1:3000/
@@ -183,6 +184,8 @@ Reload:
 sudo apache2ctl configtest
 sudo systemctl reload apache2
 ```
+
+Keep this policy in report-only mode while reviewing browser violation events. It does not satisfy the enforced-CSP audit control. Replace it with an enforced `Content-Security-Policy` header only after every required source has been narrowly classified and tested.
 
 ### 5) Validate edge
 
