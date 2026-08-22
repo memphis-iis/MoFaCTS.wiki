@@ -12,7 +12,7 @@ The scanners are separate from application deployment, but their sanitized repor
 - Monday at 06:00 UTC: all four sections, adding authentication and repository/image controls.
 - Manual Actions runs: `exposure` or `full`.
 
-The external runner resolves every A/AAAA address, scans public TCP and selected UDP ports, validates redirects, certificates, TLS protocols/ciphers, WebSockets, and security headers. An exact UDP `open` result fails, only complete `closed` results pass, and `open|filtered` or incomplete evidence is an `ERROR`. TLS review evaluates enumerated cipher entries rather than matching normal `compressors: NULL` output. The forced host command checks sockets, Docker publications, UFW, the active Apache HTTPS virtual host and upstreams, MongoDB, Redis, the running image digest, and Sidecar bindings. Full runs add deterministic Playwright/DDP tests with synthetic accounts and source/dependency/image checks. Authorization failures use stable semantic probe IDs, and passwordless containment reports each sealed-target boundary separately; anonymous resume-token issuance is expected to pass.
+The external runner resolves every A/AAAA address, scans public TCP and selected UDP ports, validates redirects, certificates, TLS protocols/ciphers, WebSockets, and security headers. An exact UDP `open` result fails, only complete `closed` results pass, and `open|filtered` or incomplete evidence is an `ERROR` with the exact endpoint and state. An inherently inconclusive completed probe remains visible but is not labeled as a scanner execution failure. TLS review evaluates enumerated cipher entries rather than matching normal `compressors: NULL` output. The forced host command checks sockets, Docker publications, UFW, the active Apache HTTPS virtual host and upstreams, MongoDB, Redis, the running image digest, and Sidecar bindings, reporting stable sub-probe outcomes and unexpected listener endpoints. Full runs add deterministic Playwright/DDP tests with synthetic accounts and separate runtime/development dependency checks. Authorization failures use stable semantic probe IDs, and passwordless containment reports each sealed-target boundary with impact-specific severity; anonymous resume-token issuance is expected to pass.
 
 The report's source revision identifies the audit workflow checkout. It does not claim that production was deployed from a clean working tree.
 
@@ -23,7 +23,7 @@ The Sidecar is not part of scheduled execution. It remains available only for ma
 Every run creates a bounded, sanitized canonical JSON report. The runner stores it in MoFaCTS and also encrypts it with RSA-OAEP-SHA256 and AES-256-GCM as a 90-day recovery artifact. Plaintext and raw scanner output are deleted from the runner.
 
 - A `FAIL` is a security finding. It does not make production unavailable and does not fail the workflow.
-- An `ERROR` means authoritative evidence could not be obtained. The report is stored and the encrypted copy is uploaded, then the workflow fails so the execution problem is visible.
+- An `ERROR` means the result is not authoritative. Missing tools, malformed output, and unavailable fixtures enter `executionErrors` and fail the workflow after report storage. A completed but inherently inconclusive probe stays visible as `ERROR` without being counted as a vulnerability or workflow execution failure.
 - Failure to store the report makes the workflow fail.
 - Workflow logs contain only generic messages and encrypted-artifact metadata.
 
@@ -49,7 +49,7 @@ openssl pkey -in mofacts-security-audit-private.pem -pubout -out mofacts-securit
 openssl rand -base64 48
 ```
 
-On the host, install `deploy/security-audit/host-exposure-audit.sh` as a root-owned forced command and `security-audit.conf.example` as `/etc/mofacts/security-audit.conf` with `root:root` ownership and mode `0600`. Configure exact management CIDRs and current service/container identities. The SSH key must permit no shell, PTY, forwarding, agent forwarding, X11 forwarding, or arguments.
+On the host, install `deploy/security-audit/host-exposure-audit.sh` as a root-owned forced command and `security-audit.conf.example` as `/etc/mofacts/security-audit.conf` with `root:root` ownership and mode `0600`. Reinstall the tracked script after scanner updates so the report receives the current listener, firewall, MongoDB, and Redis sub-probe evidence. Configure exact management CIDRs and current service/container identities. The SSH key must permit no shell, PTY, forwarding, agent forwarding, X11 forwarding, or arguments.
 
 The complete setup and configuration inventory are in the repository's [periodic audit deployment guide](https://github.com/memphis-iis/mofacts/blob/main/docs/deployment/security-audit.md).
 
@@ -57,7 +57,7 @@ The complete setup and configuration inventory are in the repository's [periodic
 
 Use a dedicated empty tenant containing two learners, two teachers, a synthetic audit administrator, reset, expiry, and lockout identities plus an existing incomplete passwordless-study participant. Provide only minimum synthetic course, history, dashboard, experiment, settings, route, and export state. Add recognizable canaries to synthetic records so cross-user leakage can be detected without retaining raw payloads.
 
-Use a dedicated IMAPS mailbox for reset links. Retain the prior run's message long enough to test token expiry. Failed authorization probes appear under deterministic non-secret category-and-position IDs; reset-token and throttle failures use fixed subprobe IDs. Evidence is bounded and never includes fixture arguments, identities, tokens, or response bodies. Brute-force probes run last and may affect only the lockout canary and unique synthetic throttle identifiers.
+Use a dedicated IMAPS mailbox for reset links. Retain messages older than the configured one-hour lifetime so expiration can be tested. The scanner never treats a merely prior-run message as expired without checking its timestamp. Failed authorization probes appear under deterministic semantic IDs; reset-token and throttle failures use fixed subprobe IDs. Evidence is bounded and never includes fixture arguments, identities, tokens, or response bodies. Brute-force probes run last and may affect only the lockout canary and unique synthetic throttle identifiers.
 
 ## First run
 
