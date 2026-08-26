@@ -214,6 +214,8 @@ Means:
 
 Defines the **conditional rules** for when to add questions during videos.
 
+Rules are parsed as data, not JavaScript. Conditions may contain `C<cluster>S<stimulus>` outcome references, `NOT`, `AND`, `OR`, parentheses, Boolean literals, and explicit numeric comparisons/arithmetic. Actions are typed `C<cluster>S<stimulus>` references with an optional non-negative `AT` time and optional `CHECKPOINT`; no action text is executed. Each rule is limited to 4 KiB, 256 syntax nodes, depth 32, and 256 scheduled actions. Malformed tokens or trailing input fail validation.
+
 **Example:**
 ```json
 "adaptiveLogic": {
