@@ -47,6 +47,7 @@
 - [Data Output and Reports](Data-Output)
 - [Data Privacy, IRB, and FERPA Notes](Data-Privacy-IRB-FERPA-Notes)
 - [Experiment Routes](Experiment-Routes)
+- [Public Demonstrations](Public-Demos)
 - [TDF Field Reference](TDF-Field-Reference)
 - [Learning Algorithms Reference](Learning-Algorithms-Reference)
 - [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic))
