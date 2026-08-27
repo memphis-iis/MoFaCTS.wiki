@@ -1,6 +1,6 @@
 # Public demonstrations
 
-**Last Updated:** 2026-08-26 | **For:** Administrators, content owners, and researchers
+**Last Updated:** 2026-08-27 | **For:** Administrators, content owners, and researchers
 
 The public overview offers three anonymous product demonstrations. These are product demonstration sessions, not human-subject research, and their activity must not be used for effectiveness claims or presented as observed research results.
 
@@ -14,11 +14,13 @@ Only the active kind, resolved target, and expiry are kept in tab session storag
 
 The canonical packages are in `C:\dev\mofacts_config`:
 
-- `Public Demo Student Maps`: 12 attributed WebP maps derived from Wiki World Maps; typed recall, immediate feedback, standard adaptive scheduling, 12 scored responses or four minutes.
-- `Public Demo Teacher AutoTutor`: the Natural Selection SPARC AutoTutor content using `openai/gpt-5.4-nano`, the live configured OpenRouter provider, the regular 25-turn limit, and the $0.20 session cost cap. There is no scripted or alternate-model substitute.
+- `Public Demo Student Maps`: a complete copy of the 200-country Wiki World Maps package, including its attributed WebP maps, typed recall, immediate feedback, and standard adaptive scheduling. The copy differs only by the experiment target required for public-demo routing.
+- `Public Demo Teacher AutoTutor`: a complete copy of the existing Natural Selection SPARC AutoTutor package. The copy differs only by the experiment target required for public-demo routing. It uses the administrator-configured OpenRouter credential and model, the regular 25-turn limit, and the $0.20 session cost cap. There is no scripted substitute.
 - `Public Demo Researcher 2x2`: a root TDF with adaptive/fixed scheduling crossed with typed/multiple-choice response. It uses `loadbalancing: "min"` and `countcompletion: "beginning"`; returning participants keep their assigned child TDF. The completion table is explicitly illustrative mock data.
 
-Upload each complete package through the normal package workflow. Condition filenames and stimulus references are package-owned. Do not edit the canonical 200-country Wiki World Maps lesson to alter the public subset.
+Upload all three public-demo packages through the normal package workflow. Each TDF carries its stable production identity, and the researcher root carries the ordered IDs of its four condition TDFs. The canonical Wiki World Maps and Natural Selection packages remain separate from their public-demo copies through different TDF IDs and package ownership, even though each copy intentionally reuses the canonical filenames and lesson content. Condition filenames and stimulus references are package-owned rather than globally unique.
+
+Normal upload preserves these IDs and updates only the matching manageable records after confirmation. **Import as copy** is for creating a newly rekeyed family; it must not be used to refresh the three configured demo targets because a copied target would be ambiguous and is rejected.
 
 ## Retention and cleanup
 
@@ -28,8 +30,10 @@ Ordinary accounts, ordinary experiment participants, condition TDFs, and aggrega
 
 ## Operations
 
-- Upload all three canonical packages before exposing demo links in a deployed installation.
-- Configure a working server-side OpenRouter credential and ensure `openai/gpt-5.4-nano` is available for the teacher demonstration. Provider or model failure is shown as unavailable and logged without credentials or learner content.
+- Install the Student, Teacher, and Researcher public-demo packages before exposing demo links in a deployed installation.
+- Before upload, inspect each ZIP for the expected top-level `tdfId`, root `conditionTdfIds`, unique demo target, package-local stimulus references, and media attribution. Same-named files in another package are valid and must remain isolated by TDF, asset, and stimulus-set IDs.
+- Run the administrator filename-reference migration as a dry run, review every ambiguous or missing filename, and apply only the unchanged fingerprinted batch. The migration is bounded and restartable and does not rewrite existing TDF IDs or learner-history `TDFId` values.
+- Configure a working administrator OpenRouter credential and model for the teacher demonstration. Provider or configured-model failure is shown as unavailable and logged without credentials or learner content.
 - Public-demo OpenRouter calls have a separate tagged-account quota; normal authenticated accounts and ordinary experiment participants are unaffected.
 - Public/auth/demo interface strings exist for all ten target UI locales. Authored demonstration lessons remain English and are labeled as such.
 - Verify the routes, mobile layout, keyboard focus, reduced motion, and Arabic/Urdu RTL after changing themes or public copy.
