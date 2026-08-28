@@ -8,7 +8,7 @@ The public overview offers three anonymous product demonstrations. These are pro
 
 The public client submits only `student`, `teacher`, or `researcher`. Server-owned configuration maps that kind to an allowlisted experiment target, creates a cryptographically random participant identity, issues the login token, and sets an expiry exactly 24 hours after creation. Client-supplied usernames, TDF IDs, targets, and expiry values are rejected.
 
-Only the active kind, resolved target, and expiry are kept in tab session storage. Refresh resumes the existing authenticated demonstration. Opening a public demo while signed in to an ordinary account returns to `/home`; the real account is never replaced silently.
+Only the active kind, resolved target, and expiry are kept in tab session storage. Refresh resumes the existing authenticated demonstration. The role action on the public overview starts the selected demo directly; the historical `/demo/student`, `/demo/teacher`, and `/demo/researcher` URLs now select that role on the overview rather than showing a second launch page. Opening a public demo while signed in to an ordinary account returns to `/home`; the real account is never replaced silently. Completing, leaving, or expiring a tagged public demo logs out the demo account and returns to the public overview. Ordinary experiment-participant return behavior is unchanged.
 
 ## Content ownership
 
