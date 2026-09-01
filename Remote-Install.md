@@ -165,7 +165,7 @@ Check `/etc/apache2/sites-enabled/000-default-le-ssl.conf` contains:
 ```apache
 RequestHeader set X-Forwarded-Proto "https"
 RequestHeader set X-Forwarded-Port "443"
-Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://d2xvti2irp4c7t.cloudfront.net; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' wss://mofacts.optimallearning.org; media-src 'self' blob: data: https://d2xvti2irp4c7t.cloudfront.net; worker-src 'self' blob:; frame-src 'self' https://www.youtube-nocookie.com https://d2xvti2irp4c7t.cloudfront.net https://plot.ly https://cran.r-project.org; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://d2xvti2irp4c7t.cloudfront.net; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' wss://mofacts.optimallearning.org; media-src 'self' blob: data: https://d2xvti2irp4c7t.cloudfront.net; worker-src 'self' blob:; frame-src 'self' https://www.youtube-nocookie.com https://d2xvti2irp4c7t.cloudfront.net https://plot.ly https://cran.r-project.org; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
 
 ProxyPass /websocket ws://127.0.0.1:3000/websocket
 ProxyPassMatch ^/sockjs/(.*)/websocket ws://127.0.0.1:3000/sockjs/$1/websocket
@@ -185,7 +185,7 @@ sudo apache2ctl configtest
 sudo systemctl reload apache2
 ```
 
-During the Stage-1 expression compatibility audit, the enforced policy temporarily retains `unsafe-eval` because runtime execution has not yet changed. Run the admin Deployment Readiness check and require `tdf.expressions` to pass. Stage 2 replaces runtime evaluation and removes `unsafe-eval` from both this example and the authoritative production Apache file.
+The bounded expression interpreter is the only supported runtime for authored probability formulas and adaptive rules. Run the admin Deployment Readiness check and require `tdf.expressions` to pass before deployment. The CSP must not include `unsafe-eval`; invalid expressions fail explicitly instead of entering a JavaScript execution path.
 
 ### 5) Validate edge
 
