@@ -18,8 +18,14 @@ This is the end-to-end operational flow for: create class/section -> upload pack
 
 3. Assign package to class
 - Select the target class/section.
-- Assign the uploaded lesson package.
+- Assign the uploaded lesson package as an individual lesson, or create a progressive lesson, select an uploaded ZIP package, and click **Add package to progression**. Every lesson in that package is added together in natural lesson-name order.
+- Use the up/down arrows beside each progressive member to adjust its position; the first Up and last Down arrows are disabled.
+- A package containing an inaccessible, incompatible, or already-assigned lesson is blocked as a whole; nothing is partially added.
 - Save assignment changes.
+
+Progressive practice preserves assignment member order and each member's selected stimulus order. The composed lesson does not apply individual lessons' shuffle or swap settings; those settings still apply when a lesson is practiced individually. Adaptive scheduling can interleave review trials, so this is the base content order, not a requirement to finish one unit before practicing another. Source card identities and practice history remain shared across individual and progressive runs.
+
+Previously saved progressive runs with shuffled mappings may be rejected by the existing resume compatibility check after this correction. They are not silently remapped, and this change does not delete or modify recorded trial history. Fresh runs use the ordered mapping. Do not clear learner history to bypass a resume compatibility warning.
 - If content uses condition-root structure, confirm the correct root target is assigned.
 
 ![Annotated assignment workflow](images/workflows/assign-lesson-annotated.svg)
