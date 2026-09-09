@@ -34,6 +34,14 @@ MoFaCTS/
 
 ## Runtime Architecture
 
+### Lesson launch preparation
+
+`mofacts/client/lib/lessonLaunchInitializer.ts` owns shared launch-ready content and progress preparation for the dashboard and route launcher. It applies `initializeLessonLaunchEntry` before returning, so first-unit instruction identity exists even when a cold route defers navigation. Keep audio warmup, learner overrides and loading feedback in their owning callers; do not duplicate instruction Session initialization there.
+
+Cold instruction URLs with persisted progress enter the existing content-resume lifecycle, preserving the active lesson/course descriptor. That lifecycle restores the saved unit; history writers must not invent a unit number or weaken canonical history validation. Completed lessons retain their existing completion restriction.
+
+Practice dashboard totals can be unknown (`null`). The shared `practiceMetrics.ts` formatter displays the practiced count alone in that case; only a supplied numeric total produces a denominator. Do not coerce an unknown total to zero or fetch full stimulus sets merely for this display.
+
 ```text
 Browser UI (Blaze + some Svelte)
   -> Meteor DDP / HTTP

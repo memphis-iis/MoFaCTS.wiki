@@ -1,6 +1,6 @@
 # Public demonstrations
 
-**Last Updated:** 2026-08-27 | **For:** Administrators, content owners, and researchers
+**Last Updated:** 2026-09-04 | **For:** Administrators, content owners, and researchers
 
 The public overview offers three anonymous product demonstrations. These are product demonstration sessions, not human-subject research, and their activity must not be used for effectiveness claims or presented as observed research results.
 
@@ -35,5 +35,6 @@ Ordinary accounts, ordinary experiment participants, condition TDFs, and aggrega
 - Run the administrator filename-reference migration as a dry run, review every ambiguous or missing filename, and apply only the unchanged fingerprinted batch. The migration is bounded and restartable and does not rewrite existing TDF IDs or learner-history `TDFId` values.
 - Configure a working administrator OpenRouter credential and model for the teacher demonstration. Provider or configured-model failure is shown as unavailable and logged without credentials or learner content.
 - Public-demo OpenRouter calls have a separate tagged-account quota; normal authenticated accounts and ordinary experiment participants are unaffected.
-- Public/auth/demo interface strings exist for all ten target UI locales. Authored demonstration lessons remain English and are labeled as such.
-- Verify the routes, mobile layout, keyboard focus, reduced motion, and Arabic/Urdu RTL after changing themes or public copy.
+- Public/auth/demo interface strings are required in the deployment Brand Profile for all ten target UI locales. Authored demonstration lessons remain English and are labeled as such.
+- Use **Theme → Branding and Landing Page** to enable, disable, and reorder audience demos and edit their public copy. These deployment-wide choices are independent of visual themes.
+- Verify the routes, mobile layout, keyboard focus, reduced motion, and Arabic/Urdu RTL after changing a visual theme or publishing a Brand Profile.

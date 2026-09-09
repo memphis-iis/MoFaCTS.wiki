@@ -1,6 +1,6 @@
 ﻿# Learning Sessions (Learning Units)
 
-**Last Updated:** 2026-05-22 | **For:** Teachers & Content Creators | **Level:** Advanced
+**Last Updated:** 2026-09-04 | **For:** Teachers & Content Creators | **Level:** Advanced
 
 ---
 
@@ -58,6 +58,14 @@ Learning sessions are configured in a unit using the `learningsession` tag:
 | `displayMaxSeconds` | 0 | Set this in `deliverySettings`; maximum time before a timed learning unit advances automatically. |
 
 Learning-session `deliverySettings` are documented in [Content Creation Reference Tables](Content-Creation-Reference-Tables#deliverysettings).
+
+## Progressive Course Practice
+
+Course Assignments can combine compatible lessons into an ordered progressive lesson. Every member must contain exactly two units: Unit 1 is an instruction unit and Unit 2 is a named learning session. The Unit 2 `clusterlist` must select valid canonical stimulus clusters, and `maxTrials` and `practiceseconds` must be zero or omitted so practice can continue indefinitely.
+
+When a student chooses progressive practice through a particular member, MoFaCTS combines that member with all earlier members. It uses the selected member's Unit 1 instructions and Unit 2 learning model/settings, merges clusters with the same normalized `clusterKC`, and keeps distinct stimuli separate using the pair `stimuliSetId + stimulusKC`.
+
+Every saved trial retains its original member TDF, stimulus-set, item, cluster, and Unit 2 identity. As a result, trials completed in the combined runtime reappear when that original lesson is later opened individually. There is no progressive completion state; teachers may change membership or ordering without rewriting or deleting prior learner history.
 
 `learningsession` is for units that should generate adaptive practice trials. If the intended unit is only a transition, explanation, consent, or completion screen, use an instruction-only unit with instruction fields and no `learningsession` object.
 

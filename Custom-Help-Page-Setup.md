@@ -1,8 +1,8 @@
 ﻿# Custom Help Page Setup
 
-**Last Updated:** 2026-04-23 | **For:** Administrators
+**Last Updated:** 2026-09-04 | **For:** Administrators
 
-MoFaCTS can serve a site-specific in-app help page. The client checks for custom help first and falls back to GitHub wiki content when custom help is not set.
+The application can serve a site-specific in-app help page. The client checks for custom help first. When custom help is not set, the Help page uses the support destination from the published deployment Brand Profile; it does not silently substitute product-branded wiki content.
 
 ## Where Custom Help Lives
 
@@ -23,17 +23,16 @@ MoFaCTS can serve a site-specific in-app help page. The client checks for custom
 4. Keep file size under 1 MB.
 5. Confirm the status banner shows custom help is active.
 
-## Runtime Behavior and Fallback
+## Runtime Behavior
 
 1. Help page calls `getCustomHelpPage`.
 2. If custom markdown exists and is enabled, it is rendered in-app at `/help`.
-3. If no custom help is configured, MoFaCTS fetches `Student-Overview.md` from the GitHub wiki raw URL and renders it in-app.
-4. If that network fetch fails, users see an in-app warning with a link to the online guide.
+3. If no custom help is configured, users see the configured Brand Profile support destination.
 
 ## Offline Implications
 
-- With custom help configured: in-app help remains available without GitHub access.
-- Without custom help: help depends on outbound network access to GitHub wiki raw content.
+- With custom help configured, in-app help remains available without an external support site.
+- Without custom help, the deployment operator owns the availability of the configured support destination.
 
 ## Operational Recommendation
 

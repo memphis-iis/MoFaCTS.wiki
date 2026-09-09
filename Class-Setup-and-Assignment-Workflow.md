@@ -1,6 +1,6 @@
 ﻿# Class Setup and Assignment Workflow
 
-**Last Updated:** 2026-05-23 | **For:** Instructors and administrators
+**Last Updated:** 2026-09-04 | **For:** Instructors and administrators
 
 This is the end-to-end operational flow for: create class/section -> upload package -> assign to class -> verify student view -> export data.
 
@@ -27,6 +27,14 @@ Progressive practice preserves assignment member order and each member's selecte
 
 Previously saved progressive runs with shuffled mappings may be rejected by the existing resume compatibility check after this correction. They are not silently remapped, and this change does not delete or modify recorded trial history. Fresh runs use the ordered mapping. Do not clear learner history to bypass a resume compatibility warning.
 - If content uses condition-root structure, confirm the correct root target is assigned.
+
+### Progressive lessons
+
+A progressive lesson is an ordered course assignment containing at least two compatible lessons. Each member must have exactly two units: Unit 1 instructions and Unit 2 a named, unbounded learning session with a valid cluster list and canonical stimulus identities. A lesson can appear only once across a course's individual and progressive assignments.
+
+Use **New progressive lesson**, enter a group name, add eligible lessons, and use the arrow controls to establish the order. The required, visible-on, and due-on settings apply to the group. Teachers may insert, remove, or reorder members after students begin; saved history is retained, and the next launch uses the latest order.
+
+Students can always launch each member individually. Starting with member 2, the Courses page also offers a progressive action that combines every member from the beginning through the selected member. The selected endpoint supplies the instructions and adaptive-learning settings. Progressive practice is open-ended: it has no combined completion state, trial limit, or practice-time limit.
 
 ![Annotated assignment workflow](images/workflows/assign-lesson-annotated.svg)
 
@@ -55,6 +63,7 @@ Annotations:
 - Class and section exist
 - Package upload is present and parseable
 - Assignment is saved to expected class
+- Progressive members are eligible, unique within the course, and in the intended order
 - Sign-in and class-select route to expected class context
 - Student can see and launch lesson
 - Data export contains expected fields and recent attempts

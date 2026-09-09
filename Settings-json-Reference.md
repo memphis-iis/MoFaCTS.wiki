@@ -1,6 +1,6 @@
 ﻿# Settings.json Reference
 
-**Last Updated:** 2026-05-22 | **For:** Administrators and developers
+**Last Updated:** 2026-09-04 | **For:** Administrators and developers
 
 This page describes runtime `settings.json` used by Meteor/MoFaCTS.
 
@@ -71,7 +71,7 @@ Everything in `public` is readable by clients.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `public.systemName` | string | Recommended | Default product/system name shown in the navbar, sign-in/reset pages, footer, and document title when the active theme does not set a Brand Label. |
+| `public.systemName` | string | Recommended | Initial product/system name used to create the deployment Brand Profile on first startup. After initialization, the published Brand Profile owns runtime identity. |
 | `public.forceSSL` | boolean | Recommended | Redirect HTTP to HTTPS on client startup. |
 | `public.admin` | string | Recommended | Contact/admin email shown in UI. |
 | `public.enableDeleteAllButton` | boolean | Optional | Enables destructive admin UI deletion button. |
@@ -111,7 +111,7 @@ Everything in `public` is readable by clients.
   },
   "MAIL_URL": "smtp://user:password@mailhost:587",
   "public": {
-    "systemName": "MoFaCTS",
+    "systemName": "Research Learning Lab",
     "forceSSL": true,
     "admin": "admin@yourdomain.edu",
     "enableDeleteAllButton": false,
@@ -131,6 +131,7 @@ Everything in `public` is readable by clients.
 7. Breached-password screening can reach the HIBP range API from the deployment network.
 8. `auth.argon2Enabled` is an intentional choice for this deployment and matches capacity planning.
 9. `deploy/settings.json` is excluded from git and restricted by filesystem permissions.
+10. The administrator has completed and published **Theme → Branding and Landing Page** before the deployment URL is shared.
 
 ## Auth Notes
 
