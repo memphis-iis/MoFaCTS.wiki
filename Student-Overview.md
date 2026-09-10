@@ -44,7 +44,9 @@ On narrow screens, the dashboard changes from a table into stacked lesson cards:
 
 Open **Courses** to see lessons assigned through your classes. A progressive lesson appears as an ordered series of ordinary lesson rows. You can start any member by itself. On the second and later members, **Progressive** starts one adaptive practice session containing that member and all earlier members in the series.
 
-Turn on **Newest lesson first** at the top of the group to assemble the selected lesson first, then earlier lessons in reverse order. Leave it off for the original earliest-to-latest order. Items within each lesson keep their order, and the selected lesson still supplies the practice settings. Shared clusters remain grouped together; the adaptive model still selects each next practice item. Reloading an open session keeps its chosen order.
+Use **Settings** beside a learning-session lesson in Courses or Practice to edit your personal practice settings. Both menus use the same editor, and changes save automatically. These settings follow the lesson across launches and reloads. For progressive practice through a selected lesson, that lesson's settings apply to the combined session; earlier lessons' personal settings do not replace them.
+
+Turn on **Newest first** at the top of the group to assemble the selected lesson first, then earlier lessons in reverse order. Leave it off for the original earliest-to-latest order. Items within each lesson keep their order, and the selected lesson still supplies the practice settings. Shared clusters remain grouped together; the adaptive model still selects each next practice item, including previously practiced items as needed under optimal learning theory. Reloading an open session keeps its chosen order.
 
 Progressive practice does not have a separate completion state or fixed ending; you can practice for as long as you choose. Your work is saved under each original lesson, so practice completed in the combined session contributes to the correct individual lesson history and is available the next time you open that lesson from Courses or Practice.
 
