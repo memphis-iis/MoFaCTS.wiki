@@ -110,7 +110,7 @@ Annotations:
 2. Selected zip package contents
 3. Successful upload confirmation
 
-The same Content Manager page also includes the guided content creator:
+To open the guided manual content creator, choose **Content** in the sidebar, then **Advanced: build manually** below **Create New Content**. This opens the existing step-by-step creator. If your account needs a public creator name, MoFaCTS first directs you to Profile to supply it.
 
 ![Manual content creator](images/screenshots/08-content-create.png)
 
