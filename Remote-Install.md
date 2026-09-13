@@ -165,7 +165,7 @@ Check `/etc/apache2/sites-enabled/000-default-le-ssl.conf` contains:
 ```apache
 RequestHeader set X-Forwarded-Proto "https"
 RequestHeader set X-Forwarded-Port "443"
-Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://d2xvti2irp4c7t.cloudfront.net; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' wss://mofacts.optimallearning.org; media-src 'self' blob: data: https://d2xvti2irp4c7t.cloudfront.net; worker-src 'self' blob:; frame-src 'self' https://www.youtube-nocookie.com https://d2xvti2irp4c7t.cloudfront.net https://plot.ly https://cran.r-project.org; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://d2xvti2irp4c7t.cloudfront.net; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' wss://mofacts.optimallearning.org; media-src 'self' blob: data: https://d2xvti2irp4c7t.cloudfront.net https://cloud.google.com https://docs.cloud.google.com; worker-src 'self' blob:; frame-src 'self' https://www.youtube-nocookie.com https://d2xvti2irp4c7t.cloudfront.net https://plot.ly https://cran.r-project.org; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
 
 ProxyPass /websocket ws://127.0.0.1:3000/websocket
 ProxyPassMatch ^/sockjs/(.*)/websocket ws://127.0.0.1:3000/sockjs/$1/websocket
@@ -186,6 +186,8 @@ sudo systemctl reload apache2
 ```
 
 The bounded expression interpreter is the only supported runtime for authored probability formulas and adaptive rules. Run the admin Deployment Readiness check and require `tdf.expressions` to pass before deployment. The CSP must not include `unsafe-eval`; invalid expressions fail explicitly instead of entering a JavaScript execution path.
+
+The production CSP permits WebAssembly compilation for Anki import through the `wasm-unsafe-eval` source in `script-src`; the separate `unsafe-eval` permission remains prohibited. Voice previews require both `https://cloud.google.com` and its redirect destination `https://docs.cloud.google.com` in `media-src` only.
 
 ### 5) Validate edge
 

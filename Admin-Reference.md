@@ -7,6 +7,14 @@
 1. Deploy or verify production: [Remote Install](Remote-Install)
 2. Confirm runtime configuration: [Settings.json Reference](Settings-json-Reference)
 
+### Recoverable system warnings
+
+Open **Admin Tests → Recoverable system warnings** to inspect minor recoverable events reported by the application. The log shows the newest 50 records; use **Older warnings** for earlier pages and **Refresh** to return to the newest records. Only administrators can read it.
+
+AutoTutor quotation mismatches are recorded here while the learner continues with the AI's unchanged score. Each event includes its time, lesson reference when available, and mismatch count. Student answers and quotations are not copied into this log. Events are client-reported diagnostics, not independently verified scoring findings. Diagnostic delivery is best effort and cannot stop the learner's session.
+
+The log begins collecting after the updated application is deployed; it does not reconstruct earlier events.
+
 ---
 
 ##  Overview
