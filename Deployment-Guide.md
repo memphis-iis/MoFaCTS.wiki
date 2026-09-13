@@ -48,6 +48,15 @@ MoFaCTS deploys from root `deploy/` in the main repository. This Docker Compose 
 
 ## Verification
 
+Content media uploaded through the separate media panel retains the selected
+lesson's stimulus-set identifier type. Application startup repairs the earlier
+numeric/text mismatch for uploads with an unambiguous recorded lesson link; no
+extra deploy command or package re-upload is needed. Check the
+`[Content media identity repair] scan status` log for pending or unresolved records,
+then reload Content and open the affected media panel. The bounded scan,
+verification steps, and reviewed rollback procedure are documented in
+[Content media identity and repair](https://github.com/memphis-iis/mofacts/blob/main/docs/content-media-identity.md).
+
 From root `deploy/`:
 
 ```bash
