@@ -8,6 +8,8 @@ Audience: Advanced authors and researchers. AutoTutor sessions require structure
 
 If the AI cites a nonempty quotation that does not exactly match its referenced learner statement, AutoTutor now continues using the otherwise valid score without changing it. Administrators can inspect these events under **Admin Tests → Recoverable system warnings**. This changes quotation-error handling only; the scoring rules and validation of sources and score structure remain in place. The warning log stores counts and lesson references, not student answers or quoted text.
 
+For citation troubleshooting, enable client logging at verbosity level 1 and preserve browser console output. Citation diagnostics include the actual AI quotation, latest student answer, recent conversation text, and any older referenced or matching entries, with original indices and an omitted-entry count. Credential patterns are redacted. These detailed browser logs contain learner data; they are distinct from the persisted Admin Tests warning counts. Validation and scoring behavior are unchanged by the additional diagnostics.
+
 An **AutoTutor session** is a conversational unit configured with `autotutorsession`. Instead of selecting ordinary cards, MoFaCTS shows an AutoTutor chat surface where the learner answers in their own words and the tutor guides them toward authored expectations while detecting authored misconceptions.
 
 Use AutoTutor when you need:
