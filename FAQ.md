@@ -53,6 +53,8 @@ See [Student Overview](Student-Overview).
 
 Use the sign-up link on the sign-in page when your MoFaCTS site allows public account creation. Some deployments create accounts through instructors, administrators, or experiment links instead.
 
+Submit the sign-up form by choosing **Create account** or pressing **Enter** in a form field.
+
 ![MoFaCTS sign-up screen](images/screenshots/02-sign-up.png)
 
 ### What if I forget my password?
