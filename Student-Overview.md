@@ -34,6 +34,8 @@ Lessons you haven't started yet show a green **Start** button. Once you begin, t
 
 Every lesson in **Practice** has a **Settings** panel, including video, assessment, and instruction lessons. Only settings applicable to that lesson are shown. Choose **Reset test progress**, then **Confirm reset**, to restart the whole lesson, including its prequiz and adaptive video selection. Reset removes your saved history and attempt state for that lesson family and cannot be undone. Cancel leaves progress intact; personal lesson settings and authored content are preserved. Course Settings does not offer reset, and MoFaCTS also blocks Practice resets for lessons assigned through a current class in which you are enrolled.
 
+The confirmation belongs to the lesson family selected through that lesson's **Settings** button. It remains attached to the selected lesson when resetting progress, sorting, or filtering changes the list. Opening another lesson's settings starts a separate confirmation.
+
 If you do not see an expected lesson, confirm that your enrollment and assignment were recorded for the correct class/section. Public lessons and explicitly shared lessons can appear without any class assignment.
 
 On narrow screens, the dashboard changes from a table into stacked lesson cards:
@@ -75,6 +77,8 @@ Each question in MoFaCTS is a test of that specific concept. By repeatedly testi
 MoFaCTS supports two main question types: multiple choice and short answer.
 
 **Multiple choice** questions can appear as standard multiple-choice with two or more answer options, true/false questions, or demographic questions to collect information about you. Answer choices appear in random order. If you answer incorrectly, the system shows the correct answer and may provide explanation feedback. Demographic questions have no correct answer, so no feedback is shown.
+
+Each new question starts without the previous answer's interaction highlight, including when answer text repeats. Touchscreen taps do not apply hover styling. Keyboard navigation and visible keyboard focus remain available.
 
 **Short answer** questions (also called "cloze" or fill-in-the-blank) require you to type your response. The system handles this complexity by accepting synonyms, accounting for spelling errors, and managing variations in how you might phrase your answer.
 
