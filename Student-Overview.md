@@ -32,7 +32,7 @@ For each lesson, the dashboard shows how many questions you've answered (Total T
 
 Lessons you haven't started yet show a green **Start** button. Once you begin, that changes to a blue **Continue** button and all your statistics become visible. The dashboard automatically sorts your recently practiced lessons to the top, making it easy to jump right back in.
 
-The lesson **Settings** panel can also reset your own progress after an explicit confirmation. Reset removes your saved practice history and model state for that lesson and cannot be undone. MoFaCTS blocks this action for lessons tied to a course in which you are enrolled so shared course progress is not reset accidentally.
+Every lesson in **Practice** has a **Settings** panel, including video, assessment, and instruction lessons. Only settings applicable to that lesson are shown. Choose **Reset test progress**, then **Confirm reset**, to restart the whole lesson, including its prequiz and adaptive video selection. Reset removes your saved history and attempt state for that lesson family and cannot be undone. Cancel leaves progress intact; personal lesson settings and authored content are preserved. Course Settings does not offer reset, and MoFaCTS also blocks Practice resets for lessons assigned through a current class in which you are enrolled.
 
 If you do not see an expected lesson, confirm that your enrollment and assignment were recorded for the correct class/section. Public lessons and explicitly shared lessons can appear without any class assignment.
 

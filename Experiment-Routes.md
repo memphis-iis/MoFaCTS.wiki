@@ -16,6 +16,14 @@ This page summarizes route behavior that affects experiment launch, sign-in, and
 
 If any context check fails, launch can redirect or stop before experiment entry.
 
+## Ordinary Sign-In and Experiment Continuation
+
+An explicit ordinary destination such as `/home` or `/auth/login` opens ordinary sign-in when authentication is required. Remembered experiment cookies cannot override that destination. Ordinary sign-in clears the experiment target, condition, experiment-only login presentation, embedded-key mode, and public-demo routing metadata; learner histories and saved progress remain intact.
+
+The experiment-routing cookies are shared across tabs. Clearing them on ordinary sign-in also clears remembered routing for other tabs. Opening an explicit `/experiment/:target/:xcond?` URL establishes the requested experiment context again. Existing authenticated experiment flows retain their in-tab context.
+
+Shared `/content/:tdfId` and `/instructions/:tdfId` routes continue an active or remembered experiment. A known ordinary password or provider login takes precedence over old cookies on those lesson routes. Authentication remains per tab, so a new tab can need login even when another tab is signed in. Public demos remain experiments, with their existing launch, exit, and expiry behavior.
+
 ## Common Route Context Dependencies
 
 - authenticated user identity

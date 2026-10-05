@@ -1,12 +1,18 @@
 ﻿# Video Units and Adaptive Logic
 
-**Last Updated:** 2026-05-15 | **For:** Teachers, researchers, and developers | **Level:** Advanced
+**Last Updated:** 2026-09-15 | **For:** Teachers, researchers, and developers | **Level:** Advanced
 
 ## Overview
 
 > Prerequisites: understand [Stimulus Files](Stimulus-files-(content)), [Assessment Sessions](assessmentsession-(assessment-units)), and [Trial Types Reference](Trial-Types-Reference).
 
 MoFaCTS supports embedding YouTube videos (or local video files) as video units, with the ability to pause the video at specific timestamps and ask questions. The **adaptive logic** system allows you to dynamically insert or modify video units based on student performance on previous assessments.
+
+Boolean literals in adaptive conditions are case-insensitive: `TRUE`, `True`, and `true` are equivalent, as are the corresponding forms of `false`. These are rule literals, not TDF settings.
+
+Control conditions must place their videos in `tutor.unit` in playback order. Merely listing videos in `setspec.unitTemplate` does not run them; templates require an `adaptive` directive. Adaptive template insertion still creates the video when no question rules match, so that video plays without questions.
+
+Generated adaptive units and selected questions are saved with progress and restored on resume. Attempts created before this state was saved may need administrator review; the runtime reports missing sequence state rather than skipping to Final. This repair does not reset existing attempts.
 
 This page covers:
 - Basic video units (`videosession`)
@@ -33,6 +39,14 @@ This page covers:
 A video unit plays a video and may include checkpoint questions. A simple video unit with fixed checkpoint questions pauses at predetermined times, so all students see the same questions.
 
 Video units may also include `unitinstructions`; these display before video playback. If the unit should only show text and continue without video playback, use an instruction-only unit instead of `videosession`.
+
+## Owner Updates and Adaptive Continuation
+
+Structural update warnings belong to authoring: reducing clusters/questions (including a reduction within an existing cluster position), or changing the exact ordered authored `unitname` list, requires owner review. Owners may cancel or proceed after the warning that existing attempts may be disrupted. Runtime insertion of adaptive videos never enters that comparison. See [Updating content](Quick-Start-Content-Creation#updating-content-that-has-existing-attempts) for criteria and limitations.
+
+Lesson launch, refresh and resume reuse the saved `adaptiveUnitSequence`, including generated videos and selected questions, rather than reevaluating an already completed pretest branch. The current authored template or adaptive rules do not replace a frozen sequence. Old stored mapping signatures are unused; a structurally valid saved permutation remains valid after shuffle/swap settings change.
+
+Saved positions are retained after an owner-approved update. If a saved unit/question no longer exists, the mapping is missing or invalid, or the adaptive sequence is absent, malformed or belongs to another lesson, the runtime reports that concrete failure. It does not silently choose another unit, regenerate progressed mappings, reset an attempt or delete history.
 
 ## Resume and Persistence Behavior
 
@@ -719,7 +733,7 @@ clientConsole(2, 'Inserted', templates.length, 'unitTemplates');
 | All students see same video with same questions | Static videosession unit |
 | Students see different questions based on performance | Adaptive with templates (`t` mode) |
 | Everyone sees base questions + some get extra questions | Adaptive with modify (`f` mode) |
-| Control condition (no adaptation) | Static videosession OR empty template questions |
+| Control condition (no adaptation) | Static videosession units in `tutor.unit` |
 
 ---
 
