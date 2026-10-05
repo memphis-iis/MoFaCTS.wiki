@@ -189,6 +189,8 @@ Use these rules when editing trial behavior:
 - TTS may extend an expired timer until active playback completes, but it must not restart a full configured timer
 - duplicated cleanup and recovery guards in `card.js` should be verified against real execution flow before keeping them
 
+For timestamp provenance and export calculations, use [Interpreting Trial Timing](Data-Output#interpreting-trial-timing). Trace the UI event, state-machine timestamp, history field, export mapper, and TSV column separately. The exporter can reconstruct `Time` for older records that lack `problemStartTime`; client logging code alone does not establish the exported value. The current reveal-anchored response timer also differs from the older deployed `cardMachine` audio-gated timer documented there. Keep collection-build behavior distinct from the current source contract.
+
 ## Card State Ownership
 
 `CardStore` is the intended facade for card-scoped state. Avoid adding fresh direct state mutations in unrelated modules.

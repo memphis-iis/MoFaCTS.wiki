@@ -1,6 +1,6 @@
 ﻿# MoFaCTS Trial Types Reference
 
-**Last Updated:** 2026-05-15 | **For:** Teachers & Content Creators | **Level:** Intermediate
+**Last Updated:** 2026-09-28 | **For:** Teachers & Content Creators | **Level:** Intermediate
 
 ---
 
@@ -62,7 +62,11 @@ MoFaCTS supports 7 different trial types that control how questions are presente
 
 ## Timer Behavior
 
-For drill, study, and feedback timers, the configured duration covers the whole learner-visible presentation envelope. The timer starts when the trial content begins fading in, and fade-out time is included before the next trial appears. Pre-recorded prompt audio counts against the response window, so content authors should set `drill` long enough for any required media. Generated TTS may hold an expired timer only until active playback completes; it does not restart the timer. Text entry and speech-recognition activity reset response timers.
+In the current source contract, drill, study, and feedback timers cover the learner-visible presentation envelope. The timer starts when the trial content begins fading in, and fade-out time is included before the next trial appears. Pre-recorded prompt audio counts against the response window, so content authors should set `drill` long enough for any required media. Generated TTS may hold an expired timer only until active playback completes; it does not restart the timer. Text entry and speech-recognition activity reset response timers.
+
+Older deployed builds can start the response countdown after the question audio completes, even though latency measurement starts at reveal. A ten-second countdown can then appear as a 14-15-second no-input timeout when the audio lasts about four seconds. See [Timer Behavior Depends on the Collection Build](Data-Output#timer-behavior-depends-on-the-collection-build) before interpreting historical records.
+
+An internal trial type such as `t` is not determined by the unit's label: a unit named `Posttest` can contain drill-style trials. Exported `0`/`-1` timing sentinel values and study-only rows require type-specific interpretation. See [Interpreting Trial Timing](Data-Output#interpreting-trial-timing) for timestamp origins, no-input substitutions, and duration formulas.
 
 ---
 

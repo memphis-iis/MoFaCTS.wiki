@@ -1,6 +1,6 @@
 # Data Output and Reports
 
-**Last Updated:** 2026-05-27 | **For:** Teachers, content owners, experimenters, and researchers | **Level:** Advanced
+**Last Updated:** 2026-09-28 | **For:** Teachers, content owners, experimenters, and researchers | **Level:** Advanced
 
 Audience: teachers use this for class and lesson exports; experimenters/researchers use it for per-trial study records. Students should not use this page.
 
@@ -68,8 +68,8 @@ What the current code actually does:
 | `Level (Unittype)` | Current unit type such as `schedule`, `model`, `video`, `autotutor`, or `Instruction`. |
 | `Problem Name` | JSON-stringified value of the original display value used for the prompt. |
 | `Step Name` | Same value as `Problem Name` in the current Svelte history logger. |
-| `Time` | DataShop transaction timestamp. Answer rows use response-start time; timeout rows use timeout time; study rows use study exposure start; video rows use wall-clock control-action time; instruction rows use continue time. |
-| `Problem Start Time` | Trial/problem exposure start for card rows, captured when trial content begins its fade-in. Instruction rows use instruction render time. Video rows use the video-session start timestamp when available. |
+| `Time` | **Response-onset / transaction timestamp**, in client-clock Unix milliseconds. On card attempts, the first recorded input timestamp is used; when no input was recorded, submission/timeout time is substituted. A timeout after typing retains the earlier first-input timestamp. Study rows use exposure start; video rows use control-action time; instruction rows use continue time. This is not generally the trial-start timestamp. |
+| `Problem Start Time` | **Trial-reveal timestamp**, in client-clock Unix milliseconds. Card rows use the clock reading associated with starting the visible reveal/fade-in; this does not certify completed browser paint, completed audio, or input availability. Instruction rows use instruction render time. Video rows use the video-session start timestamp when available. See the reconstruction rules below for older records. |
 | `Selection` | `answer` for normal text/SR answer rows, `multiple choice` for button rows, `video` for video control rows, and `instruction` for instruction rows. |
 | `Action` | `respond` for answer/timeout rows, `study` for study rows, the video control action for video rows, and `continue` for instruction rows. |
 | `Input` | Learner answer for normal trials; video rows store the action name here too. |
@@ -101,9 +101,9 @@ Older stored trial rows did not have separate `Problem Start Time`, `Selection`,
 | `CF (Stimulus Version)` | `whichStim` from the current card info. |
 | `CF (Correct Answer)` | First answer token before any `~` split. |
 | `CF (Overlearning)` | Always `false` in the current export mapper. |
-| `CF (Response Duration)` | Duration from response start to response submit/end. |
-| `CF (Start Latency)` | Start latency for drill/test rows; `-1` for study rows; blank/null for video control rows. |
-| `CF (End Latency)` | Total trial latency for drill rows; `0` for test rows; `-1` for study rows; blank/null for video control rows. |
+| `CF (Response Duration)` | **Input-to-submission duration**, in milliseconds: submission/timeout timestamp minus first recorded input timestamp. For typed answers this measures the typing interval, including pauses. No-input attempts substitute submission/timeout for first input and therefore produce zero. It does not include feedback. |
+| `CF (Start Latency)` | **Reveal-to-first-input latency**, in milliseconds. For no-input attempts, submission/timeout time is substituted, so this becomes reveal-to-submission/timeout latency. Study rows use `-1`; video control rows leave it blank/null. |
+| `CF (End Latency)` | **Reveal-to-submission/timeout latency**, in milliseconds, before trial-type adjustments. Includes the start latency and typing interval; excludes feedback. The current logger exports `0` for internal `t`/`h` trials and `-1` for study trials; these are special values, not measured zero/negative durations. Video control rows leave it blank/null. |
 | `CF (Feedback Latency)` | Feedback/review timing for standard rows. It starts at feedback/study fade-in start and ends at the pre-fade finalization cutoff used for the export row. It intentionally does not wait for fade-out end, because history/model finalization must complete before fade-out so the next trial can commit immediately with no blank transition gap. For test rows it is `-1`; blank/null for video control rows. |
 | `CF (Review Entry)` | Review-entry marker/value passed from the card flow. |
 | `CF (Button Order)` | Comma-separated `buttonValue` order for button trials. |
@@ -118,6 +118,69 @@ Older stored trial rows did not have separate `Problem Start Time`, `Selection`,
 | `CF (Video Previous Speed)` | Previous playback speed for video control rows. |
 | `CF (Video Previous Volume)` | Previous playback volume for video control rows. |
 | `CF (Video Is Playing)` | Player `playing` state for video control rows. |
+
+## Interpreting Trial Timing
+
+The descriptive names above explain the existing TSV headers; they do not rename the downloaded columns. Absolute timestamps and elapsed durations are different quantities, although both use milliseconds. The following formulas concern card attempts with ordinary measured latency values. Do not apply them to instruction/video events, study rows, or trial-type sentinel values.
+
+### Event origins and calculated fields
+
+| Internal event time | Origin |
+| --- | --- |
+| Trial reveal | The UI sends `TRIAL_REVEAL_STARTED` with a client `Date.now()` reading. The state machine stores the first accepted reveal time as `trialStart`. |
+| Input enabled | The state machine records `inputEnabled` when it enters the input-accepting state. This is distinct from reveal and is not a separate column in this TSV. |
+| First input | The first input/activity event supplies its timestamp, or the action reads the client clock. Click-only submission can supply the first-input timestamp. |
+| Submission / timeout | Submission uses the submit event timestamp, or the client clock if absent. Timeout handling reads the client clock when the timeout is handled. The logger has a late trial-end substitution if the expected end timestamp is missing; exports alone do not identify every use of that substitution. |
+| Feedback start | The feedback-reveal event supplies its timestamp, or the action reads the client clock. |
+| Feedback end | Recorded when the state machine enters history finalization, using the event timestamp when supplied or the client clock. This is the logging cutoff, not necessarily the end of the visible fade-out. |
+
+For ordinary measured card attempts:
+
+```text
+Time = Problem Start Time + CF (Start Latency)
+submission/timeout timestamp = Problem Start Time + CF (End Latency)
+typing interval = CF (End Latency) - CF (Start Latency)
+CF (Feedback Latency) = feedback-end timestamp - feedback-start timestamp
+```
+
+On a no-input timeout, the first-input timestamp is unavailable. The calculation substitutes the timeout timestamp, making start latency equal end latency and response duration zero. This does not mean a key was pressed at timeout. Equality alone does not establish a timeout: click-only responses and immediate submissions can also have equal start/end latencies. Check the fourth `Condition Type` (`how answered`), `Input`, and `Outcome`; an incorrect answer alone is insufficient.
+
+Internal trial type and unit name are different. A unit called `Posttest` can use drill-style trials and retain measured end/feedback latencies. Do not infer the `t`-trial sentinel rules from the unit's name. Study-only rows are passive exposures and must be excluded from typing-time analyses. Check the collection build before interpreting older exports.
+
+### Export reconstruction
+
+The exporter applies these rules before writing the columns:
+
+- If stored `problemStartTime` exists, export it as `Problem Start Time` and export stored `time` as `Time`.
+- Otherwise, export stored `time` as `Problem Start Time`. For a non-study row with a valid nonnegative start latency, construct exported `Time` by adding that latency; study rows retain the exposure timestamp.
+- This older-record reconstruction assumes the original stored `time` was trial onset. An exact arithmetic identity in the TSV does not independently verify that assumption or browser display timing.
+- The exporter writes headers and values using the same ordered field list. The download's UTF-16 encoding does not change timestamp values.
+
+### Trial duration and consecutive rows
+
+`CF (End Latency) + CF (Feedback Latency)` combines reveal-to-submission time and the recorded feedback interval. It excludes any gap between submission and feedback start, and any presentation time after the feedback logging cutoff. It is therefore not automatically the complete reveal-to-next-reveal interval.
+
+For directly consecutive trials from the same participant and run, compare their `Problem Start Time` values when measuring reveal-to-reveal duration. Subtracting the current end and feedback latencies leaves the unmeasured submission-to-feedback gap plus the remaining transition/intertrial time. Do not bridge session boundaries, omitted study trials, or other intervening events.
+
+Consecutive `Time` values usually compare first inputs, not trial reveals. Consequently:
+
+```text
+raw remainder = next Time - current Time - current end latency - current feedback latency
+reveal-based remainder = raw remainder + current start latency - next start latency
+```
+
+The raw remainder can be negative because the two first-input latencies differ. Treat negative reveal-based remainders as a separate issue requiring investigation of event ordering, field validity, clock behavior, and the collection/export builds. Do not label either remainder as pure intertrial time without accounting for the omitted phases.
+
+### Timer Behavior Depends on the Collection Build
+
+The configured `drill` timeout and the exported reveal-to-timeout latency can start at different events. Preserve the collection build and TDF settings with an analysis.
+
+| Runtime examined | Response-countdown origin | Interpretation |
+| --- | --- | --- |
+| Current source contract documented in [Runtime Timer Contract](Content-Creation-Reference-Tables#runtime-timer-contract) | Trial reveal, or the latest activity reset | Prompt audio and configured audio delay consume the response window. Active speech playback can defer timeout handling until playback finishes. |
+| Older deployed `cardMachine` build inspected on 2026-09-28; image digest `sha256:fe6382e15572bb0cc3181f9b6518eb02c8f4e4707fdb9b7092478e8d49225255` | Entry into the awaiting-input state after the question-audio gate completes | Exported latency starts at reveal and includes preparation/audio before the full response countdown. A roughly four-second audio file followed by a ten-second countdown can produce a 14-15-second no-input timeout. |
+
+In the inspected older build, `questionAudioGateService` waits for prerecorded audio playback to finish before advancing to the state that invokes `mainCardTimeout`. This is a version-specific explanation, not a universal four-second adjustment to subtract from the data. Audio duration, readiness delays, transitions, input-triggered resets, and browser scheduling can vary. The standard TSV does not separately export all those phase boundaries. Current documentation must not be used to retroactively assign newer timer behavior to older records.
 
 ## Important Current Quirks
 

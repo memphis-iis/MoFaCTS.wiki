@@ -1,6 +1,6 @@
 ﻿# Audio & Speech Settings
 
-**Last Updated:** 2026-07-28 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+**Last Updated:** 2026-09-28 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
 ---
 
@@ -71,12 +71,16 @@ Unit values override the matching lesson values. Personal microphone and spoken-
 | `timeuntilaudio` | `deliverySettings` | integer (ms) | `0` | Delay before playing question audio/TTS for a prompt. |
 | `prestimulusdisplaytime` | `deliverySettings` | integer (ms) | `0` | Optional pre-stimulus display period before SR/TTS begins. |
 
-Timing behavior:
+Timing behavior in the current source contract:
 
 - Trial timers begin when the card content starts fading in. Fade-in and fade-out are part of the configured duration.
 - Pre-recorded prompt audio and `timeuntilaudio` are included in the configured response window. Avoid very short `drill` values when prompt media must play before a learner can reasonably answer.
 - Generated TTS can push an expired timer forward only until active playback finishes; it does not restart the timer from the beginning.
 - Text-entry activity and speech-recognition activity reset the response timeout.
+
+Older deployed builds can start the response countdown after prerecorded question audio finishes. Their exported reveal-to-timeout latency therefore includes audio plus the configured response window: approximately four seconds of audio followed by `drill = 10000` can yield a 14-15-second timeout without any input. This differs from the current contract above. Use the collection build to select the interpretation; see [Timer Behavior Depends on the Collection Build](Data-Output#timer-behavior-depends-on-the-collection-build).
+
+Exported `Time` generally marks first input on a card attempt; `Problem Start Time` marks reveal. Start and end latencies are durations from reveal, and equal start/end latency on a no-input timeout results from substituting the timeout for missing first input. See [Interpreting Trial Timing](Data-Output#interpreting-trial-timing) for the complete field definitions and formulas.
 
 ---
 

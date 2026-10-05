@@ -1,6 +1,6 @@
 ﻿# Content Creation Reference Tables
 
-**Last Updated:** 2026-07-28 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+**Last Updated:** 2026-09-28 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
 This page is the field-level lookup companion to [Quick Start: Content Creation](Quick-Start-Content-Creation).
 
@@ -196,7 +196,7 @@ Keep `setspec` for lesson metadata, audio API keys, language/voice settings, and
 | `optimalThreshold` | `0.9` | Target recall probability used by adaptive scheduling. |
 | `studyFirst` | `0` | Probability from `0` to `1` that an item's first introduction is a study trial. |
 | `purestudy` | `0` | Study-only trial duration in ms. |
-| `drill` | `0` | Answer timeout in ms; `0` means no timeout. |
+| `drill` | `0` | Configured response-countdown duration in ms; `0` means no timeout in the current runtime. This is not necessarily the exported reveal-to-timeout latency; see the runtime/version notes below. |
 | `practicetimer` | blank | Practice timing mode; `"clock-based"` uses `practiceseconds`. |
 | `practiceseconds` | `0` | Elapsed seconds before clock-based practice advances. |
 | `displayMinSeconds` | `0` | Minimum elapsed seconds before continuing from a timed learning or video unit. |
@@ -217,13 +217,17 @@ Keep `setspec` for lesson metadata, audio API keys, language/voice settings, and
 
 #### Runtime Timer Contract
 
-Delivery timers are measured as the learner-visible presentation envelope, not just the static fully visible period.
+The following describes the current source contract. Delivery timers are measured as the learner-visible presentation envelope, not just the static fully visible period.
 
 - `drill`, `purestudy`, `reviewstudy`, and `correctprompt` begin when the trial content starts its fade-in.
 - Fade-in and fade-out time are included in the configured duration.
 - Pre-recorded question audio and `timeuntilaudio` count against the configured response window; authors should choose `drill` values that leave enough response time when media is present.
 - Generated TTS may extend an expired response/study/feedback timer only until active playback completes. It does not restart a fresh full-duration timer.
 - Typed input activity, voice start, and speech-recognition retry/error activity reset the response timeout for drill/test-style response windows.
+
+Older deployed builds differ: the inspected `cardMachine` build starts its full response countdown after the question-audio gate finishes, while exported latencies begin at trial reveal. Four seconds of audio plus a ten-second countdown can consequently produce 14-15-second no-input timeout latencies. See [Timer Behavior Depends on the Collection Build](Data-Output#timer-behavior-depends-on-the-collection-build) for the identified build and limitations; do not apply the current contract retroactively to those records.
+
+Configured durations, absolute timestamps, and exported elapsed latencies are distinct quantities. `Time` is generally response onset, `Problem Start Time` is reveal, and `CF (End Latency)` excludes feedback. See [Interpreting Trial Timing](Data-Output#interpreting-trial-timing) before using these fields to calculate typing time or between-trial gaps.
 
 #### Prompt Display and Feedback Presentation
 |Fields|Default|Explanation|

@@ -1,6 +1,6 @@
 # Researcher Guide
 
-**Last Updated:** 2026-05-27 | **For:** Experimenters and researchers
+**Last Updated:** 2026-09-28 | **For:** Experimenters and researchers
 
 Audience: Experimenters and researchers. This page does not assume code access or deployment responsibility.
 
@@ -36,6 +36,8 @@ Key points:
 - instruction-screen rows are lighter than learning/assessment rows
 - Data Download is restricted to TDFs owned by the current user
 - condition-root exports can include the owned root plus owned condition branches tied to that root
+
+For timing analyses, use [Interpreting Trial Timing](Data-Output#interpreting-trial-timing). `Time` generally identifies first input on card attempts, while `Problem Start Time` identifies trial reveal. Start/end latencies are elapsed milliseconds; equal values can indicate a no-input timeout with a substituted first-input timestamp. Preserve both collection and export versions: older records may have timestamps reconstructed during export, and older deployed timers may start after question audio rather than at reveal. Do not treat a unit named `Posttest` as proof of internal trial type `t`, or the configured `drill` value as the complete trial duration.
 
 ## Consent and Privacy
 
