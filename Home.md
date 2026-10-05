@@ -50,6 +50,7 @@ Researcher pages explain reproducible study configuration, routes, schema concep
 - [Experiment Routes](Experiment-Routes)
 - [TDF Field Reference](TDF-Field-Reference)
 - [Learning Algorithms Reference](Learning-Algorithms-Reference)
+- [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic))
 - [AutoTutor Sessions](AutoTutor-Sessions)
 - [H5P Trial Displays](H5P-Trial-Displays)
 

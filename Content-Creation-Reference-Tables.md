@@ -159,7 +159,7 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 | buttontrial | False | Whether the trials are displayed on the button interface if it is a learning session
 | assessmentsession | n/a  | Set of values describing a fixed schedule/pattern of trials for an assessment unit.
 | learningsession |n/a  | Set of values describing adaptive selection by a learning model for a learning unit.
-| videosession | n/a | Set of values describing video playback and optional checkpoint questions for a video unit.
+| videosession | n/a | Video playback and optional checkpoint questions. See [Video Session Settings](videosession-(video-units-and-adaptive-logic)#video-session-settings) for all fields, defaults, restrictions, replay behavior, and implementation gaps. |
 | autotutorsession | n/a | Set of values describing an AutoTutor conversational unit.
 | buttonOptions |n/a  | If option for buttontrial is true, this is a comma delimited list of possible options
 | instructionminseconds | 0 | This is the minimum time the student may may view the instructions (to better ensure reading)
@@ -199,8 +199,8 @@ Keep `setspec` for lesson metadata, audio API keys, language/voice settings, and
 | `drill` | `0` | Configured response-countdown duration in ms; `0` means no timeout in the current runtime. This is not necessarily the exported reveal-to-timeout latency; see the runtime/version notes below. |
 | `practicetimer` | blank | Practice timing mode; `"clock-based"` uses `practiceseconds`. |
 | `practiceseconds` | `0` | Elapsed seconds before clock-based practice advances. |
-| `displayMinSeconds` | `0` | Minimum elapsed seconds before continuing from a timed learning or video unit. |
-| `displayMaxSeconds` | `0` | Maximum elapsed seconds before automatic advance; `0` disables automatic advance. |
+| `displayMinSeconds` | `0` | Minimum elapsed unit seconds before the timed footer's Continue is enabled. For video, this is not watched-video duration and does not gate the separate end-of-video Continue button. |
+| `displayMaxSeconds` | `0` | Maximum elapsed unit seconds before automatic advance; `0` disables it. Can advance a video unit before playback/questions finish; pauses and question/feedback time are not subtracted. |
 | `reviewstudy` | `0` | Incorrect-review duration in ms. |
 | `correctprompt` | `0` | Correct-feedback duration in ms. |
 | `skipstudy` | `false` | Allows study trials to be skipped from the learner interface. |
