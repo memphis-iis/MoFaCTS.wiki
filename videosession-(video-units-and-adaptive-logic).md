@@ -46,6 +46,14 @@ This page covers:
 
 ---
 
+## Worksheet checkpoints
+
+Set `videosession.checkpointBehavior` to `"worksheet"` and provide `videosession.worksheet.pageIds`, one TutorScript page ID per entry in `questiontimes`. Timestamps must be nonnegative and strictly increasing. Each page owns `display.worksheet` with `workDurationSeconds`, `reviewDurationSeconds` and `randomizeQuestions`; do not duplicate these fields on the video. The ordinary `questions` list is not used in this mode.
+
+The video pauses for editable work, then read-only feedback. Each answer/change writes normal model-eligible history without updating the live adaptive model. Work submission/deadline opens feedback after pending writes; review Continue/deadline resumes playback. At a final-timestamp checkpoint, review completes before the normal video-end state, without restarting the video. Participant pause/seek restrictions remain applicable, while worksheet pauses are system actions. No wrong-answer rewind is requested by worksheet completion.
+
+Worksheet phase, absolute deadlines, realized order and answer history resume within learner/lesson/unit/page/checkpoint/course-assignment scope. Completion events, rather than the number of changed answers, determine completed checkpoints. Each actual feedback appearance logs a non-answer exposure. See [Timed worksheets](TutorScript-SPARC-Authoring-Catalog#timed-worksheets) for blanks, feedback and history rules. Local schema and pure-controller verification is distinct from HTML5/YouTube browser and persisted-history verification.
+
 ## Basic Video Units
 
 A video unit plays a video and may include checkpoint questions. A simple video unit with fixed checkpoint questions pauses at predetermined times, so all students see the same questions.
