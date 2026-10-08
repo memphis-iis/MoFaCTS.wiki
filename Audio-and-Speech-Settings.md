@@ -32,6 +32,15 @@ On mobile, the same controls stack vertically:
 
 ## Text-to-Speech & Audio Prompts
 
+The **Test Voice** control uses the free documentation samples for the ten offered
+`en-US-Standard-A` through `en-US-Standard-J` voices at
+`https://docs.cloud.google.com/text-to-speech/docs/audio/<voice>.wav`. It does not
+call paid synthesis or require a provider key. Starting another preview stops the
+previous one; leaving Audio Settings stops playback. Playback failures appear in
+the existing inline TTS status area in the interface language. This source repair
+is awaiting Meteor integration and staging2 Chrome playback acceptance; the
+October 6 batch does not change production.
+
 | Setting | Location | Options | Default | Description |
 |---------|----------|---------|---------|-------------|
 | `textToSpeechAPIKey` | `setspec` | Google Cloud TTS key | _unset_ | If set, server-side TTS is used; otherwise the browser speech voice handles prompts. |

@@ -4,6 +4,8 @@
 
 ---
 
+Answer feedback is controlled by trial type and duration. Drill trials (`d`) use `deliverySettings.correctprompt` for correct responses and `deliverySettings.reviewstudy` for incorrect responses or timeouts; zero skips the applicable feedback phase. Tests (`t` and button tests `h`) do not show answer feedback regardless of those durations. Study trials (`s`) display the answer using `purestudy`. Separate correct/incorrect feedback visibility switches are not supported. History records leave feedback text and type empty when there is no answer-feedback phase.
+
 ## Overview
 
 MoFaCTS supports 7 different trial types that control how questions are presented and how learners interact with them. Trial types are specified in Tutor Definition File (TDF) assessment sessions.

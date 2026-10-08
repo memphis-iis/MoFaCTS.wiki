@@ -130,3 +130,9 @@ Example of assessment session unit:
 3. Validate class/assignment context before running high-stakes assessments.
 
 
+
+## Answer history and later practice
+
+Each assessment answer is saved once as a `schedule` record with `modelEvidenceSource: assessment`. Adaptive practice and shared-course models can subsequently read that original answer. This does not make assessment delivery adaptive. The existing item, timing, outcome, lesson and course boundaries still apply.
+
+Earlier versions also wrote a redundant `model` record for each assessment answer. That exact `model` / `assessment` combination remains stored for archival purposes but is excluded from model loading, operational reports, crowd counts and ordinary TSV exports. A read-only pairing audit is required before deployment; missing or ambiguous originals block rollout. Existing learner records are not deleted or rewritten. See the application repository `docs/history.md` for the audit, testing and release procedure.

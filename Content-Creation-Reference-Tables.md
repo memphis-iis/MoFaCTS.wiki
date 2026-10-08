@@ -58,7 +58,7 @@ These names align with `mofacts/client/lib/tooltipContent.ts` and [Audio & Speec
 | `prestimulusDisplay` | string | n/a | Intertrial prompt text. |
 | `progressReporterParams` | array[6] | `[0.7,30,60,30,90,60]` | Progress-report tuning values. |
 | `disableProgressReport` | `"true"` \| `"false"` | `"false"` | Hides progress report when `"true"`. |
-| `loadbalancing` | `"min"` \| `"max"` | n/a | Assigns a new participant to an experiment condition from the root TDF's condition counts. See [Condition load balancing](#condition-load-balancing). |
+| `loadbalancing` | `"min"` \| `"max"` \| `"not-max"` | n/a | Assigns a new participant to an experiment condition from the root TDF's condition counts. See [Condition load balancing](#condition-load-balancing). |
 | `countcompletion` | `"beginning"` \| `"end"` \| integer/string | n/a | When condition counts increment. |
 | `simTimeout` | integer/string (ms) | n/a | Simulation-only timing. |
 | `simCorrectProb` | number/string `0..1` | n/a | Simulation-only correctness probability. |
@@ -73,6 +73,12 @@ MoFaCTS tracks one count per condition in the root TDF. That counter increments 
 - `"max"` selects randomly among every condition whose count is **below the current highest** count. It deliberately excludes the condition or conditions tied for the highest count; it does *not* select the most-filled condition. For counts `[3, 4, 5]`, it selects randomly between the conditions with counts `3` and `4`, never the one with `5`.
 
 When every condition has the same count, both modes select randomly from all conditions. `"max"` can make several lower-count conditions eligible at once, while `"min"` limits selection to the least-filled condition or tied least-filled conditions.
+
+`"not-max"` adds a server-owned block allocator with the same eligibility rule as `"max"`: conditions below the highest count, or all conditions on an all-equal tie. One shuffled block contains each eligible condition once. The server consumes that block in order, replenishes it after exhaustion, and rebuilds it if the observed maximum count or eligible IDs change. Reordering condition filenames alone does not reset a block; canonical child IDs own its identity.
+
+Block position and participant assignment are saved together in a Mongo transaction. Concurrent launches cannot consume the same slot, and a retry/return uses the participant's saved assignment. For `countcompletion: "beginning"`, the count increment is part of that same transaction. Later count milestones retain their existing timing, so these remain milestone counts, not an additional set of assignment counts. Explicit owner-selected previews do not consume block slots or beginning counts. Replacing/resetting counts clears the block but does not change saved assignments.
+
+The block is bounded runtime state on the root TDF, excluded from participant TDF delivery; authors only set the existing `loadbalancing` field. Existing `min`, `max`, omitted settings and study packages are unchanged. The supported replica-set Mongo runtime and existing unique `(userId, TDFId)` experiment-state index are required. Pure regressions run with `node --test scripts/conditionAllocation.test.cjs`; real Mongo transaction and authorization tests run in the supported Meteor integration environment.
 
 ### Audio/Speech fields in `setspec`
 
@@ -234,8 +240,6 @@ Configured durations, absolute timestamps, and exported elapsed latencies are di
 |---|---|---|
 | `fontsize` | `24` | Numeric pixel size for stimulus display. |
 | `stimuliPosition` | `"top"` | Prompt position: `"top"` or `"left"`. |
-| `displayCorrectFeedback` | `true` | Shows feedback after correct answers. Correct answers still count if feedback is hidden. |
-| `displayIncorrectFeedback` | `true` | Shows feedback after incorrect answers and timeouts. Incorrect outcomes still count if feedback is hidden. |
 | `correctLabelText` | `"Correct."` | Leading label for correct-answer feedback. |
 | `incorrectLabelText` | `"Incorrect."` | Leading label for incorrect-answer and timeout feedback. |
 | `correctColor` | `var(--success-color)` | CSS color for correct-answer feedback. |

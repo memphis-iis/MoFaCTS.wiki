@@ -194,9 +194,8 @@ time limit or lock playback speed.
 | Field | Default | Current behavior |
 | --- | --- | --- |
 | `rewindOnIncorrect` | `false` | A wrong checkpoint answer rewinds to 0.1 seconds after the latest anchor strictly before that question's timestamp. If no preceding anchor exists, playback returns to approximately the beginning. The player also resets its next-question pointer for the replayed interval. Correct answers do not trigger this rewind. |
-| `repeatQuestionsSinceCheckpoint` | `false` | Incompletely wired: enabling it builds and stores a repeat list that excludes questions already answered correctly, but the current playback flow does not read that list. It is not a reliable switch for repeating only missed questions. |
 
-Rewinding resets the question pointer regardless of `repeatQuestionsSinceCheckpoint`, so scheduled questions in the replayed interval can recur even when that flag is `false`. Do not describe the flag as a working selective-repeat policy. Turning off `rewindOnIncorrect` stops the automatic replay without changing which questions the prequiz/adaptive rules select.
+Rewinding resets the question pointer, so scheduled questions in the replayed interval can recur. There is no separate selective-repeat setting. Turning off `rewindOnIncorrect` stops the automatic replay without changing which questions the prequiz/adaptive rules select.
 
 For a question at 60 seconds with the preceding rewind anchor at 30 seconds, automatic replay starts at approximately 30.1 seconds. `preventRewind` does not block this system-controlled replay.
 
@@ -233,6 +232,8 @@ The following are declared in the video-session schema but are not active contro
 There are no dedicated authored video-session controls for autoplay, playback speed, looping, initial volume, or a fixed start/end segment. Resume position is derived from saved attempt history, rather than an authored start-time field.
 
 ## Shared Unit and Delivery Settings
+
+Video checkpoint questions are drill trials (`d`). Answer feedback is controlled by trial type and duration. Drill trials (`d`) use `deliverySettings.correctprompt` for correct responses and `deliverySettings.reviewstudy` for incorrect responses or timeouts; zero skips the applicable feedback phase. Tests (`t` and button tests `h`) do not show answer feedback regardless of those durations. Study trials (`s`) display the answer using `purestudy`. Separate correct/incorrect feedback visibility switches are not supported. History records leave feedback text and type empty when there is no answer-feedback phase. Playback resumes after the answer history and engine progress are saved. A missing required feedback message still reports a concrete error; a valid zero-duration question can complete without one.
 
 These settings are outside `videosession`. `deliverySettings` may supply lesson defaults, unit overrides, or template defaults; see [Content Creation Reference Tables](Content-Creation-Reference-Tables#deliverysettings) for the complete shared settings reference.
 
@@ -754,7 +755,7 @@ Saved positions are retained after an owner-approved update. If a saved unit/que
 Video sessions now follow the same history-first rule as other unit types.
 
 - Committed checkpoint-question history is the canonical record of video question progress.
-- Resume position is derived from committed checkpoint-question count plus the checkpoint order and times in the active saved unit sequence. Here, committed means an answered checkpoint recorded in history, not necessarily a correct answer.
+- Resume position is derived from committed checkpoint-question count plus the checkpoint order and times in the active saved unit sequence. Both correct and incorrect `ATTEMPT` outcomes count as answered checkpoints; an incorrect response does not become unanswered after refresh.
 - With at least one committed checkpoint answer, playback resumes 0.1 seconds after the corresponding checkpoint time and the next checkpoint index comes from that count.
 - Ordinary checkpoint-question display state is not persisted after each question.
 - Displaying a question without answering it adds no committed answer. After reload, playback starts from the preceding committed checkpoint and reaches that unanswered question again; if no answers have been committed, playback starts at the beginning.
@@ -762,11 +763,19 @@ Video sessions now follow the same history-first rule as other unit types.
 
 ## Operational Validation
 
+Video activity records describe the playing media: `eventType` and `levelUnitType`
+are `video`, and `displayedStimulus` is the playing source URL. This identity is
+independent of the checkpoint question display and its trial type, including during
+startup and resume. The ordinary TSV export includes video activity and its position,
+seek, speed, volume, and playing-state columns. Run pure identity/wire/export regressions
+from `mofacts/` with `node --test scripts/videoHistory.test.cjs`. These checks do not
+establish that a deployed browser has committed events through DDP into the database.
+
 Use synthetic content and attempts for acceptance checks.
 
 1. Run both empty-question playback and a static schedule; verify question indices/times, feedback, end-of-video Continue, and no blank transitions.
 2. Check participant pause/forward-seek/backward-seek restrictions independently and together on the selected provider. Initial Play, instructions, system question pauses, volume, and fullscreen must still work.
-3. Compare wrong answers with `rewindOnIncorrect` off/on; inspect the actual preceding anchor and repeated question order. Do not rely on the unfinished `repeatQuestionsSinceCheckpoint` list.
+3. Compare wrong answers with `rewindOnIncorrect` off/on; inspect the actual preceding anchor and repeated question order. Correct answers must not rewind.
 4. Verify pretest → generated videos → final sequence, including a no-matching-question branch, expected insertion positions, refresh, and resume. With adaptive rewind enabled, verify the resulting nonempty anchor list.
 5. Check elapsed-unit timers separately from watched-video duration and instruction-overlay timing.
 6. Confirm the lesson package and deployed application revision separately; source behavior is not proof of production behavior.
@@ -909,4 +918,3 @@ Inspect playback and adaptive-transition diagnostics using the deployment's conf
 - [Quick Start: Content Creation](Quick-Start-Content-Creation) - Default authoring path
 - [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Shared delivery and question settings
 - [Troubleshooting](Troubleshooting) - Issue triage
-
