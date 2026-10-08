@@ -51,6 +51,7 @@ These names align with `mofacts/client/lib/tooltipContent.ts` and [Audio & Speec
 | `lfparameter` | number/string `0..1` | `1` | String-match threshold for open responses. |
 | `hintsEnabled` | `"true"` \| `"false"` | `"true"` | Enables upload-time hint generation. |
 | `tags` | string array | n/a | Search/filter labels. |
+| `prolificCompletionUrl` | optional HTTPS URL | No default. Prolific first-session completion destination; ordinary participation is unaffected. |
 | `experimentTarget` | string path | n/a | Direct experiment path segment. For Prolific automatic sign-in, use the Prolific study ID. |
 | `shuffleclusters` | range string | n/a | Shuffle within ranges (for example `0-3 4-7`). |
 | `swapclusters` | range string | n/a | Shuffle order of non-overlapping ranges. |
@@ -142,15 +143,21 @@ This mirrors current package usage (for example `Countries of the World`, `AllCo
 }
 ```
 
-### Prolific automatic experiment sign-in
+### Prolific participation
 
-After Prolific creates the study, copy its 24-character study ID into `setspec.experimentTarget`. Configure the Prolific external study URL with that same value in the path and Prolific's participant and study placeholders:
+Use the Prolific study ID as `setspec.experimentTarget` and set root `setspec.prolificCompletionUrl` to `https://app.prolific.com/submissions/complete?cc=ABC123` with the study's completion code. The completion code must be nonempty and alphanumeric. No credentials, custom ports, fragments, other hosts, or extra query parameters are accepted; there is no default.
 
 ```text
-https://your-mofacts-host/experiment/<STUDY_ID>?PROLIFIC_PID={{%PROLIFIC_PID%}}&STUDY_ID={{%STUDY_ID%}}
+https://your-mofacts-host/experiment/<STUDY_ID>?PROLIFIC_PID={{%PROLIFIC_PID%}}&STUDY_ID={{%STUDY_ID%}}&SESSION_ID={{%SESSION_ID%}}
 ```
 
-Replace `<STUDY_ID>` in the path with the actual study ID; keep the two `{{%...%}}` placeholders unchanged. MoFaCTS automatically signs in or resumes the participant only when both identifiers are valid and the query `STUDY_ID` matches the path. Missing, malformed, or mismatched parameters leave the existing manual experiment-login form available. `SESSION_ID` is not required or stored.
+Replace `<STUDY_ID>` with the actual study ID and keep all three placeholders unchanged. The researcher connects their own Prolific account and links the existing study to their own experiment in the **Prolific** panel. A Prolific launch requires all three identity parameters exactly once, a matching study, valid completion configuration, and a passwordless experiment. Invalid launches show an error; they do not switch to manual login. The same identity triple resumes the existing account, condition, and saved progress. Different studies use separate participation accounts.
+
+Ordinary launches without these parameters retain manual IDs, password-protected entry, authored prompts, and ordinary completion navigation, even when the lesson has Prolific configuration.
+
+The first saved session completes the initial paid Prolific submission: completed work followed by a positive lockout before the next unit, or the end of the assigned experiment. Initial pre-work lockouts do not count. Saved adaptive units and selected conditions determine completion. Later visits use private return links, with bonuses entered explicitly by the researcher. Lockout expiry queues Prolific messages; Prolific owns email notification delivery. See [Admin Reference](Admin-Reference#prolific-researcher-panel) for management and payment safeguards.
+
+Link parameters establish local participation identity but do not verify Prolific eligibility or submission ownership. MoFaCTS saves local completion before requesting the redirect; Prolific owns completion-code actions, approval, and payment. See [Prolific's study contract](https://docs.prolific.com/api-reference/studies/the-study-object).
 
 ## unit
 

@@ -214,3 +214,7 @@ Current behavior documented above comes from these code paths:
 - Export field mapping: `C:\dev\MoFaCTS\mofacts\server\orm.ts`
 - Svelte trial history rows: `C:\dev\MoFaCTS\mofacts\client\views\experiment\svelte\services\historyLogging.ts`
 - Video control history rows: `C:\dev\MoFaCTS\mofacts\client\views\experiment\svelte\components\VideoSessionMode.svelte`
+
+## Prolific participation identity
+
+Authorized history downloads append `Prolific Participant ID`, `Prolific Study ID`, and `Prolific Submission ID`. Values are joined from the private participation record in bounded batches; ordinary experiment participants have empty cells. Existing columns and stored learner histories are preserved. The initial paid submission completes at the first saved session; subsequent MoFaCTS sessions and researcher-entered bonuses remain associated with that submission. See [Admin Reference](Admin-Reference#prolific-researcher-panel).
