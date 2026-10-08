@@ -25,6 +25,8 @@ Do not treat converted OLI output as a separate runtime. It is SPARC TutorScript
 
 A page can opt into shared fixed-question worksheet delivery with `display.worksheet` containing positive `workDurationSeconds`, positive `reviewDurationSeconds` and Boolean `randomizeQuestions`. All three are required. The page contains 1–500 top-level semantic multiple-choice questions with normal stimulus/model references. The semantic compiler remains the source of response intents and correct answers.
 
+Worksheet controls and status messages follow the learner’s interface language. Authored prompts, choices, answers and feedback retain their authored text; interface-language selection does not translate lesson content.
+
 Each answer or answer change writes one ordinary model-eligible SPARC answer record. The worksheet deliberately does not apply the live adaptive model-update request. Correctness is not displayed during work. No answer means no answer record. Submit and Continue or the work deadline waits for pending writes and opens feedback without batch grading or another answer write.
 
 Feedback uses the latest recorded selection per question in the same worksheet scope, preserves realized randomized order, and overlays correct answers on a read-only replica. A blank response remains blank with an incorrect visual indication and no fabricated model evidence. Continue and the review deadline finish review. Both durations are maximums, and early continuation is available in both phases.
