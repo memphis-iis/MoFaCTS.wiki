@@ -87,7 +87,6 @@ Then confirm app URL loads and login works.
 | Settings File         | `settings.local.json`             | `settings.json`                      |
 | ROOT_URL              | `http://localhost:3000` (standard) / `https://<LAN-IP>:3000` (advanced phone testing) | `https://mofacts.optimallearning.org`|
 | Email/OAuth           | Disabled/test                     | Enabled/real                         |
-| MTurk Sandbox         | true                              | false                                |
 | Secrets               | Local/test only                   | Real secrets, never committed        |
 | Mongo URL             | Local/test DB                     | Production DB                        |
 

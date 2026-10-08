@@ -129,7 +129,7 @@ This mirrors current package usage (for example `Countries of the World`, `AllCo
       "speechIgnoreOutOfGrammarResponses": "true"
     },
     "deliverySettings": {
-      "experimentLoginText": "Turk ID"
+      "experimentLoginText": "Participant ID"
     },
     "unit": []
   }
@@ -164,9 +164,9 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 | buttonOptions |n/a  | If option for buttontrial is true, this is a comma delimited list of possible options
 | instructionminseconds | 0 | This is the minimum time the student may may view the instructions (to better ensure reading)
 | instructionmaxseconds | 0 (which implies no maximum) | This is the maximum time the student may may view the instructions (to standardize instruction)
-| turkemailsubject | n/a  | Subject heading for the Amazon Turk message that reminds students to come back to practice the subsequent unit later.
-| turkemail |n/a  | Contents of email
-| turkbonus |n/a  | Amount of the Amazon Turk bonus triggered if unit is reached
+| turkemailsubject | ignored | Any JSON value is accepted and preserved; hidden in the editor and has no effect.
+| turkemail | ignored | Any JSON value is accepted and preserved; hidden in the editor and has no effect.
+| turkbonus | ignored | Any JSON value is accepted and preserved; hidden in the editor and has no effect.
 | picture |n/a  | image presented with the unit instructions
 | countcompletion     | n/a | Sets where the participant count iterates at the unit level. Any unit with this tag will increment the participant count for the root TDF. Requires `setspec.loadbalancing` to be 'min' or 'max and `setspec.countcompletion` is not used.                           |  
 

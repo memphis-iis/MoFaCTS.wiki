@@ -41,7 +41,7 @@ cd mofacts/deploy
 | `encryptionKey` | string | Yes | Server-side encryption key for sensitive stored values. |
 | `prod` | boolean | Yes | Production mode flag for runtime behavior/logging. |
 | `enableEmail` | boolean | Yes | Enables outbound email behavior. |
-| `mturkSandbox` | boolean | Yes | Default MTurk endpoint mode for new profile usage. |
+| `mturkSandbox` | unused | No | Retired setting accepted in old settings files; has no runtime effect. |
 | `auth` | object | Yes | Auth policy object. Must include `auth.allowPublicSignup`, `auth.requireEmailVerification`, `auth.enableBreachedPasswordScreening`, and `auth.argon2Enabled` booleans. |
 | `initRoles` | object | Yes | Startup role assignment lists. |
 | `MAIL_URL` | string | Yes (for password reset mail) | SMTP URL for email sending. |

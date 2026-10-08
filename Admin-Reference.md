@@ -258,45 +258,11 @@ The Content Generation functionality is a part of MoFaCTS, specifically designed
 
 This functionality is designed to make the content generation process straightforward and efficient for administrators.
 
-## <a id="MTurk-Operations"></a>MTurk Operations and Security
+## Retired Mechanical Turk integration
 
-MTurk operator features are restricted by role and TDF ownership. Runtime lockout reminder scheduling is limited to admins, TDF owners, or the matching experiment participant for their own session.
+Mechanical Turk operations and their management page have been removed. MoFaCTS no longer creates Turk credential profiles, sends Turk messages, schedules reminders, or issues bonuses. Existing stored profiles and message records are not migrated or deleted. The old `mturkSandbox` setting is unused.
 
-### Access rules
-
-1. Admins can operate across TDFs.
-2. Non-admin operators must own the target TDF.
-3. AWS credential/profile updates require teacher or admin role.
-4. Participant-triggered lockout reminders require a matching experiment target or existing state for the target TDF.
-5. Methods fail when owner profile or AWS credentials are missing.
-
-### Credential handling rules
-
-1. Enter credentials only through approved profile workflows.
-2. Do not store or share raw AWS keys in tickets, chat, or screenshots.
-3. After credential changes, run a status check before scheduling large sends.
-4. Confirm `mturkSandbox` and user `use_sandbox` values before campaigns.
-
-### Operator preflight before sending MTurk messages
-
-1. Confirm experiment/TDF target is correct.
-2. Confirm acting user is authorized for that target.
-3. Confirm owner credentials are present and valid.
-4. Confirm sandbox vs production endpoint mode.
-5. Send a small test batch first, then scale.
-
-### Delivery state expectations
-
-- Jobs transition through delivery states (`attempting`, `success`, `failed`).
-- Transient failures can retry.
-- Terminal failures require operator intervention (credentials, ownership, or worker targeting).
-
-### Incident checklist
-
-1. Capture experiment ID, acting user, and timestamp.
-2. Capture delivery state, attempt count, and last error.
-3. Validate owner mapping and credentials.
-4. Escalate immediately on repeated authorization failures or suspected credential exposure.
+Old `turkemail`, `turkemailsubject`, and `turkbonus` unit and unit-template fields are accepted silently with any JSON value, hidden from authoring controls, and preserved during saves. They have no effect. Ordinary experiment login, lockout timing, Continue navigation, and existing Prolific entry remain available. The default login label is the localized Participant ID text; authored overrides still apply.
 
 
 ---

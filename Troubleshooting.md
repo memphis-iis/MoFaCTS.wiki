@@ -140,23 +140,9 @@ Branch-specific follow-up:
   - Refresh session and retry.
   - Check server logs for write errors.
 
-### Symptom: MTurk actions fail with ownership/authorization errors
+### Retired Mechanical Turk integration
 
-- Likely cause: acting user is not admin and not owner of target TDF.
-- Fix:
-  - Verify target TDF owner.
-  - Use the authorized owner account.
-  - For lockout reminders, confirm the learner is in experiment login mode and matches the target experiment.
-  - Re-run status check before retrying sends.
-
-### Symptom: MTurk scheduled messages fail repeatedly
-
-- Likely cause: missing/invalid owner AWS credentials, wrong endpoint mode, or invalid worker targeting.
-- Fix:
-  - Verify owner profile AWS credential flags are present.
-  - Verify sandbox vs production mode (`mturkSandbox` plus user `use_sandbox`).
-  - Validate request target IDs before scheduling large batches.
-  - Treat repeated terminal failures as incident-level and escalate.
+Turk operations and scheduled reminders are no longer available. Old Turk unit fields and `mturkSandbox` settings are ignored; do not configure credentials or retry message delivery. Experiment login, lockout timing, and existing Prolific entry retain their ordinary behavior.
 
 ## Environment-Specific Escalation
 

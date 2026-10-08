@@ -110,7 +110,6 @@ In the normal profile flow (`useEmbeddedAPIKeys` remains `false`):
 - **When no `textToSpeechAPIKey` is present**, MoFaCTS falls back to the browser's built-in `speechSynthesis` for any enabled prompts.
 - **Learners can override** prompt modes (`silent`, `question`, `feedback`, `all`) and mic use during a session; the values above only establish the starting configuration.
 - **Runtime behavior depends on valid media references**; unresolved audio/media references can fail delivery instead of silently skipping.
-- **Verify sandbox/production intent for MTurk-linked workflows** when speech/audio settings are part of those sessions.
 
 ### Example Configuration
 
