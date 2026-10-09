@@ -1,12 +1,12 @@
-﻿# Learning Algorithms Reference
+# Learning Algorithms Reference
 
-**Last Updated:** 2026-05-27 | **For:** Experimenters, researchers, and developers
+**Last Updated:** 2026-10-09 | **For:** Experimenters, researchers, and developers
 
 Audience: Experimenters/researchers who need to interpret adaptive behavior, and developers who maintain it. Teachers usually need [Learning Sessions](learningsession-(learning-units)) instead.
 
 This page explains the learning-session scheduling logic currently implemented in MoFaCTS and ties it to relevant literature.
 
-This page applies only to `learningsession` model units. It does not describe assessment schedules, video sessions, AutoTutor sessions, H5P trial displays, or instruction-only units.
+This page describes `learningsession` scheduling and the shared adaptive-model identities also used by model-linked SPARC practice. It does not describe assessment schedules, video checkpoints, conversational move selection, or instruction-only units.
 
 ## Practical Summary
 
@@ -17,12 +17,23 @@ MoFaCTS currently uses:
 
 In learning sessions, the most important selection mode is `distance`, which picks the item closest to an optimal target probability in logit space.
 
+Probability preparation uses one captured evaluation time for the selection pass. Time-based predictors use that shared reference, so computation order does not give each candidate a different clock value.
+
+## Shared model evidence across course lessons
+
+Lessons in the same course can intentionally share evidence for a knowledge component by using the same `clusterKC`. Shared model scope combines the learner, course, and normalized cluster identity. Standalone practice uses a lesson scope, so matching a concept name alone does not merge all of a learner's unrelated practice.
+
+Authors can place `clusterKC` on the cluster. That cluster-level identity takes precedence over per-stimulus cluster values. String cluster identities are trimmed and normalized to lowercase. Use the same identity for the same concept, and distinct identities for concepts whose evidence should remain separate. Numeric identities remain supported, but reusing an identity across course lessons has consequences for model evidence.
+
+Course-scoped model evidence and assignment progress serve different purposes: shared practice can inform a concept's model, while the assignment retains its own launch and completion scope. Model-linked SPARC and ordinary card practice use the shared history contract rather than separate model stores.
+
 ## Where This Lives in Code
 
 - Unit-engine app facade: `mofacts/client/views/experiment/unitEngine.ts`
 - Learning-session engine: `learning-components/units/learning-session/LearningSessionUnitEngine.ts`
-- Probability calculation: `learning-components/units/learning-session/model/probabilityCalculation.ts`
-- Selection policies: `learning-components/units/learning-session/model/selectionPolicy.ts`
+- Probability calculation: `learning-components/models/adaptive-logistic/probabilityCalculation.ts`
+- Selection policies: `learning-components/models/adaptive-logistic/selectionPolicy.ts`
+- Shared scope and cluster identities: `learning-components/runtime/sharedModelPracticeIdentity.ts`
 - Author-facing tooltip definitions for `unitMode` and `calculateProbability`: `mofacts/client/lib/tooltipContent.ts`
 
 Runtime boundary note: current learning, assessment, video, instruction, and AutoTutor unit types register through learning-component manifests under `learning-components/`. Manifest capability checks fail clearly when required runtime capabilities are missing; the app-owned Meteor/Svelte layer supplies routing, persistence, UI, and server-method integration.
@@ -49,7 +60,7 @@ The model composes multiple signals from practice history:
 - recent correctness history (decayed),
 - per-stimulus prior successes/failures,
 - recency (time since last shown),
-- additional contextual history available in `p.*` when custom probability code is provided.
+- additional contextual history available in `p.*` when custom probability expressions is provided.
 
 ### Why this is "stripped-down LKT"
 
@@ -97,7 +108,7 @@ The current implementation aligns most directly with this lineage:
 - Logistic performance-factor modeling: correctness predicted from prior successes/failures and related factors.
 - Spacing/recency effects: timing between practices matters for retention and scheduling.
 
-MoFaCTS currently operationalizes this as a pragmatic, configurable engineering model (custom `calculateProbability` supported), rather than a single locked research model.
+MoFaCTS supports configurable `calculateProbability` expressions evaluated by a bounded authored-expression interpreter. These expressions are not unrestricted JavaScript execution. The default and custom model must be distinguished in study reporting.
 
 ## References
 
@@ -110,10 +121,7 @@ MoFaCTS currently operationalizes this as a pragmatic, configurable engineering 
 
 - [Learning Sessions](learningsession-(learning-units))
 - [AutoTutor Sessions](AutoTutor-Sessions)
-- [H5P Trial Displays](H5P-Trial-Displays)
 - [Developer Reference Guide](Developer-Reference-Guide)
 - [Content Creation Reference Tables](Content-Creation-Reference-Tables)
 - [Settings.json Reference](Settings-json-Reference)
 - [Troubleshooting](Troubleshooting)
-
-

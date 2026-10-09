@@ -1,22 +1,26 @@
 ﻿# Class Setup and Assignment Workflow
 
-**Last Updated:** 2026-09-04 | **For:** Instructors and administrators
+**Last Updated:** 2026-10-09 | **For:** Instructors and administrators
 
 This is the end-to-end operational flow for: create class/section -> upload package -> assign to class -> verify student view -> export data.
 
 ## Workflow
 
-1. Create class and section
-- Open class management in the admin/teacher interface.
-- Create a class and add one or more sections.
-- Confirm class and section names are correct before assignment.
+### 1. Create a course and sections
 
-2. Upload package
+- Open **Course Management** in the admin/teacher interface.
+- Enter the course name, semester, time zone, and sections. If no section names are supplied, the system creates section `001`.
+- Course names must be unique for the same teacher and semester.
+- Confirm the course and section names before assignment. Use the enrollment link for the intended section; an assignment is not available to an unenrolled learner merely because a link to it exists.
+
+### 2. Upload the package
+
 - Upload the `.zip` package containing TDF + stimulus + optional assets.
 - Confirm package appears in Content Upload.
 - If upload fails, validate zip structure and filenames.
 
-3. Assign package to class
+### 3. Assign the package to the course
+
 - Select the target class/section.
 - Assign the uploaded lesson package as an individual lesson, or create a progressive lesson, select an uploaded ZIP package, and click **Add package to progression**. Every lesson in that package is added together in natural lesson-name order.
 - Use the up/down arrows beside each progressive member to adjust its position; the first Up and last Down arrows are disabled.
@@ -32,9 +36,11 @@ Previously saved progressive runs with shuffled mappings may be rejected by the 
 
 A progressive lesson is an ordered course assignment containing at least two compatible lessons. Each member must have exactly two units: Unit 1 instructions and Unit 2 a named, unbounded learning session with a valid cluster list and canonical stimulus identities. A lesson can appear only once across a course's individual and progressive assignments.
 
-Use **New progressive lesson**, enter a group name, add eligible lessons, and use the arrow controls to establish the order. The required, visible-on, and due-on settings apply to the group. Teachers may insert, remove, or reorder members after students begin; saved history is retained, and the next launch uses the latest order.
+Use **New progressive lesson**, enter a group name, select an uploaded package and choose **Add package to progression**. The editor adds its eligible lessons in package order and reports blocked packages inline. Use the member remove and arrow controls to establish the final order. The required, visible-on, and due-on settings apply to the group. Teachers may insert, remove, or reorder members after students begin; saved history is retained, and the next launch uses the latest order.
 
 Students can always launch each member individually. Starting with member 2, the Courses page also offers a progressive action that combines every member from the beginning through the selected member. The selected endpoint supplies the instructions and adaptive-learning settings. Progressive practice is open-ended: it has no combined completion state, trial limit, or practice-time limit.
+
+An open progressive session retains the ordering revision with which it launched, including after reload. Inserting or reordering members changes later launches. Removing a member prevents further course-context work for that member; removing the endpoint revokes the open session. If a saved prefix includes a removed member, start again from Courses. Existing history remains attached to its original lessons. Older progressive links without a revision also require a fresh launch from Courses.
 
 ![Annotated assignment workflow](images/workflows/assign-lesson-annotated.svg)
 
@@ -43,7 +49,10 @@ Annotations:
 2. Lesson assignment checklist
 3. Save assignment button
 
-4. Verify student view
+### 4. Verify the student view
+
+Public courses are discoverable to signed-in learners. Learners use **Join** on the Courses page and select a section when several are available. They must join before launching course assignments. Private courses remain visible to enrolled learners, the owner, and administrators; arrange private enrollment through the course controls. Owner/admin access is not evidence that an ordinary learner can launch the assignment.
+
 - Use a student account (or safe impersonation workflow) to verify the lesson appears.
 - Confirm sign-in completes and the student is enrolled in the expected class/section.
 - Confirm any intended public lesson has `setspec.userselect = "true"`.
@@ -53,7 +62,8 @@ Annotations:
 
 ![Teacher and class selection](images/screenshots/06-class-selection.png)
 
-5. Export data
+### 5. Export data
+
 - Open Data Download / Data Output.
 - Export expected owner-scoped report.
 - Spot-check rows for recent student activity.

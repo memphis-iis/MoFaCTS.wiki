@@ -1,16 +1,14 @@
 # AutoTutor Sessions
 
-**Last Updated:** 2026-05-27 | **For:** Teachers, content authors, experimenters, and researchers | **Level:** Advanced
+**Last Updated:** 2026-10-09 | **For:** Teachers, content authors, experimenters, and researchers | **Level:** Advanced
 
 Audience: Advanced authors and researchers. AutoTutor sessions require structured content authoring, an OpenRouter model configuration, and study/privacy review before learner use.
 
 ## Overview
 
-If the AI cites a nonempty quotation with the wrong conversation reference (including a tutor or missing history entry), or wording that does not exactly match the referenced learner statement, AutoTutor continues using the otherwise valid score unchanged. Administrators can inspect these events under **Admin Tests → Recoverable system warnings**. The quotation and reference remain unverified and are not automatically corrected. Citation format, evaluation direction, and score validation remain in place. The warning log stores counts and lesson references, not student answers or quoted text.
-
-For citation troubleshooting, enable client logging at verbosity level 1 and preserve browser console output. Citation diagnostics include the actual AI quotation, latest student answer, recent conversation text, and any older referenced or matching entries, with original indices and an omitted-entry count. Credential patterns are redacted. These detailed browser logs contain learner data; they are distinct from the persisted Admin Tests warning counts. Validation and scoring behavior are unchanged by the additional diagnostics.
-
 An **AutoTutor session** is a conversational unit configured with `autotutorsession`. Instead of selecting ordinary cards, MoFaCTS shows an AutoTutor chat surface where the learner answers in their own words and the tutor guides them toward authored expectations while detecting authored misconceptions.
+
+This page covers the dedicated `autotutorsession` unit and its curriculum script. SPARC AutoTutor uses a SPARC document and an explicitly selected production-rule controller; its authoring contract is described in [TutorScript](Introduction-to-TutorScript#autotutor-instructional-control). Both separate response evaluation, instructional decisions, and tutor wording. In the dedicated unit, the scorer supplies semantic evidence, the application planner chooses the target and move, and the utterance model realizes that selected move.
 
 Use AutoTutor when you need:
 
@@ -136,6 +134,12 @@ For exports and analysis, also see:
 - [Learning Algorithms Reference](Learning-Algorithms-Reference)
 - [Experiment Routes](Experiment-Routes)
 
+## Citation diagnostics
+
+If the AI cites a nonempty quotation with the wrong conversation reference (including a tutor or missing history entry), or wording that does not exactly match the referenced learner statement, AutoTutor continues using the otherwise valid score unchanged. Administrators can inspect these events under **Admin Tests → Recoverable system warnings**. The quotation and reference remain unverified and are not automatically corrected. Citation format, evaluation direction, and score validation remain in place. The warning log stores counts and lesson references, not student answers or quoted text.
+
+For citation troubleshooting, enable client logging at verbosity level 1 and preserve browser console output. Citation diagnostics include the actual AI quotation, latest student answer, recent conversation text, and any older referenced or matching entries, with original indices and an omitted-entry count. Credential patterns are redacted. These detailed browser logs contain learner data; they are distinct from the persisted Admin Tests warning counts. Validation and scoring behavior are unchanged by the additional diagnostics.
+
 ## Operational Validation
 
 1. Validate that the user has a Profile OpenRouter key or the TDF has `tutor.setspec.openRouterApiKey`, and that the TDF has an effective `openRouterModel`.
@@ -148,6 +152,6 @@ For exports and analysis, also see:
 ## See Also
 
 - [Stimulus Files](Stimulus-files-(content))
-- [TDF Field Reference](TDF-Field-Reference)
+- [TDF field tables](Content-Creation-Reference-Tables)
 - [Data Privacy, IRB, and FERPA Notes](Data-Privacy-IRB-FERPA-Notes)
 - [Developer Reference Guide](Developer-Reference-Guide)

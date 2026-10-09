@@ -1,15 +1,29 @@
-﻿# Troubleshooting
+# Troubleshooting
 
-**Last Updated:** 2026-05-27 | **Scope:** Students, teachers, researchers, administrators, developers
+**Last Updated:** 2026-10-09 | **Scope:** Students, teachers, researchers, administrators, developers
 
 Canonical triage page using: **symptom -> likely cause -> fix**.
 
-## Pick Your Lane
+## Students and teachers
 
-- Students: start with login, assignment visibility, browser, microphone, and progress symptoms. Do not use deployment commands.
-- Teachers and content authors: start with package upload, lesson visibility, class setup, media, speech, and export symptoms. Escalate deployment symptoms to an administrator.
-- Experimenters and researchers: start with experiment launch, assignment context, route, data export, and privacy/compliance symptoms.
-- Administrators and developers: use the deployment and local development branches below.
+| Problem | What to try |
+| --- | --- |
+| Cannot sign in | Use the link supplied by your instructor or researcher. For a normal account, use Forgot password. For an experiment, keep the full study link. Report the displayed error to site support. |
+| Page appears but keeps loading | Read the startup message: the connection, site appearance, sign-in status, or account permissions may still be loading. A visible shell does not mean a lesson is ready. If the message persists, report its wording and the site URL to support. |
+| Assigned lesson is missing | Confirm the correct account and course/section. Teachers should check enrollment, visibility dates, and the saved assignment. |
+| Microphone does not work | Allow microphone access, check Audio settings, and use HTTPS or localhost. Ask support whether speech credentials are supplied by the lesson. |
+| Image, audio, or video is missing | Reload once and report the lesson and visible error. Authors should check package media references and test the affected item. |
+| Progress cannot resume | Record the lesson and error. Teachers should review recent content changes. Do not reset or delete learner history to bypass the failure. |
+| Upload fails | Check ZIP contents, JSON syntax, stimulus filenames, and the specific validation error. Update an existing lesson using its downloaded ID-bearing package. |
+| Download is empty or unavailable | Confirm content ownership and the intended lesson/condition scope. Class grading uses Instructor Reporting; detailed trial downloads use Data Download. |
+
+Students should contact their teacher or site support if these steps do not resolve the problem. Teachers and researchers can escalate deployment failures to the administrator. Include the time, lesson name, action, and error text; omit credentials and private learner records.
+
+## Administrator and developer diagnostics
+
+Core libraries are served from the MoFaCTS site, including editor assets and the Anki importer's SQL WebAssembly file. If these fail to load, check the site's `/vendor/` responses and the visible editor/import error. Serving these libraries locally does not make lessons, external media, AI, speech services, or sign-in available without a network connection.
+
+The commands below are for operators with access to the deployment. Source development uses the managed watcher at `http://localhost:3200`; container deployment uses its configured URL and port. Begin from the repository's `deploy/` directory and use the same private environment file as the running stack.
 
 ## Step 0: Pick Your Deployment Branch
 
@@ -22,13 +36,13 @@ If you are in production/prebuilt, do not start with source-build commands.
 ## Step 1: Baseline Checks
 
 ```bash
-docker ps
-docker logs mofacts --tail 100
-docker logs mongodb --tail 100
+docker compose --env-file .env.self-hosted -f docker-compose.yml ps
+docker compose --env-file .env.self-hosted -f docker-compose.yml logs --tail 100 mofacts mongodb redis
 ```
 
 Reachability:
-- local: `http://localhost:3000`
+- local source watcher: `http://localhost:3200`; use `deploy/hotfix-local.ps1 -Action status` and `-Action logs`
+- self-hosted containers: configured `ROOT_URL` and `MOFACTS_HTTP_BIND`
 - production: your HTTPS domain
 
 ## Decision Tree
@@ -69,17 +83,16 @@ Branch-specific follow-up:
 - Fix:
   - Inspect logs: `docker logs mofacts --tail 200`
   - Check container memory allocation.
-  - Validate runtime settings file (`/app/settings.json` by default, or your `METEOR_SETTINGS_PATH` override).
+  - Validate the private settings file named by `METEOR_SETTINGS_HOST_PATH`; Compose mounts it at `/run/mofacts/settings.json`.
   - Validate Mongo container health and credentials.
 
 ### Symptom: Cannot connect to database
 
 - Likely cause: Mongo not healthy, wrong credentials/connection string.
 - Fix:
-  - Restart and inspect Mongo:
+  - Inspect MongoDB readiness and the replica-set initializer before considering a restart:
     ```bash
-    docker restart mongodb
-    docker logs mongodb --tail 200
+    docker compose --env-file .env.self-hosted -f docker-compose.yml logs --tail 200 mongodb mongodb-replica-init
     ```
   - Verify Mongo URI and credentials in deployment config.
 

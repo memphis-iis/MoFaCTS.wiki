@@ -1,12 +1,12 @@
 # Data Output and Reports
 
-**Last Updated:** 2026-09-28 | **For:** Teachers, content owners, experimenters, and researchers | **Level:** Advanced
+**Last Updated:** 2026-10-09 | **For:** Teachers, content owners, experimenters, and researchers | **Level:** Advanced
 
 Audience: teachers use this for class and lesson exports; experimenters/researchers use it for per-trial study records. Students should not use this page.
 
 ## Overview
 
-The current Svelte-branch data export is a tab-separated values download (`.tsv`), not a CSV workflow.
+The current data export is a tab-separated values download (`.tsv`), not a CSV workflow.
 
 Where to download:
 
@@ -18,6 +18,7 @@ Where to download:
 What the current code actually does:
 
 - `Download your history across all TDFs` creates a one-time download URL and streams the current learner's history as TSV instead of returning the full file through a Meteor method.
+- Own-history links expire after five minutes and can be used once. Request a new download if the link expires or has already been used; do not share it.
 - Only TDFs you own are listed in the Data Download page.
 - `Download all data for TDFs you own` exports history for every TDF whose `ownerId` is your user id.
 - Per-row downloads are also owner-only. Shared accessors and public visibility do not grant export permission in this flow.
@@ -28,19 +29,18 @@ What the current code actually does:
 
 ## Current Download Behavior
 
-- The page shows one row per owned TDF.
-- If a TDF root has `setspec.condition`, the row also shows a sitemap button.
-- In the current UI, both the normal row button and the sitemap button call the same `downloadDataByFile` method whenever the TDF has a `content.fileName`.
-- That means a normal row download for a root TDF already includes the root plus any condition-child TDFs referenced by `setspec.condition` that are also owned by the same user.
-- Referenced condition children that are not owned by the current user are not included.
-- If a TDF is missing `content.fileName`, the standard row button falls back to `downloadDataById`, which exports only that TDF id.
+The page shows owned TDFs. Standard row downloads address the selected TDF by its canonical ID. For a condition root, the sitemap action requests its family by root ID; owned condition members are included, while members not owned by the current user are excluded. Filenames are display labels, not export identities.
+
+A course can assign a root lesson that resolves to a condition-specific child lesson. History retains the lesson actually delivered and the course assignment context. These identities can differ without indicating a logging error. Authorization validates the assigned root and its resolved child relationship; it does not permit unrelated lessons to write under an assignment. When interpreting a condition study, retain both the assigned root and delivered condition identity.
+
+**Download all data for TDFs you own** and **Download your history across all TDFs** retain their distinct owner and current-learner scopes. A shared lesson or public visibility does not grant permission to export other learners' data.
 
 ## Export Format
 
 - Files download as `.tsv`.
 - The header row is generated from `outputFields` in code.
 - The exported header repeats the generic labels `Condition Name` and `Condition Type` four times. Internally these map to A-D condition slots.
-- No extra dynamic `CF (...)` columns are appended by the current export path.
+- The ordinary field order is fixed. Authorized downloads also append the three Prolific identity columns described below; these are not dynamic `CF (...)` fields.
 
 ## Columns Actually Exported
 
@@ -65,7 +65,7 @@ What the current code actually does:
 | --- | --- |
 | `Level (Unit)` | Current unit number. |
 | `Level (Unitname)` | Current unit `unitname`. |
-| `Level (Unittype)` | Current unit type such as `schedule`, `model`, `video`, `autotutor`, or `Instruction`. |
+| `Level (Unittype)` | Current unit type such as `schedule`, `model`, `video`, `sparc`, `autotutor`, or `Instruction`. |
 | `Problem Name` | JSON-stringified value of the original display value used for the prompt. |
 | `Step Name` | Same value as `Problem Name` in the current Svelte history logger. |
 | `Time` | **Response-onset / transaction timestamp**, in client-clock Unix milliseconds. On card attempts, the first recorded input timestamp is used; when no input was recorded, submission/timeout time is substituted. A timeout after typing retains the earlier first-input timestamp. Study rows use exposure start; video rows use control-action time; instruction rows use continue time. This is not generally the trial-start timestamp. |
@@ -84,7 +84,8 @@ What the current code actually does:
 | `KC Category(Default)` | Always blank. |
 | `KC (Cluster)` | Cluster KC from the current stimulus cluster, or `N/A` for video control rows. |
 | `KC Category(Cluster)` | Always blank. |
-| `Event Type` | `instruct` for instruction rows; blank for standard trial and video rows. |
+| `History Schema Version` | Stored canonical history schema version; current canonical rows use `1`. Older records can be blank. |
+| `Event Type` | Stored `eventType`, including the event distinctions used by SPARC and worksheet lifecycle records. Interpret it with unit type and response fields rather than treating every exported row as an answer. |
 
 Older stored trial rows did not have separate `Problem Start Time`, `Selection`, or `Action` fields. The export mapper derives those where possible: `Problem Start Time` falls back to the old stored `time`, `Time` is inferred as `Problem Start Time + CF (Start Latency)` when that latency is available, button rows infer `Selection = multiple choice` from `CF (Button Order)`, study rows infer `Action = study`, and instruction/video rows infer their row descriptors from their stored unit/video fields.
 
@@ -99,6 +100,7 @@ Older stored trial rows did not have separate `Problem Start Time`, `Selection`,
 | `CF (Set Shuffled Index)` | Shuffled schedule/item index currently in play. |
 | `CF (Alternate Display Index)` | Alternate display index when used; otherwise blank/null. |
 | `CF (Stimulus Version)` | `whichStim` from the current card info. |
+| `CF (Probability Estimate)` | Stored model probability estimate at item selection, when available; blank for rows without an estimate. |
 | `CF (Correct Answer)` | First answer token before any `~` split. |
 | `CF (Overlearning)` | Always `false` in the current export mapper. |
 | `CF (Response Duration)` | **Input-to-submission duration**, in milliseconds: submission/timeout timestamp minus first recorded input timestamp. For typed answers this measures the typing interval, including pauses. No-input attempts substitute submission/timeout for first input and therefore produce zero. It does not include feedback. |
@@ -108,7 +110,7 @@ Older stored trial rows did not have separate `Problem Start Time`, `Selection`,
 | `CF (Review Entry)` | Review-entry marker/value passed from the card flow. |
 | `CF (Button Order)` | Comma-separated `buttonValue` order for button trials. |
 | `CF (Item Removed)` | `true` if the learner reported the item for removal. |
-| `CF (Note)` | Always blank in the current export mapper. |
+| `CF (Note)` | Stored `CFNote` when present, including dedicated AutoTutor history payloads; blank when absent. Whitespace normalization and export length limits apply. SPARC dialogue state is retained separately in its canonical history payload, so this column is not a complete SPARC transcript export. |
 | `CF (Entry Point)` | Learner login entry point. |
 | `CF (Video TimeStamp)` | Current player time for video control rows. Blank for normal card rows. |
 | `CF (Video Seek Start)` | Prior seek start time for video seek rows. |
@@ -192,7 +194,7 @@ In the inspected older build, `questionAudioGateService` waits for prerecorded a
 
 ## Fields Documented Elsewhere But Not In The Current TSV
 
-The following items are not part of the current Svelte-branch TSV export and should not be treated as current Data Download columns:
+The following items are not part of the current TSV export and should not be treated as current Data Download columns:
 
 - `CF (GUI Source)`
 - `CF (Correct Answer Syllables)`
@@ -202,18 +204,22 @@ The following items are not part of the current Svelte-branch TSV export and sho
 - `CF_Self_Paced_Pretrial`
 - `CF_Self_Paced_Posttrial`
 
-## Code References
+## Implementation references
 
 Current behavior documented above comes from these code paths:
 
-- Download UI: `C:\dev\MoFaCTS\mofacts\client\views\experimentReporting\dataDownload.html`
-- Download UI logic: `C:\dev\MoFaCTS\mofacts\client\views\experimentReporting\dataDownload.ts`
-- Download methods: `C:\dev\MoFaCTS\mofacts\server\methods\analyticsMethods.ts`
-- Export builder: `C:\dev\MoFaCTS\mofacts\server\experiment_times.ts`
-- Export field list: `C:\dev\MoFaCTS\mofacts\common\Definitions.ts`
-- Export field mapping: `C:\dev\MoFaCTS\mofacts\server\orm.ts`
-- Svelte trial history rows: `C:\dev\MoFaCTS\mofacts\client\views\experiment\svelte\services\historyLogging.ts`
-- Video control history rows: `C:\dev\MoFaCTS\mofacts\client\views\experiment\svelte\components\VideoSessionMode.svelte`
+- Download UI: `mofacts/client/views/experimentReporting/dataDownload.html`
+- Download UI logic: `mofacts/client/views/experimentReporting/dataDownload.ts`
+- Download methods: `mofacts/server/methods/analyticsDownloadMethods.ts` and `analyticsMethods.ts`
+- Export builder: `mofacts/server/lib/historyExport.ts`
+- Export field list: `mofacts/common/Definitions.ts`
+- Export field mapping: `mofacts/server/orm.ts`
+- Svelte trial history rows: `mofacts/client/views/experiment/svelte/services/historyLogging.ts`
+- Video control history rows: `mofacts/client/views/experiment/svelte/components/VideoSessionMode.svelte`
+
+## Operational history and assessment copies
+
+Operational exports retain saved answers and non-answer events. Historical rows combining `levelUnitType: "model"` with `modelEvidenceSource: "assessment"` are redundant assessment copies and are excluded from ordinary TSV exports, analytics and model hydration. Original `schedule` assessment answers remain usable model evidence without making assessment delivery adaptive. Raw backups retain the historical records. Release operators must complete the [assessment-history audit and cutover checks](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/history.md); this wiki review did not run a database audit or rewrite history.
 
 ## Prolific participation identity
 

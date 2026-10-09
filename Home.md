@@ -1,6 +1,6 @@
 # Welcome to MoFaCTS
 
-**Last Updated:** 2026-06-18
+**Last Updated:** 2026-10-09
 
 MoFaCTS, the Mobile Fact and Concept Training System, is a web-based adaptive learning system for practice, assessment, and research. It supports adaptive practice through cognitive memory models, Tutor Definition Files (TDFs), multiple stimulus types, and response modalities including multiple choice, fill-in-the-blank, and speech-recognition-based responses.
 
@@ -14,6 +14,8 @@ Student pages focus on signing in, finding assigned work, practicing, and gettin
 
 - [Student Overview](Student-Overview)
 - [FAQ](FAQ)
+- [Profile and Account Menu](Profile-and-Account-Menu)
+- [Blocks practice mode](Blocks-practice-mode)
 
 ### Teachers and Content Authors
 
@@ -31,12 +33,10 @@ Advanced authoring:
 MoFaCTS unit types include learning sessions, assessment sessions, video sessions, AutoTutor sessions, SPARC sessions, and standalone instruction units. Unit-level instructions can also be attached to learning, assessment, video, AutoTutor, or SPARC units.
 
 - [Introduction to TutorScript](Introduction-to-TutorScript)
-- [TutorScript SPARC Authoring Catalog](TutorScript-SPARC-Authoring-Catalog)
 - [Learning Sessions](learningsession-(learning-units))
 - [Assessment Sessions](assessmentsession-(assessment-units))
 - [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic))
 - [AutoTutor Sessions](AutoTutor-Sessions)
-- [H5P Trial Displays](H5P-Trial-Displays)
 - [Stimulus Files](Stimulus-files-(content))
 - [Audio and Speech Settings](Audio-and-Speech-Settings)
 
@@ -48,17 +48,18 @@ Researcher pages explain reproducible study configuration, routes, schema concep
 - [Data Output](Data-Output)
 - [Data Privacy, IRB, and FERPA Notes](Data-Privacy-IRB-FERPA-Notes)
 - [Experiment Routes](Experiment-Routes)
-- [TDF Field Reference](TDF-Field-Reference)
+- [TDF field tables](Content-Creation-Reference-Tables)
+- [Gaze tracking prototype](Gaze-Tracking-Prototype) — local visual prototype; gaze data are not recorded.
 - [Learning Algorithms Reference](Learning-Algorithms-Reference)
 - [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic))
 - [AutoTutor Sessions](AutoTutor-Sessions)
-- [H5P Trial Displays](H5P-Trial-Displays)
 
 ### Administrators and Deployers
 
 Administrator pages cover deployment, runtime settings, operational validation, security posture, backups, and site-level help configuration.
 
 - [Deployment Guide](Deployment-Guide)
+- [Security Audit Operations](Security-Audit-Operations)
 - [Remote Install](Remote-Install)
 - [Settings-json Reference](Settings-json-Reference)
 - [Admin Reference](Admin-Reference)
@@ -75,9 +76,7 @@ Developer pages assume code access and local development workflows. They are not
 - [Settings-json Reference](Settings-json-Reference)
 - [Learning Algorithms Reference](Learning-Algorithms-Reference)
 - [Introduction to TutorScript](Introduction-to-TutorScript)
-- [TutorScript SPARC Authoring Catalog](TutorScript-SPARC-Authoring-Catalog)
 - [AutoTutor Sessions](AutoTutor-Sessions)
-- [H5P Trial Displays](H5P-Trial-Displays)
 
 ## Need Help
 

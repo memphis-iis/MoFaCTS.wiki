@@ -1,15 +1,8 @@
 # Anki Import Guide
 
-**Last Updated:** 2026-04-07 | **For:** Teachers and researchers
+**Last Updated:** 2026-10-09 | **For:** Teachers and researchers
 
 This is the canonical Anki workflow page. It covers import, upload, assignment, and QA in one place.
-
-Primary implementation files:
-
-- UI entry point: `mofacts/client/views/experimentSetup/contentUpload.html`
-- Wizard logic: `mofacts/client/views/experimentSetup/apkgWizard.ts`
-- APKG conversion core: `mofacts/client/lib/apkgProcessor.ts`
-- Package ingestion method: `mofacts/server/methods/packageMethods.ts` (`processPackageUpload`)
 
 ## What This Does
 
@@ -71,7 +64,7 @@ Generate the package, then either:
 - download the package for manual handling
 - upload it to MoFaCTS immediately
 
-Existing package names can trigger overwrite confirmation.
+MoFaCTS assigns new lesson IDs to new imports. Updating existing content requires the IDs in its downloaded package; matching a filename alone does not identify an update.
 
 ### Step 5: Assign to a Class
 
@@ -136,6 +129,7 @@ Multi-config generation bundles multiple such pairs into one package zip.
 ## Troubleshooting
 
 - `No collection database found in .apkg file`: the export is incomplete or has an unsupported APKG archive layout
+- `Unsupported APKG format` or a compression error: the archive's collection and media formats do not agree. Export a complete deck again from Anki; do not rename database entries or combine files from different exports.
 - many skipped cards: the selected mapping likely includes empties or missing media refs
 - upload succeeds but content looks wrong: re-run mapping with different prompt/response fields
-- overwrite prompt appears: rename the TDF config and regenerate if overwrite is not intended
+- an update confirmation appears: check the lesson IDs and proposed changes; cancel if you intended a new import

@@ -1,13 +1,41 @@
-﻿# Admin Features Reference
+# Admin Features Reference
 
-**Last Updated:** 2026-05-23 | **For:** Administrators, Teachers, Content Owners | **Level:** Advanced
+**Last Updated:** 2026-10-09 | **For:** Administrators, Teachers, Content Owners | **Level:** Advanced
 
 ## Start Here
 
 1. Deploy or verify production: [Remote Install](Remote-Install)
 2. Confirm runtime configuration: [Settings.json Reference](Settings-json-Reference)
 
+### Administrator API keys
+
+The administrator key controls report whether a stored OpenRouter, Google text-to-speech, or Google speech-recognition key can be decrypted for use. If decryption fails, the interface asks for a replacement. Enter the replacement through the existing provider key control. An encrypted value being present does not establish that the provider can be used; dashboard audio indicators also take key usability into account. This status does not independently verify provider acceptance or remaining credit.
+
+### AI Content Prompt Lab
+
+Open the **AI Content Prompt Lab** in Admin Tests to inspect the same pipeline used by the content creator. It uses the administrator's selected model and exposes stage instructions, reasoning, output budget, schema, request traces, source decisions, unresolved items, and review. Runs make real provider requests. Stage retry reuses validated upstream results and rebuilds downstream results; named checkpoints and drafts remain in the current browser. A trace or checkpoint does not publish a lesson. See [Quick Start: Content Creation](Quick-Start-Content-Creation#ai-assisted-creation) for the author-facing workflow.
+
+Lab edits affect the current browser's draft. Creator uses the defaults stored in code. **Reset to code defaults** retains author notes and first saves the current draft as a checkpoint. Editing a stage invalidates the displayed run, so rerun it before interpreting results under the changed settings.
+
+### SPARC live evaluation
+
+**Improve prompt caching** in User Admin controls whether SPARC provider requests include a random session identifier for cache locality. It defaults to off and changes apply to subsequent requests. Provider-reported cache usage and cost describe returned usage; enabling the option does not guarantee a cache hit or lower total cost. Provider caching can also occur while it is off.
+
+**Admin Tests** includes a live compound-interest dialogue evaluation. Select an available uploaded lesson/page, run the evaluation, and inspect graduation and robustness results. This diagnostic makes real OpenRouter requests through the administrator test service. Its results apply to the selected source and scripted cases; they do not certify every lesson or learner outcome.
+
+Admin Tests uses the administrator's OpenRouter key, model, and reasoning configuration. It does not switch to the signed-in administrator's personal Profile key when the administrator configuration is missing. Correct the administrator settings before rerunning a failed configuration check.
+
+The strict-schema preflight checks a small provider request before a larger evaluation. Read failure details and any not-run or evaluation-error rows: these are separate from a completed student simulation that fails to graduate. The preflight checks the configured request path at that time, rather than certifying future requests.
+
+**Download SPARC live log** exports the latest result retained in that browser's local storage. Keep the source lesson/page and run details with the result when comparing evaluations.
+
+### Deployment readiness
+
+Before deployment, run **Deployment Readiness** in Admin Tests and require `tdf.expressions` to pass. The result identifies invalid authored expressions by TDF ID and field path, with bounded counts and an omitted-failure count when needed. Correct the authored field and rerun the check; the result does not expose formula text or learner records. See [Learning Algorithms](Learning-Algorithms-Reference) for the supported expression language.
+
 ### Recoverable system warnings
+
+Persisted citation warnings contain counts and a lesson reference. The admin-controlled browser logger at verbosity level 1 can also include the actual quotation, latest learner answer and bounded recent/referenced dialogue context, with credential-pattern redaction. Treat captured browser diagnostics as learner data; a text-free persisted warning does not make the browser log text-free. Level 0 remains silent.
 
 Open **Admin Tests → Recoverable system warnings** to inspect minor recoverable events reported by the application. The log shows the newest 50 records; use **Older warnings** for earlier pages and **Refresh** to return to the newest records. Only administrators can read it.
 
@@ -21,6 +49,8 @@ The log begins collecting after the updated application is deployed; it does not
 
 This page provides a comprehensive reference for all administrative and teaching features available in MoFaCTS once the application is installed and running.
 
+Management tools show progress, validation errors, save results, and confirmations within the page. Read the status beside the operation before repeating it. A successful file download starting, a package finishing upload, and a lesson being ready for learners are separate outcomes. Destructive actions require the confirmation offered by the tool.
+
 >  **Quick Navigation:** Use the function table below to jump to specific features, or browse the sidebar for other documentation.
 
 ---
@@ -31,14 +61,12 @@ This page provides a comprehensive reference for all administrative and teaching
 | All                    | [Lessons](#Lessons)         | All roles can practice with TDFs.                 |
 | All authenticated users | [Content Upload](#Content-Upload)       | Users can access lessons they own or that were explicitly shared with them. |
 | All authenticated users | [Data Download](#Data-Download)        | Users can download all learner data for TDFs they own. |
-| Admin, Teacher         | [User Admin](#User-Admin)           | Admins and Teachers can manage users.             |
+| Admin | [User Admin](#User-Admin) | Manage accounts and deployment provider settings. |
 | Admin, Teacher         | [Class Edit](#Class-Edit)           | Admins and Teachers can edit classes.             |
 | Admin, Teacher         | [TDF Assignment Edit](#TDF-Assignment-Edit)  | Admins and Teachers can edit TDF assignments.     |
 | Admin, Teacher         | [Instructor Reporting](#Instructor-Reporting) | Admins and Teachers can access instructor reports.|
-| Admin                  | [Show TDF admin info](#Admin-Controls)  | Admins can view additional information about TDFs.|
-| Admin                  | [Disable selected TDFs](#Admin-Controls)| Admins can disable certain TDFs.                  |
 | Admin                  | [Admin Controls](#Admin-Controls)       | Admins have access to additional administrative controls.|
-| Admin                  | [Content Generation](#Content-Generation)   | Admins can generate content.                      |
+| Authenticated authors | [Content Generation](#Content-Generation) | Create and review lesson packages. |
 
 ---
 
@@ -50,7 +78,7 @@ MoFaCTS uses the `alanning:roles` package to implement role-based access control
 
 ### Role Assignment
 
-On server startup, MoFaCTS reads role assignments from the site configuration file (`server/lib/siteConfig.ts`). The system adds any usernames (or email addresses) found in the configuration arrays to the corresponding roles.
+On server startup, MoFaCTS reads configured role assignments through `mofacts/server/startup/serverStartup.ts`. The system adds any usernames (or email addresses) found in the configuration arrays to the corresponding roles.
 
 **Important notes:**
 - Role assignment logic will NOT remove users from roles on startup - only add them
@@ -60,29 +88,13 @@ On server startup, MoFaCTS reads role assignments from the site configuration fi
 
 ### Available Roles
 
-MoFaCTS has three primary roles:
+Common account roles are **admin**, **teacher** and **student**. Roles and content ownership serve different purposes:
 
-1. **Admin** - Full system access
-   - All teacher capabilities
-   - User management (add/remove roles)
-   - System configuration (theming, admin controls)
-   - TDF management (disable TDFs, view admin info)
-   - Content generation tools
+- **Administrators** manage accounts, deployment provider settings, branding and system controls. Administrator role does not bypass lesson ownership in Data Download.
+- **Teachers** create classes, assign uploaded lessons and use Instructor Reporting. Detailed trial exports require ownership of the lesson.
+- **Students** launch their available lessons and view personal progress. Ordinary authenticated accounts can also create or upload their own content, subject to the site's quota and authoring requirements.
 
-2. **Teacher** - Content management and student oversight
-   - Upload and manage content (TDFs, packages)
-   - Create and manage classes
-   - Assign TDFs to students
-   - Download student performance data
-   - Access instructor reporting
-
-3. **Student** - Learning and practice
-   - Access assigned lessons
-   - Access public lessons marked with `setspec.userselect = "true"`
-   - Access lessons explicitly shared through content accessors
-   - Practice with TDFs
-   - View personal progress
-   - (Default role for all authenticated users)
+Owned, shared, public and valid class-assigned lessons contribute to learner visibility. Shared access allows the specified content workflow; it does not transfer ownership or grant another learner's history export.
 
 See the [function table](#overview) above for detailed role-based feature access.
 
@@ -118,9 +130,13 @@ Lessons are organized into units. These units include:
 
 - **Instructions**: These provide guidance on how to navigate and interact with the lesson.
 - **Learning Sessions**: These are the main content of the module where users engage with the learning material.
-- **Assessment Sessions**: These are evaluations that measure the user's understanding and retention of the learning material.
+- **Assessment Sessions**: Fixed authored question schedules.
+- **Video Sessions**: Video playback with scheduled questions or worksheet checkpoints.
+- **AutoTutor Sessions**: Conversational tutoring from an authored curriculum script.
+- **SPARC Sessions**: Interactive instructional documents, including production-rule tutoring.
+- **Gaze calibration**: A dedicated local visual-prototype calibration unit.
 
-### Types of Units
+### Prompt and task formats
 
 Each unit in a lesson can contain different types of trials or tasks. These include:
 
@@ -174,19 +190,15 @@ Current page behavior:
 
 ## <a id="User-Admin"></a>User Admin
 
-The User Administration functionality is a part of MoFaCTS, designed to provide administrative users with the ability to manage users within the system. This functionality is accessible to users who have been assigned either the 'admin' or 'teacher' role. The User Administration functionality provides the following features:
+User Admin is an administrator-only page. It includes deployment provider settings, a paginated account list and batch account import.
 
-1. **Upload User File**: This feature allows administrators to upload a file containing user data. The data in the file is processed and used to update the user information in the system.
+- **User list:** Filter accounts and use the page controls. Loading and error states distinguish an unfinished request from an empty result.
+- **Role controls:** Administrators can add or remove admin and teacher roles using the row controls; inspect the save result before repeating the change.
+- **Delete:** Review the account identifier and inline confirmation before deleting an account. This is an account-management action, not a way to reset lesson progress.
+- **Import user file:** Select the prepared roster file, choose the batch import action, and review the returned status.
+- **Provider settings:** Set the deployment OpenRouter model/reasoning and provider keys through the controls described under [Administrator API keys](#administrator-api-keys).
 
-2. **Reset Teacher Secret Keys**: This feature allows administrators to reset all teacher secret keys. This can be useful in scenarios where a key has been compromised or lost.
-
-3. **User List**: This feature displays a list of every user in the system. The list can be filtered by a specified string to make it easier to find specific users. For each user in the list, the following information and actions are available:
-
-   - **Username**: The username of the user.
-   - **Admin Status**: Indicates whether the user is an admin. Administrators have the option to remove a user from the admin role or add a user to the admin role.
-   - **Teacher Status**: Indicates whether the user is a teacher. Administrators have the option to remove a user from the teacher role or add a user to the teacher role.
-   - **Impersonate**: This action allows an administrator to impersonate the user. This can be useful for troubleshooting user-specific issues.
-
+The current page does not provide the historical teacher-secret reset or impersonation controls. Teachers use the class and assignment tools for their teaching workflow.
 
 ## <a id="Class-Edit"></a>Class Edit
 
@@ -244,25 +256,33 @@ The Admin Control Panel is available to users with the `admin` role. It provides
 
 Logging selections are saved immediately. While a save is pending, that radio group is disabled and displays inline status. A successful save displays confirmation; a failed save restores the previous selection and displays the error.
 
+## Deployment branding
+
+Use **Theme → Branding and Landing Page** to edit the deployment Brand Profile: product and organization identity, icons, public sections and demos, translated copy, and legal/support destinations. Visual themes control appearance independently. Save or import a draft, inspect the preview and incomplete-language list, then choose **Publish Brand Profile**. Publication requires all ten supported interface languages and the required identity, icon, layout and legal fields. Public surfaces read only the published profile. JSON import/export supports reuse across installations; importing does not publish.
+
+## Backup archives
+
+Administrators use the backup tool to inspect archive jobs and their available actions. A failed job can still have an archive file. **Delete** is available for complete, verified, or failed backup jobs with an archive filename; type `DELETE` and choose **Confirm**. Deletion removes the archive while preserving its registry history. Failed status does not establish that an archive is restorable: restore is offered only for complete or verified backup jobs. Review the manifest and verification result before treating an archive as a recovery source.
+
 ## <a id="Content-Generation"></a>Content Generation
 
-The Content Generation functionality is a part of MoFaCTS, specifically designed for users with 'admin' roles. It provides these users with the ability to generate content based on the input text and a specified compression level. The Content Generation functionality provides the following features:
-
-1. **Input Text**: Users can input text into a provided text box. The text should be divided into sections by inserting '###' between each section.
-
-2. **Compression Level Selection**: Users can select a compression level between 0.01 and 0.99. The compression level determines the amount of detail included in the generated content.
-
-3. **Email Input**: Users can input an email address where the generated content will be sent.
-
-4. **Content Generation**: Upon clicking the "Generate Content" button, the system begins the content generation process. The input text is split into sections based on the '###' delimiter, and the content generation function is called with the compression level, the sectioned text, and the user's email as parameters. An alert is displayed to inform the user that the content generation process has begun and that an email will be sent to the provided email address with the generated content once it is complete.
-
-This functionality is designed to make the content generation process straightforward and efficient for administrators.
+Use the **AI Content Creator** to turn source material into lesson content, review the generated items, and download or upload the completed package. The creator provides four source strategies and retains drafts in the current browser. See [Quick Start: Content Creation](Quick-Start-Content-Creation#ai-assisted-creation) for the complete workflow, source mapping, review and upload steps. Administrator diagnostics are described in the [AI Content Prompt Lab](#ai-content-prompt-lab).
 
 ## Prolific researcher panel
 
+### Test setup
+
+Use **Add test participant** to create a Prolific test account with an unused email address. The tester sets a password through Prolific's password-reset flow. Prolific must enable testing for the workspace; MoFaCTS cannot enable it. Test account receipts do not create learner answers or participation records.
+
+Select an existing Prolific draft and a separately uploaded unused MoFaCTS experiment, then choose **Prepare test-study setup**. Review the workspace, experiment, launch URL and completion code; select the code if several are available. **Create test study from draft** configures the external URL, creates the Prolific test study and binds its returned identity and completion URL automatically. An unconfigured experiment can be selected without first editing its TDF. Existing study use, history, progress or assignments prevent automatic configuration.
+
+**Test setup history** shows ready links and incomplete operations. Continue a known created study to finish its local setup without creating another study. An uncertain creation is never automatically repeated; investigate on Prolific. Definitive failures can be retried explicitly; a fresh review can replace an unsent or definitively failed setup. Uncertain reservations remain in place. This is separate from real recruitment and does not automatically approve, pay bonuses or message participants. The real launch-to-completion workflow and Prolific's study placeholder expansion require deployment verification.
+
+### Existing study management
+
 Teachers and administrators use **Prolific** in the sidebar (`/prolific`). Each researcher connects their own API token, selects a workspace/project and existing study, and links it to their own MoFaCTS experiment with reminder text. Tokens are encrypted server-side using the deployment's existing encryption key and are never published. The study ID and root `prolificCompletionUrl` must already be configured in the experiment. Linked identities cannot be reassigned to another account or lesson.
 
-The panel provides study/participant progress, individual or selected-group approvals, manually entered bonuses with currency and fee/tax previews, individual or selected-group messages, and lockout-expiry reminders. Study creation/publishing, rejection, local participant removal, and longitudinal wave management stay outside MoFaCTS. These are new participation records; no old accounts, credentials, histories, or Turk messages are migrated.
+The panel provides study/participant progress, individual or selected-group approvals, manually entered bonuses with currency and fee/tax previews, individual or selected-group messages, and lockout-expiry reminders. Live-study creation/publishing, rejection, local participant removal, and longitudinal wave management stay outside MoFaCTS. These are new participation records; no old accounts, credentials, histories, or Turk messages are migrated.
 
 The initial Prolific submission is completed after the first saved session, not after all return visits. A session ends at a positive lockout after completed work, or at the end of the entire assigned lesson. Later visits use the private return links included in Prolific reminder messages and researcher-entered bonuses. Return links do not bypass lockouts. Ordinary experiment participants retain their existing entry and navigation.
 

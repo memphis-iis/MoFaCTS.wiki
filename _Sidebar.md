@@ -1,4 +1,4 @@
-<!-- Last Updated: 2026-06-18 -->
+<!-- Last Updated: 2026-10-09 -->
 
 ## [Home](Home)
 
@@ -9,6 +9,7 @@
 - [Student Overview](Student-Overview)
 - [Profile and Account Menu](Profile-and-Account-Menu)
 - [FAQ](FAQ)
+- [Blocks practice mode](Blocks-practice-mode)
 
 ---
 
@@ -22,7 +23,6 @@
 
 **Authoring Reference**
 - [Introduction to TutorScript](Introduction-to-TutorScript)
-- [TutorScript SPARC Authoring Catalog](TutorScript-SPARC-Authoring-Catalog)
 - [Content Creation Reference Tables](Content-Creation-Reference-Tables)
 - [Stimulus Files (Content)](Stimulus-files-(content))
 - [Trial Types Reference](Trial-Types-Reference)
@@ -33,7 +33,6 @@
 - [Assessment Units](assessmentsession-(assessment-units))
 - [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic))
 - [AutoTutor Sessions](AutoTutor-Sessions)
-- [H5P Trial Displays](H5P-Trial-Displays)
 
 **Reports and Help**
 - [Data Output and Reports](Data-Output)
@@ -44,15 +43,15 @@
 ## For Experimenters and Researchers
 
 - [Researcher Guide](Researcher-Guide)
+- [TDF field tables](Content-Creation-Reference-Tables)
+- [Gaze tracking prototype](Gaze-Tracking-Prototype)
 - [Data Output and Reports](Data-Output)
 - [Data Privacy, IRB, and FERPA Notes](Data-Privacy-IRB-FERPA-Notes)
 - [Experiment Routes](Experiment-Routes)
 - [Public Demonstrations](Public-Demos)
-- [TDF Field Reference](TDF-Field-Reference)
 - [Learning Algorithms Reference](Learning-Algorithms-Reference)
 - [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic))
 - [AutoTutor Sessions](AutoTutor-Sessions)
-- [H5P Trial Displays](H5P-Trial-Displays)
 
 ---
 
@@ -74,9 +73,7 @@
 - [Developer Reference Guide](Developer-Reference-Guide)
 - [Learning Algorithms Reference](Learning-Algorithms-Reference)
 - [Introduction to TutorScript](Introduction-to-TutorScript)
-- [TutorScript SPARC Authoring Catalog](TutorScript-SPARC-Authoring-Catalog)
 - [AutoTutor Sessions](AutoTutor-Sessions)
-- [H5P Trial Displays](H5P-Trial-Displays)
 - [Runtime Settings Reference](Settings-json-Reference)
 - [Deployment Guide](Deployment-Guide)
 
@@ -97,5 +94,7 @@
 ## Internal Maintenance
 
 - [Wiki Documentation Audit](Wiki-Documentation-Audit)
+- [Historical H5P reference](H5P-Trial-Displays)
+- [AI content pipeline implementation record](AI-Content-List-Source-Pipeline-Rebuild-Plan)
 - [Wiki README](README)
 - [Wiki Agent Guide](AGENTS)

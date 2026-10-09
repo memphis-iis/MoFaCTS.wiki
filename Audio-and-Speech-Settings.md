@@ -1,6 +1,6 @@
 ﻿# Audio & Speech Settings
 
-**Last Updated:** 2026-09-28 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+**Last Updated:** 2026-10-09 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
 ---
 
@@ -14,6 +14,10 @@ On mobile, the same controls stack vertically:
 
 ![Audio Settings mobile layout](images/screenshots/14-audio-settings-mobile.png)
 
+### Dashboard audio indicators
+
+The lesson's headphones and microphone indicators reflect the effective audio settings. An available API key alone does not mean the feature is enabled. The indicator's tooltip distinguishes an enabled feature, a missing key, a feature disabled for the lesson, and a feature turned off in the learner's settings. Check both the lesson configuration and the learner's Audio Settings when diagnosing an inactive indicator.
+
 ---
 
 ## Speech Recognition (Microphone Input)
@@ -24,7 +28,8 @@ On mobile, the same controls stack vertically:
 | `audioInputEnabled` | `setspec` | `"true"` \| `"false"` | `"false"` | Enables SR for the lesson. Must be `"true"` _and_ the user must toggle the mic on in the UI. |
 | `audioInputEnabled` | `unit` | `"true"` \| `"false"` | inherited | Overrides the lesson SR setting for this unit. Omitting it inherits `setspec.audioInputEnabled`. |
 | `audioInputSensitivity` | `setspec` | `20`-`80` (integer) | `60` in profile defaults | Microphone energy threshold presented on the profile slider. Higher values ignore quieter audio. |
-| `speechIgnoreOutOfGrammarResponses` | `setspec` | `"true"` \| `"false"` | `"false"` | When `"true"`, SR ignores transcripts that are not in the current answer set. |
+| `speechIgnoreOutOfGrammarResponses` | `setspec` | `"true"` \| `"false"` | `"true"` | When `"true"`, SR ignores transcripts that are not in the current answer set. Missing or blank values use the enabled default. |
+| `srfilterclose` | `setspec` | `"true"` \| `"false"` | `"true"` | Filters phonetically close non-target answers from the recognition grammar when a correct answer is being requested. Missing or blank values use the enabled default; invalid values are rejected. |
 | `speechOutOfGrammarFeedback` | `setspec` | string | `"Response not in answer set"` | Message shown when an out-of-grammar transcript is discarded. |
 | `autostopTranscriptionAttemptLimit` | `deliverySettings` | integer (count) | `3` | Maximum number of SR attempts before the system stops retrying transcription for the card. |
 
@@ -37,9 +42,7 @@ The **Test Voice** control uses the free documentation samples for the ten offer
 `https://docs.cloud.google.com/text-to-speech/docs/audio/<voice>.wav`. It does not
 call paid synthesis or require a provider key. Starting another preview stops the
 previous one; leaving Audio Settings stops playback. Playback failures appear in
-the existing inline TTS status area in the interface language. This source repair
-is awaiting Meteor integration and staging2 Chrome playback acceptance; the
-October 6 batch does not change production.
+the existing inline TTS status area in the interface language. The October 9 staging2 acceptance record includes Chrome sample playback and inline failure display for candidate `a3155584`. That result applies to the representative repair batch; it does not establish every browser or production deployment. See [Security Audit Operations](Security-Audit-Operations) for the evidence boundary.
 
 | Setting | Location | Options | Default | Description |
 |---------|----------|---------|---------|-------------|
@@ -74,6 +77,10 @@ Unit values override the matching lesson values. Personal microphone and spoken-
 ---
 
 ## Delivery Timing & Feedback
+
+### Language ownership
+
+Interface language, authored lesson language, recognized-response language, and spoken-output language are separate settings. Platform prompts use the interface locale's voice mapping. Authored speech uses `textToSpeechLanguage` or an explicit voice locale; missing required language information produces an error. An SR-enabled lesson must declare `speechRecognitionLanguage`. Changing the interface language does not translate a lesson or authorize microphone use. Authors should test the actual language and voice configuration for their lesson.
 
 | Setting | Location | Options | Default | Description |
 |---------|----------|---------|---------|-------------|
@@ -119,6 +126,7 @@ In the normal profile flow (`useEmbeddedAPIKeys` remains `false`):
 - **When no `textToSpeechAPIKey` is present**, MoFaCTS falls back to the browser's built-in `speechSynthesis` for any enabled prompts.
 - **Learners can override** prompt modes (`silent`, `question`, `feedback`, `all`) and mic use during a session; the values above only establish the starting configuration.
 - **Runtime behavior depends on valid media references**; unresolved audio/media references can fail delivery instead of silently skipping.
+- **Speech matching preserves numeric distinctions.** Close-response matching checks the numbers in the recognized response against the target before accepting a phonetic match. The current number-word normalization handles common English forms; do not assume equivalent number-word handling in every language.
 
 ### Example Configuration
 
@@ -217,4 +225,3 @@ Quick checks:
 - [Student Overview](Student-Overview) - Student speech recognition setup
 - [Glossary](Glossary) - API key flow definitions
 - [Troubleshooting](Troubleshooting) - SR/TTS troubleshooting
-

@@ -1,184 +1,115 @@
-﻿# Local Install (Development)
+# Local Install (Development)
 
-**Last Updated:** 2026-05-22 | **For:** Developers and local testing | **Version:** Current
+**Last Updated:** 2026-10-09 | **For:** Developers and local verification
 
-Use this workflow when you are writing or testing code locally.
+`deploy/hotfix-local.ps1` owns the single localhost application: the native Meteor/Rspack source watcher at `http://localhost:3200`. Docker Compose supplies MongoDB and replica-set initialization. Source edits rebuild and reload automatically.
 
-## What You Will Be Able to Do
+## On this page
 
-1. Run MoFaCTS locally.
-2. Confirm your environment is working.
-3. Make a small code change safely.
-4. Run baseline quality checks before opening a PR.
-
-## Mental Model
-
-MoFaCTS has three main app areas:
-
-- `mofacts/client/`: browser UI
-- `mofacts/server/`: methods/publications and backend logic
-- `mofacts/common/`: shared collections/constants
-- `learning-components/`: contributor-facing unit engines, adaptive model pieces, content interpretation, and examples-in-progress
-- `deploy/`: canonical Docker Compose and hotfix workflows
-
-For first contributions, keep changes narrow and validate quickly.
+- [Prerequisites](#prerequisites)
+- [Private local configuration](#private-local-configuration)
+- [Start and manage the watcher](#start-and-manage-the-watcher)
+- [Local HTTPS](#local-https)
+- [Verification](#verification)
+- [Troubleshooting](#troubleshooting)
 
 ## Prerequisites
 
-- Git
-- Docker Desktop
+- Git and the existing MoFaCTS checkout
+- Docker Desktop with Compose
+- Node.js `24.15.0` and npm `11.12.1`, pinned in `mofacts/package.json`
+- The pinned Meteor tool matching `mofacts/.meteor/release`, currently `METEOR@3.5`
+- Windows for the supported supervisor, which owns its process tree with Windows Job Objects
 
-Optional:
+From the application's `mofacts/` directory, install locked dependencies with `npm ci`. Meteor UI, persistence, and server integration belong in `mofacts/`; pedagogical engines and models belong in `learning-components/`. See [Developer Reference](Developer-Reference-Guide) for the source map.
 
-- Node.js `22.x`
-- npm `10.x`
-- Meteor `3.4`
+## Private local configuration
 
-## Recommended Local Path: Docker on `localhost`
+From the repository's `deploy/` directory, create private files from templates for a new setup:
 
-Use this when you want the simplest local setup on one machine and do not need LAN microphone testing from phones or tablets.
-
-1. Clone repository:
-
-```bash
-git clone https://github.com/memphis-iis/mofacts.git
-cd mofacts/deploy
+```powershell
+Copy-Item .env.local.example .env.local
+Copy-Item settings.local.example.json settings.local.json
 ```
 
-2. Create local Docker config from the tracked templates:
+If private files already exist, review them in place; do not replace working configuration with templates. Replace placeholders before startup and keep credentials out of commits.
 
-- copy `.env.local.example` to ignored `.env.local`
-- `settings.local.json`
-- `docker-compose.local.yml`
+`METEOR_SETTINGS_HOST_PATH` must identify an existing private settings file with the configured owner for local administrator bootstrap. `.env.local` must supply `MOFACTS_NATIVE_MONGO_URL` using the host-accessible MongoDB address and configured replica-set identity. The container address `mongodb:27017` is not the native host connection. Keep the canonical database name and replica-set configuration consistent with the launcher.
 
-These are the local-only config files for the Docker development path. Keep machine-specific values in ignored local files.
+The private MongoDB member keyfile must exist at `MONGO_REPLICA_SET_KEYFILE_HOST_PATH`. For initial local setup use:
 
-3. Start local Docker:
-
-```bash
-docker compose --env-file .env.local -f docker-compose.yml -f docker-compose.local.yml up --build -d
+```powershell
+.\New-MongoReplicaSetKeyfile.ps1
 ```
 
-4. Open:
+Converting an existing standalone database requires the documented maintenance procedure and a restorable backup. Starting from templates is not authorization to reinitialize a database. The launcher validates configuration and database readiness before starting Meteor.
 
-- `http://localhost:3000`
+## Start and manage the watcher
 
-5. Stop when finished:
+From `deploy/`:
 
-```bash
-docker compose --env-file .env.local -f docker-compose.yml -f docker-compose.local.yml down
+```powershell
+.\hotfix-local.ps1 -Action start
+.\hotfix-local.ps1 -Action status
 ```
 
-This path is the best default for:
+Open `http://localhost:3200`. The launcher owns the supervisor, Meteor process, and Rspack descendants. Use the same owner for lifecycle actions:
 
-- desktop browser testing on the same machine,
-- local data/content verification,
-- stable parity with the bundled deploy runtime.
+```powershell
+.\hotfix-local.ps1 -Action logs -LogTail 120
+.\hotfix-local.ps1 -Action restart
+.\hotfix-local.ps1 -Action stop
+```
 
-## Advanced Local Path: Windows LAN HTTPS for Phones / Speech Recognition
+Ordinary source edits do not require a restart. Use restart for changes that require a new process or after diagnosing a failed development run. Stop manages the application process tree; it does not delete database volumes or learner data.
 
-Use this only when another device on your LAN must open MoFaCTS directly and you need browser microphone access there. Browser speech recognition requires a secure context, so plain `http://<LAN-IP>:3000` is not enough for phone SR.
+Do not start a second native or containerized localhost application, patch generated bundles, or replace source watching with a manual build loop. Failure logs are retained under ignored `deploy/local-hotfix/runs/`; status reports ownership and readiness.
 
-Current advanced setup:
+## Local HTTPS
 
-- external phone URL: `https://<your-windows-ip>:3000`
-- Caddy terminates HTTPS on port `3000`
-- Docker app stays behind it on local port `3100`
-
-### When to use this
-
-- iPhone or Android testing
-- speech-recognition lessons from another device
-- HTTPS-only browser feature testing
-
-### Files used by the LAN HTTPS path
-
-From root `deploy/`:
-
-- `.env.local`
-- `settings.local.json`
-- `docker-compose.local.yml`
-- `Caddyfile.local`
-- `start-lan-https.ps1`
-- `stop-lan-https.ps1`
-
-### Start the LAN HTTPS path
+The HTTPS helper puts Caddy in front of the same watcher. Set `MOFACTS_CADDY_EXE` to an existing executable:
 
 ```powershell
 $env:MOFACTS_CADDY_EXE = 'C:\Path\To\caddy.exe'
-powershell -ExecutionPolicy Bypass -File .\start-lan-https.ps1
+.\start-lan-https.ps1
 ```
 
-Open from another device:
+The tracked `Caddyfile.local` serves `https://localhost:3000` and proxies to `127.0.0.1:3200`. Its configured hostname is localhost. Access from another device requires a deliberately configured hostname or address, suitable certificate trust, and network access; the helper's name does not make localhost a phone-accessible endpoint.
 
-- `https://<your-windows-ip>:3000`
+For a configuration using Caddy's internal certificate authority, clients must trust that authority. On Windows its usual root-certificate location is `C:\Users\<user>\AppData\Roaming\Caddy\pki\authorities\local\root.crt`. On iPhone, install the profile, then enable full trust under **Settings → General → About → Certificate Trust Settings**. Verify the actual host and certificate when diagnosing microphone access.
 
-### Stop the LAN HTTPS path
+Use the paired stop helper when finished:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\stop-lan-https.ps1
+.\stop-lan-https.ps1
 ```
 
-### Certificate trust requirement
+## Verification
 
-To make phones trust the HTTPS endpoint, install and trust Caddy's local root certificate:
+The watcher manager owns a durable supervisor and its complete Meteor/Rspack process tree. Status checks validate PID identity and report readiness and the last recognized failure. Previous logs are archived under ignored `deploy/local-hotfix/runs/`; generated output is rebuilt by the watcher. A bounded startup retry follows repeated database-primary readiness checks, and recurring failures remain visible.
 
-- `C:\Users\<your-user>\AppData\Roaming\Caddy\pki\authorities\local\root.crt`
+From the application's `mofacts/` directory:
 
-For iPhone:
-
-1. Copy `root.crt` to the phone.
-2. Install the profile.
-3. Go to `Settings > General > About > Certificate Trust Settings`.
-4. Enable full trust for that certificate.
-
-Without this trust step:
-
-- the phone may show certificate warnings,
-- secure microphone access may still fail,
-- speech recognition may appear unavailable even though the app loads.
-
-## Baseline Checks
-
-From `mofacts/mofacts`:
-
-```bash
-npm ci
-npm run lint
+```powershell
 npm run typecheck
+npm run lint
 ```
 
-The full TypeScript check is required for TypeScript-bearing app changes. The lint command may report pre-existing issues; focus on new issues from your change.
+Run the full app typecheck for TypeScript changes and lint for lintable TypeScript, JavaScript, or Svelte changes. Schema changes also require `npm run generate:schemas` and inspection of generated diffs. Required failures must be resolved or explicitly accepted before staging, committing, or pushing.
 
-## First Safe Change Workflow
+Meteor integration tests need CI or another supported Meteor environment. Each `npm run test:ci` invocation requires fresh, explicit authorization for agent work; it is not a routine local Windows check. The watcher establishes local verification. Release confidence uses the canonical Docker Compose image workflow with separate authorization for builds, pushes, and deployments.
 
-```bash
-git checkout -b docs/first-change
-# edit files
-git add -A
-git commit -m "docs: improve contributor setup wording"
-```
+Stay on the current branch unless a branch change is requested. Review intentional files before staging; commits and pushes require explicit instructions. Pre-commit hooks check staged lint and secrets.
 
-Pre-commit hooks run staged linting and secret checks.
+## Troubleshooting
 
-## Common Local Issues
+| Symptom | Check |
+| --- | --- |
+| Missing settings or native MongoDB URL | Review `.env.local` and its existing private settings path. |
+| MongoDB not ready | Inspect authenticated access and the configured replica-set primary; do not substitute another database. |
+| Port occupied | Use launcher status to identify ownership and preserve unrelated listeners. |
+| Source edits do not rebuild | Inspect watcher and Rspack status/logs; do not patch compiled output. |
+| Wrong tool version | Match `package.json` and `.meteor/release`. |
+| Microphone fails on another device | Verify the HTTPS host, certificate trust, permissions, and network route. |
 
-### Wrong Node version
-
-Use Node 22 before install/run.
-
-### App starts but behavior is odd
-
-Restart the Docker Compose stack from root `deploy/`, then inspect container logs.
-
-### Docker vs native confusion
-
-For local testing, use the Docker local path above. Local Meteor CLI workflows are not release-confidence substitutes for the supported Docker Compose workflow under root `deploy/`.
-
-## See Also
-
-- [Developer Reference Guide](Developer-Reference-Guide)
-- [Settings.json Reference](Settings-json-Reference)
-- [Remote Install](Remote-Install)
-- [Troubleshooting](Troubleshooting)
-
+Process ownership and readiness details live in the repository's `deploy/hotfix/README.md`. Server operation is covered in [Remote Install](Remote-Install); runtime configuration is covered in [Settings.json Reference](Settings-json-Reference).

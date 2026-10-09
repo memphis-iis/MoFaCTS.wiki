@@ -1,6 +1,6 @@
-﻿# MoFaCTS Implementation Cost Analysis
+# MoFaCTS Implementation Cost Analysis
 
-**Last Updated:** 2026-03-04 | **For:** Administrators & Decision Makers | **Level:** Overview
+**Last Updated:** 2026-10-09 | **For:** Administrators & Decision Makers | **Level:** Overview
 
 ---
 
@@ -44,21 +44,18 @@ This document provides an illustrative one-year cost estimate for operating MoFa
 
 ## Summary
 
-With the revised tech support cost structure, the overall costs remain extremely cost-effective. The cost per pupil continues to decrease as the scale of implementation increases, offering substantial economies of scale. The primary cost driver remains tech support, but it has been minimized, and the server costs are relatively low due to the Reserved Instance.
+Under these historical assumptions, the arithmetic cost per pupil decreases as class count increases. This does not establish current hosting prices, operating effort, or capacity. The model omits AI-provider usage, off-server backup storage, data transfer, and incident/support variability; price these for an actual deployment.
 
 ## Rejoinder
 
-Please note that the system has only been tested for 10 classes (of approximately 20 students each) with a t2.medium server. Therefore, the projections for 100 classes are speculative and should be verified with further testing.
+The original estimate reported testing at 10 classes of approximately 20 students on a t2.medium server. This audit did not recover that test evidence. Treat the reported result as historical and the 100-class projection as unverified.
 
 ---
 
 ## See Also
 
 - [Deployment Guide](Deployment-Guide.md) - Installation options and requirements
-- [Deployment Guide](Deployment-Guide.md#production-deployment) - Production deployment guidance
+- [Deployment Guide](Deployment-Guide#runtime-contract) - Production deployment guidance
 - [Settings-json-Reference](Settings-json-Reference) - Runtime configuration reference
 - [Admin-Reference](Admin-Reference) - Administrative features
 - [Troubleshooting](Troubleshooting) - Canonical issue triage
-
-
-

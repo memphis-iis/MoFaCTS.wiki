@@ -1,6 +1,6 @@
 # Researcher Guide
 
-**Last Updated:** 2026-09-28 | **For:** Experimenters and researchers
+**Last Updated:** 2026-10-09 | **For:** Experimenters and researchers
 
 Audience: Experimenters and researchers. This page does not assume code access or deployment responsibility.
 
@@ -16,9 +16,13 @@ This is the canonical researcher page. It replaces the old overview, consent/pri
 ## Researcher Map
 
 - Use [Experiment Routes](Experiment-Routes) to understand launch context, login routes, and assignment context.
-- Use [TDF Field Reference](TDF-Field-Reference), [Stimulus Files](Stimulus-files-(content)), and [Trial Types Reference](Trial-Types-Reference) for reproducible content configuration.
-- Use [Assessment Sessions](assessmentsession-(assessment-units)) for fixed schedules, [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic)) for adaptive video studies, [AutoTutor Sessions](AutoTutor-Sessions) for conversational tutoring studies, [H5P Trial Displays](H5P-Trial-Displays) for interactive H5P trials, and [Learning Algorithms Reference](Learning-Algorithms-Reference) for adaptive practice interpretation.
+- Use [TDF field tables](Content-Creation-Reference-Tables), [Stimulus Files](Stimulus-files-(content)), and [Trial Types Reference](Trial-Types-Reference) for reproducible content configuration.
+- Use [Assessment Sessions](assessmentsession-(assessment-units)) for fixed schedules, [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic)) for adaptive video studies, [AutoTutor Sessions](AutoTutor-Sessions) for conversational tutoring studies, and [Learning Algorithms Reference](Learning-Algorithms-Reference) for adaptive practice interpretation.
 - Use [Data Privacy, IRB, and FERPA Notes](Data-Privacy-IRB-FERPA-Notes) before collecting identifiable or educational-record data.
+
+## Prolific studies
+
+Use the Prolific researcher panel to connect your own account, link an owned experiment to a study, inspect participation, approve submissions, enter bonuses, and send authorized reminders. The initial paid submission completes after the first saved session; later study visits use private return links. Test-study preparation is a separate workflow. Review the launch contract in [TDF field tables](Content-Creation-Reference-Tables#prolific-participation) and the controls in [Admin Reference](Admin-Reference#prolific-researcher-panel).
 
 ## Data Export
 
@@ -80,6 +84,5 @@ Use these pages when your study depends on route or launch context:
 | Learning unit behavior and scheduling | [Learning Sessions](learningsession-(learning-units)) |
 | Assessment/pretest/posttest behavior | [Assessment Sessions](assessmentsession-(assessment-units)) |
 | Conversational tutoring behavior | [AutoTutor Sessions](AutoTutor-Sessions) |
-| H5P activity events and history | [H5P Trial Displays](H5P-Trial-Displays) |
 | Trial type definitions | [Trial Types Reference](Trial-Types-Reference) |
 | Scheduling and algorithms | [Learning Algorithms Reference](Learning-Algorithms-Reference) |

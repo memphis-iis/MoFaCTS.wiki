@@ -1,5 +1,7 @@
 # Gaze tracking visual prototype
 
+**Last Updated:** 2026-10-09 | **For:** Researchers and developers | **Status:** Visual prototype
+
 This prototype displays local WebGazer estimates; it does not record or transmit gaze samples or video. Calibration is held in memory for one lesson session. Reloading requires calibration again. Ordinary response history continues unchanged.
 
 Add a unit with `"gazecalibrationsession": {}` before practice, then set `"gazeTracking": true` on each unit where the red dot should appear. False or omission disables the overlay and pauses inference. Calibration cannot share a unit with another session selector or adaptive transitions.
@@ -12,7 +14,7 @@ Tracking is shared across drill, test, study, SPARC, video, and AutoTutor surfac
 
 ## Setup and evaluation
 
-`npm install` prepares pinned WebGazer 3.5.3 MediaPipe assets in the ignored `mofacts/public/webgazer` directory. If dependencies were installed with scripts disabled, run `node scripts/prepareWebGazerAssets.cjs` from `mofacts/`. Generated assets must be available in the application build. The tracker is GPL-3.0-or-later; its packaged MediaPipe assets retain their upstream notices.
+`npm ci` prepares pinned WebGazer 3.5.3 MediaPipe assets in the ignored `mofacts/public/webgazer` directory. If dependencies were installed with scripts disabled, run `node scripts/prepareWebGazerAssets.cjs` from `mofacts/`. Generated assets must be available in the application build. The tracker is GPL-3.0-or-later; its packaged MediaPipe assets retain their upstream notices.
 
 An isolated example lives in the canonical configuration repository under `Gaze Tracking Prototype`. Load its TDF and stimulus file through the normal content workflow. It contains calibration, tracked study and drill, an untracked test, and a tracked test.
 

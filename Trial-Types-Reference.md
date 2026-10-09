@@ -1,66 +1,65 @@
-﻿# MoFaCTS Trial Types Reference
+# MoFaCTS Trial Types Reference
 
-**Last Updated:** 2026-09-28 | **For:** Teachers & Content Creators | **Level:** Intermediate
+**Last Updated:** 2026-10-09 | **For:** Teachers and content creators | **Level:** Intermediate
 
----
+Trial types control presentation, response and feedback. The current runtime supports `s`, `d`, `t`, `h`, `m` and `n`. Assessment units use a fixed authored schedule; learning units choose study, drill or test trials through their learning model. A unit's title does not determine its trial type.
 
-Answer feedback is controlled by trial type and duration. Drill trials (`d`) use `deliverySettings.correctprompt` for correct responses and `deliverySettings.reviewstudy` for incorrect responses or timeouts; zero skips the applicable feedback phase. Tests (`t` and button tests `h`) do not show answer feedback regardless of those durations. Study trials (`s`) display the answer using `purestudy`. Separate correct/incorrect feedback visibility switches are not supported. History records leave feedback text and type empty when there is no answer-feedback phase.
+## Types and feedback
 
-## Overview
+| Code | Type | Learner behavior | Answer feedback |
+| --- | --- | --- | --- |
+| `s` | Study | Read the question and displayed answer; advance after the study timer. | The answer is visible during study. |
+| `d` | Drill | Type or select an answer. | Correct answers use `correctprompt`; incorrect answers/timeouts use `reviewstudy`. |
+| `t` | Test | Submit an answer in the authored input mode. | No answer-feedback phase. |
+| `h` | Button test | Select a button answer. | No answer-feedback phase. |
+| `m` | Mandatory correction | After an incorrect answer, enter the displayed correct answer before continuing. | Uses the force-correction stage. |
+| `n` | Timed correction | After an incorrect answer, enter the correct answer or wait for `forcecorrecttimeout`. | Uses the force-correction stage with a time limit. |
 
-MoFaCTS supports 7 different trial types that control how questions are presented and how learners interact with them. Trial types are specified in Tutor Definition File (TDF) assessment sessions.
+Durations are milliseconds. Zero `correctprompt` or `reviewstudy` skips that outcome's ordinary feedback phase. Tests `t` and `h` show no answer feedback even if these durations are positive. Study uses `purestudy`. There are no separate correct/incorrect feedback visibility switches. History leaves feedback text and type empty when no answer-feedback phase occurs.
 
----
+`m` requires a matching correction; `n` also accepts a matching correction but can leave that stage after its timeout. `forceCorrectPrompt` supplies the correction instruction, not a separate question answer or scoring rule. A wrong mandatory correction does not advance. Authors should verify the intended correction flow with their actual lesson settings.
 
-## Core Trial Types
+## Assessment schedule entries
 
-### 'd' - Drill
-**Standard practice with feedback**
+An entry has four comma-separated fields:
 
-- Student sees the question
-- Student types or selects an answer
-- System shows feedback (correct/incorrect) with the right answer
-- Short timeout before continuing to next question
-- Used for: Regular practice sessions where students learn from feedback
+```text
+stimulusIndex,inputMethod,trialType,location
+```
 
-**Example flow:**
-1. Question: "What is the capital of France?"
-2. Student types: "London"
-3. Feedback: "Incorrect. The correct answer is Paris."
-4. [Brief pause, then next question]
+The first field selects the zero-based stimulus within the cluster (or the supported random choice marker); `location` positions it relative to the template start. The input method is `b` for buttons or `f` for typed input. It is separate from the trial type. In particular, `f` is not a fast-study trial code. The old trial codes `i` and `f` are unsupported.
 
----
+```text
+0,f,d,0
+1,b,h,1
+2,f,t,2
+```
 
-### 't' - Test
-**Assessment without feedback**
+These entries illustrate drill, button test and typed test. Put them inside the assessment group's template structure; they are not a complete TDF. Prepared transitions and resume retain the authored input method, including a button-mode study introduction with one answer.
 
-- Student sees the question
-- Student types or selects an answer
-- No feedback shown - student doesn't know if they were right or wrong
-- Help button available (if configured in TDF)
-- Used for: Quizzes, exams, pre/post-tests
+The lesson editor changes the TDF. Course assignment tools select uploaded lessons; they do not redefine trial logic. Download and edit the owning package, then review the update confirmation before applying it. See [Assessment Sessions](assessmentsession-(assessment-units)) for offsets, group positions and schedule generation.
 
-**Example flow:**
-1. Question: "What is the capital of France?"
-2. Student types: "Paris"
-3. [Immediately continues to next question - no feedback]
+## Correction settings
 
----
+| Setting | Purpose |
+| --- | --- |
+| `forceCorrectPrompt` | Text shown when correction is required. |
+| `forcecorrecttimeout` | Maximum correction wait for type `n`, in milliseconds. |
+| `forceCorrection` | Also requests correction after an incorrect response where the feedback flow permits it. |
+| `correctprompt` | Ordinary correct-answer feedback duration. |
+| `reviewstudy` | Ordinary incorrect-answer/timeout feedback duration. |
+| `purestudy` | Study presentation duration. |
 
-### 's' - Study
-**Passive study with answer shown**
+There is no current trial-type contract that enables a Help button specifically for `t` or an instructional-test code. Use the lesson's actual authored instructional content and supported controls.
 
-- Student sees the question AND answer together
-- No typing required - just read and learn
-- Advances automatically after the configured study timer
-- Used for: Initial learning, review sessions
+## Sequence examples
 
-**Example flow:**
-1. Question: "What is the capital of France?"
-2. Answer: "Paris" [shown immediately]
-3. [Timed pause, then next question]
+These examples describe pedagogical order, not complete schedule templates:
 
----
+- Initial learning: `s → s → d → d → t`.
+- Spaced review: `s → d → t → s → t`.
+- Correction practice: `s → n → d → m → t`.
+- Mastery practice: `s → d → m → m → t`.
 
 ## Timer Behavior
 
@@ -72,239 +71,9 @@ An internal trial type such as `t` is not determined by the unit's label: a unit
 
 ---
 
-## Specialized Trial Types
+## Related references
 
-### 'm' - Mandatory Correction
-**Drill that requires correct answer entry**
-
-- Student sees the question
-- Student types or selects an answer
-- If **correct**: Shows positive feedback, continues
-- If **incorrect**: Student MUST re-type the correct answer before continuing
-- Used for: High-stakes practice where correct answer production is critical
-
-**Example flow (incorrect answer):**
-1. Question: "What is the capital of France?"
-2. Student types: "London"
-3. Feedback: "Incorrect. The correct answer is Paris."
-4. Prompt: "Please enter the correct answer to continue"
-5. Student types: "Paris" [must match to proceed]
-6. [Next question]
-
----
-
-### 'n' - Drill with Timed Prompt
-**Drill that shows a custom hint after incorrect answers**
-
-- Student sees the question
-- Student types or selects an answer
-- If **correct**: Shows positive feedback, continues
-- If **incorrect**: Shows custom prompt/hint with timeout
-- After timeout expires, automatically continues (no re-entry required)
-- Used for: Guided practice with scaffolding hints
-
-**Example flow (incorrect answer):**
-1. Question: "What is the capital of France?"
-2. Student types: "London"
-3. Feedback: "Incorrect. The correct answer is Paris."
-4. Custom hint: "Remember: Paris is located on the Seine River." [shows for 3 seconds]
-5. [Auto-continues after timeout]
-
-**TDF Configuration (JSON):**
-```json
-{
-  "unit": [
-    {
-      "deliverySettings": {
-        "forceCorrectPrompt": "Remember: [helpful hint here]",
-        "forcecorrecttimeout": "3000"
-      }
-    }
-  ]
-}
-```
-
----
-
-### 'i' - Instructional Test
-**Assessment with help available**
-
-- Identical to 't' (test) in behavior
-- Help button remains enabled (if configured)
-- No feedback shown
-- Used for: Low-stakes practice tests, self-assessment, instructional quizzes
-
-**Example flow:**
-1. Question: "What is the capital of France?"
-2. Student can click "Help" button for hints (if available)
-3. Student types: "Paris"
-4. [Continues to next question - no feedback]
-
----
-
-### 'f' - Fast Study
-**Quick review with answer shown**
-
-- Identical to 's' (study) in behavior
-- Answer shown immediately with question
-- Advances automatically
-- Used for: Final review, quick refresher sessions
-
-**Semantic difference from 's':** Intended for TDF authors to distinguish between initial study ('s') and review study ('f'), though the system treats them identically.
-
----
-
-## Comparison Table
-
-| Type | Name | Student Input? | Feedback Shown? | Special Behavior | Help Button? |
-|------|------|---------------|-----------------|------------------|--------------|
-| **d** | Drill | Yes | Yes | Standard feedback | Disabled |
-| **t** | Test | Yes | No | Assessment mode | Enabled |
-| **s** | Study | No | N/A | Answer shown with question | Disabled |
-| **m** | Mandatory Correction | Yes | Yes | Must re-type correct answer if wrong | Disabled |
-| **n** | Drill with Prompt | Yes | Yes | Shows custom hint after wrong answer | Disabled |
-| **i** | Instructional Test | Yes | No | Same as test | Enabled |
-| **f** | Fast Study | No | N/A | Same as study | Disabled |
-
----
-
-## When to Use Each Type
-
-### Learning Sequences
-
-**Initial Learning:**
-```
-s -> s -> d -> d -> t
-(study, study, drill, drill, test)
-```
-
-**Spaced Review:**
-```
-s -> d -> t -> f -> t
-(study, drill, test, fast review, final test)
-```
-
-**Scaffolded Practice:**
-```
-s -> n -> n -> d -> m -> t
-(study, prompted drills, standard drill, mandatory correction, test)
-```
-
----
-
-## Trial Type Selection in TDFs
-
-### Where this is configured (UI vs TDF)
-
-- **Primary source of truth:** TDF (`assessmentsession` templates and relevant `deliverySettings`).
-- **Teacher/Admin UI:** selects and assigns uploaded TDF packages to classes; it does not redefine trial-type logic.
-- **Implication:** if trial behavior is wrong, fix the TDF package first, then re-upload/re-assign.
-
-### Schedule/Assessment Units
-
-Trial types are specified in the assessment session template strings:
-
-```
-offset,forceButton,TYPE,location
-```
-
-**Example:**
-```
-0,n,d,0    # First question: drill
-1,n,t,1    # Second question: test
-2,n,m,2    # Third question: mandatory correction
-```
-
-Valid TYPE values: **d, t, s, m, n, i, f**
-
-### Model/Adaptive Units
-
-Model units use only the three core types based on item availability:
-- Items marked "drill" -> type 'd'
-- Items marked "test" -> type 't'
-- Items marked "study" -> type 's'
-
-The specialized types (m, n, i, f) are **only available in schedule/assessment units**.
-
----
-
-## Technical Notes
-
-### Force Correction Mechanics
-
-Both 'm' and 'n' types use the force correction system:
-
-**Type 'm':**
-- `isForceCorrectTrial = true` (always requires correction)
-- Shows input field for re-entry
-- Must match correct answer to proceed
-
-**Type 'n':**
-- `isForceCorrectTrial = true` (triggers force correction UI)
-- Shows custom prompt from `forceCorrectPrompt` setting
-- Uses `forcecorrecttimeout` parameter for auto-advance
-- Does NOT require re-entry
-
-### Help Button Logic
-
-The help button is enabled for types 't' and 'i':
-```javascript
-if(!(testType === 't' || testType === 'i'))
-  $('#helpButton').prop("disabled", true);
-```
-
-All other types disable the help button during trials.
-
----
-
-## Common Patterns
-
-### Graduated Difficulty
-Start with scaffolding, reduce support over time:
-```
-s -> n -> n -> d -> d -> t
-```
-
-### Mastery-Based
-Require correct production before moving to assessment:
-```
-s -> d -> m -> m -> t
-```
-
-### Self-Paced Learning
-Allow help during low-stakes practice:
-```
-s -> i -> i -> d -> t
-```
-
-### Quick Review
-Rapid review before summative assessment:
-```
-f -> f -> t
-```
-
----
-
-## Related TDF Parameters
-
-### For 'n' type (timed prompts):
-- `forceCorrectPrompt`: Custom hint text to display
-- `forcecorrecttimeout`: Duration in milliseconds to show hint
-
-### For all drill types (d, m, n):
-- `correctprompt`: Timeout after correct answer (ms)
-- `reviewstudy`: Review duration after an incorrect answer (ms)
-
-### For all types:
-- `forceCorrection`: When true, any type can require correction (overrides default behavior)
-
----
-
-## See Also
-
-- [Assessment Sessions](assessmentsession-(assessment-units)) - Create tests and quizzes with trial types
-- [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Delivery settings
-- [Learning Sessions](learningsession-(learning-units)) - Adaptive learning units
-- [Stimulus Files](Stimulus-files-(content)) - Question content and media
-
-
+- [Assessment Sessions](assessmentsession-(assessment-units)) — fixed schedules and input-method codes.
+- [Learning Sessions](learningsession-(learning-units)) — adaptive practice.
+- [Content Creation Reference Tables](Content-Creation-Reference-Tables) — delivery fields.
+- [Stimulus Files](Stimulus-files-(content)) — prompts, answers and media.

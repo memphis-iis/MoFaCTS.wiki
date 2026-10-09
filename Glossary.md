@@ -1,6 +1,6 @@
-﻿# Glossary
+# Glossary
 
-**Last Updated:** 2026-05-15 | **For:** Students, Teachers, Admins, Developers
+**Last Updated:** 2026-10-09 | **For:** Students, Teachers, Admins, Developers
 
 This page is the canonical source for wiki terminology.
 
@@ -9,6 +9,10 @@ This page is the canonical source for wiki terminology.
 | Term | Canonical Definition |
 |---|---|
 | Lesson | The learner-facing content item shown on the dashboard. In authoring/upload terms, a lesson is the uploaded **TDF package** (TDF + stimulus file + optional assets such as images/audio/video). |
+| TutorScript | JSON authoring language for lesson packages, including SPARC documents and production rules. |
+| SPARC document | Declarative instructional page with stable nodes, learner-action mappings, working-memory facts, and executable rules. |
+| Production rule | Conditions and optional tests over working-memory facts, followed by effects such as feedback, model practice, document changes, or an instructional decision. |
+| Knowledge component (KC) | Author-defined concept or skill identity used to group learning evidence. |
 | TDF | Tutor Definition File. JSON configuration that defines lesson structure and behavior (`tutor.setspec`, `tutor.unit`, `deliverySettings`, session objects, etc.). |
 | TDF package | The ZIP upload bundle containing at minimum a TDF and its referenced stimulus file, plus optional assets. |
 | Root TDF | The primary TDF entry for a lesson that can include randomized condition variants (sub-TDFs). |
@@ -25,7 +29,7 @@ This page is the canonical source for wiki terminology.
 | Schedule | The generated per-student sequence of assessment trials produced from an `assessmentsession` template. |
 | Group template | In assessment sessions, the `conditiontemplatesbygroup` pattern that defines how clusters repeat and are positioned. |
 | AutoTutor session | Conversational unit configured with `autotutorsession`; reads an authored `autoTutor` script from the first stim in its configured cluster. |
-| H5P trial display | Interactive display configured with `display.h5p`; can appear inside learning or assessment trials and writes H5P event history. |
+| H5P historical records | Retained records from the removed H5P display runtime; new H5P authoring/upload/playback is unsupported. |
 | Condition-root export | A report/export scope that can include multiple related condition branches for a root lesson target. |
 | Unit template | A reusable unit definition stored in `setspec.unitTemplate`, commonly used by adaptive video logic. |
 
@@ -56,4 +60,3 @@ This page is the canonical source for wiki terminology.
 - [Audio & Speech Settings](Audio-and-Speech-Settings)
 - [Profile and Account Menu](Profile-and-Account-Menu)
 - [Student Overview](Student-Overview)
-

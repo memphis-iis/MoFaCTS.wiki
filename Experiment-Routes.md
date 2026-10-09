@@ -1,6 +1,6 @@
-﻿# Experiment Routes
+# Experiment Routes
 
-**Last Updated:** 2026-05-27 | **For:** Experimenters, researchers, and developers
+**Last Updated:** 2026-10-09 | **For:** Experimenters, researchers, and developers
 
 Audience: Researchers can use this page to diagnose launch context without source-code access. Developers can use it with the route implementation when code changes are needed.
 
@@ -23,6 +23,10 @@ An explicit ordinary destination such as `/home` or `/auth/login` opens ordinary
 The experiment-routing cookies are shared across tabs. Clearing them on ordinary sign-in also clears remembered routing for other tabs. Opening an explicit `/experiment/:target/:xcond?` URL establishes the requested experiment context again. Existing authenticated experiment flows retain their in-tab context.
 
 Shared `/content/:tdfId` and `/instructions/:tdfId` routes continue an active or remembered experiment. A known ordinary password or provider login takes precedence over old cookies on those lesson routes. Authentication remains per tab, so a new tab can need login even when another tab is signed in. Public demos remain experiments, with their existing launch, exit, and expiry behavior.
+
+## Prolific entry and return visits
+
+A Prolific launch uses `/experiment/<study-id>` and includes `PROLIFIC_PID`, `STUDY_ID`, and `SESSION_ID` exactly once. The study ID must match the experiment target, the experiment must support passwordless entry, and the root must have a valid completion URL. Invalid launches stop with an error. Reusing the same identity triple resumes the saved participation account, condition, and progress. Private return links retain the ordinary lockout restrictions. See [Prolific participation](Content-Creation-Reference-Tables#prolific-participation) for the exact study URL.
 
 ## Common Route Context Dependencies
 
@@ -63,4 +67,3 @@ Legacy public class-coupled sign-in routes were removed from the auth flow:
 - `/classes/:teacher/:class`
 
 Class selection is now an authenticated workflow step and does not occur on public sign-in routes.
-

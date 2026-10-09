@@ -1,6 +1,6 @@
-﻿# Assessment Sessions (Assessment Units)
+# Assessment Sessions (Assessment Units)
 
-**Last Updated:** 2026-05-15 | **For:** Teachers & Content Creators | **Level:** Advanced
+**Last Updated:** 2026-10-09 | **For:** Teachers & Content Creators | **Level:** Advanced
 
 ---
 
@@ -8,7 +8,7 @@
 
 An **assessment session** is a unit with a fixed, predetermined sequence of questions. Unlike learning sessions (which adapt to the student), assessment sessions present questions in a controlled order, making them ideal for:
 
->  **Important:** Assessment sessions use **trial types** (d, t, s, m, n, i, f) to control how each question is presented. See the **[Trial Types Reference](Trial-Types-Reference)** for complete details on each type.
+>  **Important:** Assessment sessions use **trial types** (s, d, t, h, m, n) to control how each question is presented. See the **[Trial Types Reference](Trial-Types-Reference)** for complete details on each type.
 
 - Pre-tests and post-tests
 - Standardized quizzes and exams
@@ -117,7 +117,7 @@ Example of assessment session unit:
 
 ## See Also
 
-- [Trial Types Reference](Trial-Types-Reference) - d, t, s, m, n, i, f trial types (essential)
+- [Trial Types Reference](Trial-Types-Reference) - s, d, t, h, m, n trial types (essential)
 - [Learning Sessions](learningsession-(learning-units)) - Adaptive practice sessions
 - [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Delivery settings
 - [Stimulus Files](Stimulus-files-(content)) - Question content and media

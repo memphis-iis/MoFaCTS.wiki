@@ -1,6 +1,6 @@
-﻿# Frequently Asked Questions (FAQ)
+# Frequently Asked Questions (FAQ)
 
-**Last Updated:** 2026-05-23 | **Version:** Current
+**Last Updated:** 2026-10-09 | **Version:** Current
 
 ## Table of Contents
 
@@ -105,8 +105,8 @@ Use the administrator/deployer lane in the sidebar. The canonical pages are Remo
 
 ### Where does `settings.json` live in current deployments?
 
-- Default runtime behavior uses `/app/settings.json` in the app image.
-- Operators can override with `METEOR_SETTINGS_PATH` in `.env`.
+- Compose mounts the private settings file named by `METEOR_SETTINGS_HOST_PATH` at `/run/mofacts/settings.json`.
+- Container startup loads that file through `METEOR_SETTINGS_FILE`; it is not baked into the image.
 - See the Settings.json Reference and Deployment Guide in the administrator/deployer lane.
 
 ### Is there a health endpoint for uptime checks?

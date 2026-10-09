@@ -1,6 +1,6 @@
-﻿# Content Creation Reference Tables
+# Content Creation Reference Tables
 
-**Last Updated:** 2026-09-28 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+**Last Updated:** 2026-10-09 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
 This page is the field-level lookup companion to [Quick Start: Content Creation](Quick-Start-Content-Creation).
 
@@ -9,7 +9,7 @@ This page is the field-level lookup companion to [Quick Start: Content Creation]
 ## Table of Contents
 
 1. [Overview](#overview)
-2. [TDF File Structure](#trainingtutor-definition-file-tdf)
+2. [TDF File Structure](#tutor-definition-file-tdf)
    - [Setspec (Lesson Settings)](#setspec)
    - [Units](#unit)
    - [Delivery Settings](#deliverysettings)
@@ -31,7 +31,7 @@ Type/serialization note: many deployments store config values as JSON strings (f
 
 ---
 
-# Tutor Definition File (TDF)
+## Tutor Definition File (TDF)
 
 The current TDF authoring structure is rooted at `tutor`. The required lesson metadata lives in `tutor.setspec`; lesson and unit delivery behavior lives in `deliverySettings`.
 
@@ -79,7 +79,7 @@ When every condition has the same count, both modes select randomly from all con
 
 Block position and participant assignment are saved together in a Mongo transaction. Concurrent launches cannot consume the same slot, and a retry/return uses the participant's saved assignment. For `countcompletion: "beginning"`, the count increment is part of that same transaction. Later count milestones retain their existing timing, so these remain milestone counts, not an additional set of assignment counts. Explicit owner-selected previews do not consume block slots or beginning counts. Replacing/resetting counts clears the block but does not change saved assignments.
 
-The block is bounded runtime state on the root TDF, excluded from participant TDF delivery; authors only set the existing `loadbalancing` field. Existing `min`, `max`, omitted settings and study packages are unchanged. The supported replica-set Mongo runtime and existing unique `(userId, TDFId)` experiment-state index are required. Pure regressions run with `node --test scripts/conditionAllocation.test.cjs`; real Mongo transaction and authorization tests run in the supported Meteor integration environment.
+Returning participants keep their saved condition assignment. The server-owned block is not authored TDF content. Replacing/resetting counts clears the block without changing existing assignments. Existing `min`, `max`, and omitted settings retain their behavior.
 
 ### Audio/Speech fields in `setspec`
 
@@ -93,7 +93,8 @@ Use canonical spellings exactly:
 | `textToSpeechAPIKey` | string | unset | Google TTS key. |
 | `audioInputEnabled` | `"true"` \| `"false"` | `"false"` | Enables SR availability for lesson. |
 | `audioInputSensitivity` | integer/string `20..80` | `60` in profile defaults | Mic threshold. |
-| `speechIgnoreOutOfGrammarResponses` | `"true"` \| `"false"` | `"false"` | Ignore transcripts outside answer set. |
+| `speechIgnoreOutOfGrammarResponses` | `"true"` \| `"false"` | `"true"` | Ignore transcripts outside answer set; omitted or blank values use this enabled default. |
+| `srfilterclose` | `"true"` \| `"false"` | `"true"` | Remove phonetically close non-target answers from the recognition grammar when requesting a correct answer. |
 | `speechOutOfGrammarFeedback` | string | `"Response not in answer set"` | Message for ignored transcripts. |
 | `audioPromptMode` | `"silent"` \| `"question"` \| `"feedback"` \| `"all"` | `"silent"` | Default generated spoken-audio mode. |
 | `audioPromptVoice` | string | `"en-US-Standard-A"` | Question voice ID. |
@@ -181,9 +182,9 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 | turkemail | ignored | Any JSON value is accepted and preserved; hidden in the editor and has no effect.
 | turkbonus | ignored | Any JSON value is accepted and preserved; hidden in the editor and has no effect.
 | picture |n/a  | image presented with the unit instructions
-| countcompletion     | n/a | Sets where the participant count iterates at the unit level. Any unit with this tag will increment the participant count for the root TDF. Requires `setspec.loadbalancing` to be 'min' or 'max and `setspec.countcompletion` is not used.                           |  
+| countcompletion     | n/a | Sets where the participant count iterates at the unit level. Any unit with this tag will increment the participant count for the root TDF. Used at the selected unit milestone when root `setspec.countcompletion` does not supply the count milestone; supported allocation modes include `min`, `max`, and `not-max`.                           |
 
-Session-bearing unit types are `learningsession`, `assessmentsession`, `videosession`, and `autotutorsession`. A unit with instruction fields such as `unitinstructions` or `picture` and no session object is an instruction-only unit. H5P display configuration is unsupported and is rejected by authoring and package upload.
+Session selectors include `learningsession`, `assessmentsession`, `videosession`, `autotutorsession`, `sparcsession`, and `gazecalibrationsession`. A unit with instruction fields such as `unitinstructions` or `picture` and no session object is an instruction-only unit. H5P display configuration is unsupported and is rejected by authoring and package upload.
    
 ## deliverySettings
 
@@ -198,6 +199,8 @@ Supported scopes:
 | `tutor.setspec.unitTemplate[].deliverySettings` | Defaults for reusable adaptive/video unit templates. |
 
 Keep `setspec` for lesson metadata, audio API keys, language/voice settings, and non-delivery lesson setup. Use `deliverySettings` for timing, feedback, answer controls, and learner-facing presentation controls.
+
+Language metadata in `setspec` describes authored content: `contentLanguage` is its BCP 47 language tag, `recommendedUiLocales` lists suggested platform locales, and `translationStatus` is author-declared (`author-provided`, `not-translated`, `draft`, or `reviewed`). These fields do not request translation or change scoring rules. Keep response-language and TTS settings explicit in audio-enabled lessons; see [Audio and Speech Settings](Audio-and-Speech-Settings#language-ownership).
         
 ### Delivery Settings Table
 
@@ -262,6 +265,7 @@ Configured durations, absolute timestamps, and exported elapsed latencies are di
 | `continueButtonText` | `"Continue"` | Text shown on Continue controls. |
 | `skipStudyButtonText` | `"Skip"` | Text shown on the Skip Study button. |
 | `caseSensitive` | `false` | Compares typed answers with case preserved. |
+| `accentSensitive` | `false` | When enabled, preserves accents in ordinary typed-answer matching. Enable when accent differences matter to the lesson; the default removes combining marks in the normalizer's supported range. |
 | `displayQuestionNumber` | `false` | Shows the current question number. |
 | `experimentLoginText` | blank | Prompt text shown in experiment-login username fields. |
 
@@ -300,6 +304,3 @@ Configured durations, absolute timestamps, and exported elapsed latencies are di
 - [Stimulus Files](Stimulus-files-(content))
 - [Trial Types Reference](Trial-Types-Reference)
 - [AutoTutor Sessions](AutoTutor-Sessions)
-- [H5P Trial Displays](H5P-Trial-Displays)
-
-

@@ -1,36 +1,22 @@
-﻿# Settings.json Reference
+# Settings.json Reference
 
-**Last Updated:** 2026-09-04 | **For:** Administrators and developers
+**Last Updated:** 2026-10-09 | **For:** Administrators and developers
 
 This page describes runtime `settings.json` used by Meteor/MoFaCTS.
 
-Primary implementation files:
+Primary implementation owners are `mofacts/server/lib/openCoreSettingsValidation.ts`, `deploy/docker/entrypoint.sh`, and `deploy/docker-compose.yml`.
 
-- `mofacts/server/startup/meteorSettingsWorkaround.ts`
+## Where settings are used
 
-## Where `settings.json` Is Used
-
-In Docker deployments, `settings.json` is baked into the app image and loaded by environment configuration.
-
-Relevant deployment files:
-
-- `deploy/docker-compose.yml`
-- `deploy/docker/entrypoint.sh`
+Compose mounts the private host file named by `METEOR_SETTINGS_HOST_PATH` read-only at `/run/mofacts/settings.json`. The container entrypoint reads `METEOR_SETTINGS_FILE` and supplies its JSON to Meteor. Settings and credentials are not baked into the image. The local watcher receives an explicit `-SettingsPath`; see [Local Install](Local-Install).
 
 ## Quick Start
 
-1. Create the private deployment settings file:
-
-```bash
-cd mofacts/deploy
-# Create settings.json with the required fields below.
-# Do not commit this file.
-```
-
-2. Fill required values.
-3. Keep `deploy/settings.json` private (never commit secrets).
-4. Default runtime settings path is `/app/settings.json`.
-5. To override runtime settings file, set `METEOR_SETTINGS_PATH`; app reads it via `METEOR_SETTINGS_WORKAROUND`.
+1. Work from the repository's root `deploy/` directory.
+2. Copy the appropriate `settings.local.example.json` or `settings.self-hosted.example.json` to a private file and replace placeholders.
+3. Set `METEOR_SETTINGS_HOST_PATH` in the matching private env file. Keep the file and its encryption key available for recovery.
+4. Match settings `ROOT_URL` to the env file and deployed endpoint. Required authentication settings must be explicit booleans.
+5. Use the deployment readiness checks before opening the site to users. Template JSON is authoring material, not a verified working configuration.
 
 ## Top-Level Fields
 
@@ -38,13 +24,13 @@ cd mofacts/deploy
 |---|---|---|---|
 | `owner` | string | Yes | Primary admin identity used during startup role logic and mail contexts. |
 | `ROOT_URL` | string (URL) | Yes | Public base URL for deployment. |
-| `encryptionKey` | string | Yes | Server-side encryption key for sensitive stored values. |
+| `encryptionKey` | string | Yes | High-entropy server encryption key of at least 32 characters. Preserve it for recovery of stored credentials. |
 | `prod` | boolean | Yes | Production mode flag for runtime behavior/logging. |
 | `enableEmail` | boolean | Yes | Enables outbound email behavior. |
 | `mturkSandbox` | unused | No | Retired setting accepted in old settings files; has no runtime effect. |
 | `auth` | object | Yes | Auth policy object. Must include `auth.allowPublicSignup`, `auth.requireEmailVerification`, `auth.enableBreachedPasswordScreening`, and `auth.argon2Enabled` booleans. |
 | `initRoles` | object | Yes | Startup role assignment lists. |
-| `MAIL_URL` | string | Yes (for password reset mail) | SMTP URL for email sending. |
+| `MAIL_URL` | string | When email is enabled | SMTP URL for verification, password reset, and other enabled mail. |
 | `public` | object | Yes | Client-visible settings (`Meteor.settings.public`). |
 | `google` | object | Optional | Google OAuth credentials. |
 | `microsoft` | object | Optional | Microsoft OAuth credentials. |
@@ -69,6 +55,8 @@ cd mofacts/deploy
 
 Everything in `public` is readable by clients.
 
+Interface locale selection uses the explicit user preference first, then institution locale, deployment locale, permitted browser preferences, and the application locale (English). `public.uiLocale` sets the deployment locale; `public.institutionLocale` sets its institution preference; `public.allowBrowserUiLocale = true` permits browser language selection. Unsupported explicit values fail clearly. This controls platform labels, not lesson translation or response language. The locale catalog and review status live in `mofacts/common/lib/interfaceLocales.ts`.
+
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `public.systemName` | string | Recommended | Initial product/system name used to create the deployment Brand Profile on first startup. After initialization, the published Brand Profile owns runtime identity. |
@@ -76,6 +64,7 @@ Everything in `public` is readable by clients.
 | `public.admin` | string | Recommended | Contact/admin email shown in UI. |
 | `public.enableDeleteAllButton` | boolean | Optional | Enables destructive admin UI deletion button. |
 | `public.testLogin` | boolean | Optional | Development-only login behavior. |
+| `public.packages.accounts.clientStorage` | string | Yes | Must be `"session"`; authentication is per browser tab. |
 
 ## OAuth Objects
 
@@ -89,7 +78,9 @@ Everything in `public` is readable by clients.
 - `microsoft.clientId` (required if enabled)
 - `microsoft.secret` (required if enabled)
 
-## Minimal Production Template
+## Production Template
+
+Replace all sample identities, URLs, mail credentials, and the encryption-key placeholder. Startup rejects missing required fields and placeholders; this example cannot be deployed unchanged.
 
 ```json
 {
@@ -98,7 +89,6 @@ Everything in `public` is readable by clients.
   "encryptionKey": "REPLACE_WITH_RANDOM_BASE64",
   "prod": true,
   "enableEmail": true,
-  "mturkSandbox": false,
   "auth": {
     "allowPublicSignup": false,
     "requireEmailVerification": true,
@@ -115,7 +105,8 @@ Everything in `public` is readable by clients.
     "forceSSL": true,
     "admin": "admin@yourdomain.edu",
     "enableDeleteAllButton": false,
-    "testLogin": false
+    "testLogin": false,
+    "packages": { "accounts": { "clientStorage": "session" } }
   }
 }
 ```
@@ -130,7 +121,7 @@ Everything in `public` is readable by clients.
 6. Verification email delivery succeeds for a test signup.
 7. Breached-password screening can reach the HIBP range API from the deployment network.
 8. `auth.argon2Enabled` is an intentional choice for this deployment and matches capacity planning.
-9. `deploy/settings.json` is excluded from git and restricted by filesystem permissions.
+9. The private settings file selected by `METEOR_SETTINGS_HOST_PATH` is excluded from git and restricted by filesystem permissions.
 10. The administrator has completed and published **Theme → Branding and Landing Page** before the deployment URL is shared.
 
 ## Auth Notes
@@ -163,7 +154,7 @@ Everything in `public` is readable by clients.
 
 ## Common Mistakes
 
-- Mismatch between `ROOT_URL` in `.env` and `deploy/settings.json`.
+- Mismatch between `ROOT_URL` in the active private env file and its mounted settings file.
 - Invalid SMTP URL encoding (special characters in password not URL-encoded).
 - Changing `encryptionKey` after data has already been encrypted.
 - Putting secrets under `public` (client-visible).

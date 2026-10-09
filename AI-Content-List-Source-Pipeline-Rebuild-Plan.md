@@ -1,10 +1,12 @@
-# AI Content Creator list-source pipeline rebuild plan
+# AI Content Creator pipeline implementation record
 
 **Status:** Implemented on 2026-08-15. Source, focused fixtures, typecheck, lint, diff hygiene, documentation, old-pipeline removal audits, and an authenticated Prompt Lab smoke run through filename-pattern inference are complete. Full end-to-end processing of the live 50-state run and the full Meteor CI suite remain outside the verified boundary described below.
 
 **Purpose:** Maintain one shared AI Content pipeline with an explicit early branch between bounded text-table creation and authoritative Wikipedia retrieval. Wikimedia filenames are either retrieved directly or predicted by one exact two-seed rule and accepted only after canonical Wikimedia resolution.
 
 This plan supersedes the pipeline assumptions in `ai-content-creator-cleanup-plan.md`, `ai-content-image-procurement-plan.md`, and the current `ai-content-creator-audit.md`. Those documents must be removed or rewritten during implementation so that the repository has one current architectural account.
+
+**Status:** Internal implementation record. This preserves design decisions and implementation history; current authoring instructions are maintained in Quick Start: Content Creation, and current behavior is defined by source. Later changes include generated/provided table strategies. Do not treat a future-tense requirement here as proof of a deployed capability.
 
 ## Implementation outcome
 

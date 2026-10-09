@@ -2,6 +2,8 @@
 
 Blocks is an individual, game-shaped practice option available from the practice menu beside **Start** for eligible lessons. It uses the same learner response assessment, history logging, and adaptive-model updates as ordinary practice.
 
+In the compact table, the Blocks action uses a grid icon with a **Blocks** label/tooltip. It can appear beside Start or Continue when the lesson is eligible.
+
 ## Eligibility
 
 Blocks appears only for available, incomplete, direct-practice TDF packages made entirely of conventional learning-session card units (instruction-only units may appear between them). It is not available for condition pools, multi-TDF lessons, SPARC, video, AutoTutor, assessment units, repair-required content, or completed lessons.
@@ -9,6 +11,8 @@ Blocks appears only for available, incomplete, direct-practice TDF packages made
 ## How a run works
 
 The learner places three fixed-orientation pieces on a 10 by 10 board. Full rows and columns clear and score points. After all three pieces are placed, the board locks and MoFaCTS shows the next ordinary practice question.
+
+Drag a piece from the tray to an open position on the board. The preview follows the picked-up cell; an invalid placement returns the piece to its tray. Placement and row/column clearing use visual transitions that respect reduced-motion preferences.
 
 On mobile, the board occupies the question area while pieces are available. Emptying the tray slides the board down to reveal the question; after a correct answer, the refreshed board slides back into place. This motion is suppressed when the learner requests reduced motion.
 

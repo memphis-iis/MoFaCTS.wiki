@@ -1,22 +1,24 @@
 # Remote Install (Production Server)
 
-**Last Updated:** 2026-05-22 | **For:** System administrators | **Version:** Current
+**Last Updated:** 2026-10-09 | **For:** System administrators | **Version:** Current
 
-This is the authoritative production cutover runbook for MoFaCTS image deployment on AWS EC2.
+This runbook describes image deployment with an Apache edge and AWS Elastic IP cutover. Use the actual host, domain, image revision, and private configuration for your deployment; the named site below is an example of this topology. [Deployment Guide](Deployment-Guide) explains the supported runtime and verification boundary.
 
 ## Outcome
 
 After this guide:
 
 1. New production host is fully bootstrapped before traffic cutover.
-2. App runs in Docker Compose (`mofacts` + `mongodb`).
+2. App runs in Docker Compose (`mofacts`, authenticated `mongodb`, replica-set initialization, and authenticated `redis`).
 3. Apache + Let's Encrypt serves HTTPS on `mofacts.optimallearning.org`.
 4. Elastic IP reassociation is used for fast cutover and rollback.
 
 ## Deployment Model
 
 - App container: `mofacts` on `3000`.
-- DB container: `mongodb` (Docker internal network).
+- DB container: authenticated `mongodb`, with replica set `mofacts-rs` and database `MoFACT-meteor3`, on the internal network.
+- Redis: authenticated internal service for coordination.
+- Runtime settings: private read-only host mount; no credentials baked into the image.
 - Edge proxy: **Apache** on host (`80/443`) to `127.0.0.1:3000`.
 - TLS: Certbot (`python3-certbot-apache`).
 - Traffic switch: Elastic IP reassociation.
@@ -24,7 +26,7 @@ After this guide:
 Core assets from the canonical deployment workflow:
 
 - Compose: `deploy/docker-compose.yml`
-- Env template: `deploy/.env.local.example` for local examples; production servers use a private `.env`
+- Production template: `deploy/.env.self-hosted.example`; production uses a private populated env file
 - Deploy validator: `deploy/server-deploy-validate.sh`
 
 ## Critical Sequencing
@@ -40,7 +42,7 @@ Do **not** move Elastic IP before step 2 is complete.
 
 ## Prerequisites
 
-- New EC2 instance (recommended parity with staging: `t3.medium`).
+- A host sized for your workload, database, and configured password hashing; a historical staging instance size does not establish production capacity.
 - Security group inbound:
   - `22` from admin IPs
   - `80` from anywhere
@@ -70,40 +72,27 @@ sudo chown ubuntu:ubuntu /var/www/mofacts
 
 ### 3) Copy runtime files to server
 
-Required at `/var/www/mofacts`:
+Preserve the deployment directory layout under `/var/www/mofacts`, including `deploy/docker-compose.yml`, `deploy/mongodb/`, `deploy/mongo-init/`, and the deployment/backup scripts used by your operating procedure. The Compose file resolves its script mounts relative to its own directory; copying only the YAML is insufficient.
 
-- `docker-compose.yaml`
-- `.env`
-- `server-deploy-validate.sh`
+Create private settings and env files from the self-hosted templates. Configure the image, public `ROOT_URL`, loopback `MOFACTS_HTTP_BIND=127.0.0.1:3000`, settings/env mounts, backup path, root and app database credentials, and private replica-set keyfile. Set the database name to `MoFACT-meteor3` and the replica-set name to `mofacts-rs`. Use the app user's authenticated `MONGO_URL`, including `authSource=MoFACT-meteor3&replicaSet=mofacts-rs`; URL-encode credentials. MongoDB and Redis remain internal. Configure the private Redis password and audit-ingest secret according to the templates.
 
-Minimal `.env`:
+Set `METEOR_SETTINGS_HOST_PATH` to the private settings file. Compose mounts it at `/run/mofacts/settings.json` and sets `METEOR_SETTINGS_FILE`. Do not use the removed `METEOR_SETTINGS_PATH` or an image-embedded settings file. See [Settings Reference](Settings-json-Reference).
 
-```dotenv
-DOCKER_REGISTRY=<registry>
-IMAGE_NAME=mofacts-mini
-IMAGE_TAG=<tag>
-ROOT_URL=https://mofacts.optimallearning.org
-PORT=3000
-MONGO_URL=mongodb://mongodb:27017/MoFACT-meteor3
-EXPECTED_MONGO_DB_NAME=MoFACT-meteor3
-METEOR_SETTINGS_PATH=/app/settings.json
-```
-
-`MONGO_URL` must target `MoFACT-meteor3`. The container startup now fails fast if `.env` points at any other Mongo database name, which prevents deploys from silently creating a redundant database.
+For a new replica set, the repository's `New-MongoReplicaSetKeyfile.ps1` generates a private keyfile without overwriting an existing one. Retain it securely. Converting an existing standalone database requires the maintenance/backup procedure in `deploy/README.md`; do not treat initialization of an empty database as verification of an existing-data conversion.
 
 ### 4) Start containers
 
 ```bash
-cd /var/www/mofacts
-sudo docker compose --env-file .env -f docker-compose.yaml pull
-sudo docker compose --env-file .env -f docker-compose.yaml up -d
+cd /var/www/mofacts/deploy
+sudo docker compose --env-file .env.self-hosted -f docker-compose.yml pull
+sudo docker compose --env-file .env.self-hosted -f docker-compose.yml up -d
 ```
 
 ### 5) Validate app locally
 
 ```bash
-cd /var/www/mofacts
-sudo docker compose --env-file .env -f docker-compose.yaml ps
+cd /var/www/mofacts/deploy
+sudo docker compose --env-file .env.self-hosted -f docker-compose.yml ps
 sudo docker logs --tail 120 mofacts
 curl -I http://localhost:3000
 ```
@@ -187,7 +176,7 @@ sudo systemctl reload apache2
 
 The bounded expression interpreter is the only supported runtime for authored probability formulas and adaptive rules. Run the admin Deployment Readiness check and require `tdf.expressions` to pass before deployment. The CSP must not include `unsafe-eval`; invalid expressions fail explicitly instead of entering a JavaScript execution path.
 
-The production CSP permits WebAssembly compilation for Anki import through the `wasm-unsafe-eval` source in `script-src`; the separate `unsafe-eval` permission remains prohibited. Voice previews require both `https://cloud.google.com` and its redirect destination `https://docs.cloud.google.com` in `media-src` only.
+The production CSP permits WebAssembly compilation for Anki import through the `wasm-unsafe-eval` source in `script-src`; the separate `unsafe-eval` permission remains prohibited. Voice previews now load samples directly from `https://docs.cloud.google.com`; allow that host in `media-src`. The displayed production policy also retains its existing `https://cloud.google.com` media allowance. A redirect through that host is no longer required by the preview implementation.
 
 Use `C:\dev\mofacts_config\production\apache\000-default-le-ssl.conf` as the canonical production policy. YouTube video lessons need the iframe API and versioned player scripts in `script-src`, thumbnail images in `img-src`, and Plyr's title metadata and control-icon requests in `connect-src`, using the exact HTTPS paths shown above. Review the versioned icon URL when upgrading Plyr. Playback remains inside the `www.youtube-nocookie.com` iframe. A frame allowance alone leaves lessons at “Loading video…”. After applying the policy, verify the served header and test player readiness, playback, timestamp questions, and the completion gate.
 
@@ -205,8 +194,11 @@ curl -I https://mofacts.optimallearning.org
 From server:
 
 ```bash
-cd /var/www/mofacts
-bash ./server-deploy-validate.sh --image <registry>/mofacts-mini:<tag>
+cd /var/www/mofacts/deploy
+set -a
+source ./.env.self-hosted
+set +a
+bash ./server-deploy-validate.sh --compose-file docker-compose.yml --service mofacts --image <registry>/mofacts-mini:<tag>
 ```
 
 What this does:
@@ -215,7 +207,9 @@ What this does:
 2. Pull target image.
 3. Update app service via compose override.
 4. Verify container reaches `running`.
-5. Roll back automatically if validation fails.
+5. Attempt rollback to the prior image if the container fails to reach `running`.
+
+The script defaults to a different Compose filename, so pass the canonical file explicitly. It does not load `.env.self-hosted` itself; the example exports the existing private environment first. `running` is a process state, not functional readiness. Use `--require-readiness --readiness-command` with a reviewed command for required functional checks. A readiness-command failure occurs after startup and does not automatically roll back; the operator owns that recovery decision.
 
 ## Cutover (Elastic IP)
 

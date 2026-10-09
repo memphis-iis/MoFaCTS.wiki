@@ -1,7 +1,7 @@
-﻿# MoFaCTS Data Privacy, IRB, and FERPA Notes
+# MoFaCTS Data Privacy, IRB, and FERPA Notes
 
 **Status:** Reference
-**Last Updated:** 2026-04-24
+**Last Updated:** 2026-10-09 | **For:** Researchers and instructors
 **Source:** Current wiki guidance aligned with the public repository docs.
 
 ## Purpose
@@ -25,10 +25,13 @@ MoFaCTS stores learning and course operations data in MongoDB collections (see `
 - Instructor-authored content (TDFs, stimuli, settings, assets).
 - Operational/audit artifacts (`auditLog`, error reports, reset tokens).
 
-Data export paths are implemented in:
+The [Data Output](Data-Output) page describes the current exports and their ownership boundaries. Authenticated learners can download their own history. Content owners can export learner history for their own lessons; teacher/admin role, public visibility and shared access alone do not grant that permission. This flow does not offer class-based export. A column labeled `Anon Student Id` can contain the account username and must not be assumed anonymous.
 
-- `mofacts/server/methods/analyticsMethods.ts` (`downloadDataByTeacher`, `downloadDataByClass`, `downloadDataByFile`, `downloadDataById`)
-- `mofacts/server/experiment_times.ts` (DataShop-style tab-delimited export formatting)
+AI tutoring and AI-assisted authoring send the applicable prompts, source material and dialogue context to the configured provider. Speech features can send audio or text to their configured service. Document these external data flows, provider terms and retention choices in the institutional review. Saved Profile and administrator provider keys are encrypted in server storage, but usable personal keys can be supplied to the authenticated browser for authorized requests; do not describe this as keeping all credentials exclusively on the server.
+
+Prolific participation records contain participant, study and submission identities, and authorized history exports include those columns. Return links grant private participant entry and must not be shared. Public demonstration sessions have a separate 24-hour expiry and cleanup policy; that policy does not delete ordinary learner accounts or establish a research retention schedule. The gaze prototype does not record gaze samples or camera video.
+
+Browser diagnostics can contain learner answers and dialogue excerpts when an administrator enables logging. Persisted citation warnings are text-free, but that does not make captured browser logs text-free. Treat diagnostic exports, backups and screenshots according to the same data plan.
 
 ## Data Lifecycle Checklist for IRB Protocols
 
@@ -49,7 +52,7 @@ Use this checklist when drafting your protocol or amendment:
 
 ## FERPA Notes (US Education Context)
 
-FERPA generally applies to education records maintained by institutions that receive US Department of Education funds.
+FERPA applicability and permitted disclosures require an institutional determination. Consult the [Department of Education FERPA guidance and regulations](https://studentprivacy.ed.gov/ferpa) when preparing that review.
 
 Practical implications for MoFaCTS deployments:
 
@@ -66,7 +69,7 @@ Practical implications for MoFaCTS deployments:
 
 ## IRB Notes (Human Subjects Research)
 
-If MoFaCTS data is used for research, IRB review is often required unless the activity is determined not to be human-subjects research or qualifies for an exemption.
+Ask the institution to determine the review requirements for the proposed activity using the [HHS human-subjects regulations](https://www.hhs.gov/ohrp/regulations-and-policy/regulations/45-cfr-46/index.html). Software use alone does not establish approval, exemption or consent.
 
 For IRB submissions, include:
 
@@ -91,7 +94,7 @@ Coordinate with institutional privacy officers for jurisdiction-specific require
 ## Recommended Operational Baseline for MoFaCTS Teams
 
 1. Use separate environments for production, staging, and local testing.
-2. Restrict production export permissions to authorized instructor/admin roles.
+2. Limit lesson ownership and exported files to the people authorized by the study/course data plan; application export permission is ownership-based.
 3. Store exports in institution-approved storage (not personal cloud drives).
 4. Keep secrets out of repos and rotate credentials on staff turnover.
 5. Log protocol IDs and approved data uses in project docs.
@@ -105,10 +108,12 @@ Coordinate with institutional privacy officers for jurisdiction-specific require
 
 ## Related MoFaCTS Docs
 
-- `DATA_MODEL.md`
-- `SECURITY.md`
-- `https://github.com/memphis-iis/mofacts/wiki/Learning-Algorithms-Reference`
-- `https://github.com/memphis-iis/mofacts/wiki/Local-Install`
+- [Data Output](Data-Output)
+- [Security Audit Operations](Security-Audit-Operations)
+- [Admin Reference](Admin-Reference)
+- [Learning Algorithms Reference](Learning-Algorithms-Reference)
+
+Developer ownership: `mofacts/server/methods/analyticsDownloadMethods.ts` authorizes downloads, `mofacts/server/lib/historyExport.ts` formats exports, and `mofacts/common/Collections.ts` identifies stored collections. Review the configured installation and providers when describing an actual deployment.
 
 
 

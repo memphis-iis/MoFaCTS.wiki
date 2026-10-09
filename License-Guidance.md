@@ -1,7 +1,7 @@
 # License Guidance
 
 **Status:** Reference
-**Last Updated:** 2026-04-25
+**Last Updated:** 2026-10-09
 **Source:** repository root `LICENSE`, `THIRD_PARTY_NOTICES.md`, `dependency-licenses.csv`, `CITATION.cff`, and `mofacts/package.json`
 
 ## MoFaCTS Project License
@@ -25,7 +25,9 @@ Preserve notices for local third-party files, including:
 
 - Matt Diamond Recorder.js-derived files in `mofacts/client/lib/audioRecorder.ts` and `mofacts/public/lib/audioRecorderWorker.js`.
 - `hark@1.2.3`-derived code in `mofacts/client/lib/hark.ts`.
-- any future local/vendor files with separate licenses.
+- same-origin assets under `mofacts/public/vendor/`, whose per-library README files record source, version, license, and update guidance.
+- WebGazer 3.5.3 and its packaged MediaPipe assets, including their GPL-3.0-or-later license and upstream notices.
+- the managed `ostrio:ddp-client` package override and its retained upstream provenance.
 
 Keep dependency package license metadata in `package-lock.json`. If `node_modules` or other dependency bundles are distributed, include the dependency package license files and notices.
 

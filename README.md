@@ -1,8 +1,10 @@
 # MoFaCTS Wiki
 
-**Last Updated:** 2026-04-24
+**Last Updated:** 2026-10-09 | **For:** Wiki maintainers
 
 This repository is the canonical documentation repo for MoFaCTS behavior, setup, workflows, and operational guidance.
+
+Start with [Home](Home) for role-based reading paths. [Wiki Documentation Audit](Wiki-Documentation-Audit) records the application revision, individual commit decisions, page review and verification limits for the latest maintenance pass.
 
 ## Workspace Repos
 

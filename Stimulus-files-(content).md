@@ -1,6 +1,6 @@
-﻿# Stimulus Files (Content)
+# Stimulus Files (Content)
 
-**Last Updated:** 2026-04-24 | **For:** Teachers & Content Creators | **Level:** Intermediate
+**Last Updated:** 2026-10-09 | **For:** Teachers & Content Creators | **Level:** Intermediate
 
 >  **New to content creation?** Start with the [Quick Start Guide](Quick-Start-Content-Creation) for a beginner-friendly introduction!
 
@@ -14,11 +14,11 @@ Stimulus format/schema reference is available [here](https://github.com/memphis-
 
 ---
 
-As can be seen in this example, there is an array of parameters associated with each stimulus. The second value is reserved as an item individualized optimal difficulty threshold. `deliverySettings.optimalThreshold` overrides this.
+The optional stimulus `parameter` field contains comma-separated item parameters. The second value is reserved as an item individualized optimal difficulty threshold. `deliverySettings.optimalThreshold` overrides this.
 
 ## setspec
 
-Stimulus files should be generated using the format of one of the example files. "stims" field indicates a cluster of related stimuli (1 or more). A selection of clusters of items are specified as the "clusterlist", e.g., 0-5 to specify the first 6 groups. All items of each cluster are used for learningsessions and may be specified in the sequence for assessment sessions. AutoTutor sessions read the first stim in their configured cluster for `display.text` and the structured `autoTutor` script. H5P activities are configured as `display.h5p` on individual stims.
+Stimulus files should be generated using the format of one of the example files. "stims" field indicates a cluster of related stimuli (1 or more). A selection of clusters of items are specified as the "clusterlist", e.g., 0-5 to specify the first 6 groups. All items of each cluster are used for learningsessions and may be specified in the sequence for assessment sessions. AutoTutor sessions read the first stim in their configured cluster for `display.text` and the structured `autoTutor` script. SPARC pages are defined in `setspec.sparcPages` and selected by the unit's `sparcsession.pageId`. New H5P display configuration is rejected.
 
 ### Supported display tags are
 * clozeText - clozeText only matters for partial answers when hints present
@@ -126,9 +126,9 @@ Example of 2 stimuli clusters, one cloze (but essentially just text) and one ima
 }
 ```
 
-## Using the Content Generation
+## Creating stimulus content
 
-For content generation, our cloze generation algorithm can be used to make content from text. Enter the text, indicate the compression level (amount of sentences chosen for cloze items), and you will be emailed when the content is generated. This is another way to produce example files, but only produces examples of the cloze type.
+Use the guided manual creator for explicit prompts and answers, AI Content Creator for assisted text or image pairs, or the Anki/Canvas importers for existing materials. Review the generated stimulus file, answer mapping, and media before assignment. The administrative cloze-generation tool is a separate text-processing workflow.
 
 **See:** [Admin Reference - Content Generation](Admin-Reference#content-generation) for details on using this feature.
 
@@ -144,6 +144,10 @@ In button trials where `responseType == "image"` the responses are interpreted a
 
 ---
 
+## Answer alternatives and displayed feedback
+
+For ordinary practice answers that use pipe-separated alternatives, put the learner-facing answer first. The answer matcher can accept the alternatives, while the displayed correct answer uses the first form rather than exposing the complete alternative string. Speech grammar expands authored alternatives and normalizes punctuation for lookup. Keep numerical distinctions explicit when authoring speech answers.
+
 ## See Also
 
 - [Quick Start: Content Creation](Quick-Start-Content-Creation) - Beginner-friendly guide
@@ -151,6 +155,3 @@ In button trials where `responseType == "image"` the responses are interpreted a
 - [Learning Sessions](learningsession-(learning-units)) - Adaptive learning configuration
 - [Assessment Sessions](assessmentsession-(assessment-units)) - Tests and quizzes
 - [AutoTutor Sessions](AutoTutor-Sessions) - Conversational tutoring scripts
-- [H5P Trial Displays](H5P-Trial-Displays) - H5P activity display and event history
-
-

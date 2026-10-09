@@ -1,8 +1,8 @@
 # Screenshots
 
-**Last Updated:** 2026-05-22 | **For:** Documentation Maintainers | **Level:** Reference
+**Last Updated:** 2026-10-09 | **For:** Documentation Maintainers | **Level:** Reference
 
-These screenshots were captured from the local MoFaCTS hotfix development server for use throughout the wiki.
+These screenshots were captured from the local MoFaCTS hotfix development server in May 2026. They illustrate the general workflows; labels and controls may differ in newer revisions. They are not current browser-acceptance evidence.
 
 ## Authentication
 

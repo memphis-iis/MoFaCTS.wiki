@@ -1,6 +1,6 @@
 # Quick Start: Content Creation
 
-**Last Updated:** 2026-07-19 | **For:** Teachers & Content Creators
+**Last Updated:** 2026-10-09 | **For:** Teachers & Content Creators
 
 This is the canonical getting-started page for lesson authoring.
 
@@ -84,6 +84,8 @@ Minimal stimulus file:
 
 ### Step 3: Edit the Files
 
+Editing stimulus clusters preserves the stimulus file's other metadata, including SPARC pages. Lesson editing preserves the source structure of a condition root instead of adding runnable units merely because the editor displays defaults. Review the downloaded package after substantial edits, especially when mixing document pages, ordinary clusters, and condition families.
+
 1. change the lesson name
 2. change the prompt and answer content
 3. save both files
@@ -95,9 +97,15 @@ Minimal stimulus file:
 3. click **Upload Package**
 4. wait for processing to complete
 
-MoFaCTS assigns each uploaded TDF a stable `tdfId` automatically. Authors do not add or edit this field. A hand-authored package without IDs always creates new content, even when its JSON filenames match an existing lesson. Use the package downloaded from MoFaCTS for later updates: current-package downloads include the assigned IDs, and reuploading one asks for a single confirmation before updating the matching lesson and condition TDFs.
+Top-level `tdfId` is the portable identity of a TDF. An ID-less first import receives new random IDs. A valid unused ID creates that exact record; an existing ID that you can manage produces an update plan requiring confirmation; another owner's ID is rejected. Filenames do not determine identity. Use the package downloaded from MoFaCTS for later updates because it includes the assigned IDs and the root's `conditionTdfIds`.
 
 An ID-bearing package cannot update content the uploader is not allowed to manage. Filenames remain display and ZIP-layout labels; they are not lesson or relationship identity.
+
+For separate media uploads, select the owning lesson before choosing or dropping the file. If an older browser reports `invalid-upload-target`, reload Content. Existing type-mismatched media links are repaired by a bounded startup process only when their recorded lesson and identifier match; unresolved records require review. Do not upload a duplicate to repair a missing preview. Operators can inspect the [media identity and repair guide](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/content-media-identity.md).
+
+Use **Import as copy** when you want a separate lesson family. It assigns new IDs to every TDF and remaps the root's `conditionTdfIds`, preserving the source records. Remove or change any `experimentTarget` already owned by another available root before importing the copy.
+
+An update confirmation refers to one expiring server preflight plan. If content or the package changes, the plan expires, or a different account tries to use it, the server rejects the update before writing content. Obtain a fresh preflight and review its confirmation again.
 
 For a condition experiment, the package owns the whole family. The root has ordered `condition` and `conditionTdfIds` arrays and no `tutor.unit`; each child has a nonempty runnable `unit`. These relationship fields are hidden/read-only in the JSON editor. Download the current package before changing the family, then reupload the complete package. You may add or reorder conditions, but you cannot remove an established member or delete a referenced child separately. Whole-family deletion remains available through its explicit confirmation.
 
@@ -118,17 +126,26 @@ On mobile, the content creator keeps the same step order in a narrower layout:
 
 ![Manual content creator on mobile](images/screenshots/13-content-create-mobile.png)
 
-Use **AI Content Creator** for assisted authoring. An administrator first configures the OpenRouter API key, model, and baseline reasoning level in the **Admin Control Panel**. Enter authoring notes, choose a learning or assessment session, and press **Submit**. One run creates either text prompts or image prompts; responses are always text. While it runs, the green status region names the current pipeline stage and item. The Creator derives a short, space-preserving lesson title such as **Learn the 50 U.S. states** from the structured subject and extracted item count; you can edit it during review. Only the underlying package filenames replace spaces as needed. The Creator uses the same AI Content pipeline and request semantics as the Admin Prompt Lab through a Creator-scoped adapter; the proven Lab call path remains unchanged. Its separate interface is retained for author input, review, image replacement, and save.
+### AI-assisted creation
 
-The review shows each text stimulus or image slot and its **Correct response**. You can choose or drop a replacement image for an unresolved slot. Missing images remain visible with a reason, and final save is blocked until every required image is complete.
+Use **Create New Content** on the Content page. An administrator configures the OpenRouter key, model, and reasoning controls for AI creation. Enter authoring notes, choose **Learning** or **Test**, and press **Submit**. A run creates text prompts or image prompts; correct responses are always text. The status area shows progress, and you can edit the generated title during review.
 
-The creator keeps one overwrite-only working record and its images in this browser's IndexedDB. The server does not store AI drafts, revisions, or draft images; it is used to authenticate model calls and to process the final explicit save. The browser-local record resumes after reload and is cleared after a successful save or explicit discard.
+Text creation supports four source strategies:
 
-MoFaCTS deterministically constructs a concise list search from the model-interpreted core subject, searches for a pre-existing Wikipedia page containing the requested list, and uses one table, list, or gallery on that page as the complete item set; the article title does not have to begin with **List of**. Page and region selection must choose one of the candidates supplied by the application. The model does not generate search queries, members, URLs, or filenames.
+- definitions for entries retrieved from a selected Wikipedia list;
+- exact prompt/response pairs mapped from two retrieved table fields;
+- a requested table generated in one call, up to 250 rows, with an external-verification notice;
+- a pasted Markdown, CSV, TSV, or aligned-text table reformatted into clear prompt/response columns.
 
-Text runs use one of two strategies. For a definition request, each source item remains the correct response and receives one succinct, answer-hiding definition. For a source-field request such as “show the state and answer with its capital” or “show the English Delphic maxim and answer with its number,” one bounded AI stage selects two real table columns and MoFaCTS constructs every pair deterministically from the exact row values. The mapping strategy makes no per-item definition calls.
+Source-based runs require selection from real pages and regions supplied by the application. Generated or provided tables must have valid rows, distinct nonblank prompts, and the requested count. A failed table is rejected as a whole; it is not silently replaced with a different source.
 
-For image runs, MoFaCTS resolves entries individually until one image succeeds. As each later item's canonical files are hydrated, response-bearing filenames are compared with the earlier validated images before that item's semantic image evaluation. When two filenames from different items in the same direct/detail branch establish the same pattern around the response, MoFaCTS predicts the current and remaining Wikimedia `File:` titles and accepts only canonical files returned by Wikimedia. One mismatching item does not disable later attempts, and the deterministic path makes no additional image-evaluation AI calls. Missing or technically invalid predictions and entries that failed during pattern discovery are collected first, then receive one attempt through the ordinary per-item direct-list/detail-page flow. Every resolved file still requires an allowed license, complete attribution, supported image data, successful download, and browser WebP conversion. Missing items remain visible for manual completion; image selection and drag/drop are review-time replacements and never define the item list.
+For a relationship already expressed in a source table, request the two fields directly—for example, state as prompt and capital as response. The field-mapping strategy copies those supplied row values into pairs. Blank selected values or duplicate prompts need correction in review.
+
+Review every stimulus and correct response before saving. Image runs retain missing slots with a reason. Use file selection or drag/drop to replace an image during review; these uploads do not define the initial item list. Located and replacement images are converted in the browser to WebP. Save is blocked until every required item is complete.
+
+One working record and its images are kept in this browser's IndexedDB. Reloading this browser can resume it. A successful **Save** or explicit **Discard** clears it. The server processes authenticated AI calls and the final package save; it does not store working drafts or draft images. Administrators can inspect the pipeline through the AI Content Prompt Lab in Admin Tests.
+
+Current working records use contract version 5. An older or invalid record is rejected rather than silently converted into a different source workflow. Browser-local draft retention is separate from a lesson saved on the server.
 
 Keep source formats and persisted uploads distinct:
 
@@ -136,6 +153,8 @@ Keep source formats and persisted uploads distinct:
 - **Import from Anki** analyzes `.apkg` in the browser and persists only the generated MoFaCTS `.zip`.
 - **Import from Canvas/Common Cartridge** analyzes `.imscc` in the browser and persists only the generated MoFaCTS `.zip`.
 - **Manage media** uploads image, audio, or video files directly into a specific lesson and stimulus set.
+
+In the content editor, select an image thumbnail to inspect it at full size; click the preview or press Escape to close it. You can drop a replacement image on its thumbnail or upload target. Review the saved question and downloaded package after replacing media.
 - AI working images remain only in browser-local storage until the final package save.
 
 ### Step 5: Test the Lesson
@@ -186,6 +205,7 @@ Most authors need only these unit ideas:
 - assessment session (`assessmentsession`): fixed quiz or test
 - video session (`videosession`): video playback with optional checkpoint questions
 - AutoTutor session (`autotutorsession`): conversational tutoring using an authored `autoTutor` script
+- SPARC session (`sparcsession`): a TutorScript document, interactive exercises, a timed worksheet, or SPARC AutoTutor dialogue
 
 H5P content is no longer accepted for authoring or package upload. Historical H5P learner records remain readable and exportable, but H5P activities cannot be launched.
 
@@ -281,31 +301,37 @@ Set `buttontrial: "true"` in the unit and provide `response.responses` in the st
 ### Spelling-Tolerant Lesson
 
 ```json
+{
 "setspec": {
   "lfparameter": "0.85"
 },
 "deliverySettings": {
   "allowPhoneticMatching": "true"
 }
+}
 ```
 
 ### Timed Quiz
 
 ```json
+{
 "deliverySettings": {
   "drill": "15000",
   "reviewstudy": "3000",
   "correctprompt": "500"
+}
 }
 ```
 
 ### Self-Paced Study
 
 ```json
+{
 "deliverySettings": {
   "drill": "0",
   "skipstudy": "true",
   "correctprompt": "1000"
+}
 }
 ```
 
@@ -325,11 +351,12 @@ Set `buttontrial: "true"` in the unit and provide `response.responses` in the st
 - [Assessment Sessions](assessmentsession-(assessment-units))
 - [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic))
 - [AutoTutor Sessions](AutoTutor-Sessions)
-- [H5P Trial Displays](H5P-Trial-Displays)
 - [Stimulus Files](Stimulus-files-(content))
 - [Audio and Speech Settings](Audio-and-Speech-Settings)
 
 ## Practical Rules
+
+Uploaded provider-key fields must contain nonblank strings matching the provider's key format. Placeholders, malformed keys, and empty key fields are rejected. Remove the field to use the configured administrator key, or supply your intended provider key. New values are trimmed and encrypted server-side; encryption must succeed before save. Do not paste an encrypted server value into a new key field or share a package containing credentials. An upload validation result does not establish provider acceptance or available credit.
 
 Do:
 

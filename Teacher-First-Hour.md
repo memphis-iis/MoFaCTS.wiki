@@ -1,6 +1,6 @@
 # Teacher: First Hour
 
-**Last Updated:** 2026-03-20 | **For:** Teachers and content creators
+**Last Updated:** 2026-10-09 | **For:** Teachers and content creators
 
 Use this page for the default teacher path. If you can finish the checklist below, you are through the initial setup stage.
 

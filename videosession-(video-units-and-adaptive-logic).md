@@ -1,6 +1,6 @@
-﻿# Video Units and Adaptive Logic
+# Video Units and Adaptive Logic
 
-**Last Updated:** 2026-10-05 | **For:** Teachers, researchers, and developers | **Level:** Basic playback through advanced adaptive authoring
+**Last Updated:** 2026-10-09 | **For:** Teachers, researchers, and developers | **Level:** Basic playback through advanced adaptive authoring
 
 ## Overview
 
@@ -52,7 +52,7 @@ Set `videosession.checkpointBehavior` to `"worksheet"` and provide `videosession
 
 The video pauses for editable work, then read-only feedback. Each answer/change writes normal model-eligible history without updating the live adaptive model. Work submission/deadline opens feedback after pending writes; review Continue/deadline resumes playback. At a final-timestamp checkpoint, review completes before the normal video-end state, without restarting the video. Participant pause/seek restrictions remain applicable, while worksheet pauses are system actions. No wrong-answer rewind is requested by worksheet completion.
 
-Worksheet phase, absolute deadlines, realized order and answer history resume within learner/lesson/unit/page/checkpoint/course-assignment scope. Completion events, rather than the number of changed answers, determine completed checkpoints. Each actual feedback appearance logs a non-answer exposure. See [Timed worksheets](TutorScript-SPARC-Authoring-Catalog#timed-worksheets) for blanks, feedback and history rules. Local schema and pure-controller verification is distinct from HTML5/YouTube browser and persisted-history verification.
+Worksheet phase, absolute deadlines, realized order and answer history resume within learner/lesson/unit/page/checkpoint/course-assignment scope. Completion events, rather than the number of changed answers, determine completed checkpoints. Each actual feedback appearance logs a non-answer exposure. See [Timed worksheets](Introduction-to-TutorScript#timed-worksheets) for blanks, feedback and history rules. Local schema and pure-controller verification is distinct from HTML5/YouTube browser and persisted-history verification.
 
 ## Basic Video Units
 
