@@ -182,11 +182,99 @@ For implementation, run full app typecheck and lint; regenerate and inspect sche
 
 Review authorization and the security-surface contract if history methods change. Preserve authored/interface language distinctions and menu accessibility. Update concise public authoring docs and this wiki specification as the implementation becomes verified. Report source inspection, tests, rendering, and deployment as distinct evidence levels.
 
-## Implementation sequence
+## Coding plan
 
-1. Add the history-based passive calculation end to end: accepted expectation difference, response history, history projection, probability function, and verification that existing scoring/selection are unchanged.
-2. Add the four composites beside the existing AutoTutor response primitive, reusing generation/rendering helpers and fixed assistance guesses.
-3. Add the menu and selection-event path with separate student/agent rule sets. Implement student next-target choice, node-owned feedback continuation, and the distinct stopping behavior. Extend existing history/replay and duplicate handling as part of this integration.
-4. Complete cross-boundary retry/resume and rendered verification, remove the agreed pre-canonical support, and update schemas/content contracts/documentation where affected.
+**Plan status:** Ready to guide implementation; no application changes or implementation tests have been performed as part of writing this plan. The specification was committed and pushed before this plan was added, at wiki commit `cd9ab0e6270e39957405474592cb72cd568005b4`.
 
-The catalog, initial assistance placeholders, progression, feedback ownership, stopping behavior, passive model, and simplifications are settled for this scope. Exact rule IDs, field placement, output-schema wiring, and target-helper changes are engineering details to resolve against current code, not additional user-facing choices. Future switching, a fixed-sequence driver, and instructional use of the passive probability remain deferred.
+Implement the following five steps in order. Each step must leave its touched contracts coherent and pass its applicable checks before the next step builds on it. The checks in step 5 combine the completed paths; they do not defer unit, persistence, or schema verification from the step that changes them. Commit boundaries should follow working changes, not split a writer from its required reader or publish a lesson before its runtime is available.
+
+| Step | Deliverable | Depends on | Completion evidence |
+| --- | --- | --- | --- |
+| 1 | Passive expectation-logit calculation connected to durable response history | Existing AI scoring and canonical history | Recorded deltas reach the probability function live and after reload; current scoring and selection are unchanged. |
+| 2 | Four composite instructional primitives beside the existing AutoTutor response | Existing action, generation, and node contracts | Each registered primitive produces valid ordered nodes; both selection routes can use the same invocation contract. |
+| 3 | Complete student-selected and agent-selected instructional cycles | Steps 1 and 2 | Menu events, node feedback, next-target choice, stopping, persistence, and resume work together. |
+| 4 | Authored lesson versions, canonical-path cleanup, and documentation | Step 3 | Both reference versions load through app validation; obsolete support is removed without losing the current canonical path. |
+| 5 | Integrated acceptance review | Steps 1-4 and their passing checks | All acceptance scenarios have explicit results, including rendered behavior and supported persistence verification. |
+
+### Step 1: Connect the passive calculation from response to history to probability
+
+Start with a bounded trace of the actual writer and reader chain. Confirm where the accepted expectation values are available, which existing identities scope a response and its targets, how history reaches the model on submission and resume, and which probability values are consumed by current selection. Resolve concrete field placement in the existing SPARC history extension before editing. Search adjacent code and config contracts for an existing equivalent; do not add a new name for the same concept.
+
+**Primary owners:** `sparcAutoTutorRuleRuntime.ts`, `sparcLearnerResponseScoring.ts`, `sparcSessionContracts.ts`, `sparcStateTransitionHistory.ts`, and `sparcModelHistoryExchange.ts`; `learning-components/runtime/historyEnvelope.ts`, `modelPracticeHistoryExchange.ts`, and model identity contracts; `learning-components/models/adaptive-logistic/probabilityCalculation.ts`; the app commit/history-loading services and `mofacts/server/methods/analyticsMethods.ts` where acceptance changes are needed.
+
+1. Derive the bounded logit differences from accepted before/after expectation values. Keep the existing AI request, response interpretation, and expectation updates unchanged. Compute the vector locally in the learning component.
+2. Extend the existing canonical response record with that vector and its existing expectation/KC bindings. Make the history type, validation, serialization, writer, and reader agree. Preserve current records that legitimately predate this optional observation: no fabricated historical deltas and no data backfill.
+3. Trace and extend the history projection end to end. Current dialogue transition records do not automatically qualify as scored practice records. Give their recorded deltas an explicit supported route through existing history/model interfaces without inventing correctness, creating another scored-practice event, or copying records to a second store. A response may update multiple expectations; project each contribution using its own existing target identity, rather than attributing the whole vector to the selected instructional target.
+4. Expose the relevant deltas to the probability function and evaluate the agreed sum-only function on accepted history. Connect both the live and resumed paths. Keep this result passive: do not replace the active probability function, write it into scheduling estimates, or feed it into production conditions. Use existing computation/query interfaces; add no model service or server computation method.
+5. Ensure retries cannot accept the same response contribution twice. Reuse existing scoped source-event/transition identities at the history acceptance boundary. Add only the supporting uniqueness/query changes that this contract requires, and retain authorization and conflicting-write checks. Do not rely solely on an in-memory set or UI disabling.
+
+**Verify before moving on:** arithmetic including bounds, decreasing inputs, unchanged values, empty history, and invalid values; multiple expectations and exclusion of unrelated learner/target history; one accepted observation across retries; identical live/reloaded results; unchanged AI requests and instructional decisions. Extend the existing history-exchange, SPARC state-transition/runtime, and server history tests as appropriate. Verify the actual probability-function input, not just the helper's numerical output.
+
+**Done when:** one existing response record carries the required model input, the probability function actually receives it, and the existing instruction path has no dependency on the passive result. No accumulator, additional record stream, or prediction UI exists.
+
+### Step 2: Implement the shared instructional primitives
+
+**Primary owners:** `sparcMoveDefinitions.ts`, the existing action registration/runtime and utterance request contracts, `sparcDialogueTurnNodes.ts`, `learning-components/trial-displays/sparc/` node contracts, and app `sparcControllerDialogueOpenRouter.ts` and `SparcNode.svelte` where generation/rendering need extending.
+
+1. Map the five instructional entries in this specification onto the existing registry/action contracts. Retain the AutoTutor response action and its move definitions. Register each of the four new composites as one primitive, reusing component helpers rather than duplicating four generation pipelines.
+2. Define each invocation's required target/context and each component's accepted node/output schema. Resolve actual existing types and names here; do not add a second move-description registry. Keep pedagogical composition in learning components and app rendering/external-call ownership in the app.
+3. Implement question, explanation, and rich-content construction using current providers and rendering capabilities. Cover worked examples, tables, images, and figures with supported representations. Preserve existing output sanitization and content validation. Do not install a new dependency or introduce a separate asset-generation service by assumption.
+4. Assemble the four exact component sequences and attach the provisional assistance constant at the owning primitive. Retain the question node's existing answer/feedback behavior. AutoTutor retains its own response content and receives no added generic question or feedback wrapper.
+5. Connect generated content to existing node identities, transitions, and replay. Validate the complete selected output before accepting it as the turn. Keep a generation failure explicit and retain the selected decision for retry; no substitute primitive or partially accepted composite.
+
+**Verify before moving on:** valid output and deterministic component order for each primitive; required context and malformed-output rejection; representative rendering of all rich-content forms; preservation of AutoTutor output; and shared action invocation for identical move/target/parameters. Extend existing move-definition, dialogue-node, semantic-node, provider-contract, and runtime tests where they own these checks. Use deterministic provider substitutes in tests, not in runtime behavior.
+
+**Done when:** all five instructional primitives are callable through the existing production action mechanism and have coherent generation, node, and replay contracts. No new authored learner workflow is exposed with unfinished event handling.
+
+### Step 3: Connect the two complete selection cycles
+
+This is one integrated feature step because offering a menu without safe selection, feedback continuation, and resume would leave broken wiring. Use focused internal changes as needed, but complete the whole path before treating the student version as usable.
+
+**Primary owners:** `sparcAutoTutorRuleRuntime.ts`, `sparcProgressiveScaffoldingRules.ts`, `sparcInstructionalControl.ts`, adapter registration, `sparcInstructionalCandidates.ts`, `sparcControllerDerivedFacts.ts`, `sparcTrialDisplayRuntimeBridge.ts`, `SparcSessionUnitEngine.ts`, and `sparcStateReplay.ts`; app `sparcAutoTutorRuleCommit.ts`, `sparcRuntimeState.ts`, node event/rendering code, and the existing authorized history writer.
+
+1. Extend event-specific execution results within the existing contracts. A response may complete with a pending menu; a selection may generate instruction without reevaluating the preceding answer; an agent with no unfinished target may complete without generating another move. Retain strict validation of the action/decision/target actually invoked rather than simply relaxing all existing checks.
+2. Implement the menu primitive with production-supplied ordered options. Store its pending state using existing facts, nodes, and transitions. Translate the button event separately from an instructional answer, and bind it to the current offered option.
+3. Register separate student and agent selection rule sets using existing authored configuration. Student selection productions and agent instructional productions call the same primitives. Resolve AutoTutor's selected move through productions using the retained evidence; selecting AutoTutor never changes the loaded version.
+4. Implement the next-target option with existing target identities and graph/order information. Remove automatic mastery gates from the student action and permit continued practice of completed targets. Resolve a choice against the menu's retained binding so a delayed click cannot advance elsewhere. Keep agent target eligibility governed by its own productions.
+5. Connect selection boundaries to the owning node's existing continuation. Feedback-bearing nodes finish their feedback before the next menu/action; test-only nodes continue immediately. Preserve the existing opening and main-menu navigation. Do not score button presses or insert a universal feedback step.
+6. Implement the specified stopping distinction. No selectable unfinished target is a valid agent stop. Student menus remain usable after full completion; do not let completion summaries or read-only response flags disable continued practice. Trace app progress/resume consumers so a changed production is not overridden elsewhere.
+7. Complete menu consumption and output acceptance through the same history owner established in step 1. Competing selections from one menu must contend on one acceptance identity, even when their button event IDs differ. Reuse existing decision/event/transition identity for subsequent output acceptance. Restore pending menus and accepted content on reload, and retry failed generation without another assessment or accepted choice.
+8. Preserve keyboard operation, focus, labels, and announcements. Reject stale or tampered options at the owning boundary, retain server authorization, and update the security-surface contract if the server interface changes. Keep data access bounded and use the required supporting index rather than broad history scans.
+
+**Verify before moving on:** first menu and every option; both versions invoking the same primitive; early next-target selection; feedback and no-feedback nodes; completed-target practice; agent natural stopping; AutoTutor selection without a version switch; duplicate response, double click, stale menu, concurrent different choices, failed generation, uncertain history write, and reload at each existing acceptance boundary. Include the app service and server boundary in verification, not just the production evaluator.
+
+**Done when:** both versions execute complete loops with the specified feedback and stopping behavior, and pending choices/accepted outputs survive retries and resume without duplicate effects. No authority evaluator, fixed-sequence driver, second state machine, or compatibility fallback was added.
+
+### Step 4: Finish authoring contracts, canonical cleanup, and documentation
+
+**Primary owners:** app SPARC authoring validation/schema and registry; the two identified pre-canonical support branches and their readers/tests; `C:\dev\mofacts_config\AutoTutor Confidence Interval`; concise application docs and this wiki page.
+
+1. Prepare distinct student-selected and agent-selected reference lesson versions using the existing Confidence Interval content and shared targets. Keep the current working lesson available as the regression reference; do not overwrite it with a different selection behavior. Put authored content in the existing config repository, not a new runtime component or manifest system.
+2. Make version registration, authored options, primitive references, node schemas, and app-owned upload validation agree. Regenerate schemas when their source contracts change and inspect the resulting diffs. Validate by exercising MoFaCTS upload/load boundaries; do not turn passive config storage into a validation service.
+3. Remove the agreed pre-canonical branches in `sparcInstructionalControl.ts` and `sparcAutoTutorRuleRuntime.ts`, together with obsolete dependent code/tests/docs. Trace their consumers before deletion and perform removal alongside the affected earlier step if that avoids temporarily extending obsolete code. Keep current canonical histories readable; unsupported pre-canonical histories fail explicitly. No destructive migration or historical record rewrite is part of this step.
+4. Document the two authored versions, five instructional primitives, production-bound menu options, next-target behavior, feedback ownership, stopping/resume behavior, and the passive history field. Put concise contributor/authoring contracts in the app docs and detailed explanation here. Update AGENTS.md only if an actual workflow or ownership rule changes.
+
+**Verify before moving on:** both reference versions load with only their intended selection productions; unknown primitives/options fail at the app boundary; generated schema diffs match intended changes; existing canonical examples replay; obsolete support references are removed; and current AutoTutor regression behavior is retained except for the explicitly scoped new-version behavior.
+
+**Done when:** the implementation can be exercised from real authored content, its public contracts are documented, and removed legacy support has no hidden remaining callers. App and dependent content changes must be delivered in compatible order; do not publish content requiring unavailable runtime capabilities.
+
+### Step 5: Verify the complete instructional cycle and hand off
+
+Use the ten acceptance scenarios above as the final checklist. Record results in this section when implementation occurs rather than creating another evolving specification or local-only ledger. At present all implementation results are pending.
+
+| Verification | Required evidence and execution boundary |
+| --- | --- |
+| TypeScript and lint | Run `npm run typecheck` and `npm run lint` from `C:\dev\MoFaCTS\mofacts` for each completed code step with applicable changes. No per-file typecheck substitute. |
+| Pure SPARC rules/runtime | The existing runner is `node scripts/sparcAutoTutorRules.test.cjs --include-general-rules` from `mofacts/`. Extend its suite list for relevant pure tests if necessary using the existing loader; it currently covers a subset, not all SPARC tests. Do not add a new test framework. |
+| History/model arithmetic and replay | Exercise the appropriate existing pure tests and the complete live/reload adapter path. A numerical helper test alone is insufficient. Ensure added tests are included in an actual runner. |
+| Schema and authored contracts | Run `npm run generate:schemas` when required, inspect generated diffs, and verify both lesson versions through app-owned validation. |
+| Persistence and Meteor integration | Use CI or another supported Meteor test environment for authorization, duplicates, competing choices, and resume. Each `npm run test:ci` invocation needs fresh explicit authorization. Pure tests are not database-concurrency proof. |
+| Rendered learner behavior | Exercise both versions, all five primitives, rich-content forms, feedback/no-feedback continuation, early next-target selection, full-completion behavior, keyboard use, and reload. Distinguish generated nodes from observed presentation. |
+| Regression | Compare the existing AutoTutor reference before/after the passive-model addition and confirm unchanged AI scoring and instructional selection. Separately check the intentional behavior of the new versions. |
+| Final change review | Check diffs for duplicate state/catalogs, unneeded services, silent substitutes, leaked learner data, accidental generated files, and unapproved dependencies. Confirm only intended files changed. |
+
+Required failures block staging/commit/push unless the user explicitly accepts the reported failure and risk. If a supported integration or rendered check cannot run, identify it and retain that incomplete status; do not claim complete delivery from source inspection. No production data, deployment, Docker build, or release-confidence claim is needed for this plan.
+
+At handoff, report implemented steps, exact checks and results, any remaining integration or rendering gap, compatibility/documentation impact, and unrelated changes preserved. The present request authorizes committing and pushing this specification and plan; it does not itself execute the coding steps or authorize future code publication/deployment.
+
+The catalog, assistance placeholders, progression, feedback ownership, stopping behavior, passive model, and simplifications remain settled. Exact field placement and function/rule identifiers are resolved within the owning implementation step using current code. Future switching, a fixed-sequence driver, and instructional use of the passive probability remain deferred.
