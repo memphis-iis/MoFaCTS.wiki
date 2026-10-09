@@ -436,6 +436,30 @@ A registry entry uses the same shared model identity fields as card practice:
 
 This is how current SPARC Fractions Addition content drives adaptive probabilities without making SPARC nodes themselves into model stimuli.
 
+## AutoTutor instructional control
+
+Each student response enters the SPARC production engine directly. The runtime
+AutoTutor overlay includes an evaluation production that invokes AI evaluation
+and updates student-state facts. Instructional productions require the assessment
+for that response; the applicable production then invokes its move-specific
+generator and presents the result. The sequence emerges from these rule
+dependencies. There is no surrounding procedure that scores before running the
+rules or generates after they finish, and no separate production that merely
+executes an already selected move.
+
+The runtime `invoke-action` effect calls a registered capability only when its
+production fires. Execution awaits the result, applies its facts and writes, and
+continues matching without repeating completed activations. AutoTutor saves one
+completed turn after successful execution. A failed evaluation or generation
+saves no partial turn, so retrying may repeat evaluation. Existing completed-turn
+history remains readable.
+
+These changes require no edits to existing SPARC AutoTutor TDF or stimulus files:
+the runtime constructs the overlay from the existing adapter and policy selection
+at initialization and resume. The `progressive-scaffolding-v1` policy and its
+authored targets, thresholds, and parameters retain their meanings. Runtime
+capability actions are not additional fields authors must place in lesson files.
+
 ## Page 5: Authoring Workflow and Checklist
 
 Use this workflow for TutorScript packages:
