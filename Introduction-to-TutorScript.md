@@ -414,7 +414,9 @@ Tests run after fact patterns bind variables.
 
 Allowed operators:
 
-`eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `truthy`, `falsy`, and `regex`. `truthy` and `falsy` need only the left expression; comparisons and regular-expression tests use the right expression.
+`eq`, `neq`, `in`, `not-in`, `gt`, `gte`, `lt`, `lte`, `truthy`, `falsy`, `regex`, and `not-regex`. `truthy` and `falsy` need only the left expression; comparisons and regular-expression tests use the right expression. `in` and `not-in` require an array on the right and compare values without type coercion. `not-regex` is the complement of `regex`.
+
+For semantic-node scoring, an authored `regex` is the response matcher rather than an additional exact-answer requirement. Without a regex, `acceptedValues` supplies alternatives, followed by `value`, `expected`, or the input's expected answer. Generated default feedback excludes all authored response matchers, including regular expressions and accepted-value lists.
 
 Allowed expression forms:
 

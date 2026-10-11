@@ -1,15 +1,37 @@
 # SPARC Instructional Cycle Specification
 
-**Status:** Specification for the initial implementation; application changes are not yet implemented. **Decision date:** October 9, 2026.
+**Historical initial status (before the narrowed move-set revision below):** Initial implementation is present in the application, with two separate reference lessons. Isolated contracts and Meteor integration pass. Provider-backed browser acceptance is partial: both cycles and all five primitives were observed; rich-output reliability, input labeling, and remaining acceptance cases are open. See [browser acceptance evidence](SPARC-Browser-Acceptance-2026-10-09). **Decision date:** October 9, 2026. **Implementation review:** October 9, 2026.
 
-Extend the existing SPARC production loop. Productions select moves and targets; primitive actions carry them out. Build separate student-selected and agent-selected versions using shared primitives. Add a passive probability calculation from logit changes saved in existing response history. Keep the current AI scoring contract.
+**Selection implementation, October 10, 2026:** The working tree implements `oet-boltzmann-v2` for admin AutoTutor accounts and now honors `student-selected-v2` when selected by the package. Every non-admin account retains the deterministic reference. The numerical and history contract below incorporates the final discussion and supersedes the earlier logit-increment example. Verification for this revision is reported separately from the earlier cycle implementation.
+
+Extend the existing SPARC production loop. Productions select moves and targets; primitive actions carry them out. Keep separate student-selected and agent-selected versions using shared primitives, and preserve the deterministic AutoTutor reference. The initial implementation calculates a passive probability from logit changes saved in response history; the competitive policy uses the underlying expectancy logit for selection. Keep the current AI scoring contract.
 
 This document records the user's decisions. Component names below describe responsibilities; they do not authorize duplicate registries, new controllers, or parallel representations of existing state. Exact identifiers and field placement must reuse current contracts wherever possible.
 
+## Current test scope: four AutoTutor moves
+
+**Latest decision, October 10, 2026:** Leave composite moves out of both test versions.
+The student menu contains exactly Pump, Prompt, Hint, Assertion, and Move to the next KC.
+Each instructional button selects its named move directly; there is no bundled AutoTutor
+response choice. The competitive agent considers only the same four moves for the current
+target. Existing model, assistance, OET, temperature, KC progression, scoring, generation,
+and feedback contracts are otherwise unchanged. Moving to the next KC means advancing
+between expectations within the same case, without a mastery gate for student choice.
+
+The current packages use `student-selected-v2` and `oet-boltzmann-v2`. Reimport the updated
+AutoTutorMoves-v2 ZIPs into the existing lesson identities before testing. Old v1 histories
+are retained separately; existing policy partitioning prevents their pending composite
+menus and decisions from being replayed under v2. No history is deleted or migrated.
+Composite primitives remain implemented for later work but are not loaded as instructional
+choices by these two production sets. The earlier composite plans and verification below
+are historical and do not expand this current test scope.
+
 ## Architecture and approved simplifications
 
+**Prompt generation revision, October 10, 2026:** The shared Prompt move uses prompt version `v4`. For a selected target expectation, ask one focused question seeking a short answer about a missing, substantive part: a conceptually important entity, property, process step, or technical concept. Make the requested information clear without supplying it or explaining the relationship the learner needs to establish. Ground the question in the expectation's conceptual content; opening-example details are used only when needed for understanding. For a selected target misconception, use the relevant correct expectation to identify the missing content needed to recognize or correct the misconception the learner actually expressed, without stating the correction or supplying an explanatory clue. Natural questions and brief completion requests are allowed; fill-in-the-blank form is optional. This changes the shared generation instruction used by agent-selected and student-selected Prompt productions; it does not change assistance values, scoring, selection, or TDF fields. Previously accepted tutor messages retain their recorded wording and prompt version.
+
 - Keep the production engine, working-memory facts, node renderer, canonical history, and replay mechanisms.
-- In the agent version, instructional conditions compete through productions. The winning production invokes the selected primitive in its THEN.
+- In the new competitive agent version, matching instructional productions compete by OET distance and Boltzmann probability, without salience. The winning production invokes the selected primitive in its THEN. Keep the existing deterministic AutoTutor version independently usable.
 - In the student version, a production invokes a menu primitive with predefined options in its THEN. A subsequent production matches the selected option and invokes the instructional primitive. The button press is a selection event, not a scored answer.
 - Both versions use the same primitive implementation for the same instructional output. There is no extra production layer just to realize a selected move.
 - Load only the selection productions belonging to the authored version. No authority evaluator, runtime switching, or choice driver is included. A fixed sequence of choices remains deferred.
@@ -21,6 +43,111 @@ This document records the user's decisions. Component names below describe respo
 - Keep initial instructions consistent with the existing AutoTutor opening. No fabricated response is needed to initialize a lesson.
 - Remove the agreed pre-canonical support branches coherently during implementation. This does not authorize deletion of learner histories or a destructive migration.
 
+## Revised selection contract: OET, assistance, and production competition
+
+### Preserve deterministic AutoTutor alongside the new selector
+
+The current deterministic AutoTutor behavior is an intentional supported reference, not an obsolete path or an automatic error-recovery substitute. Preserve the existing `progressive-scaffolding-v1` lesson behavior, AI evaluation/generation, scaffold transitions, completion, and resume while developing the new selector. Keep current lesson policies working; do not silently reinterpret `agent-selected-v1` or other saved policy identities as the new algorithm.
+
+The reference continues to make its existing condition-driven choices without the new all-candidate utility comparison or random sampling. Low-temperature Boltzmann selection is a separate behavior: it approximates deterministic selection of the closest OET match, but is not a substitute for preserving the original AutoTutor sequence. Both paths reuse the production engine, primitive/action registry, rendering, provider, and persistence contracts; do not copy the tutor engine to preserve the reference.
+
+**Temporary rollout decision, updated October 10, 2026:** For SPARC AutoTutor, authenticated admin accounts use the package's student-selected policy when specified; other supported AutoTutor policies resolve to the competitive system. Every non-admin account uses the preserved deterministic system. The Confidence Interval pair selects `student-selected-v2` and `oet-boltzmann-v2` in its respective referenced stimulus pages. This supersedes the earlier role-only override that made every admin lesson competitive. Resolve membership through the existing authenticated role contract; do not trust a lesson field, request flag, or client-visible control to establish administrator status. Carry an explicit resolved policy/version into the learning component rather than making it query Meteor account state.
+
+Preserve the original authored package and its content. The runtime already supplies AutoTutor production sets; extend that boundary to resolve the account-appropriate implementation without rewriting uploaded content or duplicating packages merely for admin/non-admin delivery. Reuse existing policy/version and history identity contracts to record the effective runtime version. Do not silently reinterpret a persisted attempt under another algorithm. Account/role changes or a previously started reference attempt require explicit compatible resume handling or a separate attempt; do not reset or rewrite learner history. Exact version identifiers and resume handling are implementation decisions to resolve before rollout.
+
+This account-based rollout does not introduce adaptive switching between student and agent authority, permit sampling to override an offered student choice, or route a failed new-system request into the reference. Preserve the reference for development/debugging and until an explicit later decision retires it; this revision does not authorize its removal. The app resolves the role at lesson delivery and rechecks it before submission; the server restricts competitive and student-selected history and provider requests to admins. The student next-target choice means moving between expectations within the current problem, using existing target identities, not advancing to a different case or unit.
+
+**Salience is removed from the new selection specification.** Do not use it as an initial candidate filter, utility term, or tie-breaker. Rule IDs and declaration order must not favor an instructional alternative. Assessment, feedback completion, persistence, and stopping are prerequisites/control behavior, not competing instructional moves; express their dependencies through conditions and accepted state rather than numerical priority.
+
+The current shared executor still orders by salience. That is an implementation fact, not the new selection contract. Do not globally delete or change that ordering under the reference path before verifying its dependencies. Any shared-executor removal must replace required ordering with explicit prerequisites and prove unchanged reference behavior. Keep the reference operational throughout the work; preserving it does not permit salience to influence the new competition.
+
+### Quantities and equations
+
+For each eligible production activation bound to knowledge component/expectation `k` and move `m`:
+
+| Quantity | Meaning and scale |
+| --- | --- |
+| `theta_k` | Learner expectancy on the natural-logit scale: `max(logit(initialExpectation), accepted history sum)`. The initial expectation of 0.2 is also its minimum; no separately stored expectancy accumulator. |
+| `a_m` | Fixed assistance effect of the move on the natural-logit scale. A finite real number, not a fraction constrained to 0–1. Positive assistance increases predicted success. |
+| `tau` | Current OET on the natural-logit scale. It is state advanced by authored production effects, not a globally fixed threshold or an external periodic schedule. |
+| `T` | Fixed positive selection temperature for the configured policy. This is independent of the language model's generation temperature. |
+
+Temperature is a shared parameter of the competitive selector, not an effect or separate value on each competing production. For this temporary rollout, keep it in the runtime-owned selection-policy configuration so an administrator can test the same existing package with a low temperature without editing/reuploading each TDF. Reuse existing controller parameter plumbing where appropriate; settle the exact key/location during implementation rather than create a second settings system or a new UI. Productions continue to own their individual OET increments. `SPARC_COMPETITIVE_DEFAULTS.temperature` in `learning-components/units/sparcsession/sparcCompetitiveSelection.ts` is the selector setting (initially 0.1). The provider generation temperature is separate.
+
+```text
+predicted_logit(k, m) = theta_k + a_m
+predicted_success(k, m) = 1 / (1 + exp(-predicted_logit(k, m)))
+
+distance(k, m) = abs(predicted_logit(k, m) - tau)
+utility(k, m) = -distance(k, m)
+
+P(k, m) = exp(utility(k, m) / T)
+          / sum_over_eligible_activations(exp(utility / T))
+```
+
+Use the additive assistance convention above; subtracting an IRT difficulty would use the opposite sign. Inverse logit returns a probability, not a logit. If OET is authored as a probability, convert it to a logit at the explicit owning boundary; do not change the meaning of the existing adaptive scheduler's probability-valued `optimalThreshold` field.
+
+Use absolute distance, so equally distant alternatives above and below OET receive equal utility. A raw signed difference is not the utility: a common OET subtraction would cancel in softmax, and for a common target its expectancy would cancel too. Implement softmax with the usual maximum subtraction for numerical stability without changing these probabilities.
+
+Lower positive `T` concentrates probability on the highest utility; higher `T` spreads probability toward uniform selection. Exact ties have equal probabilities, including tied best alternatives as `T` approaches zero. A small positive temperature is nearly deterministic, not an exact deterministic guarantee. Do not divide by zero or add a special zero-temperature mode without a separate decision. The preserved reference provides exact deterministic behavior without candidate utility comparison.
+
+**Corrected target boundary, October 10, 2026:** Existing target progression first determines the instructional target. Stay on the active unfinished KC; choose the next ranked eligible target only when that cycle cannot continue. Preserve the existing detected-misconception interruption and resolution conditions. Boltzmann competition compares Pump, Prompt, Hint, and Assertion only for that selected target; it must never sample among unfinished KCs. Both agent policies share target-condition builders. Continuing a target preserves its cycle identity and updates its turn count, rather than starting a fresh cycle. Rank targets and compute cycle status from the same eligibility projection, including the competitive model's reversed-misconception completion threshold. Duplicate rule matches must not give a move extra probability mass; mixed-target competitive activations fail explicitly. Execute only the selected move's THEN. Student-selected next-KC choices remain available without mastery.
+
+Boundary-fix verification: 178 isolated SPARC/general/client contract tests pass, including no-progress retention when another KC has a better utility, partial progress and serialized-history resume, transition at coverage, natural stop, and misconception interruption/retention/resolution. Full application TypeScript passes; lint passes with 28 existing warnings. No new Meteor integration run was performed. Assistance remains Pump 0, Prompt 0.6, Hint 1.2, Assertion 2.4; the proposed 0.2 expectancy floor and revised assistance values are not part of this fix. The existing v2 packages and saved history remain usable without a migration.
+
+Live boundary check on localhost after restarting the supported hotfix watcher: resumed the existing five-turn test conversation without another reset. Its pre-fix active target was e3. A new weak answer ("I still don't know what to say about the true mean and this particular interval.") selected `instruction.competitive.expectation.continue.assertion` on e3, with 0/3 expectations covered. A subsequent correct explanation that the fixed mean either belongs to the computed interval or does not raised coverage to 1/3 and selected e2. This verifies retention and permitted completion-driven transition with the actual provider; it does not establish complete browser acceptance for the remaining lesson. The local application was healthy after the supported restart.
+
+### Productions themselves advance OET
+
+The selected production's THEN advances its target's OET by **0.2 probability points**, then invokes its instructional primitive. The decision saves that effect before provider generation. Selection uses the pre-firing OET; the update affects the next decision. Computation and storage use logits:
+
+```text
+initial tau = logit(0.2)
+tau_next = logit(min(0.8, inverse_logit(tau) + production_increment))
+production_increment = 0.2 probability points for each initial instructional rule
+```
+
+This replaces the earlier illustrative `+0.2 logits` proposal. Keep unfinished targets' OET when attention changes. Reset a completed target to `logit(0.2)`. Completion uses the existing configured threshold, normally 0.8. Control productions do not advance OET.
+
+Progress does **not** gate, cancel, or skip the production's OET increment. Its effect emerges through the equation:
+
+```text
+preferred assistance = tau - theta
+change in preferred assistance = change in tau - change in theta
+```
+
+Equal changes in OET and expectancy on the logit scale offset. With no progress, the rising OET favors more assistance. Greater progress can favor less assistance. Actual discrete moves compete probabilistically; this does not prescribe a fixed assistance increment or require a separate progress-to-scaffold rule.
+
+Keep OET and its production effects in existing working-memory facts/transitions and canonical history. Bind the OET effect to the same accepted decision as the chosen instruction: an accepted decision advances it once; losing/conflicting/unaccepted selections do not. A failed generation retry, duplicate delivery, uncertain-write recovery, or reload must neither resample an already accepted choice nor apply its increment again. The current accepted decision/output replay remains the owner; do not add an independent counter service, timer, event stream, or second accumulator for expectancy. Restoring the current OET must agree with accepted history.
+
+### Final parameter, target, and history contract
+
+- Shared runtime defaults: initial and minimum expectancy 0.2, initial OET 0.2, maximum OET 0.8, selection temperature 0.1. Reuse `initialExpectation` for the floor rather than adding a duplicate parameter. Convert probabilities with clamps 0.0001 and 0.9999.
+- Assistance logits live in the existing primitive definitions: pump 0, question 0, unsupported prompt 0.66, supported prompt 1.33, explanation/question 1.0, hint 2, rich/question 1.4, explanation/rich/question 1.8, assertion 2.4. The Prompt split was requested October 11, 2026. These are provisional pedagogical values, not calibrated estimates.
+
+Unsupported Prompt has assistance **0.66** and supported Prompt **1.33**. Supported Prompt uses two calls: the configured dialogue model plans the text and an aligned image brief, then Nano Banana 2.1 (`google/gemini-nano-banana-2.1`) generates one **1K** figure at 4:3. General image settings are in `mofacts/common/lib/sparcPromptImage.ts`; dialogue model settings remain unchanged. The figure may be an illustration, table, process, comparison, plot, or other appropriate visual. Its meaningful omission need not be a cloze blank. Generated raster bytes are private owned DynamicAssets; text and `{assetId, description}` persist on one dialogue node. Resume loads the saved image, and subsequent model calls receive the actual image as tutor context. Failed generation has no substitute. Both comparison conditions use this primitive; the deterministic reference sequence remains unchanged. See `docs/sparc-instructional-cycle.md` for identity, storage, and capability contracts. No new TDF fields, package upload, dependencies, or historical record migration are required.
+
+Parameter-change live check: automated checks were skipped at the user's explicit request. A correct long-run-coverage answer advanced to e1 and selected Prompt with assistance 1, expectancy logit -1.39 (the 0.20 floor), and OET logit -0.41. The subsequent ambiguous answer, "The method for constructing the interval can change each time," raised displayed progress from 2/3 to 2.75/3; e1 expectancy became 1.1 logits (0.75), causing continuation with Pump. The initial claim that this proved a scoring bug was withdrawn after discussion with the user: the wording permits multiple interpretations. Earlier in the same run, "I don't know how many of the intervals would contain the true mean" received an inappropriate scope refusal; that observation remains unresolved.
+
+Eight additional live responses, October 10: an explicit claim that biased selection of only large observations preserves coverage earned no additional credit; an on-topic random-sampling clarification was accepted (although its explanation was circular). An explicit individual-observations misconception triggered M2 and four consecutive repetitions produced Pump, Prompt, Hint, Assertion with assistance 0, 1, 2, 2.4 and OET probabilities 0.2, 0.4, 0.6, 0.8. Misconception expectancy stayed at the 0.20 floor and the target remained M2. Explicit correction cleared misconception support and returned to e1; a complete random-sampling/same-procedure explanation brought coverage to 3/3 and replaced the response input with Continue. No code was changed or automated checks rerun during these probes. This is one cumulative conversation, not an estimate of scoring reliability. Generated Pump and Prompt language sometimes supplies substantial target content, so move wording merits separate review.
+
+- Record `logit(0.2)` once as the first observation for each target. Subsequent accepted observations store new oriented logit minus the prior raw history sum. For the first evaluation this subtracts the seed, not the old AI zero. Theta is the greater of this sum and `logit(0.2)`; use the raw sum, never the floored value, when calculating the next observation. The floor therefore applies to new and replayed histories without rewriting observations or delaying improvement after repeated low scores. There is no stored theta accumulator. Existing expectation coverage remains nondecreasing; misconception support retains its bidirectional scoring.
+- Expectation orientation is coverage. A misconception becomes eligible only after its detector triggers; its orientation is `1 - supportStrength`. Preserve raw AI meanings and authored misconception content. Do not invent a KC mapping or a separate correction model.
+- The same rules and utility apply to both target kinds. Completion removes eligibility; reverse expectancy reaching the configured completion threshold completes misconception work. A later detection can reintroduce it.
+- Ordinary durable `instructional.modelObservation` and `instructional.oet` working-memory facts live in the existing assessment/decision transitions. Old unseeded histories retain their old interpretation. No destructive migration.
+- The effective policy is recorded with the attempt. Resume only the latest compatible attempt; a policy change starts separately without rewriting history. Admin delivery honors the student-selected package and otherwise selects competitive AutoTutor; non-admin delivery remains deterministic.
+- Temperature belongs to shared policy configuration. Each rule owns its OET increment in THEN. Move assistance belongs to the existing move definition. The two existing Confidence Interval packages select the two new versions; no settings UI or choice driver is added.
+
+### Follow-up implementation and acceptance requirements
+
+1. Establish deterministic reference fixtures/traces and retain the original reference package and policy. Document its ordering dependencies before changing shared execution. Verify the same unchanged package resolves to the new system for admins and the reference for every non-admin role; do not broaden access to unrelated admin capabilities.
+2. Extend existing selection contracts for the account-resolved competitive policy: eligible activations, history-derived expectancy, assistance logits, current OET, fixed shared temperature, and production OET effects. Preserve the meanings of existing stored fields and policy IDs and explicitly retain effective runtime policy identity on resume.
+3. Implement distance utility and Boltzmann selection in the owning learning component, without salience or lexicographic preference. Keep control prerequisites outside instructional competition and share existing action execution.
+4. Integrate decision acceptance, OET effects, and replay through existing history ownership, without duplicate updates or random reselection after acceptance. Keep the original AI scoring contract unchanged.
+5. Verify both paths side by side: unchanged deterministic AutoTutor traces; equal-utility probabilities; low/high-temperature behavior; changed expectancy offsetting the same OET increment; no-progress escalation through authored effects; candidate-order independence; duplicate/conflicting choices; generation/write failure; reload; and separate student/agent stopping behavior. Exercise real browser paths after appropriate isolated and Meteor verification, with fresh authorization for each `test:ci` invocation.
+
+Earlier acceptance evidence below applies only to the initial implementation. It does not verify this revision. New selection failures must remain visible in their selected policy; they must not silently route to the deterministic reference.
+
 ## Initial instructional primitives
 
 Implement all four composite outputs and include the existing AutoTutor response primitive in the initial set. A composite is one primitive invocation, with shared rendering and generation helpers where appropriate.
@@ -28,12 +155,12 @@ Implement all four composite outputs and include the existing AutoTutor response
 | Instructional primitive | Ordered output | Initial fixed assistance guess |
 | --- | --- | --- |
 | Question | Question | 0.00 |
-| Explanation and question | Explanation, then question | 0.33 |
-| Rich content and question | Rich content, then question | 0.67 |
-| Explanation, rich content, and question | Explanation, then rich content, then question | 1.00 |
-| AutoTutor response | Existing production-selected AutoTutor response, including its applicable acknowledgement, feedback, scaffolding, and elicitation | 0.50 |
+| Explanation and question | Explanation, then question | 1.00 |
+| Rich content and question | Rich content, then question | 1.40 |
+| Explanation, rich content, and question | Explanation, then rich content, then question | 1.80 |
+| AutoTutor response | Existing production-selected AutoTutor response, including its applicable acknowledgement, feedback, scaffolding, and elicitation | Per selected move: pump 0, prompt 1, hint 2, assertion 2.4 |
 
-These numbers are provisional hard-coded constants on a 0-1 scale, not calibrated estimates or claims about relative instructional effectiveness. They are not inputs to the initial passive probability calculation. Their tuning is not a prerequisite for coding.
+These numbers describe the initial implementation's provisional hard-coded metadata, not calibrated estimates or claims about relative instructional effectiveness. They are not inputs to its passive probability calculation. For the revised competition policy, assistance instead denotes a real-valued logit effect as specified above; do not treat this table's original 0–1 range or its ordering as calibrated selection parameters. Preserve existing reference behavior while choosing those parameters.
 
 Rich content means material such as a worked example, table, image, or figure. It is not restricted to an image. Use the existing SPARC node/rendering contracts for the selected form and extend them coherently where necessary. A primitive must produce the requested supported form; it cannot silently replace a failed figure or example with unrelated text. Questions come last in the four composites.
 
@@ -69,7 +196,7 @@ Feedback belongs to the node that owns the submitted response. Preserve its exis
 
 The agent's natural stop is a valid no-work outcome, not an error, an instruction to retry indefinitely, or an irreversible lesson closure. The student version remains usable after all expectations are fully done and ends when the learner leaves for the main menu. Do not use mastery or an AutoTutor turn limit to lock student response controls. Runtime protection against a faulty production loop remains distinct from pedagogical completion.
 
-## Flow
+## Initial implementation flow
 
 ```mermaid
 flowchart TD
@@ -90,7 +217,7 @@ flowchart TD
     M -->|Existing main-menu navigation| X[Leave lesson]
 ```
 
-This diagram overlays two separate authored versions, not a runtime authority decision. Each node completes its own feedback/continuation behavior before the next selection boundary. The passive model has no arrow back to instruction. An ordinary exercise without AI expectation updates does not fabricate an AI observation merely to populate the model.
+This diagram records the initial implementation's two separate authored versions, not a runtime authority decision. Each node completes its own feedback/continuation behavior before the next selection boundary. In that implementation the passive model has no arrow back to instruction. The approved competitive extension above adds history-derived expectancy to selection and production-driven OET effects; it leaves the deterministic reference and student choice intact. An ordinary exercise without AI expectation updates does not fabricate an AI observation merely to populate the model.
 
 ## Common description of eligible instruction
 
@@ -103,6 +230,8 @@ The menu's THEN options bind to permitted primitive invocations or the next-targ
 Existing `instructional.candidate` facts describe targets. Keep that meaning; do not reinterpret them as a duplicate catalog of menu options. Use shared production helpers for genuinely common prerequisites, while preserving the intentional differences between the two versions.
 
 ## Initial passive probability calculation
+
+This section describes the preserved student/fixed-agent observation contract. The competitive policy uses the seeded history contract above; its empty target history starts at 0.2 rather than 0.5.
 
 Keep the current AI expectation-scoring behavior. For each expectation updated by an accepted evaluation, compute the difference between the new and old logits using natural logarithms:
 
@@ -122,7 +251,7 @@ The existing response history is the source of truth. There is no stored accumul
 
 The history adapter and probability context must expose these deltas for both live and resumed histories. Existing correctness/outcome fields retain their meaning; do not put a logit delta in a correctness field to pass an outcome-only reader. No model term or rule consumes the resulting probability to change instruction in this first implementation.
 
-This feature is complete when the intended changes are recorded once, reach the probability function, and produce the same calculation from the same history. Predictive calibration and integration with instructional decisions are later work.
+This initial passive feature is complete when the intended changes are recorded once, reach the probability function, and produce the same calculation from the same history. The approved competition revision now specifies instructional use of its underlying logit sum for the new policy only. Preserve history-derived calculation, the existing AI scoring contract, and unchanged deterministic reference behavior; predictive calibration remains separate work.
 
 ## Events and durability using existing mechanisms
 
@@ -165,7 +294,9 @@ The following mapping comes from source inspection, not runtime verification. Pa
 
 Before introducing a field or identifier, search the owning and adjacent modules and, for authored contracts, `C:\dev\mofacts_config`. Update app-owned upload validation/schema and dependent content contracts together. The config repository remains passive storage. The existing AutoTutor Confidence Interval lesson is a practical initial fixture; choosing a different reference lesson is not a new architecture prerequisite.
 
-## Acceptance and verification
+## Initial implementation acceptance and verification
+
+These criteria describe the first implementation and its preserved reference behavior. The approved competitive extension has additional acceptance requirements in the revised selection contract above; its explicit use of expectancy supersedes the passive-only restriction for that new policy.
 
 1. Each of the four composites produces the specified order, with its question last; rich content includes the supported example/table/image/figure forms. AutoTutor uses its existing response primitive without duplicate feedback or an appended generic question.
 2. Equivalent student and agent decisions invoke the same primitive with the same target/context. Each version loads only its own selection productions; no choice driver or authority switch exists.
@@ -182,9 +313,9 @@ For implementation, run full app typecheck and lint; regenerate and inspect sche
 
 Review authorization and the security-surface contract if history methods change. Preserve authored/interface language distinctions and menu accessibility. Update concise public authoring docs and this wiki specification as the implementation becomes verified. Report source inspection, tests, rendering, and deployment as distinct evidence levels.
 
-## Coding plan
+## Initial implementation coding plan
 
-**Plan status:** Ready to guide implementation; no application changes or implementation tests have been performed as part of writing this plan. The specification was committed and pushed before this plan was added, at wiki commit `cd9ab0e6270e39957405474592cb72cd568005b4`.
+**Plan provenance:** This was the plan for the initial implementation, whose results and open acceptance items are recorded below. The specification was committed and pushed before this plan was added, at wiki commit `cd9ab0e6270e39957405474592cb72cd568005b4`. The OET/Boltzmann extension is now implemented in the working tree under the final contract above; its verification is tracked separately.
 
 Implement the following five steps in order. Each step must leave its touched contracts coherent and pass its applicable checks before the next step builds on it. The checks in step 5 combine the completed paths; they do not defer unit, persistence, or schema verification from the step that changes them. Commit boundaries should follow working changes, not split a writer from its required reader or publish a lesson before its runtime is available.
 
@@ -260,7 +391,7 @@ This is one integrated feature step because offering a menu without safe selecti
 
 ### Step 5: Verify the complete instructional cycle and hand off
 
-Use the ten acceptance scenarios above as the final checklist. Record results in this section when implementation occurs rather than creating another evolving specification or local-only ledger. At present all implementation results are pending.
+Use the ten acceptance scenarios above as the final checklist. The implementation results below distinguish isolated contracts from live integration and presentation.
 
 | Verification | Required evidence and execution boundary |
 | --- | --- |
@@ -277,4 +408,69 @@ Required failures block staging/commit/push unless the user explicitly accepts t
 
 At handoff, report implemented steps, exact checks and results, any remaining integration or rendering gap, compatibility/documentation impact, and unrelated changes preserved. The present request authorizes committing and pushing this specification and plan; it does not itself execute the coding steps or authorize future code publication/deployment.
 
-The catalog, assistance placeholders, progression, feedback ownership, stopping behavior, passive model, and simplifications remain settled. Exact field placement and function/rule identifiers are resolved within the owning implementation step using current code. Future switching, a fixed-sequence driver, and instructional use of the passive probability remain deferred.
+The initial catalog, feedback ownership, stopping behavior, and history-derived model remain the baseline. The approved selection revision supersedes the initial assistance-scale and passive-only restrictions for the new competitive policy and specifies production-driven OET changes. Exact field placement and function/rule identifiers are resolved within the owning implementation step using current code. Runtime authority switching and a fixed-sequence driver remain deferred; the deterministic AutoTutor reference remains supported.
+
+### Implementation and acceptance evidence
+
+The application changes are uncommitted. The two reference packages are added in the existing config repository, and the original Confidence Interval package is unchanged. No application/content commit, push, deployment, destructive migration, or learner-history rewrite has occurred. The later browser walkthrough uploaded the two reference packages to the local hotfix application and created synthetic test histories there.
+
+| Step | Implemented contract | Evidence and limits |
+| --- | --- | --- |
+| 1 | Optional `sparc.expectationLogitChanges` entries use `{clusterKC, delta}` in accepted response history. The app's live and hydrated history projection calls `calculateExpectationProbabilities`. No persisted prediction or accumulated state. | Bounds, signed differences, empty history, identity scope, duplicate/conflicting observations, and identical app live/hydrated results pass isolated tests. AI scoring/provider regression tests pass. |
+| 2 | Four component primitives plus the existing AutoTutor response share the move lookup, external provider, and node rendering. | Component order and all supported rich forms pass node contracts. Actual provider contract tests cover all four schemas. Unsupported rich elements, active HTML, and invented image assets fail. Rich-HTML sanitizer check passes. Svelte surface compiles without warnings. These are not rendered learner observations. |
+| 3 | Separate `student-selected-v1` and `agent-selected-v1` rule sets; production-defined menu; selection events; shared primitives; early next target; covered-target practice; natural agent stop. | First menu, all control paths, selected AutoTutor, repeated practice, stale/conflicting choices, same-choice replay, failure/resume, and app commit-service tests pass. Student AutoTutor preserves the offered target; automatic target interruptions belong to the agent set. |
+| 3 durability | Assessment and delta vector are saved together. All choices, including next target, contend on the same decision identity. Accepted decisions survive generation failure; outputs replay without regeneration. | Isolated method tests exercise concurrent duplicate insertion, conflicting selections, and authorization. The Mongo `_id` uniqueness boundary supplies arbitration; no new index/collection. Live Mongo concurrency remains unverified. Reload restores an uncertain write from durable history; no substitute output or score is fabricated. |
+| 3 feedback | Composite questions use the current free-response/test-only input; AutoTutor retains its own feedback and elicitation. No generic feedback step is added. | Test-only response-to-menu and AutoTutor output-preservation contracts pass. Existing ordinary SPARC drill/test response rules remain unchanged. A rendered drill/test-to-cycle continuation scenario has not been established; this acceptance item remains open. |
+| 4 | Shared policy-ID validation, two separate authored packages, explicit rejection of pre-canonical instructional focus/scaffold state, public documentation. | Both new reference TDF/stimulus pairs pass app-owned upload validation and runtime document loading with the intended rules. Schema generation succeeds with no substantive generated diff. Existing canonical AutoTutor replay tests pass; pre-canonical rejection passes. |
+| 5 | Isolated app/provider, rule, history, authoring review, Meteor integration, and a provider-backed browser walkthrough completed. | Full typecheck, lint, and Meteor integration pass. Browser acceptance is partial; see the dated browser record for observed failures and outstanding cases. |
+
+The new packages are `AutoTutor Confidence Interval Student Selected` and `AutoTutor Confidence Interval Agent Selected`. Each has its own TDF/page identity and preserves the reference content's expectation/KC identities. The application must support their policy IDs before the packages are uploaded.
+
+Verification on October 9:
+
+- `npm run typecheck`: passed.
+- `npm run lint`: passed; existing vendored `ostrio-files` warnings remain. Server algorithm boundary, test-version-manifest guard, and the 310-surface security contract pass.
+- `node scripts/sparcAutoTutorRules.test.cjs --include-client-contracts`: 103 tests passed, including app commit and provider contracts, with synthetic provider/writer dependencies.
+- `node scripts/analyticsMethods.test.cjs`: 27 method contract tests passed. This simulates database uniqueness; it is not a live Mongo test.
+- `npm run generate:schemas`: succeeded; no substantive generated changes.
+- `npm run check:sparc-rich-html`: passed. The modified Svelte surface also compiles with zero compiler warnings.
+- Follow-up regression repair: `node scripts/sparcAutoTutorRules.test.cjs --include-general-rules --include-client-contracts` passes all 165 tests in 16 suites. The general-rules option now includes semantic/progressive-node coverage. All eight previously reported broader failures and the semantic-node failure are resolved.
+- Confirmed runtime repairs: duplicate rule/binding activations from OR branches are collapsed; fraction and dropdown controls are classified as inputs; malformed cluster attachments are rejected without numeric coercion; semantic regex answers no longer require exact placeholder text. Accepted-value lists now match alternatives, and default feedback excludes both regex and exact-value matches. New `in`, `not-in`, and `not-regex` tests are declared in the authoring catalog and evaluated by the shared production evaluator.
+- Five original assertions were stale: range-validation wording, two submitted-value history expectations, the hint-button derived-rule trace, and LCD model-practice history identity. Updated tests preserve submitted answers, trace records, and canonical response-outcome identity; no history behavior was removed to satisfy these assertions.
+- Follow-up full typecheck, lint, and diff checks pass. Lint retains 28 existing vendored warnings and no errors. Schema regeneration succeeds with no substantive generated schema changes. No content files or learner histories were migrated.
+- Subsequently authorized `npm run test:ci` on October 9: exit code 0; harness 16 passed; Meteor server 777 passed / 15 pending; Chromium client 1,095 passed / 7 pending; zero server or client failures. The run used the pinned Meteor 3.5 toolchain and an isolated MongoDB replica set with Change Streams. The runner removed test-driver resolutions; the test database/container was removed and test listeners were absent afterward. This is application integration evidence, not a provider-backed SPARC learner walkthrough or proof of the outstanding concurrent-selection acceptance case.
+- Immediately after the integration run, the hotfix server was restored: application health, HMR, client bundle, and Change Streams were ready. Only the signed-out public homepage had been observed at that point. The subsequent authenticated browser evidence is recorded below.
+
+Subsequent authenticated browser walkthrough on October 9 exercised both versions with real provider responses. All five primitives rendered in both versions; student practice continued at 3/3 coverage, while the agent stopped naturally at 3/3. Pending menus, accepted questions, and the stopped agent state survived reload; student Save/Continue restored six turns and an active menu. One rich-content request failed validation and recovered on explicit same-choice retry. Response inputs lacked accessible names. The [browser acceptance record](SPARC-Browser-Acceptance-2026-10-09) records the exact sequences, failures, and remaining coverage gaps. The uploads and synthetic histories are confined to the local hotfix application.
+
+Before calling step 5 complete, resolve the observed rich-output and labeling issues and cover the remaining image/figure, feedback-bearing continuation, live write/concurrency, accessibility, and original-reference regression cases listed in that record. Required verification failures continue to block staging/commit/push unless the user explicitly accepts them after reviewing their relevance and risk.
+
+
+## Competitive implementation verification, October 10, 2026
+
+Working-tree implementation uses the existing production executor, primitives, and canonical history. The executor matches before instantiating the selected THEN; only the selected activation receives utility/probability bindings. The reference continues its existing order. No TDF package rewrite or new dependency is required.
+
+Completed checks: full app TypeScript; lint (warnings, no errors); 173 isolated SPARC/general/client contract tests; 28 isolated analytics method tests; rich HTML contract check. Competitive cases include seed/gain orientation, negative changes, triggered misconceptions, all-target competition, equal ties, numerical stability, probability-scale OET updates, retry after provider failure, compatible attempt replay, account routing, and a 30-turn bounded-history regression.
+
+Browser evidence: the local admin opened the existing Student Selected package under the competitive runtime, received a competitive pump, and displayed theta/assistance/OET/utility/temperature/probability diagnostics. The input is named Response. A development reload preserved the accepted decision. Browser work found an oversized cycle record caused by copied transient execution traces; cycle persistence now saves the existing event and durable writes without duplicating assessment/history assertions.
+
+Meteor verification, October 10: the newly authorized invocation passed with exit code 0: harness 16 passed; server 779 passed, 15 pending, 0 failed; client 1,095 passed, 7 pending, 0 failed. The runner cleaned its test-driver resolutions from `.meteor/versions`. The completed-lesson launch message is not a test blocker: Practice menu → lesson Settings → Reset test progress is the existing supported route to clear practice and restart a standalone lesson. Reset clears the account’s lesson history and experiment state; the earlier browser pass used the incomplete reference package without clearing it. One uncertainty statement was classified by the existing AI question handler as out-of-scope. The scorer was unchanged during that verification; this observation is not proof of a new selector defect.
+
+The subsequent scoring system prompt revision gives steps 1 and 2 a shared topic boundary: the original problem or the ongoing instructional dialogue, including ideas introduced by the tutor. Confusion and requests for clarification about that material are explicitly on-topic, and learner-question `contentFocused` uses the same definition. This changes the classification instructions; the routing productions and refusal-generation prompt remain unchanged. The earlier Meteor and browser results predate this prompt revision.
+
+The subsequent package-routing revision enables the two Confidence Interval versions for admin testing: the Agent Selected stimulus page now selects `oet-boltzmann-v1`; the Student Selected page retains `student-selected-v1`. The app preserves the student policy during admin delivery and submission. Non-admin delivery remains deterministic, and both new policies require admin authority at history/provider boundaries. The duplicate course-path policy check was removed; the common history-write boundary owns that check for every write. Existing lesson/page identities and learner history are preserved. The student next-target option advances between expectations in the same case.
+
+Verification for this package-routing revision: full app typecheck passed; lint passed with 0 errors and 28 existing warnings; isolated SPARC/client contracts passed 113 tests; isolated analytics methods passed 28 tests. App-level coverage includes menu delivery, next expectation before mastery, resume before selecting a composite, no second assessment on menu choice, and rejection after admin access is lost. Two dated ZIPs in the config repository each contain the source TDF and stimulus file, with archive contents compared to source. These revised ZIPs have not been uploaded. Live AI/browser acceptance and a fresh Meteor integration invocation have not been run for this revision; earlier results do not establish them.
+
+After the persistence repair, the third-turn decision resumed successfully without a new assessment. Its diagnostic showed expectancy logit -0.20 and pre-selection OET logit -0.41 (probability 0.4), retaining the earlier production increment while the intervening scope-control response added none. The browser then reloaded the accepted output.
+
+Post-integration recovery verified: the isolated test MongoDB container was removed; test ports 3010/3011/27018 have no remaining listeners; `.meteor/versions` has no diff. The canonical hotfix watcher is restored at localhost:3200 with app health, browser client bundle, Rspack HMR, supervisor, and five active MongoDB Change Streams verified. No learner practice reset was needed for the isolated integration run.
+
+### Four-move revision verification
+
+Full app typecheck passed; lint passed with 0 errors and 28 existing warnings; 176 isolated
+SPARC/general/client tests passed. Coverage confirms all four student buttons select exactly
+the requested native move, including after coverage is complete; obsolete menu options are
+rejected; the competitive activation set contains only those four moves; prior v1 histories
+are excluded from v2 attempts; KC switching and retry/resume tests remain passing.
+The user-authorized upload of both AutoTutorMoves-v2 archives completed in the local hotfix application on October 10. Each updated the existing lesson identity; the refreshed Content page lists both lessons and their stimulus files. No practice reset was performed. This verifies upload, not a new live AI/browser acceptance walkthrough or Meteor integration run.
