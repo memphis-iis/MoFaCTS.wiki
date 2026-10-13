@@ -1,5 +1,7 @@
 # Introduction to TutorScript
 
+**TutorScript makes teaching decisions explicit:** production rules determine which instructional moves are eligible, learner models or student choice select the next move, and AI generates the instruction.
+
 <img src="https://raw.githubusercontent.com/wiki/memphis-iis/MoFaCTS/images/workflows/tutorscript-instructional-cycle.svg" width="100%" alt="TutorScript instructional cycle: evaluate the student response, provide feedback, establish one target, select a move through student choice or Boltzmann competition, and invoke primitives. Includes current parameter settings and complete tutor moves labeled by their target." />
 
 **Last Updated:** 2026-10-13 | **For:** Educators, content authors, researchers, and developers
