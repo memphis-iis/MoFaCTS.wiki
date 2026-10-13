@@ -150,6 +150,12 @@ WebGazer public assets (`mofacts/packages/ostrio-files/.npm/` and
 licenses and dependency pins remain captured. CI verifies this with the actual
 Docker acquisition target and still rejects altered tracked shrinkwraps.
 
+The captured test workspace also includes the exact public workflow, guide and
+hotfix/Compose fixtures read by the Meteor harness. They are reviewed supplemental
+inputs with their own digest. CI runs that harness inside a captured workspace to
+check that its input closure is complete; private settings and local state remain
+excluded.
+
 For authorized local MoFaCTS browser diagnostics, use the MCP sidecar workflow in `mofacts-mcp-sidecar/README.md`. `scripts/check-localhost-sidecar.ps1` inspects status without starting services; `-Start` or `-Restart` are separate service operations. A needed start provisions its dedicated local read-only MongoDB account and retains credentials in ignored local state. It must not receive production or app-user credentials.
 
 Package upload clients share `mofacts/client/lib/packageUploadClient.ts`. `fileUploadPolicy.ts` distinguishes ZIP packages from lesson media and checks filenames, approved extension/MIME pairs, and required lesson/stimulus-set metadata. Upload intent and metadata do not replace server ownership checks. AI working drafts now belong to browser IndexedDB; the server owns authenticated provider calls and final package persistence.
