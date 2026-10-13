@@ -156,6 +156,11 @@ inputs with their own digest. CI runs that harness inside a captured workspace t
 check that its input closure is complete; private settings and local state remain
 excluded.
 
+Rspack's `_build`, public/private `build-assets` and `build-chunks`, and `.rsdoctor`
+output trees also stay outside source acquisition, including standard local-directory
+suffix variants. Compiler source, configuration and locks remain included, and
+the acquisition regression covers these generated output families.
+
 For authorized local MoFaCTS browser diagnostics, use the MCP sidecar workflow in `mofacts-mcp-sidecar/README.md`. `scripts/check-localhost-sidecar.ps1` inspects status without starting services; `-Start` or `-Restart` are separate service operations. A needed start provisions its dedicated local read-only MongoDB account and retains credentials in ignored local state. It must not receive production or app-user credentials.
 
 Package upload clients share `mofacts/client/lib/packageUploadClient.ts`. `fileUploadPolicy.ts` distinguishes ZIP packages from lesson media and checks filenames, approved extension/MIME pairs, and required lesson/stimulus-set metadata. Upload intent and metadata do not replace server ownership checks. AI working drafts now belong to browser IndexedDB; the server owns authenticated provider calls and final package persistence.
