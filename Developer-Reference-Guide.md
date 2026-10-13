@@ -161,6 +161,15 @@ output trees also stay outside source acquisition, including standard local-dire
 suffix variants. Compiler source, configuration and locks remain included, and
 the acquisition regression covers these generated output families.
 
+Verified October 12, 2026: application commit `327c050b` passed
+[GitHub CI](https://github.com/memphis-iis/MoFaCTS/actions/runs/38328749528), including
+Linux source/capture contracts (75 capture checks), the Meteor harness, 795 server
+tests and 1,104 browser tests with zero failures, final tested-source verification,
+and the amd64 Docker build/smoke job. The matching
+[Security run](https://github.com/memphis-iis/MoFaCTS/actions/runs/38328749519) also
+passed. This verification did not deploy production or resolve the separate
+dependency maintenance alerts.
+
 For authorized local MoFaCTS browser diagnostics, use the MCP sidecar workflow in `mofacts-mcp-sidecar/README.md`. `scripts/check-localhost-sidecar.ps1` inspects status without starting services; `-Start` or `-Restart` are separate service operations. A needed start provisions its dedicated local read-only MongoDB account and retains credentials in ignored local state. It must not receive production or app-user credentials.
 
 Package upload clients share `mofacts/client/lib/packageUploadClient.ts`. `fileUploadPolicy.ts` distinguishes ZIP packages from lesson media and checks filenames, approved extension/MIME pairs, and required lesson/stimulus-set metadata. Upload intent and metadata do not replace server ownership checks. AI working drafts now belong to browser IndexedDB; the server owns authenticated provider calls and final package persistence.
