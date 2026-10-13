@@ -29,6 +29,20 @@ The strict-schema preflight checks a small provider request before a larger eval
 
 **Download SPARC live log** exports the latest result retained in that browser's local storage. Keep the source lesson/page and run details with the result when comparing evaluations.
 
+### Shared teaching image library
+
+At the top of **Content**, select **Inspect image library** to browse teaching figures from every system. The shared repository can supply any suitable figure to a TDF when its instructional situation matches, so inspection is available independently of the stimulus editor.
+
+The library opens in **Groups**, showing a compact grid with one example thumbnail, a broad semantic label and an image count for each group. Click the example thumbnail or its label to open the group. Group count is selected automatically; small or weakly separated collections can remain one group. Select a group to open a grid of thumbnails ordered from closest to the center outward. Click a thumbnail to show that image, its description and its editing controls above the grid. The selected thumbnail is highlighted. Use **Show more images** to append more thumbnails while keeping the selected image open, or select **All images** to browse the complete collection with the same thumbnail grid and selected image above it. In either view, select a thumbnail to access its description, deprecation, replacement and old-version controls. New or deleted figures cause the grouping to refresh on the next visit. Group labels use the model and key configured in the Admin Control Panel; generating labels makes provider requests, while subsequent visits use the saved grouping.
+
+The image library follows the selected theme's fonts, text size, spacing density, card surfaces, corner radii, and controls. Its title uses the compact sizing of the app header. Group thumbnails and All images use the same themed layout.
+
+Each image has its saved description, creation date, generator model and reuse status. Select an image to open it at full size; use **Show more images** to load additional pages. At the top of each image card, check **Deprecated** to exclude it from future reuse, or uncheck it to make it eligible again. Changes save immediately; wait for the inline confirmation. Deprecated images remain in their groups, and existing lesson histories keep their selected image. These views are available only to administrators. Private supported-Prompt figures are outside the shared repository. See [SPARC Instructional Cycle](SPARC-Instructional-Cycle-Specification#shared-sunburst-teaching-figure-library--october-12-2026) for the retrieval and grouping contracts.
+
+To replace a figure, select **Replace image**, choose a PNG, JPEG or WebP file of at most 8 MB, review the preview and edit its description to match the new image, then select **Save replacement**. Use a replacement that serves the same teaching situation. Only an administrator's upload can replace an image; instructional AI does not replace it. A replacement preserves the card's deprecation status.
+
+After replacement, **Old versions (N)** opens earlier images with their saved descriptions and dates, newest first. Close the link to hide them, and use **Show more old versions** for a long history. New lesson selections use the current image; earlier lesson records retain their selected version. If another administrator has already changed the image, reload the gallery before making a replacement.
+
 ### Deployment readiness
 
 Before deployment, run **Deployment Readiness** in Admin Tests and require `tdf.expressions` to pass. The result identifies invalid authored expressions by TDF ID and field path, with bounded counts and an omitted-failure count when needed. Correct the authored field and rerun the check; the result does not expose formula text or learner records. See [Learning Algorithms](Learning-Algorithms-Reference) for the supported expression language.
