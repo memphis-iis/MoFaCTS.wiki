@@ -1,6 +1,6 @@
 # Video Units and Adaptive Logic
 
-**Last Updated:** 2026-10-09 | **For:** Teachers, researchers, and developers | **Level:** Basic playback through advanced adaptive authoring
+**Last Updated:** 2026-10-13 | **For:** Teachers, researchers, and developers | **Level:** Basic playback through advanced adaptive authoring
 
 ## Overview
 
@@ -755,6 +755,7 @@ Saved positions are retained after an owner-approved update. If a saved unit/que
 Video sessions now follow the same history-first rule as other unit types.
 
 - Committed checkpoint-question history is the canonical record of video question progress.
+- Checkpoint responses retain `levelUnitType: "video"` on initial entry and after refresh or resume. The video engine establishes its runtime unit identity during every initialization; canonical history validation remains required before playback continues.
 - Resume position is derived from committed checkpoint-question count plus the checkpoint order and times in the active saved unit sequence. Both correct and incorrect `ATTEMPT` outcomes count as answered checkpoints; an incorrect response does not become unanswered after refresh.
 - With at least one committed checkpoint answer, playback resumes 0.1 seconds after the corresponding checkpoint time and the next checkpoint index comes from that count.
 - Ordinary checkpoint-question display state is not persisted after each question.

@@ -94,6 +94,8 @@ MoFaCTS supports two main question types: multiple choice and short answer.
 
 You can select answers with touch, a mouse, or the keyboard. Keyboard focus remains visible.
 
+After you submit an answer, the current buttons become inactive and keep their size during the transition. Each new question starts with fresh buttons, so the previous selection's highlight does not carry over, even when the answer choices repeat.
+
 **Short answer** questions (also called "cloze" or fill-in-the-blank) require you to type your response. The system handles this complexity by accepting synonyms, accounting for spelling errors, and managing variations in how you might phrase your answer.
 
 ## Profile and Account Menu

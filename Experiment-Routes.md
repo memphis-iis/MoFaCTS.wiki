@@ -1,6 +1,6 @@
 # Experiment Routes
 
-**Last Updated:** 2026-10-09 | **For:** Experimenters, researchers, and developers
+**Last Updated:** 2026-10-13 | **For:** Experimenters, researchers, and developers
 
 Audience: Researchers can use this page to diagnose launch context without source-code access. Developers can use it with the route implementation when code changes are needed.
 
@@ -23,6 +23,12 @@ An explicit ordinary destination such as `/home` or `/auth/login` opens ordinary
 The experiment-routing cookies are shared across tabs. Clearing them on ordinary sign-in also clears remembered routing for other tabs. Opening an explicit `/experiment/:target/:xcond?` URL establishes the requested experiment context again. Existing authenticated experiment flows retain their in-tab context.
 
 Shared `/content/:tdfId` and `/instructions/:tdfId` routes continue an active or remembered experiment. A known ordinary password or provider login takes precedence over old cookies on those lesson routes. Authentication remains per tab, so a new tab can need login even when another tab is signed in. Public demos remain experiments, with their existing launch, exit, and expiry behavior.
+
+## Participant Lesson Layout
+
+Experiment participants enter the lesson without the ordinary Practice header and sidebar. After instructions, the lesson fills the available viewport, including its question controls and video surfaces.
+
+The shared `DefaultLayout` theme wrapper passes the viewport's flex space to either the lesson directly or the ordinary Practice shell. Keep that height chain intact: sizing only the inner lesson cannot make content visible when its parent has no height. This layout contract does not alter experiment identity, saved progress, or focus-loss navigation.
 
 ## Prolific entry and return visits
 
