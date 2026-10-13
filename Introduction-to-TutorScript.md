@@ -655,6 +655,15 @@ Resume identity includes the authenticated learner, lesson, unit, and document p
 
 ## AutoTutor instructional control
 
+The new admin dynamic-instruction policies, `dynamic-instruction-agent-v1` and
+`dynamic-instruction-student-v1`, offer question; explanation then question; and
+explanation with worked example or figure then an isomorphic question. They give
+feedback before selection, retain the canned opening and existing evaluator, and
+use the admin cycle's eligibility/completion behavior. The student also has
+next-KC navigation. See [SPARC Instructional Cycle Specification](SPARC-Instructional-Cycle-Specification#dynamic-instruction-october-12-2026)
+for their configuration and implementation status. The scaffold moves and
+general AutoTutor turn-limit behavior described below belong to the earlier policies.
+
 SPARC AutoTutor uses production rules to connect learner evidence to the next instructional move. Response evaluation updates what the learner has expressed about authored expectations and misconceptions. Rules combine that evidence with retained document state to select a Pump, Prompt, Hint, Assertion, question response, or summary. A language model phrases the selected move, and the completed turn is saved for replay.
 
 Immediate feedback accompanies the selected move and is grounded in the latest response evidence. An active misconception is an incorrect belief to repair, not correct content to endorse. Correct expectation content supplies the repair context when the selected move needs it. These are constraints on tutor generation; authors still need to review delivered dialogue before using it with learners.
