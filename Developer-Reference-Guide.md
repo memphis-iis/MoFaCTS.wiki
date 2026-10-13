@@ -136,6 +136,14 @@ Notes:
 
 Local Meteor package overrides are intentional runtime dependencies. Review `mofacts/packages/ddp-server/MOFACTS-OVERRIDE.md` and `mofacts/packages/rspack/MOFACTS-OVERRIDE.md` before changing the pinned framework or removing an override. Their source provenance, narrow changes, and supported qualification requirements belong to those records; copying only application source does not reproduce the runtime.
 
+For a clean dependency installation, run `npm ci`, then
+`node scripts/installRspackPackageDependencies.cjs` from `mofacts/`, before compiling
+Meteor plugins. CI and the Docker builder share this setup. The installer consumes
+the committed local Rspack shrinkwrap, validates exact installed versions and
+integrities, and preserves its source bytes. Meteor's normal installed-tree markers
+allow compilation to reuse those pins. Captured-source checks and Docker checksum
+checks remain blocking; dependency updates belong in reviewed source changes.
+
 For authorized local MoFaCTS browser diagnostics, use the MCP sidecar workflow in `mofacts-mcp-sidecar/README.md`. `scripts/check-localhost-sidecar.ps1` inspects status without starting services; `-Start` or `-Restart` are separate service operations. A needed start provisions its dedicated local read-only MongoDB account and retains credentials in ignored local state. It must not receive production or app-user credentials.
 
 Package upload clients share `mofacts/client/lib/packageUploadClient.ts`. `fileUploadPolicy.ts` distinguishes ZIP packages from lesson media and checks filenames, approved extension/MIME pairs, and required lesson/stimulus-set metadata. Upload intent and metadata do not replace server ownership checks. AI working drafts now belong to browser IndexedDB; the server owns authenticated provider calls and final package persistence.
