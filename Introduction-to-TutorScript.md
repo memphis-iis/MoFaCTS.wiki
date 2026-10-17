@@ -809,7 +809,7 @@ Do not duplicate those targets as `learningTarget.source`, `diagnostic.misconcep
 | Video checkpoint setup | [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic)#worksheet-checkpoints) |
 | General runtime, persistence, and server ownership | [Developer Reference Guide](Developer-Reference-Guide) |
 | Current instructional policy parameters and figure services | [SPARC Instructional Cycle Specification](SPARC-Instructional-Cycle-Specification) |
-| Dedicated `autotutorsession` unit | [AutoTutor Sessions](AutoTutor-Sessions) |
+| Removed standalone runtime (historical record) | [AutoTutor Sessions](AutoTutor-Sessions) |
 
 The language reference should explain the meaning of TutorScript constructs. Editor button locations, package instructions, and database/service procedures should have one home in the relevant workflow or system documentation.
 
@@ -903,7 +903,6 @@ The key TDF fields are:
 | `learningsession` | Adaptive card-style practice unit |
 | `assessmentsession` | Fixed assessment unit |
 | `videosession` | Video unit |
-| `autotutorsession` | AutoTutor unit |
 | `sparcsession` | SPARC instructional document unit |
 
 A SPARC unit uses `sparcsession`:

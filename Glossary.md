@@ -28,7 +28,7 @@ This page is the canonical source for wiki terminology.
 | Stim / stims | A single stimulus entry (`stim`) or the array of stimulus entries (`stims`) inside a cluster. A stim contains fields like `display` and `response`. |
 | Schedule | The generated per-student sequence of assessment trials produced from an `assessmentsession` template. |
 | Group template | In assessment sessions, the `conditiontemplatesbygroup` pattern that defines how clusters repeat and are positioned. |
-| AutoTutor session | Conversational unit configured with `autotutorsession`; reads an authored `autoTutor` script from the first stim in its configured cluster. |
+| AutoTutor dialogue | Current conversational instruction runs through `sparcsession` and the SPARC instructional adapter. The removed standalone `autotutorsession` is retained only in historical documentation and records. |
 | H5P historical records | Retained records from the removed H5P display runtime; new H5P authoring/upload/playback is unsupported. |
 | Condition-root export | A report/export scope that can include multiple related condition branches for a root lesson target. |
 | Unit template | A reusable unit definition stored in `setspec.unitTemplate`, commonly used by adaptive video logic. |

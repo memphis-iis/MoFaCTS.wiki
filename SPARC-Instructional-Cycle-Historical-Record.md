@@ -1,5 +1,7 @@
 # SPARC Instructional Cycle Historical Record
 
+> Historical record: intermediate policies and seven source packages were retired on October 17, 2026. Admin redirection below is obsolete. Current supported policies are `progressive-scaffolding-v1`, `dynamic-instruction-agent-v2`, and `dynamic-instruction-student-v2`. Historical observations do not establish current support or installed-package updates.
+
 This archive preserves the October 9–13, 2026 design iterations, implementation notes, and acceptance evidence previously interleaved in the specification. Its instructions, status statements, defaults, open issues, and permissions apply to their recorded versions and dates; they are not the current coding plan or evidence that later work passed verification.
 
 Use the [current SPARC instructional-cycle plan](SPARC-Instructional-Cycle-Specification) for the category-aware text/MC extension. Verify older implementation claims against current source before relying on them. The deterministic AutoTutor reference remains an intentional supported alternative; archiving these notes does not retire it or change any runtime policy.

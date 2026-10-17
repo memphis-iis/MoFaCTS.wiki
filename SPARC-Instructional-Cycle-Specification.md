@@ -1,5 +1,7 @@
 # SPARC Instructional Cycle Specification
 
+The supported family contains 14 packages in 12 directories: ten base AutoTutor lessons using `progressive-scaffolding-v1`, and agent/student packages for categorized Confidence Interval and Species and Speciation using `dynamic-instruction-agent-v2` / `dynamic-instruction-student-v2`. Categorized access remains admin-only. Legacy lessons keep the authored progressive policy for both account roles. Intermediate policies, seven source packages, and admin redirection are retired. Installed lessons and historical attempts are not migrated or deleted. See the [current application contract](https://github.com/memphis-iis/mofacts/blob/main/docs/sparc-instructional-cycle.md) and [historical record](SPARC-Instructional-Cycle-Historical-Record).
+
 This is the authoritative plan for the category-aware text-response and multiple-choice extension to SPARC dynamic instruction. It states the agreed design, inherited behavior, ownership, implementation sequence, and acceptance criteria. Earlier designs and dated test results are kept in a separate [historical record](SPARC-Instructional-Cycle-Historical-Record); they are not additional instructions for this extension.
 
 The user authorized implementation of this plan on October 14, 2026. Commit, push, deployment, and additional full Meteor test invocations still require their applicable authorization; this document is not a continuing grant of permission.
@@ -75,8 +77,9 @@ Repetition is checked by embedding the actual question text. There are no genera
 question descriptors, evidence/judgment rules, or additional AI reviews of candidates.
 
 The **Instructional content library** extends the original embedding-grouped browser
-to every instructional component, including images. Groups are the default; All
-components pages the same repository. Images and text can share a topic group. Text
+to every instructional component, including images. Topics are the default: click a
+topic, then its subgroup, then inspect component thumbnails. Breadcrumbs return to
+either grouping level. All components pages the same repository. Images and text can share a topic group. Text
 inspection, immutable revisions, and exclusion coexist with image inspection,
 replacement, and version history. There are no separate image/content tabs.
 
@@ -88,7 +91,13 @@ verified before source removal. Existing IDs, vectors, and asset references rema
 valid. A conflict fails startup and rolls back that batch; completed batches can be
 resumed without duplication. There is no old-store lookup fallback. Grouping retains
 the existing silhouette selection, singleton support, representative previews, and
-semantic assignment across compatible embedding spaces. Within a selected group,
+semantic assignment across compatible embedding spaces. That algorithm runs first
+for broad topics and then within each topic for subgroups, with at most 128 sampled
+vectors per fit. The hierarchy stops after two levels. A topic without a supported
+split has one subgroup. Only subgroup membership is stored, and counts at both
+levels cover each component once. Flat snapshots are replaced atomically using the
+two-level snapshot version; content and retrieval vectors are unchanged. Labels
+for both levels use the existing administrator model. Within a selected subgroup,
 thumbnails are sorted by component type: Explanation, Feedback, Image, Question,
 Support. Each type retains closest-to-center ordering, with component identity
 breaking similarity ties. Server-side keyset pagination includes the type so each
@@ -289,7 +298,7 @@ Start with separate new versions of the one Confidence Interval test package for
 
 ### Inherited cycle and numerical contract
 
-The new versions extend the existing `dynamic-instruction-student-v1` and `dynamic-instruction-agent-v1` family in `learning-components/units/sparcsession/sparcDynamicInstructionRules.ts`. Retain its admin-only delivery and server authorization; client visibility is not authorization. Resolve new version identities through existing contracts without reinterpreting saved attempts. Inherit the family's evaluation, separate feedback production, target transitions, and completion behavior. Feedback for the accepted response precedes either instructional selection or terminal handling, using the existing assessment without a second scoring call. Feedback may explain the correction but does not ask another learner question or choose the instructional move. Its accepted node supplies readiness through existing production conditions; no additional feedback state machine is introduced. Both conditions stop under their existing dynamic completion conditions; student next-KC navigation remains separate from instructional choices and does not introduce indefinite completed-target practice.
+The supported categorized policies are `dynamic-instruction-student-v2` and `dynamic-instruction-agent-v2`, implemented in `learning-components/units/sparcsession/sparcDynamicInstructionRules.ts`. Retain its admin-only delivery and server authorization; client visibility is not authorization. Resolve new version identities through existing contracts without reinterpreting saved attempts. Inherit the family's evaluation, separate feedback production, target transitions, and completion behavior. Feedback for the accepted response precedes either instructional selection or terminal handling, using the existing assessment without a second scoring call. Feedback may explain the correction but does not ask another learner question or choose the instructional move. Its accepted node supplies readiness through existing production conditions; no additional feedback state machine is introduced. Both conditions stop under their existing dynamic completion conditions; student next-KC navigation remains separate from instructional choices and does not introduce indefinite completed-target practice.
 
 Initial operational knowledge and the expectation floor remain 0.2, OET remains fixed at probability 0.8, and selection temperature remains 0.1. For an eligible move on the already selected target, `utility = -abs(expectancyLogit + assistance - logit(0.8))`, and its Boltzmann probability is `exp(utility / T) / sum(exp(eligibleUtility / T))`, evaluated with numerically stable softmax. Here `expectancyLogit` is the existing history-derived, floored learner estimate, `assistance` is the complete-move logit value in the approved table, and `T` is selection temperature, separate from LLM generation temperature. Exact utility ties receive equal probability. There is no OET ramp or salience term in this extension.
 

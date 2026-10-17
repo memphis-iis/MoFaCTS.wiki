@@ -30,7 +30,7 @@ Teacher pages focus on classes, assignments, lesson creation, testing, troublesh
 
 Advanced authoring:
 
-MoFaCTS unit types include learning sessions, assessment sessions, video sessions, AutoTutor sessions, SPARC sessions, and standalone instruction units. Unit-level instructions can also be attached to learning, assessment, video, AutoTutor, or SPARC units.
+MoFaCTS unit types include learning sessions, assessment sessions, video sessions, SPARC sessions (including AutoTutor dialogue), gaze calibration, and standalone instruction units. Unit-level instructions can also be attached to learning, assessment, video, or SPARC units. The original standalone AutoTutor runtime is removed.
 
 - [Introduction to TutorScript](Introduction-to-TutorScript)
 - [Learning Sessions](learningsession-(learning-units))

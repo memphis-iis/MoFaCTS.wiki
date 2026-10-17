@@ -204,7 +204,6 @@ Most authors need only these unit ideas:
 - learning session (`learningsession`): adaptive practice
 - assessment session (`assessmentsession`): fixed quiz or test
 - video session (`videosession`): video playback with optional checkpoint questions
-- AutoTutor session (`autotutorsession`): conversational tutoring using an authored `autoTutor` script
 - SPARC session (`sparcsession`): a TutorScript document, interactive exercises, a timed worksheet, or SPARC AutoTutor dialogue
 
 H5P content is no longer accepted for authoring or package upload. Historical H5P learner records remain readable and exportable, but H5P activities cannot be launched.

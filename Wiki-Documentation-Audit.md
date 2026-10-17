@@ -1,5 +1,7 @@
 # Wiki Documentation Audit
 
+> Historical audit: standalone AutoTutor references predate its removal. Current dialogue uses SPARC; see [AutoTutor Sessions](AutoTutor-Sessions).
+
 **Last Updated:** 2026-10-09 | **For:** Internal maintenance
 
 This maintenance pass is complete through application commit `194448e56b992fd6f2515b72a78d012ec7890984`. All 278 application commits were reviewed individually in chronological order, checked for wiki relevance, documented or marked with a no-change reason, and completed before the next commit. All 45 current Markdown pages received an audience, organization and consistency review.

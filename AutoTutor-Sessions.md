@@ -1,10 +1,22 @@
-# AutoTutor Sessions
+# AutoTutor Sessions — SPARC and Historical Standalone Runtime
 
 **Last Updated:** 2026-10-09 | **For:** Teachers, content authors, experimenters, and researchers | **Level:** Advanced
 
 Audience: Advanced authors and researchers. AutoTutor sessions require structured content authoring, an OpenRouter model configuration, and study/privacy review before learner use.
 
-## Overview
+## Supported AutoTutor instruction
+
+Current AutoTutor dialogue runs through `sparcsession`, the `sparc` engine, and the `sparc-autotutor-v1` instructional adapter. Use [Introduction to TutorScript](Introduction-to-TutorScript#autotutor-instructional-control) and [SPARC Instructional Cycle Specification](SPARC-Instructional-Cycle-Specification) for supported authoring and runtime behavior.
+
+The original standalone `autotutorsession` engine, deterministic planner/state machine, and dedicated chat surface have been removed. Upload and launch reject that selector; it is never translated automatically into SPARC. All eight SPARC policies and their account-based effective routing remain unchanged.
+
+Learner histories, model state, assignments, and saved SPARC decisions are retained. Historical analytics and exports can still interpret old AutoTutor records. There is no data migration or implicit content conversion.
+
+## Historical standalone guide
+
+**The remainder of this page is a preserved historical design record, not current setup or authoring instructions.** Its configuration, UI, and runtime entry points are unsupported.
+
+## Historical overview
 
 An **AutoTutor session** is a conversational unit configured with `autotutorsession`. Instead of selecting ordinary cards, MoFaCTS shows an AutoTutor chat surface where the learner answers in their own words and the tutor guides them toward authored expectations while detecting authored misconceptions.
 
