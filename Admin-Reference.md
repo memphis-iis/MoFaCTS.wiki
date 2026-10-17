@@ -1,6 +1,6 @@
 # Admin Features Reference
 
-**Last Updated:** 2026-10-09 | **For:** Administrators, Teachers, Content Owners | **Level:** Advanced
+**Last Updated:** 2026-10-16 | **For:** Administrators, Teachers, Content Owners | **Level:** Advanced
 
 ## Start Here
 
@@ -29,19 +29,19 @@ The strict-schema preflight checks a small provider request before a larger eval
 
 **Download SPARC live log** exports the latest result retained in that browser's local storage. Keep the source lesson/page and run details with the result when comparing evaluations.
 
-### Shared teaching image library
+### Shared instructional content library
 
-At the top of **Content**, select **Inspect image library** to browse teaching figures from every system. The shared repository can supply any suitable figure to a TDF when its instructional situation matches, so inspection is available independently of the stimulus editor.
+At the top of **Content**, select **Inspect instructional content library** to browse the single shared repository at `/sparcImageLibrary`. It contains images, explanations, feedback, support, and questions from across lessons. These controls are administrator-only.
 
-The library opens in **Groups**, showing a compact grid with one example thumbnail, a broad semantic label and an image count for each group. Click the example thumbnail or its label to open the group. Group count is selected automatically; small or weakly separated collections can remain one group. Select a group to open a grid of thumbnails ordered from closest to the center outward. Click a thumbnail to show that image, its description and its editing controls above the grid. The selected thumbnail is highlighted. Use **Show more images** to append more thumbnails while keeping the selected image open, or select **All images** to browse the complete collection with the same thumbnail grid and selected image above it. In either view, select a thumbnail to access its description, deprecation, replacement and old-version controls. New or deleted figures cause the grouping to refresh on the next visit. Group labels use the model and key configured in the Admin Control Panel; generating labels makes provider requests, while subsequent visits use the saved grouping.
+The library opens in **Groups**, with one representative thumbnail, broad semantic label, and component count per group. Click the thumbnail or label to open a group. Inside a group, thumbnails sort by type—**Explanation, Feedback, Image, Question, Support**—then from closest to the group's center outward within each type. This ordering stays consistent across **Show more components** pages. The label below each thumbnail identifies its component type; it does not show the KLI category. **All components** browses the same repository without selecting a semantic group.
 
-The image library follows the selected theme's fonts, text size, spacing density, card surfaces, corner radii, and controls. Its title uses the compact sizing of the app header. Group thumbnails and All images use the same themed layout.
+Click a thumbnail to inspect it above the grid; the selected thumbnail is highlighted. Text inspection displays rendered Markdown and saved answer choices. **Revise** creates a new version for future matching while preserving versions referenced by prior conversations. Question revisions include the question text, answer options, and correct-answer markers. **Exclude from reuse** prevents future matching without deleting saved content or learner references.
 
-Each image has its saved description, creation date, generator model and reuse status. Select an image to open it at full size; use **Show more images** to load additional pages. At the top of each image card, check **Deprecated** to exclude it from future reuse, or uncheck it to make it eligible again. Changes save immediately; wait for the inline confirmation. Deprecated images remain in their groups, and existing lesson histories keep their selected image. These views are available only to administrators. Private supported-Prompt figures are outside the shared repository. See the [dated figure-library implementation record](SPARC-Instructional-Cycle-Historical-Record#shared-sunburst-teaching-figure-library--october-12-2026) for retrieval and grouping details, and the [current plan](SPARC-Instructional-Cycle-Specification#shared-figure-library-dependency) for the extension's preservation requirements.
+Image inspection retains the saved description, creation date, generator model, and reuse status. **Deprecated** excludes an image from future reuse. **Replace image** accepts an administrator's PNG, JPEG, or WebP file of at most 8 MB; review its preview and description before **Save replacement**. Use a replacement that serves the same instructional need. Replacement preserves the deprecation status. **Old versions (N)** shows earlier images newest first, and **Show more old versions** pages their history. New selections use the current image; earlier lesson records retain the selected version.
 
-To replace a figure, select **Replace image**, choose a PNG, JPEG or WebP file of at most 8 MB, review the preview and edit its description to match the new image, then select **Save replacement**. Use a replacement that serves the same teaching situation. Only an administrator's upload can replace an image; instructional AI does not replace it. A replacement preserves the card's deprecation status.
+The library follows the selected theme's fonts, text size, spacing, card surfaces, corner radii, and controls. Images and text can belong to the same semantic group. Group count is selected automatically; singleton topics are allowed, and weakly separated collections can remain together. Additions and deletions invalidate grouping; changing reuse status does not reorganize groups. Broad group labels use the model and key configured in the Admin Control Panel, so rebuilding labels makes provider requests while subsequent visits use the saved grouping.
 
-After replacement, **Old versions (N)** opens earlier images with their saved descriptions and dates, newest first. Close the link to hide them, and use **Show more old versions** for a long history. New lesson selections use the current image; earlier lesson records retain their selected version. If another administrator has already changed the image, reload the gallery before making a replacement.
+Retrieval uses the same canonical instructional-need encoding for saving and lookup, with embedding similarity deciding meaning and component type plus question response format restricting candidates. Question repetition compares embeddings of question text with earlier question text. There is no exact-context or calibration gate. See the [SPARC instructional specification](SPARC-Instructional-Cycle-Specification) for the shared representation, operating cutoffs, resume behavior, and dated verification evidence.
 
 ### Deployment readiness
 
@@ -324,6 +324,3 @@ Old `turkemail`, `turkemailsubject`, and `turkbonus` unit and unit-template fiel
 - [Data Output](Data-Output) - Student data downloads
 - [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow) - Assignment workflow
 - [Troubleshooting](Troubleshooting) - Issue triage
-
-
-

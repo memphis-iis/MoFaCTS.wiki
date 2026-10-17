@@ -81,14 +81,15 @@ The first stim in the referenced cluster must include `autoTutor` with:
 | `learningGoal` | What the learner should be able to explain. |
 | `idealAnswer` | Full target explanation. |
 | `expectations` | Atomic concepts the learner should cover. |
-| `expectationRelationships` | Optional expectation relationship graph used by the planner for traversal. |
 | `misconceptions` | Authored misconceptions, detection cues, corrections, and repair questions. |
 | `dialogPolicy.requiredExpectations` | Expectation IDs required for graduation. |
 | `summary` | Final summary shown when the conversation completes. |
 
 Each expectation should include an `id`, `label`, `proposition`, `hints`, `prompts`, and `assertion`. Each misconception should include an `id`, `label`, `misconception`, `detectionCues`, `contrastWithExpectations`, `correction`, and `repairQuestion`.
 
-`expectationRelationships` is an adjacency object keyed by expectation ID. Each nested key is a related expectation ID and each value is a number from `0` to `1`. AI-created AutoTutor content generates this graph as an authoring-time content artifact by embedding each expectation once, normalizing the vectors, and computing local cosine similarities. The preferred OpenRouter embedding model is `google/gemini-embedding-001`; if that request cannot complete, MoFaCTS tries the configured secondary embedding model, `openai/text-embedding-3-large`, as an intentional authoring-time multi-model retry.
+`expectationRelationships` is derived runtime data, not a lesson-package field. It is an adjacency object keyed by expectation ID; each nested key is a related expectation ID and each value is a number from `0` to `1`. The ordinary AutoTutor runtime generates this graph by embedding expectations, normalizing the vectors, and computing local cosine similarities. Its existing model sequence is `google/gemini-embedding-001` followed by `openai/text-embedding-3-large` if required by that runtime's generation path.
+
+Package uploads reject supplied `expectationRelationships`, `expectationRelationshipProvenance`, and `kcGraph.*` facts. Current-package downloads omit these derived values. SPARC AutoTutor generates its KC graph during upload using `google/gemini-embedding-001`; failure stops upload. It never uses supplied graph values or switches models. Its internal `kcGraph.node` and `kcGraph.relationship` facts remain available to production selection and resume.
 
 The generated graph is stored in the lesson content and shared with users of that TDF. It is not private learner inference and is not recomputed during ordinary learner turns.
 
@@ -100,7 +101,7 @@ The planner uses these stored relationships to compute:
 - `coherence`: the relationship between the current candidate expectation and the current or last covered expectation
 - `frontier`: `(1 - expectation coverage) * coherence`
 
-These planner values are not scored from the learner answer. The AI scorer estimates learner coverage and misconception state; traversal comes from the authored relationship graph. The stored `expectationRelationships` matrix is the auditable runtime contract.
+These planner values are not scored from the learner answer. The AI scorer estimates learner coverage and misconception state; traversal comes from the embedding-generated relationship graph. The stored `expectationRelationships` matrix is the auditable runtime contract.
 
 Once the planner selects an instructional target, that expectation or misconception remains the active focus until it reaches its release criterion. An expectation is released when its coverage reaches the configured coverage threshold. A misconception is released when its support falls below `1 - coverageThreshold` (for a coverage threshold of `0.8`, support must fall below `0.2`). Prompts, hints, assertions, and corrections address only that active target; graph priority is used to choose the next target after the current focus is released, not to switch among unfinished targets.
 

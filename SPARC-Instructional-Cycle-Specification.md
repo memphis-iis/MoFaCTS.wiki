@@ -4,15 +4,176 @@ This is the authoritative plan for the category-aware text-response and multiple
 
 The user authorized implementation of this plan on October 14, 2026. Commit, push, deployment, and additional full Meteor test invocations still require their applicable authorization; this document is not a continuing grant of permission.
 
+## Shared move library extension: October 15, 2026
+
+**KC graph ownership, October 16:** lesson packages cannot supply relationship weights
+or centrality. Package preflight rejects `kcGraph.*` facts anywhere in the JSON and the
+ordinary AutoTutor `expectationRelationships` / `expectationRelationshipProvenance`
+fields. These are omitted from current-package downloads and removed from the authoring
+schema. SPARC AutoTutor upload always embeds the expectation texts with the existing
+`google/gemini-embedding-001` model and computes the graph through the shared cosine
+implementation. It does not accept complete supplied graphs, switch models, or copy
+parent weights. Internally generated graph facts still serve production selection and
+saved runtime state. Centrality remains mean outgoing strength.
+
+**Implementation in progress:** the categorized policies gain shared reusable feedback,
+explanations, support, and questions. Each primitive looks up content by embedding before
+invoking generation. Production decisions, assistance, assessment, and numeric learner
+model updates retain their existing meaning. A library hit skips instructional
+generation, including the image brief for a retrieved figure.
+
+Assessment descriptions retain demonstrated, incorrect, and unresolved authored
+requirements with stable learner-response citations. These are not additional KCs.
+Only changed evidence is journaled, atomically with the response assessment. Shown
+content has a durable learner-specific exposure record, separate from shared content.
+Resume restores accepted versions. Existing histories and canonical images are retained.
+
+**User-approved context scope, October 15:** explanation, example, and question
+generation receives the selected target, its retained descriptive evidence, and the
+current move's components. Earlier questions remain for novelty; the full transcript,
+global planner data, other targets, and historical figures are omitted. Misconception
+moves receive only the selected misconception and its evidence. Embedding lookup uses
+the same focus; feedback also receives the answered question and learner answer.
+Assessment scope and production selection are unchanged. Citation mismatches warn
+without discarding scores or summaries; only exact quotations verified against learner
+responses are retained as citation spans with stable response identities.
+
+Multiple-choice generation requires complete, concise, conceptually distinct plain-text
+labels within the existing 240-character bound. Shared wording belongs in the stem;
+options must be rewritten to fit rather than cut off. A defective library item can be
+excluded from future reuse without rewriting the saved learner conversation.
+
+An explicitly authorized correction of an unanswered saved question appends a new
+canonical state transition with the same question node ID. The original question and
+its library version remain in the journal; the corrected version becomes active on
+display, answer binding, and dialogue-context replay. This does not rescore prior work.
+
+After generation failure, reload continues an unfinished accepted instructional event
+under its original attempt and event identities. Assessment, feedback, and already saved
+components are reused. Completed events restore without further generation. Persisted
+instructional text must fit both 2,048 characters and 2,048 JSON UTF-8 bytes, including
+quotes and escaped line breaks.
+
+**Local browser acceptance, October 15:** the agent-selected species/speciation lesson
+completed 24/24 expectations in 30 turns using response-confirmed Astra 6 medium.
+Reload restored the completed conversation across 1,055 history rows without a new
+model request; Continue returned to the menu, and relaunch was blocked as already
+completed. Conservative aggregate test accounting was $23.7777 against the authorized
+$25 total, including an earlier reserve rather than a reconciled provider bill.
+The shared library held 104 entries, 93 reusable. This continuation encountered no new
+retrieval hit, so browser highlighting and reuse speedup remain unverified by this run.
+The student-selected version was not taken through another complete biology lesson.
+Current changes passed 341 isolated tests, full application typecheck, and lint with
+zero errors and 28 existing warnings. No new full Meteor CI or deployment was run.
+The menu's generic "in progress" grouping includes completed used lessons; completion
+persistence itself was verified. Automatic validation-error retry remains undecided.
+
+Retrieved support already shown in the same conversation is linked and highlighted
+instead of printed again, using the selected move's unchanged assistance level.
+Questions check this learner's accepted questions across attempts in the lesson.
+Repetition is checked by embedding the actual question text. There are no generated
+question descriptors, evidence/judgment rules, or additional AI reviews of candidates.
+
+The **Instructional content library** extends the original embedding-grouped browser
+to every instructional component, including images. Groups are the default; All
+components pages the same repository. Images and text can share a topic group. Text
+inspection, immutable revisions, and exclusion coexist with image inspection,
+replacement, and version history. There are no separate image/content tabs.
+
+One canonical content collection, `sparc_instructional_library`, serves both primitive
+and image retrieval. Existing per-learner requests/exposures, immutable image version
+metadata, and derived group snapshots remain distinct metadata stores. The former
+image and move collections transfer transactionally in bounded batches; equality is
+verified before source removal. Existing IDs, vectors, and asset references remain
+valid. A conflict fails startup and rolls back that batch; completed batches can be
+resumed without duplication. There is no old-store lookup fallback. Grouping retains
+the existing silhouette selection, singleton support, representative previews, and
+semantic assignment across compatible embedding spaces. Within a selected group,
+thumbnails are sorted by component type: Explanation, Feedback, Image, Question,
+Support. Each type retains closest-to-center ordering, with component identity
+breaking similarity ties. Server-side keyset pagination includes the type so each
+type remains together across Show more pages. The type is read from the canonical
+component record; no new clustering, embeddings, or duplicate stored type field
+is required.
+
+**User correction, October 15:** instructional matching uses embeddings alone. Testing
+started at cosine similarity 0.90. The user approved retaining primitive type and question
+response format as candidate restrictions. Exact-context matching and the calibration
+gate are removed. The highest-scoring eligible match is reused; otherwise the primitive
+is generated. After the shared-representation evaluation, reuse defaults to 0.992
+for text and images. The user approved an independent question-repetition
+cutoff, currently 0.88 in the shared similarity settings, and specified that feedback must
+recognize correctness rather than merely repeat an accurate correction. That requirement
+guides evaluation of matches; no additional runtime matching rule enforces it.
+Images and text now share the instructional-need projection/serializer and primary
+vector representation. Reuse is 0.992 for both, with question repetition at 0.88;
+`SPARC_LIBRARY_SIMILARITY` owns these values. The separate image/text settings
+overrides have been removed. Feedback adds the answered question and learner answer
+in private request input; images add their illustration brief. IDs, full generation
+policies, and unrelated targets do not enter embeddings. Retrieval and grouping
+use this primary vector. The October 15 offline reindex converted 111 components
+and four unfinished requests, preserving content and accepted decisions; rollback
+and idempotent retry were verified. See the shared-representation section of the
+source contract for evaluation limits and replacement procedure.
+Source implementation and injected tests do not establish learning effectiveness or
+a live speedup. The app repository's `docs/sparc-instructional-cycle.md` contains the
+shared move-library transport, storage, resume, and verification contract.
+
+At the final cutoffs, bounded localhost checks confirmed a feedback paraphrase hit,
+fresh feedback after a corrected answer, rejection of a paraphrased question,
+acceptance of a different question, and saved-content resume. The threshold sample
+retained three of four acceptable feedback paraphrases with zero inappropriate reuses
+among 28 negative comparisons. These small synthetic checks used Luna 6 medium for
+generation and Gemini Embedding 001 for matching; they are not a full browser lesson
+or a general reliability estimate. The stricter reuse cutoff also rejects an earlier
+acceptable explanation paraphrase. All 335 isolated tests, typecheck, and lint passed
+(28 existing vendor warnings).
+
 ## Category-aware target differentiation: October 14, 2026
 
 **Status: implemented in source, with local acceptance and a passing full Meteor integration run in GitHub CI.** The two new policies are `dynamic-instruction-agent-v2` and `dynamic-instruction-student-v2`. Proposed primitive wording is in `C:\dev\MoFaCTS\docs\sparc-primitive-instructions-proposal.xlsx`, now expanded to 42 linked specifications. The workbook supplies editable authoring proposals, not executable configuration. Runtime behavior uses shared instruction blocks under `learning-components/units/sparcsession/`; the verification record below distinguishes isolated, live-generation, browser, and CI evidence.
 
+### Maximum-relationship KC progression
+
+Set `unit.sparcsession.startingKC` to the exact expectation `clusterKC` identity.
+Canonical upload embeds expectation text using the existing model, generates the
+complete relationship graph, and computes a maximum-weight Hamiltonian path with
+that KC fixed as its first endpoint. There is no relationship cutoff. HiGHS solves
+integer weights at the graph's existing six-decimal precision and adds subtour
+cuts until it proves one optimal path. Solving runs in a disposable server worker.
+A failed or unproved solve stops upload; there is no heuristic substitute.
+
+The server saves `kcGraph.chain` facts keyed by starting KC beside the graph. Distinct
+unit starts on the same page receive separate generated paths. Packages cannot
+supply any `kcGraph.*` facts, and exports omit them. The TDF parameter is the sole
+authored start; page resolution carries it into the runtime selection policy.
+An absent, incomplete, or mismatched generated chain fails explicitly.
+
+Practice selects the first KC in that path whose coverage is below the existing
+criterion (normally 0.8). Incidental credit skips already covered KCs. An active
+unfinished cycle stays active; misconception repair retains its priority. The
+centrality/frontier/coherence formula does not rank targets in these units. Move
+and assistance competition, assessment, and stopping criteria are unchanged.
+Student next-KC navigation follows chain order. Resume restores coverage from
+existing history and scans the same saved chain; accepted decisions are replayed
+unchanged, with no additional progression counter or history rewrite.
+
 ### KC-led startup
 
-Categorized v2 units begin with the most central expectation, without the fixed 42–50 scenario or a permanent focal-question heading. A document-loaded event enables the existing expectation-start productions. Initial target selection uses authored graph centrality alone, retaining the stable target-ID tie break; automatic move competition is restricted to that target. For the confidence-interval test package, KC a and e2 tie at 0.616667, so KC a starts.
+Categorized v2 units with `sparcsession.startingKC` begin at the first uncovered KC in the generated chain. Units without it begin with the most central expectation, without the fixed 42–50 scenario or a permanent focal-question heading. A document-loaded event enables the existing expectation-start productions. For units without a configured starting KC, initial target selection uses generated graph centrality alone, retaining the stable target-ID tie break; automatic move competition is restricted to that target. For the confidence-interval test package, KC a and e2 tie at 0.616667, so KC a starts.
 
 The automatic condition generates its selected move. The student condition offers the existing six move choices and next-KC navigation before generating the chosen move. No learner response, assessment, feedback, or model update is invented, and the turn count stays zero until an answer is submitted. The normal evaluation → feedback → selection cycle follows each answer.
+
+After startup, automatic next-KC ranking uses the preceding KC as its relationship
+anchor. The shared controller derives it from the saved expectation cycle, even
+when that KC has just met the coverage goal. A misconception interruption retains
+the most recent KC from saved tutor instruction. The configured frontier (0.5),
+coherence (0.3), and centrality (0.2) terms then contribute to the structural score,
+from which remaining instructional need is subtracted. An existing active target
+continues under the normal cycle rules, and eligible misconceptions retain their
+priority. The student’s explicit next-KC button retains its authored-list behavior.
+Resume rebuilds the anchor from existing saved state; it requires no migration
+and does not change already accepted decisions.
 
 Use the existing authored `dialogue.source.topic` as lesson context; categorized upload/runtime validation requires exactly one such source with a nonempty topic. Questions include their own necessary givens. A starting explanation briefly establishes the selected concept's basis or purpose, for example “When first thinking about …”; continuation moves need no repeated introduction. The existing lesson title remains. Progress, expectation coverage, misconceptions, and turn count sit in a compact disclosure at the upper right of the instructional surface. It starts closed; opening it overlays the conversation and reserves no header row or extra horizontal space. It remains open through responses and selections until the user closes it, and resets to closed when a new view mounts. Native keyboard activation, Escape from the toggle, visible focus, and reduced-motion handling are retained.
 
@@ -29,6 +190,31 @@ Loading reconstructs the current score state alongside conversation, selections,
 October 14 local acceptance for the 24-KC/20-misconception Species and Speciation lesson: the agent condition saved two scored answers and continued after reload; the student condition saved partial coverage, an active misconception, and a repair back to zero across three scored answers, restoring matching state after reload. The final agent reload created no additional history rows. The largest observed extensions were 4,767 bytes (agent) and 5,924 bytes (student). There were 214 passing focused checks covering transaction failure/retry, authorization, history loading, interruption, and replay; full app type checking and lint passed. No new full Meteor/CI invocation or production deployment was performed for this repair. Complete live chapter traversal and graduation remain unverified.
 
 Before commit, the two stale provider-prompt assertions were aligned with the implemented lesson-context wording. The combined client/history suite then passed all 241 checks, with full app type checking and lint passing again. This closes the earlier local prompt-assertion failures; full Meteor/CI verification remains a separate run.
+
+### Instructional Markdown and theme integration
+
+Instructional prose, comparisons, and tables render as sanitized Markdown, including
+GFM tables, in both new and resumed conversations. A whole-document `md` or `markdown`
+fence is treated as a Markdown envelope; other fenced code remains a code block.
+Saved content is rendered without rewriting history or rescoring answers. Learner
+responses and answer-option labels remain plain text. Text cannot load embedded media
+or interactive controls; figures continue through the saved-asset renderer.
+
+Conversation tables, lists, headings, and code use the theme's rich-text styling.
+Buttons follow theme button dimensions and action states, with primary action colors
+for Submit, visible keyboard focus, a separate selected-answer outline, and disabled
+styling that does not react to hover.
+
+Tutor outputs now allow tables and comparisons to use the conversation width, while
+prose and answer lists keep a comfortable reading measure. Options are start-aligned
+and normal-weight with increased line spacing. Tables scroll locally on small screens
+instead of squeezing their columns. Nested borders are reduced in favor of spacing
+and subtle support backgrounds.
+
+For administrators, each production output has a closed Details disclosure below it.
+Clicking the toggle slides its production and selection information into view.
+Keyboard toggling, Escape from the toggle, and reduced motion are supported. Ordinary
+learners do not receive the disclosure. It does not modify saved learning state.
 
 ### Seven target categories
 
