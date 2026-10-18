@@ -1,6 +1,6 @@
 # Developer Reference Guide
 
-**Last Updated:** 2026-10-09 | **For:** Developers working in `C:\dev\MoFaCTS`
+**Last Updated:** 2026-10-17 | **For:** Developers working in `C:\dev\MoFaCTS`
 
 Audience: Developers only. Students, teachers, and researchers should use the role guides from [Home](Home) unless they are also contributing code.
 
@@ -17,6 +17,16 @@ This is the canonical developer doc for the wiki. It replaces the previous map, 
 - The wiki is canonical for stable contributor guidance.
 - The code is canonical for exact runtime behavior.
 - Public release-facing docs live in the repository root `docs/` folder; longer operational/user guidance lives in this wiki.
+
+### Central theme authority
+
+The admin application theme controls learner presentation, including authored and LLM-generated instructional markup. Content supplies semantic headings, emphasis, lists, tables, figures, and choices underneath that theme. SPARC owns instruction and rendering semantics; it does not own an independent visual design.
+
+Shared application rules live in `mofacts/public/styles/classic.css`; instructional presentation lives in the centrally loaded `mofacts/public/styles/instructional-content.css`. Reuse existing application properties for spacing, colors, typography, borders, rounding, shadows, focus, feedback, and motion. Semantic tables share one application rule whether or not they have Bootstrap's `.table` class. Figure rounding and table cell padding must track the theme. Do not restore local learner-renderer styles or add a parallel SPARC token system.
+
+See the repository's `docs/theme-presentation.md` for the exact ownership and focused checks. Review Default and Dark Industrial at desktop and narrow widths, then restore the original personal theme. Presentation review must preserve instructional behavior, content, and durable learner records.
+
+The instructional content library also uses the learner's `SparcNode` renderer and shared `SparcFigure` presentation. Its thumbnails clip the complete rendering; they do not truncate Markdown or apply a separate font/table style. Library wrappers retain inspection, revision, reuse, lazy loading, and full-size image access. Inspection choices are read-only and cannot write learner history; answer metadata remains outside the learner preview.
 
 ## Codebase Map
 
