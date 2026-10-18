@@ -79,9 +79,7 @@ question descriptors, evidence/judgment rules, or additional AI reviews of candi
 The **Instructional content library** extends the original embedding-grouped browser
 to every instructional component, including images. Topics are the default: click a
 topic, then its subgroup, then inspect component thumbnails. Breadcrumbs return to
-either grouping level. All components pages the same repository. Images and text can share a topic group. Text
-inspection, immutable revisions, and exclusion coexist with image inspection,
-replacement, and version history. There are no separate image/content tabs.
+either grouping level through text links that wrap on narrow screens. Images and text can share a topic group. Administrators can inspect, revise in place, or permanently delete components. There are no retained content versions or exclusion controls; deleted content displays **Administrative removal** when a saved lesson is reloaded. There are no separate image/content tabs.
 
 One canonical content collection, `sparc_instructional_library`, serves both primitive
 and image retrieval. Existing per-learner requests/exposures, immutable image version
@@ -363,7 +361,7 @@ Historical test results do not verify this extension. Required failures block st
 
 The two new policies use the existing rule engine, target progression, history-derived model, feedback stage, component generators, and server figure library. The automatic set contains 210 instructional productions plus evaluation, feedback, and stop (213 total). The student set contains those three shared productions, five target-transition menu productions, 84 category-specific instructional-choice productions, and two next-KC productions (94 total). The six move definitions and seven composed categories supply the 42 shared specifications; there are no 42 separate generation engines.
 
-Both fresh Confidence Interval ZIPs are saved under `C:\dev\mofacts_config\SPARC Categorized Confidence Interval`, with their matching TDF/stimulus files and target-category README. Both passed application-owned upload/load validation and were uploaded privately to localhost. The workbook now contains 42 linked specifications, a single synthesis reference, shared editable instruction blocks, and the ten category assignments. Formula recalculation and rendered review were completed.
+Both fresh Confidence Interval ZIPs are saved under `C:\dev\mofacts_config\SPARC Confidence Interval`, with their matching TDF/stimulus files and target-category README. Both passed application-owned upload/load validation and were uploaded privately to localhost. The workbook now contains 42 linked specifications, a single synthesis reference, shared editable instruction blocks, and the ten category assignments. Formula recalculation and rendered review were completed.
 
 Verification completed:
 
@@ -381,3 +379,50 @@ After fresh authorization to commit, push, and run the integration tests, app co
 The generation batch and browser work reached the existing authenticated OpenRouter DDP limit. At the user's request, that existing limit was increased from 120 to 600 requests per hour. It remains bounded and shared by ordinary authenticated OpenRouter methods; method authorization and public-demo quotas are unchanged. The automatic browser retry then succeeded using the same opening response.
 
 No existing learner history, source lesson package, or deterministic reference was overwritten. There is no destructive migration or new dependency. Earlier unrelated wiki edits were preserved. This record establishes source implementation and local acceptance; production upload, deployment, and release qualification are separate actions.
+
+
+## Optional catalog-based video support
+
+Video is another form selected by the existing rich-support primitive. The existing
+production set, assistance values, learner menu, and text/multiple-choice question
+formats remain in control. The video stays on YouTube; SPARC stores its transcript
+and a start/end interval, rather than editing or downloading it.
+
+Catalog preparation is an explicit administrator action: choose a package in Content
+and click **Build video catalog**. **First KCs (blank = all)** can limit preparation
+to the first N authored targets; failed targets count toward this limit.
+It is never performed automatically on upload,
+package update, or lesson startup. For the initial version, each authored expectation
+and misconception seeds one search using its complete authored KC text unchanged,
+yielding only the top captioned, embeddable video. Package titles and condition labels
+are omitted from the query; KCs are not summarized or screened.
+Repeated videos share a transcript. Supadata fetches existing captions only; unavailable
+captions, empty searches, and transcripts without useful passages are reported as
+failures for the current build without trying another video. They are not persistent
+exclusions and may be tried again by a later explicit build. Successful preparation
+checkpoints remain reusable.
+
+Before instruction, the configured dialogue model identifies coherent passages of at
+most 30 seconds through caption IDs. Code determines their timestamps and stores their
+embeddings in the shared instructional library, with originating package/KC provenance.
+Video passages are included in library listings and topic/subgroup browsing.
+Their thumbnails use YouTube poster images, and playback opens at the saved snippet
+interval. These browsing groups do not restrict instructional retrieval.
+Those origins do not permanently assign clips to KCs. Saved preparation checkpoints
+allow the explicit action to resume without repeating completed downloads or embeddings.
+
+During instruction, a new rich-support realization ranks the saved passages against
+the current instructional need. Its existing generation call can select a suitable
+passage from the three best matches or choose another existing support form. The
+actual passage transcript grounds the explanation and question. No live video search,
+transcript segmentation, visual inspection, or frame-analysis pipeline is required.
+
+The player presents the stored interval in a themed frame with native captions and
+controls. History retains the selected clip and question; administrative deletion
+prevents reuse and displays **Administrative removal** on reload without rewriting learner records. A playback failure is
+reported inline and does not silently replace the clip or advance the lesson.
+
+This first version remains admin-only. Credential-free contracts and app checks are
+separate from live catalog/playback acceptance. See the repository's
+[video setup and implementation contract](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/sparc-instructional-cycle.md#optional-youtube-video-catalog)
+for server-only keys, preparation behavior, operating bounds, and verification commands.
