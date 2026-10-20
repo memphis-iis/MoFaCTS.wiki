@@ -153,6 +153,12 @@ If the AI cites a nonempty quotation with the wrong conversation reference (incl
 
 For citation troubleshooting, enable client logging at verbosity level 1 and preserve browser console output. Citation diagnostics include the actual AI quotation, latest student answer, recent conversation text, and any older referenced or matching entries, with original indices and an omitted-entry count. Credential patterns are redacted. These detailed browser logs contain learner data; they are distinct from the persisted Admin Tests warning counts. Validation and scoring behavior are unchanged by the additional diagnostics.
 
+## SPARC response-size recovery
+
+When a generated SPARC response exceeds a text limit, SPARC requests one shorter, complete response using the same selected teaching action. It validates the replacement before saving or displaying it. It does not cut off text or change the student's assessment. If the second response also exceeds a limit, an inline **Try again** control resumes the pending instruction while retaining accepted work. The student does not need to answer the question again. Other validation and service failures keep their existing handling.
+
+Administrators can inspect these events in **Admin Tests → Recoverable system warnings** (`/admin/tests`). The `autotutor.outputLimit` entries show the operation, affected field, size and limit, attempts, and whether regeneration succeeded, needs a student retry, or encountered another error. These records contain no student answers or generated conversation text. Logging is best effort and cannot interrupt a lesson. Each automatic regeneration can incur one additional model call; choosing Try again starts another bounded attempt.
+
 ## Operational Validation
 
 1. Validate that the user has a Profile OpenRouter key or the TDF has `tutor.setspec.openRouterApiKey`, and that the TDF has an effective `openRouterModel`.

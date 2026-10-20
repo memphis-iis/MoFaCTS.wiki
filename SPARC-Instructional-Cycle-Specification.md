@@ -443,7 +443,9 @@ support use the same complete-move assistance values. The video stays on YouTube
 SPARC stores its transcript and a start/end interval without downloading its media.
 
 Catalog preparation is an explicit administrator action: choose a package in Content
-and click **Build video catalog**. **First KCs (blank = all)** can limit preparation
+and click **Build video catalog**. The build action and KC-limit control appear only
+for a selected SPARC package or condition with an authored AutoTutor page; other lesson
+types are rejected by the server as well. **First KCs (blank = all)** can limit preparation
 to the first N authored targets; failed targets count toward this limit.
 It is never performed automatically on upload,
 package update, or lesson startup. For the initial version, each authored expectation
