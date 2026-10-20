@@ -328,3 +328,22 @@ If you need a new state value, prefer:
 - [Settings-json Reference](Settings-json-Reference)
 - [Learning Algorithms Reference](Learning-Algorithms-Reference)
 - [Troubleshooting](Troubleshooting)
+
+## Content Upload metadata cache
+
+`contentUploadMetadata` supplies authenticated, projected metadata through Meteor Change Streams.
+The server owns access checks, indexed dependency observation and batched asset-count queries;
+the browser owns table summaries, ordering and pagination. `client/lib/browserSnapshotStore.ts`
+is shared with the Practice menu, whose versioned snapshot keys and refresh semantics are preserved.
+Content Upload keeps its own per-user snapshot, displays it immediately on navigation/reload, and
+reconciles complete membership before persisting initial live data. Subsequent changes update
+only affected summaries. The application logout hook clears upload snapshots even when the page
+was not opened in that session. Page destruction stops observers; reconnect reconciles membership.
+
+Only compact metadata is retained: no API-key values, full lessons, stimulus bodies, media bytes
+or learner records. Cached display never authorizes an action. Storage/sync failures are reported
+inline with retry. There is no polling or secondary data-loading path. Details/media remain lazy.
+See the repository's `mofacts/docs/content-manager-query-audit.md` for the superseded read-path
+inventory and the current cache contract. Isolated checks run with
+`node --test scripts/contentUploadCache.test.cjs`; live reactivity requires the supported Meteor
+runtime. This change does not modify content schemas or require a data migration.
