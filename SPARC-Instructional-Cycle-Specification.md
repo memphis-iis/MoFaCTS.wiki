@@ -1,5 +1,44 @@
 # SPARC Instructional Cycle Specification
 
+Accepted learner answers retain their review colors during practice and after reload.
+Only the selected multiple-choice or true/false option is green for a keyed correct
+answer or pink-red for an incorrect one. Text and cloze responses are green if that
+response's saved assessment increased any expectation coverage or reduced any
+misconception support; otherwise they are pink-red. Any positive gain qualifies,
+independently of the controller's meaningful-gain threshold. Pending or unassessed
+answers remain neutral. Colors come from each response's own saved assessment;
+later progress does not recolor earlier answers, and review never rescores history.
+
+
+Text-response controls appear inline after the current tutor content only when the
+active move requires a typed answer, including cloze. Multiple-choice and true/false
+questions end with their answer options. The text field and Submit are hidden during
+initialization, generation, instructional menus, recovery, and completion. A newly
+active text field receives keyboard focus while the learner is following the latest
+content; completion Continue
+and recovery controls remain within the conversation. The Progress caption includes
+the localized turn count, followed by the expectation and misconception meter rows.
+
+Instructional components arrive in the move's prescribed reading order: explanation,
+support, question, omitting components not requested by the selected move. Preparation
+and durable saving may occur in another order. Only the available prefix is visible;
+ready pieces may appear together without a timed pause. New administrative-removal
+checks do not hide already checked components. Removal receipts and earlier-content
+links retain their places in the sequence.
+
+The explanation and a figure-loading status may appear while the image loads. The
+question and response controls wait until the actual image loads and decodes. Inline
+image or content-check failures block later pieces. Video support needs its checked
+player shell rendered, not playback or completion. Generation, assessment, saved
+identities, and retry/resume checkpoints are unchanged; no migration is required.
+
+Automatic scrolling follows additions and media resizing while the learner is within
+48 CSS pixels of the conversation bottom. Scrolling farther up preserves reading
+position and keyboard focus; following resumes on return to the bottom. Observers
+and scheduled callbacks are cleaned up on unmount. See the current application
+contract for the isolated and synthetic-browser regression commands and their limits.
+
+
 The supported family contains 14 packages in 12 directories: ten base AutoTutor lessons using `progressive-scaffolding-v1`, and agent/student packages for categorized Confidence Interval and Species and Speciation using `dynamic-instruction-agent-v2` / `dynamic-instruction-student-v2`. Categorized access remains admin-only. Legacy lessons keep the authored progressive policy for both account roles. Intermediate policies, seven source packages, and admin redirection are retired. Installed lessons and historical attempts are not migrated or deleted. See the [current application contract](https://github.com/memphis-iis/mofacts/blob/main/docs/sparc-instructional-cycle.md) and [historical record](SPARC-Instructional-Cycle-Historical-Record).
 
 This is the authoritative plan for the category-aware text-response and multiple-choice extension to SPARC dynamic instruction. It states the agreed design, inherited behavior, ownership, implementation sequence, and acceptance criteria. Earlier designs and dated test results are kept in a separate [historical record](SPARC-Instructional-Cycle-Historical-Record); they are not additional instructions for this extension.
