@@ -18,14 +18,39 @@ implementation. It does not accept complete supplied graphs, switch models, or c
 parent weights. Internally generated graph facts still serve production selection and
 saved runtime state. Centrality remains mean outgoing strength.
 
-**Implementation in progress:** the categorized policies gain shared reusable feedback,
-explanations, support, and questions. Each primitive looks up content by embedding before
-invoking generation. Production decisions, assistance, assessment, and numeric learner
-model updates retain their existing meaning. A library hit skips instructional
-generation, including the image brief for a retrieved figure.
+**Shared reusable content:** categorized policies retrieve feedback, explanations,
+written support, and questions by embedding before generating new text. A new visual
+request generates a brief and resolves it through video search, image search, then image
+generation as specified below. Accepted decisions replay their saved resource. Production
+decisions, assistance selection, assessment persistence, and numeric update ownership
+remain with their existing runtime components.
+
+**Local verification, October 19, 2026:** the authorized full Meteor suite passed its
+16 harness checks, 810 server tests (15 pending), and 1,122 browser tests (7 pending),
+with zero failures. Full-app typecheck and lint also passed. The consolidated assessment
+prompt was compared with its predecessor on 15 synthetic cases using the locally
+configured `openai/gpt-6.1-sol` model with medium reasoning: the predecessor met 14 of 15
+predefined expectations and the revised prompt met 15 of 15 after relational wording
+was refined. These single-evaluation fixture results are initial acceptance evidence,
+not a student reliability estimate, mastery calibration, or production deployment.
 
 Assessment descriptions retain demonstrated, incorrect, and unresolved authored
 requirements with stable learner-response citations. These are not additional KCs.
+The evaluator infers which authored requirements the actual question elicits and credits
+the full tested meaning of a correct contextual answer, respecting response format.
+It does not demand an unrequested justification or infer untested parts of the KC.
+Unresolved descriptions identify specific remaining authored meaning a follow-up could
+elicit, using the existing evidence fields and whole-KC coverage rubric.
+The assessment prompt consolidates its safeguards into five responsibilities: interpret
+the answer in question context; assess accumulated student evidence; distinguish student
+evidence from supplied information; report direction and coverage; cite evidence and
+identify remaining requirements. Coverage is the represented fraction of the minimum
+distinct substantive authored requirements, weighted equally, with 0 none, 0.5 half,
+and 1 all. A relation retains its participants, roles, and direction as one requirement;
+an unresolved defining connection is unaddressed rather than partial support for naming
+a participant. Examples and restatements add no requirements. Response-format safeguards
+are included only when that format occurs in the current response or retained dialogue.
+This makes the judgment explicit without claiming an empirically calibrated measure.
 Only changed evidence is journaled, atomically with the response assessment. Shown
 content has a durable learner-specific exposure record, separate from shared content.
 Resume restores accepted versions. Existing histories and canonical images are retained.
@@ -169,7 +194,7 @@ unchanged, with no additional progression counter or history rewrite.
 
 Categorized v2 units with `sparcsession.startingKC` begin at the first uncovered KC in the generated chain. Units without it begin with the most central expectation, without the fixed 42–50 scenario or a permanent focal-question heading. A document-loaded event enables the existing expectation-start productions. For units without a configured starting KC, initial target selection uses generated graph centrality alone, retaining the stable target-ID tie break; automatic move competition is restricted to that target. For the confidence-interval test package, KC a and e2 tie at 0.616667, so KC a starts.
 
-The automatic condition generates its selected move. The student condition offers the existing twelve move choices and next-KC navigation before generating the chosen move. No learner response, assessment, feedback, or model update is invented, and the turn count stays zero until an answer is submitted. The normal evaluation → feedback → selection cycle follows each answer.
+The automatic condition generates its selected move. The student condition offers the sixteen move choices and next-KC navigation before generating the chosen move. No learner response, assessment, feedback, or model update is invented, and the turn count stays zero until an answer is submitted. The normal evaluation → feedback → selection cycle follows each answer.
 
 After startup, automatic next-KC ranking uses the preceding KC as its relationship
 anchor. The shared controller derives it from the saved expectation cycle, even
@@ -241,7 +266,7 @@ These adapted categories identify the knowledge and supply the instructional lea
 
 **The selected target's category must be an explicit condition in the production's IF part.** Category differentiation must not be left solely to a generation prompt after selection. Each category-specific production matches the target's complete combination; a fact + model target does not also qualify for the fact-only or model-only versions by subset membership.
 
-Retain all five existing target-transition groups: start expectation, continue expectation, start misconception, continue misconception, and interrupt an expectation with a misconception. Retain three instructional compositions: question; explanation and question; explanation with worked example or figure and question. Each composition has text, cloze, multiple-choice, and true/false versions, giving twelve move versions. Differentiate them by the seven target categories, giving **5 groups × 3 compositions × 4 response formats × 7 categories = 420 automatic instructional productions**. Evaluation, feedback, and stop productions are excluded. Categories are reusable across KCs; do not create a separate production family for each KC. Shared rule construction and primitive implementations should remain shared where their behavior is the same.
+Retain all five existing target-transition groups: start expectation, continue expectation, start misconception, continue misconception, and interrupt an expectation with a misconception. Use four instructional compositions: question; explanation and question; explanation with written example/comparison and question; explanation with visual support and question. Each composition has text, cloze, multiple-choice, and true/false versions, giving sixteen move versions. Differentiate them by the seven target categories, giving **5 groups × 4 compositions × 4 response formats × 7 categories = 560 automatic instructional productions**. Evaluation, feedback, and stop productions are excluded. Categories are reusable across KCs; do not create a separate production family for each KC. Shared rule construction and primitive implementations should remain shared where their behavior is the same.
 
 ### Response formats and assistance
 
@@ -253,9 +278,10 @@ Use the following assistance values, all in **logits for the complete move**, no
 | --- | ---: | ---: | ---: | ---: |
 | Question | **0.5** | **0.75** | **1.0** | **1.25** |
 | Explanation + question | **1.5** | **1.75** | **2.0** | **2.25** |
-| Explanation + worked example or figure + question | **2.5** | **2.75** | **3.0** | **3.25** |
+| Explanation + written example/comparison + question | **2.5** | **2.75** | **3.0** | **3.25** |
+| Explanation + visual support + question | **2.5** | **2.75** | **3.0** | **3.25** |
 
-These twelve settings apply across all seven content categories and all five transition groups. They are explicit complete-move values for each composition and response format. The multiple-choice variant is 0.50 logits above the corresponding text-response variant. OET and the learner-expectation floor are unchanged. Selection temperature was separately doubled to 0.2. These calibrations were approved October 18, 2026.
+These twelve distinct assistance settings, shared by the written and visual support compositions, apply across all seven content categories and all five transition groups. They are explicit complete-move values for each composition and response format. The multiple-choice variant is 0.50 logits above the corresponding text-response variant. OET and the learner-expectation floor are unchanged. Selection temperature was separately doubled to 0.2. These calibrations were approved October 18, 2026.
 
 The library service randomizes multiple-choice option order for each assignment using stable hash ranks of the assignment identity and option IDs. This applies to generated and retrieved questions and reproduces the same order after an interrupted first save. Learner history and exposure records retain the ordered option list, including its stable IDs, labels, and answer key; the shared catalog's original list is unchanged. Reloads preserve the saved order, including for questions saved before this change. Answer submission remains bound to the option ID rather than its display position.
 
@@ -292,7 +318,7 @@ Assign one of the seven categories to each expectation and misconception during 
 
 For the new category-aware package family, app-owned upload validation must reject a missing or invalid category with an actionable target-specific error. Runtime validation must also reject an invalid category before selection or generation. Do not default to fact, select a generic production, or ask the LLM to infer or repair the assignment. Scope this required contract to the new family; do not impose it on unrelated working packages. Search both application and config contracts before choosing a field, and use the existing policy/version and attempt identities to prevent a saved attempt from being reinterpreted under a different contract.
 
-Use **84 reusable primitive specifications: three compositions × four response formats × seven categories**, shared across all five transition groups. Compose their instructions from the selected fact, model, and rule blocks, the selected move's instructions, its response-format instructions, and one shared synthesis instruction. Maintain the shared blocks once. The workbook displays the synthesis once at the top rather than repeating it in every row. Extend the current 21 proposals with the multiple-choice variants; do not create independent copies of all shared instruction text.
+Use **112 reusable primitive specifications: four compositions × four response formats × seven categories**, shared across all five transition groups. Compose their instructions from the selected fact, model, and rule blocks, the selected move's instructions, its response-format instructions, and one shared synthesis instruction. Maintain the shared blocks once. The workbook displays the synthesis once at the top rather than repeating it in every row. Extend the current 21 proposals with the multiple-choice variants; do not create independent copies of all shared instruction text.
 
 **The KC text identifies the knowledge; its assigned KLI category supplies the learning-process focuses.** Do not infer a separate recall-only, recognition-only, application-only, or explanation-only classification from the KC wording. Those can be overlapping ways to practice and demonstrate the same knowledge. The approved mapping is:
 
@@ -308,17 +334,17 @@ Use **84 reusable primitive specifications: three compositions × four response 
 
 This mapping is the MoFaCTS adaptation of [KLI Table 4 and its discussion](https://pact.cs.cmu.edu/pubs/KLI-KoedingerCorbettPerfetti2012-pre.pdf), not an assertion that our seven combinations are the seven rows in the paper's Table 3. Each constituent contributes its focus. Combine the focuses into one coherent move within the selected composition and response format, rather than separate mini-lessons or every possible method on each turn. A principle combines a rule with its explanatory model. Do not add category assignments merely because instructional prose includes factual statements or could include a rationale; broad fact–model–rule assignment is not required.
 
-The three rows determine support: question alone, explanation plus question, or explanation plus rich support plus question. For rules, practice on structurally analogous new cases supports induction/refinement; for models, elicit reasoning about the represented relationships; for facts, retrieve the selected association without merely copying visible wording. Multiple-choice and true/false express the selected focuses through judgments or discrimination; they do not establish independently generated explanations. Cloze retains whole-statement semantic interpretation. Naming a model alone does not establish relational understanding, reciting a rule alone does not establish generalization, and one correct answer does not establish fluency. These instructions introduce no new scoring dimension, fixed credit rule, assistance adjustment, authored field, or production family. Existing semantic evidence scoring and assistance values remain in force.
+The four rows determine support: question alone, explanation plus question, explanation plus written support plus question, or explanation plus visual support plus question. For rules, practice on structurally analogous new cases supports induction/refinement; for models, elicit reasoning about the represented relationships; for facts, retrieve the selected association without merely copying visible wording. Multiple-choice and true/false express the selected focuses through judgments or discrimination; they do not establish independently generated explanations. Cloze retains whole-statement semantic interpretation. Naming a model alone does not establish relational understanding, reciting a rule alone does not establish generalization, and one correct answer does not establish fluency. These instructions introduce no new scoring dimension, fixed credit rule, assistance adjustment, authored field, or production family. Existing semantic evidence scoring and assistance values remain in force.
 
 ### Generation knows the selected move
 
 The production selects the move and response format before content generation. Every component-generation call receives the selected move, response format, target, category, and applicable composed instructions, as well as the component it is being asked to produce. Generate the text portion for that move with enough context and coherent references to make the nature and use of its support clear. Do not generate generic text without knowing the move and attach a support type afterward.
 
-For the rich move, retain the existing dependency that realizes support before generating explanation and question. Those later components receive the actual worked example or figure and refer to its actual content. A diagram, table, or example should make its instructional role evident through its content and the surrounding text, subject to the framing and heading requirements above. No additional synthesis LLM call is required by this design. The precise instructions remain a reviewable proposal; this planning decision does not create 84 independent copies of generation or persistence code.
+For the rich move, retain the existing dependency that realizes support before generating explanation and question. Those later components receive the actual worked example or figure and refer to its actual content. References to labeled support use its actual visible heading, such as "the comparison" for **Comparison**, rather than a scenario-based name. "Below" is optional when the heading identifies the support clearly; any positional reference follows the learner's reading order of explanation, support, then question. A diagram, table, or example should make its instructional role evident through its content and the surrounding text, subject to the framing and heading requirements above. No additional synthesis LLM call is required by this design. The precise instructions remain a reviewable proposal; this planning decision does not create 112 independent copies of generation or persistence code.
 
 ### Student choice and initial package scope
 
-Students continue choosing the instructional move, not the target category. The authored category determines which of the same 84 specifications is used. Include all twelve composition/format versions in the student-choice wiring with explicit text answer, cloze, multiple choice, and true/false labels. Retain separate next-KC navigation; do not add a category-selection menu.
+Students continue choosing the instructional move, not the target category. The authored category determines which of the same 112 specifications is used. Include all sixteen composition/format versions in the student-choice wiring with explicit text answer, cloze, multiple choice, and true/false labels. Retain separate next-KC navigation; do not add a category-selection menu.
 
 Start with separate new versions of the one Confidence Interval test package for the automatic and student-selected conditions, so initial work does not overwrite important existing content. These new test versions may be updated as development proceeds. There is no requirement to preserve every previous test version indefinitely or to build a broad compatibility or migration project. Do not deliberately break existing working behavior or overwrite learner histories. Keep initial implementation focused on this test package and the shared code it needs.
 
@@ -387,7 +413,7 @@ Historical test results do not verify this extension. Required failures block st
 
 ## Implementation and local acceptance: October 14, 2026
 
-The two new policies use the existing rule engine, target progression, history-derived model, feedback stage, component generators, and server figure library. The automatic set contains 210 instructional productions plus evaluation, feedback, and stop (213 total). The student set contains those three shared productions, five target-transition menu productions, 84 category-specific instructional-choice productions, and two next-KC productions (94 total). The six move definitions and seven composed categories supply the 42 shared specifications; there are no 42 separate generation engines.
+At the October 14 acceptance, the two new policies used the existing rule engine, target progression, history-derived model, feedback stage, component generators, and server figure library. That version contained 210 automatic instructional productions plus evaluation, feedback, and stop (213 total); the student set contained three shared productions, five target-transition menus, 84 category-specific instructional choices, and two next-KC productions (94 total). Its six move definitions and seven categories supplied 42 shared specifications. These are historical counts; the current visual-support extension and four response formats are specified above.
 
 Both fresh Confidence Interval ZIPs are saved under `C:\dev\mofacts_config\SPARC Confidence Interval`, with their matching TDF/stimulus files and target-category README. Both passed application-owned upload/load validation and were uploaded privately to localhost. The workbook now contains 42 linked specifications, a single synthesis reference, shared editable instruction blocks, and the ten category assignments. Formula recalculation and rendered review were completed.
 
@@ -411,10 +437,10 @@ No existing learner history, source lesson package, or deterministic reference w
 
 ## Optional catalog-based video support
 
-Video is another form selected by the existing rich-support primitive. The existing
-production set, assistance values, learner menu, and text/multiple-choice question
-formats remain in control. The video stays on YouTube; SPARC stores its transcript
-and a start/end interval, rather than editing or downloading it.
+The production can select a visual-support move, separately from written examples,
+comparisons, and tables. All four response formats remain available. Written and visual
+support use the same complete-move assistance values. The video stays on YouTube;
+SPARC stores its transcript and a start/end interval without downloading its media.
 
 Catalog preparation is an explicit administrator action: choose a package in Content
 and click **Build video catalog**. **First KCs (blank = all)** can limit preparation
@@ -439,11 +465,26 @@ interval. These browsing groups do not restrict instructional retrieval.
 Those origins do not permanently assign clips to KCs. Saved preparation checkpoints
 allow the explicit action to resume without repeating completed downloads or embeddings.
 
-During instruction, a new rich-support realization ranks the saved passages against
-the current instructional need. Its existing generation call can select a suitable
-passage from the three best matches or choose another existing support form. The
-actual passage transcript grounds the explanation and question. No live video search,
-transcript segmentation, visual inspection, or frame-analysis pipeline is required.
+During instruction, the visual content call describes what the learner needs to see.
+The system embeds the canonical instructional need including this reusable visual brief,
+then searches videos first, images second, and generates an image only when both searches
+complete successfully without an eligible match at or above the configured relevance
+cutoff (currently cosine 0.992). Both searches use the same query vector and embedding
+model. Video eligibility retains the existing explicitly authored contentLanguage match:
+packages omitting that optional metadata have no eligible videos, without inferring a
+language or changing their package files. Missing packages, malformed language, and catalog
+read failures remain errors. Video source vectors describe saved transcript passages; image source vectors
+retain their saved instructional needs. Service, storage, validation, and embedding
+errors stop the sequence and are never treated as empty results. The dialogue model
+returns no video ID and never chooses among catalog resources.
+
+The actual returned resource grounds the explanation and question. A video transcript
+cannot establish unseen visual details. New visual requests follow this ordering even
+when cached rich primitives exist. Accepted learner decisions resume their original
+resource; an interrupted image generation retains its saved brief. The existing admin-only
+visual resolver shares the authenticated OpenRouter rate limit. No live video search,
+transcript segmentation, visual inspection, or frame-analysis pipeline runs in instruction.
+Private incomplete supported prompts retain their image-only behavior.
 
 The player presents the stored interval in a themed frame with native captions and
 controls. History retains the selected clip and question; administrative deletion
