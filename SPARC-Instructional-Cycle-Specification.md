@@ -1,5 +1,34 @@
 # SPARC Instructional Cycle Specification
 
+## October 20 efficiency revision
+
+This revision supersedes earlier full-target assessment and feedback-before-selection
+descriptions below. Assessment uses the current expectation KC plus its three strongest
+graph neighbors. Up to four misconceptions are ranked by embedding similarity to that
+KC, with an active misconception retained within the budget. The provider caches up to four
+sets of authored-text embeddings in memory, keyed by account, lesson, model, and exact text. No learner
+answers enter these vectors. Unassessed scores and evidence carry forward; distant
+transfer may therefore be detected later rather than on the current turn.
+
+Agent feedback and instruction generation overlap after durable assessment.
+Authorized SPARC provider calls release the connection's DDP queue before awaiting
+provider output, after authentication, quota, and policy-role checks.
+A transient `instructional.feedbackStarted` fact permits selection, while the cycle owner gates
+instructional persistence/display and turn completion on saved feedback. Student menus
+still follow feedback. Resume retains accepted decisions and content. Unchanged model
+gains/OET and untouched default expectations create no model-history records; comparison
+against model observations preserves recovery after an interrupted write.
+
+Library retrieval reads bounded vector/metadata pages and checks question repetition in
+descending similarity order, stopping at the first acceptable candidate. Repetition
+remains enabled. Exposure/manifest ownership is unchanged. Joint explanation/question
+generation remains disabled because question lookup depends on the realized explanation.
+
+Video search uses plain teaching-target text against transcript vectors at a provisional
+0.80 cutoff; image search uses the complete need at 0.992 after a video miss. The
+controlled same-meaning passage test supports the change, but broader precision remains
+unmeasured. No catalog reindex, history rewrite, or model-setting change is required.
+
 Accepted learner answers retain their review colors during practice and after reload.
 Only the selected multiple-choice or true/false option is green for a keyed correct
 answer or pink-red for an incorrect one. Text and cloze responses are green if that
@@ -507,11 +536,11 @@ Those origins do not permanently assign clips to KCs. Saved preparation checkpoi
 allow the explicit action to resume without repeating completed downloads or embeddings.
 
 During instruction, the visual content call describes what the learner needs to see.
-The system embeds the canonical instructional need including this reusable visual brief,
-then searches videos first, images second, and generates an image only when both searches
+The system embeds teaching-target prose for video search, then the complete instructional
+need including the reusable visual brief for image search after a video miss, and generates an image only when both searches
 complete successfully without an eligible match at or above the configured relevance
-cutoff (currently cosine 0.992). Both searches use the same query vector and embedding
-model. Video eligibility retains the existing explicitly authored contentLanguage match:
+cutoff (video 0.80 provisionally, image 0.992). Both searches use the same embedding
+model with separate query representations. Video eligibility retains the existing explicitly authored contentLanguage match:
 packages omitting that optional metadata have no eligible videos, without inferring a
 language or changing their package files. Missing packages, malformed language, and catalog
 read failures remain errors. Video source vectors describe saved transcript passages; image source vectors
