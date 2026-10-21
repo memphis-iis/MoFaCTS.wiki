@@ -74,6 +74,8 @@ A matching rule plus its bound values is an *activation*. The engine selects an 
 
 ### Agent selection
 
+**Boltzmann selection equation.** After the KC target is established, the agent samples the next teaching move using the distribution below.
+
 The newer agent policy compares the assistance of each eligible instructional move with the learner's expectancy for the selected target. In logit units:
 
 ```text

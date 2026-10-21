@@ -161,7 +161,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</metadata>
   </g>
   <g id="path-setup" transform="translate(200 0)">
     <rect x="64" y="775" width="1080" height="228" rx="12" fill="#e9f4f0" stroke="#d7dfdf" stroke-width="1" />
-    <text x="85" y="812" font-family="IBM Plex Sans, Arial, sans-serif" font-size="23" font-weight="600" fill="#0a786e">LESSON SETUP · Select the start; compute and save the KC path</text>
+    <text x="85" y="812" font-family="IBM Plex Sans, Arial, sans-serif" font-size="23" font-weight="600" fill="#0a786e">LESSON SETUP · Orient and save the maximum-relationship Hamiltonian path</text>
     <text x="85" y="848" font-family="IBM Plex Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#182b3b">Author chooses the starting KC → embed the KC texts → build the complete relationship graph → solve the</text>
     <text x="85" y="875" font-family="IBM Plex Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#182b3b">maximum-weight Hamiltonian path with that KC fixed first.</text>
     <text x="85" y="917" font-family="IBM Plex Sans, Arial, sans-serif" font-size="21" font-weight="600" fill="#182b3b">Maximize Σ relationship(KCᵢ, KCᵢ₊₁), visiting every KC exactly once.</text>
@@ -216,7 +216,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</metadata>
     <text x="1005" y="1542" font-family="IBM Plex Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#182b3b">3.25</text>
     <line x1="85" y1="1560" x2="1120" y2="1560" stroke="#d3c7e1" stroke-width="2" />
     <text x="85" y="1595" font-family="IBM Plex Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#633a8b">STUDENT SELECTS</text>
-    <text x="610" y="1595" font-family="IBM Plex Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#633a8b">AGENT SELECTS</text>
+    <text x="610" y="1595" font-family="IBM Plex Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#633a8b">AGENT: BOLTZMANN SELECTION</text>
     <text x="85" y="1628" font-family="IBM Plex Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#182b3b">Choose Same KC or Next KC, a composition, and a response</text>
     <text x="85" y="1652" font-family="IBM Plex Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#182b3b">format. Composition × format gives 16 alternatives. These</text>
     <text x="85" y="1676" font-family="IBM Plex Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#182b3b">choices do not score an answer.</text>
