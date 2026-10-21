@@ -2,9 +2,13 @@
 
 **TutorScript makes teaching decisions explicit:** production rules determine which instructional moves are eligible, learner models or student choice select the next move, and AI generates the instruction.
 
-<img src="https://raw.githubusercontent.com/wiki/memphis-iis/MoFaCTS/images/workflows/tutorscript-instructional-cycle.svg" width="100%" alt="TutorScript instructional cycle: evaluate the student response, provide feedback, establish one target, select a move through student choice or Boltzmann competition, and invoke primitives. Includes current parameter settings and complete tutor moves labeled by their target." />
+<img src="https://raw.githubusercontent.com/wiki/memphis-iis/MoFaCTS/images/workflows/tutorscript-instructional-cycle.svg" width="100%" alt="TutorScript instructional cycle: select a KC along the saved maximum-relationship Hamiltonian path, choose a teaching move, present instruction, assess the answer, and give feedback. Three complete confidence-interval examples show multiple choice, fill-in-the-blank, and true/false." />
 
-**Last Updated:** 2026-10-13 | **For:** Educators, content authors, researchers, and developers
+[Open the full-resolution figure](images/workflows/tutorscript-instructional-cycle.svg) · [Download the PDF](images/workflows/tutorscript-instructional-cycle.pdf)
+
+*Figure revised October 21, 2026. The three examples show unanswered instruction, the learner’s answer highlighted in the full question, and matching tutor feedback. Learner answer panels are adapted for presentation.*
+
+**Last Updated:** 2026-10-21 | **For:** Educators, content authors, researchers, and developers
 
 TutorScript is the JSON representation of instructional productions and the documents they act on. A production states **when an instructional action is applicable** and **what happens when that production is selected**. The tutor matches those conditions against learner evidence and instructional state, selects an eligible production, and executes its actions.
 
@@ -62,7 +66,7 @@ Each step has prerequisites expressed through facts. The evaluation production r
 
 **Target eligibility comes before competition among instructional moves.** The active target is retained while its cycle remains eligible. At a target boundary, candidate facts express which expectation is highest-ranked under the target policy. An eligible misconception can interrupt an expectation cycle under explicit production conditions. The competing move activations must all refer to one target; the selector rejects a competition spanning different targets.
 
-Candidate ranking uses authored knowledge relationships and current evidence. It does not mean that every unfinished knowledge component competes for a new move on every response. Explicit student next-KC navigation is another production path through the same target machinery.
+At lesson upload, the system computes and saves an exact maximum-relationship Hamiltonian path through the KCs, constrained by the author-selected starting KC. At a target boundary, it follows that saved order to the first KC below the coverage criterion, skipping KCs already covered through incidental credit. The path orders KCs; production selection is a separate decision. Current evidence and misconception eligibility still constrain the active target. It does not mean that every unfinished knowledge component competes for a new move on every response. Explicit student next-KC navigation is another production path through the same target machinery.
 
 A matching rule plus its bound values is an *activation*. The engine selects an activation, executes its effects, updates the facts, and matches again. Completed activations are not repeated within that execution. This is how evaluation, feedback, and instruction form a sequence without being one large procedural rule.
 
@@ -91,7 +95,7 @@ The student version uses the same evaluated evidence, target facts, and instruct
 
 The menu does not ask the learner to answer another subject-matter question. It asks which instructional move to take. Choosing an option reuses the accepted assessment; it is not scored as another answer. The runtime checks that the choice belongs to the outstanding menu.
 
-The current dynamic menu offers question; explanation and question; explanation with example or figure and question; and next-KC navigation. The navigation choice is not a fourth instructional composite. The two policies are separately configured; the runtime does not infer when the learner should take over authority.
+The current dynamic menu offers Same KC or Next KC navigation, four instructional compositions (question; explanation and question; explanation with written comparison and question; explanation with visual support and question), and four response formats (text, fill-in-the-blank, multiple choice, and true/false). The four compositions and four formats yield 16 alternatives. KC navigation is separate from instructional composition. The two policies are separately configured; the runtime does not infer when the learner should take over authority.
 
 ## A production written in TutorScript
 
