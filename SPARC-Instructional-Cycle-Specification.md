@@ -567,3 +567,9 @@ This first version remains admin-only. Credential-free contracts and app checks 
 separate from live catalog/playback acceptance. See the repository's
 [video setup and implementation contract](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/sparc-instructional-cycle.md#optional-youtube-video-catalog)
 for server-only keys, preparation behavior, operating bounds, and verification commands.
+
+## Generated text reading level (2026-10-21)
+
+Source now supports `unit.sparcsession.readingLevel`: `unbiased` (also the default when omitted), `high-school-freshman`, or `college-freshman`. The biased options add audience directions to learner-facing text production, including feedback, explanations, questions/choices, written support, and figure descriptions. They simplify vocabulary and sentence structure while preserving concepts, qualifications, reasoning, and assistance. Scoring and instructional control do not receive the directions; image generation, existing media, and authored content are unchanged. Prompt guidance does not guarantee a measured reading grade.
+
+Shared instructional text is reused only within the same reading level; stored entries lacking this field remain unbiased. Saved decisions continue to replay accepted content. Use a separately titled lesson for comparisons. See the public repository's `docs/sparc-instructional-cycle.md` for the implementation contract. This source change alone does not establish production deployment or learner verification.
