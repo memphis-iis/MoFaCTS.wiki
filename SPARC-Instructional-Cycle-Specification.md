@@ -1,5 +1,12 @@
 # SPARC Instructional Cycle Specification
 
+Generated instructional content is parsed from Markdown, sanitized, and presented
+under the central application theme. Instruction containers are not separately
+collected as messages alongside their primitives: grouping produces one displayed
+instruction, including one comparison/support region. The rendered surface test
+uses the real node renderer to verify one semantic table and its themed container
+for flat, grouped, and reloaded instruction nodes.
+
 ## October 20 efficiency revision
 
 This revision supersedes earlier full-target assessment and feedback-before-selection
@@ -207,7 +214,15 @@ recognize correctness rather than merely repeat an accurate correction. That req
 guides evaluation of matches; no additional runtime matching rule enforces it.
 Images and text now share the instructional-need projection/serializer and primary
 vector representation. Reuse is 0.992 for both, with question repetition at 0.88;
-`SPARC_LIBRARY_SIMILARITY` owns these values. The separate image/text settings
+`SPARC_LIBRARY_SIMILARITY` owns these values. **User correction, October 20:** the
+question-repetition cutoff applies only to library retrieval. On a retrieval miss,
+generate the question once. The initial prompt uses earlier questions as reference
+context and asks for a different task or case through changed givens, relationships,
+conditions, or learner decisions, rather than paraphrasing or renaming. Preserve the
+selected target, assistance, response format, and alignment with actual support.
+Generated questions are accepted without a semantic-similarity veto or automatic
+regeneration. Content validation and administrative-removal checks remain enforced;
+publication rejection reports its actual reason. The separate image/text settings
 overrides have been removed. Feedback adds the answered question and learner answer
 in private request input; images add their illustration brief. IDs, full generation
 policies, and unrelated targets do not enter embeddings. Retrieval and grouping
@@ -410,7 +425,7 @@ The four rows determine support: question alone, explanation plus question, expl
 
 The production selects the move and response format before content generation. Every component-generation call receives the selected move, response format, target, category, and applicable composed instructions, as well as the component it is being asked to produce. Generate the text portion for that move with enough context and coherent references to make the nature and use of its support clear. Do not generate generic text without knowing the move and attach a support type afterward.
 
-For the rich move, retain the existing dependency that realizes support before generating explanation and question. Those later components receive the actual worked example or figure and refer to its actual content. References to labeled support use its actual visible heading, such as "the comparison" for **Comparison**, rather than a scenario-based name. "Below" is optional when the heading identifies the support clearly; any positional reference follows the learner's reading order of explanation, support, then question. A diagram, table, or example should make its instructional role evident through its content and the surrounding text, subject to the framing and heading requirements above. No additional synthesis LLM call is required by this design. The precise instructions remain a reviewable proposal; this planning decision does not create 112 independent copies of generation or persistence code.
+For the rich move, retain the existing dependency that realizes support before generating explanation and question. Those later components receive the actual worked example or the saved figure description as text and refer to that content. Dialogue requests do not fetch or attach image pixels; private image rendering and the system-owned image-generation endpoint remain separate. References to labeled support use its actual visible heading, such as "the comparison" for **Comparison**, rather than a scenario-based name. "Below" is optional when the heading identifies the support clearly; any positional reference follows the learner's reading order of explanation, support, then question. A diagram, table, or example should make its instructional role evident through its content and the surrounding text, subject to the framing and heading requirements above. No additional synthesis LLM call is required by this design. The precise instructions remain a reviewable proposal; this planning decision does not create 112 independent copies of generation or persistence code.
 
 ### Student choice and initial package scope
 
@@ -428,7 +443,7 @@ Production conditions determine the target before instructional moves compete. P
 
 ### Shared figure-library dependency
 
-Reuse the existing server-owned teaching-figure library, similarity retrieval, canonical assets, and per-learner saved decisions. Preserve current provider, embedding, similarity, access-control, and storage settings; this extension does not redesign retrieval or select a new provider. New support uses the actual retrieved or generated figure and its saved description before dependent explanation/question generation. Provider or storage failure remains explicit, with retry of the same accepted decision.
+Reuse the existing server-owned teaching-figure library, similarity retrieval, canonical assets, and per-learner saved decisions. Preserve current provider, embedding, similarity, access-control, and storage settings; this extension does not redesign retrieval or select a new provider. New support is retrieved or generated before dependent explanation/question generation, which uses its saved description as text without sending image pixels to the dialogue model. Provider or storage failure remains explicit, with retry of the same accepted decision.
 
 A saved learner decision retains its original asset even when an administrator later deprecates or replaces a library image. Removing visible captions in the new presentation must not remove stored descriptions, accessible alternatives, or the image context supplied to generation. Keep library data access bounded and authorized, and do not expose embeddings or learner histories in learner output. Current service ownership is documented in the app's `docs/sparc-instructional-cycle.md`; the dated service details and checks are retained in the historical record.
 
@@ -567,6 +582,12 @@ This first version remains admin-only. Credential-free contracts and app checks 
 separate from live catalog/playback acceptance. See the repository's
 [video setup and implementation contract](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/sparc-instructional-cycle.md#optional-youtube-video-catalog)
 for server-only keys, preparation behavior, operating bounds, and verification commands.
+
+Generated instructional-text size thresholds are advisory. Responses exceeding them are retained unchanged and produce text-free diagnostic entries in the Recoverable Warning Log. Size checks do not fail the move, regenerate content, or present a preparation/retry message. The first generated explanation proceeds using the selected KC and saved support description.
+
+### Compact learner presentation
+
+Learner reply bubbles preserve the response's line breaks without rendering template whitespace as extra lines. While the tutor works, a compact spinner displays its current activity: assessment, feedback, instructional support, explanation, question, or visual support. The progress card overlays the conversation with transparency around its opaque card in both open and closed states. Touch devices automatically focus the response region; the learner taps the text field to open the keyboard. Multiple-choice and true/false selections show answer-key correctness immediately while the tutor prepares its assessment and feedback. This immediate review does not write assessment scores or alter instructional progression.
 
 ## Generated text reading level (2026-10-21)
 
