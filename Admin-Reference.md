@@ -55,6 +55,14 @@ Persisted citation warnings contain counts and a lesson reference. The admin-con
 
 Open **Admin Tests → Recoverable system warnings** to inspect minor recoverable events reported by the application. The log shows the newest 50 records; use **Older warnings** for earlier pages and **Refresh** to return to the newest records. Only administrators can read it.
 
+`sparc.staleQuestion` records rejected outdated choice submissions. Its structured
+details include submitted/current/displayed question IDs, the clicked node, cycle
+IDs, stale-state flags, transition count, and the button's presence/disabled/selected
+state before submission becomes pending. These records omit learner answers and
+instructional text. Reporter identity and collection time are assigned by the server;
+the state itself is client-reported. Reporting does not change saved progress or the
+original rejection.
+
 AutoTutor citation mismatches (wrong conversation references or quotation text) are recorded here while the learner continues with the AI's unchanged score. Each event includes its time, lesson reference when available, and mismatch count. Student answers and quotations are not copied into this log. Events are client-reported diagnostics, not independently verified scoring findings. Diagnostic delivery is best effort and cannot stop the learner's session.
 
 The log begins collecting after the updated application is deployed; it does not reconstruct earlier events.

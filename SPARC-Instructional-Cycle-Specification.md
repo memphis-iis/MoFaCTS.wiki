@@ -330,10 +330,24 @@ and normal-weight with increased line spacing. Tables scroll locally on small sc
 instead of squeezing their columns. Nested borders are reduced in favor of spacing
 and subtle support backgrounds.
 
-For administrators, each production output has a closed Details disclosure below it.
-Clicking the toggle slides its production and selection information into view.
-Keyboard toggling, Escape from the toggle, and reduced motion are supported. Ordinary
-learners do not receive the disclosure. It does not modify saved learning state.
+Consecutive outputs from the same speaker share one Tutor or Learner label. For
+administrators, each production output has a small asterisk inside its lower trailing
+edge. Hover, keyboard focus, or a tap shows its production and selection information
+in an overlay; Escape or clicking outside dismisses it. There is no separate Details
+row or added vertical padding. Ordinary learners do not receive these diagnostics.
+This presentation does not modify saved learning state.
+
+Administrators can inspect `sparc.staleQuestion` in the Recoverable Warning Log after
+a rejected outdated choice. The record includes submitted/current/displayed question
+identifiers, the clicked node and cycle identifiers, the stale-state flags, and the
+button's presence/disabled/selected state captured before submission becomes pending.
+It contains no answer or instructional text. Existing authentication, rate limits,
+bounded validation, and administrator-only reads apply. Diagnostic delivery failure
+does not change the original rejection or saved progress. Reports are client-reported.
+
+SPARC units omit the left practice-tools menu. The top row keeps the return button
+on one line at its natural width. Long lesson titles wrap in the remaining space,
+with at most two visible lines, within the header above the learning canvas.
 
 ### Seven target categories
 
