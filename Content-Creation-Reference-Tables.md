@@ -197,6 +197,8 @@ Supported scopes:
 | `tutor.unit[].deliverySettings` | Unit-level overrides. A unit may also use an array of delivery settings for condition-specific delivery. |
 | `tutor.setspec.unitTemplate[].deliverySettings` | Defaults for reusable adaptive/video unit templates. |
 
+At runtime, settings resolve from runtime defaults to lesson-wide settings to the selected unit's settings (or selected condition entry). Omitted fields inherit; explicit `0`, `false`, and empty strings override the enclosing scope. Adding only an adaptive threshold or practice duration to a unit does not replace its inherited response or feedback timing.
+
 Keep `setspec` for lesson metadata, audio API keys, language/voice settings, and non-delivery lesson setup. Use `deliverySettings` for timing, feedback, answer controls, and learner-facing presentation controls.
 
 Language metadata in `setspec` describes authored content: `contentLanguage` is its BCP 47 language tag, `recommendedUiLocales` lists suggested platform locales, and `translationStatus` is author-declared (`author-provided`, `not-translated`, `draft`, or `reviewed`). These fields do not request translation or change scoring rules. Keep response-language and TTS settings explicit in audio-enabled lessons; see [Audio and Speech Settings](Audio-and-Speech-Settings#language-ownership).
