@@ -45,6 +45,7 @@
 - [Researcher Guide](Researcher-Guide)
 - [TDF field tables](Content-Creation-Reference-Tables)
 - [Gaze tracking prototype](Gaze-Tracking-Prototype)
+- [Skeleton demo](Skeleton-Demo)
 - [Data Output and Reports](Data-Output)
 - [Data Privacy, IRB, and FERPA Notes](Data-Privacy-IRB-FERPA-Notes)
 - [Experiment Routes](Experiment-Routes)

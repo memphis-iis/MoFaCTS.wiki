@@ -1,5 +1,36 @@
 # SPARC Instructional Cycle Specification
 
+## October 23 durable submission revision
+
+Categorized SPARC saves the student's submitted answer before assessment starts.
+The existing response event binds the answer to its question and saved instructional
+context. Its submission checkpoint adds the learner utterance and locks the response
+controls, but does not award credit or advance the assessed-turn count.
+
+Reload restores the accepted answer even if scoring failed or never finished, and
+continues assessment from the saved response and pre-response context. Once assessment
+is saved, resume reuses it and finishes only missing feedback or instructional work.
+Saved questions, support, and decisions retain their existing identities. Retries
+do not create another accepted answer; conflicting concurrent writes fail explicitly.
+
+Older assessment-owned answers remain readable without rewriting learner history.
+No migration, new TDF setting, or separate recovery store is required. This guarantee
+begins when the server stores the submission; it does not cover unsubmitted typing
+or a request that never reached the server.
+
+## October 22 sparse assessment revision
+
+Assessment output omits unaddressed KCs and misconceptions. Missing entries preserve
+existing scores and evidence; returned entries must support or contradict selected
+targets and cite learner evidence. The current KC plus three strongest neighbors and
+the separate four-misconception budget are unchanged. KC summaries contain demonstrated
+and unresolved requirements; incorrect claims belong only to misconception summaries.
+Subsequent scoring and instruction exclude incorrect-claim fields from KC evidence.
+Saved history keeps its existing shape, with an empty incorrect-claims list for new KC
+summaries; no history migration is needed. Quotations verify learner-source attribution
+and become retained response/character-span references when summaries change. Teaching
+uses the summaries rather than these references.
+
 Generated instructional content is parsed from Markdown, sanitized, and presented
 under the central application theme. Instruction containers are not separately
 collected as messages alongside their primitives: grouping produces one displayed

@@ -38,3 +38,7 @@ Ordinary accounts, ordinary experiment participants, condition TDFs, and aggrega
 - Public/auth/demo interface strings are required in the deployment Brand Profile for all ten target UI locales. Authored demonstration lessons remain English and are labeled as such.
 - Use **Theme → Branding and Landing Page** to enable, disable, and reorder audience demos and edit their public copy. These deployment-wide choices are independent of visual themes.
 - Verify the routes, mobile layout, keyboard focus, reduced motion, and Arabic/Urdu RTL after changing a visual theme or publishing a Brand Profile.
+
+## Administrator-only demo content
+
+TDFs with an experiment target beginning with `public-demo-` or a `public-demo` tag are reserved for administrators. The server checks the acting uploader, independently of teacher, owner, sharing, or other upload permissions. Replacing an existing demo still requires admin status when the replacement removes the markers. Content and stimulus editor saves also require admin status for demos; adding demo markers through the content editor is admin-only. These authoring markers do not expand the automatic-login allowlist.
