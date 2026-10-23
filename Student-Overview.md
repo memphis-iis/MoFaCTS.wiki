@@ -72,6 +72,10 @@ Use **Refresh** to recalculate the page from your current history, or **Continue
 
 ## Personal practice timing
 
+During flashcard practice, **MENU** opens from the left edge and **PROGRESS** opens
+from the right when progress reporting is available. The tabs have matching sizes
+and align across the practice area. SPARC lessons omit the left menu tab.
+
 Where a lesson permits learner settings, you can adjust **drill** and **review study** timing. These control how long a question remains available and how long study or feedback is shown. The available controls and allowed values depend on the lesson. Read the setting label, validation and save status.
 
 ## What is optimal learning?

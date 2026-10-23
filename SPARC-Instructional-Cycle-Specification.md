@@ -18,6 +18,17 @@ No migration, new TDF setting, or separate recovery store is required. This guar
 begins when the server stores the submission; it does not cover unsubmitted typing
 or a request that never reached the server.
 
+## October 23 cumulative requirement reassessment
+
+The evaluator receives the exact retained demonstrated and unresolved requirement lists
+that guide question generation through the existing `priorEvidence` context. It
+reassesses those KC requirements, carries earlier demonstrations forward, and adds
+newly resolved requirements to cumulative coverage. The latest answer need not repeat
+earlier demonstrations. Requirements do not become unresolved again solely through
+omission, and the evaluator must not invent a new decomposition on every turn. An
+initial decomposition is inferred only when no retained one exists. No new validator,
+provider pass, TDF field, or history migration is introduced.
+
 ## October 22 sparse assessment revision
 
 Assessment output omits unaddressed KCs and misconceptions. Missing entries preserve
@@ -211,6 +222,11 @@ The **Instructional content library** extends the original embedding-grouped bro
 to every instructional component, including images. Topics are the default: click a
 topic, then its subgroup, then inspect component thumbnails. Breadcrumbs return to
 either grouping level through text links that wrap on narrow screens. Images and text can share a topic group. Administrators can inspect, revise in place, or permanently delete components. There are no retained content versions or exclusion controls; deleted content displays **Administrative removal** when a saved lesson is reloaded. There are no separate image/content tabs.
+
+Thumbnails and expanded inspections display each saved component independently using
+the shared learner renderer. Learner sequence-readiness gates do not apply to catalog
+previews: questions and support remain visible without sibling explanations. Preview
+controls are read-only and cannot submit learner responses.
 
 One canonical content collection, `sparc_instructional_library`, serves both primitive
 and image retrieval. Existing per-learner requests/exposures, immutable image version
