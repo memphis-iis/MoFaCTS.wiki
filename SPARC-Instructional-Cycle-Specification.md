@@ -1,5 +1,71 @@
 # SPARC Instructional Cycle Specification
 
+## Practice history and initialization lifecycle, October 23, 2026
+
+Practice history saves do not rebuild dashboard or course summaries. Dashboard
+entry refreshes its history cache before reading dashboard or course snapshots;
+last-used unit and resume state still save during practice. Dashboard cache
+version 8 counts one assessed SPARC response, excluding intermediate checkpoints
+and per-KC evidence copies. Older cache totals rebuild on dashboard access.
+
+Failed browser retrieval attempts stop their subscription and observer, clear
+partial vectors, and leave the category cache. A failed categorized-dialogue
+initialization exposes the existing localized Try again action. Each explicit
+attempt reinitializes the failed work; there is no automatic retry loop or
+substitution for invalid data. The learner cannot submit before initialization
+succeeds. Retired exposure and manifest records are not migrated or deleted by
+these changes; the existing user-deletion owner retains access to retired
+user-specific exposure records.
+
+## Practice round-trip reduction, October 23, 2026
+
+A local cache miss returns its query and vector directly to generation without a
+server lookup or pending-request write. Publication validates this request under
+the authenticated account and saves its accepted decision. A hit still fetches
+and accepts the exact selected ID. Publication returns the already-held content
+when its decision wins; a concurrently accepted decision remains authoritative.
+Persisted history restores presented components. If publication succeeded but
+history did not, a repeated generation may produce a draft; publication returns
+the existing accepted content before that content is journaled.
+
+Canonical history is the sole record of presented components. Obsolete exposure
+and move-manifest projections and the separate `presentSparcPrimitive` method
+have been removed. Assessment batches retain atomic, idempotent persistence.
+Component persistence is still awaited and failures propagate. Excluding provider
+calls, a new generated component now uses publication plus history persistence
+(two calls rather than lookup, publication, history, presentation); a retrieved
+component uses selected-ID lookup plus history persistence (two rather than three).
+
+Visual primitives skip both primitive search and query embedding before their
+brief is generated. The later combined image/video search remains the only visual
+search. When storing the visual component, the server reuses the selected media's
+existing vector for catalog browsing; it never stores an empty placeholder vector.
+Authored assessment target vectors, when more than four misconceptions require
+selection, are prepared alongside library caches during initialization. Scoring
+uses the same completed-vector cache. Component generation order, provider retry
+policy, and cache retention policy are unchanged. No stored learner data is
+rewritten, and no TDF fields change. Client and server must use the updated
+structured publication-ticket contract together.
+
+## October 23 browser retrieval revision
+
+Practice search and vector caches are browser-owned. An admin-only live vector
+publication initializes the category indexes before the first learner response,
+transferring IDs and vectors only. Database selectors define category membership;
+the local search computes one exact maximum and applies the category threshold.
+No candidate sorting or novelty/secondary evaluation occurs. Text reuse retains
+0.992; images and authored-language videos compete in one search at **0.95**.
+Missing authored language excludes videos; interface locale does not supply it.
+Changes and removals update the local index; account changes clear cached vectors.
+
+Query embeddings are cached locally after completion. The server proxies only
+secret-bearing provider operations and handles content/decision/history persistence
+and exact-ID content reads. Independent misses independently generate copies:
+practice uses no generation locks, 500 ms polling, cross-call promises, video-first
+search or second image search. Existing saved decisions still restore the content
+already presented to that learner. Administrative curation and browsing locks are
+separate maintenance operations. No TDF or learner-history migration is needed.
+
 ## October 23 durable submission revision
 
 Categorized SPARC saves the student's submitted answer before assessment starts.
