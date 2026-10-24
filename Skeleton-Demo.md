@@ -1,7 +1,9 @@
 # Skeleton Demo
 
 The standalone skeleton demo displays a live camera view with estimated
-body landmarks. It does not score movements, record video, or save body positions.
+body landmarks plus detailed tracking of both hands and all five fingers.
+Each hand has 21 landmarks. It does not score movements, record video, or save
+body or hand positions.
 
 Add `"skeletondemosession": {}` to a unit with a `unitname`. Do not combine it with
 another session selector, adaptive transitions, or enabled `gazeTracking`.
@@ -16,14 +18,21 @@ existing completion state is the only saved information. Leaving the unit or
 switching to another tab stops the camera and tracking. Return and choose Start
 camera to resume the display.
 
-On phones and touch devices, **Switch camera** selects the rear or front camera.
-If the camera is running, switching releases it and starts the selected camera.
-The front view is mirrored; the rear view is not. If the selected camera is
-unavailable, switch back and choose Start camera. Controls appear above the
-preview, and the preview fits within half the mobile screen height without
-stretching the video or skeleton overlay.
+**Start camera** opens the default/preferred camera, including desktop webcams
+that do not identify themselves as front or rear cameras. **Switch camera**
+appears only after starting capture when the browser reports more than one
+camera. It cycles through those devices; a single-camera computer has no switch
+button. Switching releases the current camera before opening the selected one.
+The front/webcam view is mirrored; a camera reporting rear-facing is not.
+If switching fails, choose Start camera to reopen the default camera.
 
-The model runs in the browser using locally hosted assets. No camera images or
+A compact toolbar, brief status, and short privacy note surround the preview.
+The lesson heading appears once in the application header. Small side margins,
+buttons, colors, and typography follow the main application's theme. The preview
+uses the remaining screen space and shrinks proportionally to fit both width and
+height, preserving the complete video and overlay without a scrollbar.
+
+Both models run in the browser using locally hosted assets. No camera images or
 body positions are transmitted. Hidden joints may have no overlay; inferred
 depth is not a calibrated room measurement. The demo's labels are English.
 

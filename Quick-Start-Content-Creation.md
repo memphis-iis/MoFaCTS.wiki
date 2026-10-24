@@ -97,7 +97,7 @@ Editing stimulus clusters preserves the stimulus file's other metadata, includin
 3. click **Upload Package**
 4. wait for processing to complete
 
-Top-level `tdfId` is the portable identity of a TDF. An ID-less first import receives new random IDs. A valid unused ID creates that exact record; an existing ID that you can manage produces an update plan requiring confirmation; another owner's ID is rejected. Filenames do not determine identity. Use the package downloaded from MoFaCTS for later updates because it includes the assigned IDs and the root's `conditionTdfIds`.
+Top-level `tdfId` is the portable identity of a TDF. An ID-less first import or an incoming ID that is absent from the system receives a fresh identity. This includes re-uploading a previously deleted system. An existing ID that you can manage produces an update plan requiring confirmation; another owner's ID is rejected. Filenames do not determine identity. Use the package downloaded from MoFaCTS for later updates because it includes the assigned IDs and the root's `conditionTdfIds`.
 
 An ID-bearing package cannot update content the uploader is not allowed to manage. Filenames remain display and ZIP-layout labels; they are not lesson or relationship identity.
 
@@ -107,7 +107,7 @@ Use **Import as copy** when you want a separate lesson family. It assigns new ID
 
 An update confirmation refers to one expiring server preflight plan. If content or the package changes, the plan expires, or a different account tries to use it, the server rejects the update before writing content. Obtain a fresh preflight and review its confirmation again.
 
-For a condition experiment, the package owns the whole family. The root has ordered `condition` and `conditionTdfIds` arrays and no `tutor.unit`; each child has a nonempty runnable `unit`. These relationship fields are hidden/read-only in the JSON editor. Download the current package before changing the family, then reupload the complete package. You may add or reorder conditions, but you cannot remove an established member or delete a referenced child separately. Whole-family deletion remains available through its explicit confirmation.
+For a condition experiment, the package owns the whole family. The root has ordered `condition` and `conditionTdfIds` arrays and no `tutor.unit`; each child has a nonempty runnable `unit`. These relationship fields are hidden/read-only in the JSON editor. Download the current package before changing the family, then reupload the complete package. You may add or reorder conditions, but you cannot remove an established member or delete a referenced child separately. Whole-family deletion remains available through its explicit confirmation. Deletion makes its learner history and resume data unavailable while retaining the records in the database. A later upload starts fresh, with new identities for the family. Updating a system that still exists preserves its identity and attempts.
 
 If Content Manager reports that a lesson requires identity repair, do not add IDs by guessing or rename files to work around it. The root remains unavailable until the server's bounded identity migration resolves every member uniquely or an administrator applies an explicit dry-run-validated repair mapping.
 

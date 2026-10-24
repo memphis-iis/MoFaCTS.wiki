@@ -1,5 +1,17 @@
 # SPARC Instructional Cycle Specification
 
+## Image generation model, October 24, 2026
+
+New SPARC images use Nano Banana 2 (`google/gemini-3.1-flash-image-preview`)
+through OpenRouter's image API, pinned to Google AI Studio with provider fallback
+disabled. Requests generate one image at 1K resolution and leave the aspect ratio
+to the model. No OpenAI quality parameter is sent. Asset metadata records model
+and resolution; the dialogue model remains account-configured.
+
+The existing model-specific retrieval selector restricts new image searches to
+Nano Banana 2 entries. Previously saved images and learner decisions remain
+readable without migration, deletion, or regeneration.
+
 ## Joint instruction composition and durable stages, October 24, 2026
 
 ### Assessment context and prompt-cache reuse
