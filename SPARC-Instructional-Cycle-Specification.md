@@ -2,6 +2,26 @@
 
 ## Joint instruction composition and durable stages, October 24, 2026
 
+### Assessment context and prompt-cache reuse
+
+The assessor receives questions, learner answers, conversational feedback, and only
+the selected KC/misconception identities and proposition text, with their accumulated
+descriptive evidence. Explanation/support prose, media metadata and descriptions,
+library references, and lesson background are omitted from assessment requests.
+Durable lesson history and resume rendering retain the full instruction. Citation
+indexes use the compact history while source-span citations preserve the original
+learner response identity locally.
+
+Fixed grading instructions and a fixed response schema preserve reusable prefixes
+across KCs and formats. Append-only assessment dialogue comes before changing
+target/evidence data. Unknown and duplicate evaluation identities remain rejected
+against the selected subset by the evidence reducer. The existing prefix-caching
+setting still controls session routing affinity; provider-reported cache reads/writes
+are the evidence of actual reuse. Provider cache requirements and expiry still apply,
+so stable prefixes do not guarantee hits. No model/provider setting is changed.
+
+### Instruction composition
+
 Explanation and requested support are composed together in one structured AI
 response. Written support is finished in that response; visual support supplies
 the matching brief and description for the existing combined image/video search
@@ -12,9 +32,10 @@ then-explanation generation sequence described in older sections below.
 The existing library stores an `instruction` entry as one matched unit: `text`
 is its explanation and optional `support` contains the companion text, heading,
 and media reference. Browser indexes distinguish instruction support types and
-use the same 0.95 similarity threshold for text and visuals; visual retrieval remains one
-local maximum at 0.95. Old separate entries are not combined into pairs, migrated,
-or deleted. Feedback and question entries retain their own reuse behavior.
+use 0.95 for instruction and question reuse. Feedback uses 0.975; visual retrieval
+remains one local maximum at 0.95. Browser search and server acceptance use the
+same category-specific threshold. Old separate entries are not combined into pairs,
+migrated, or deleted.
 
 The canonical event journals `instruction:composed` before media resolution,
 `instruction:resolved` after a requested visual succeeds, and
@@ -90,8 +111,9 @@ Practice search and vector caches are browser-owned. An admin-only live vector
 publication initializes the category indexes before the first learner response,
 transferring IDs and vectors only. Database selectors define category membership;
 the local search computes one exact maximum and applies the category threshold.
-No candidate sorting or novelty/secondary evaluation occurs. Text reuse retains
-0.95; images and authored-language videos compete in one search at **0.95**.
+No candidate sorting or novelty/secondary evaluation occurs. Feedback reuse uses
+0.975; other text uses 0.95. Images and authored-language videos compete in one
+search at **0.95**.
 Missing authored language excludes videos; interface locale does not supply it.
 Changes and removals update the local index; account changes clear cached vectors.
 
@@ -357,14 +379,15 @@ is required.
 started at cosine similarity 0.90. The user approved retaining primitive type and question
 response format as candidate restrictions. Exact-context matching and the calibration
 gate are removed. The highest-scoring eligible match is reused; otherwise the primitive
-is generated. After the shared-representation evaluation, reuse defaults to 0.95
-for text and images. The user approved an independent question-repetition
+is generated. Following the October 24 production trial, feedback reuse uses
+0.975; other text and images use 0.95. The user approved an independent question-repetition
 cutoff, currently 0.88 in the shared similarity settings, and specified that feedback must
 recognize correctness rather than merely repeat an accurate correction. That requirement
 guides evaluation of matches; no additional runtime matching rule enforces it.
 Images and text now share the instructional-need projection/serializer and primary
-vector representation. Reuse is 0.95 for both, with question repetition at 0.88;
-`SPARC_LIBRARY_SIMILARITY` owns these values. **User correction, October 20:** the
+vector representation. `SPARC_LIBRARY_SIMILARITY` owns the reuse cutoffs, and
+`sparcLibraryMinimumSimilarity` selects the same primitive threshold for browser
+search and server acceptance. **User correction, October 20:** the
 question-repetition cutoff applies only to library retrieval. On a retrieval miss,
 generate the question once. The initial prompt uses earlier questions as reference
 context and asks for a different task or case through changed givens, relationships,
