@@ -12,7 +12,7 @@ then-explanation generation sequence described in older sections below.
 The existing library stores an `instruction` entry as one matched unit: `text`
 is its explanation and optional `support` contains the companion text, heading,
 and media reference. Browser indexes distinguish instruction support types and
-retain the existing text similarity threshold; visual retrieval remains one
+use the same 0.95 similarity threshold for text and visuals; visual retrieval remains one
 local maximum at 0.95. Old separate entries are not combined into pairs, migrated,
 or deleted. Feedback and question entries retain their own reuse behavior.
 
@@ -91,7 +91,7 @@ publication initializes the category indexes before the first learner response,
 transferring IDs and vectors only. Database selectors define category membership;
 the local search computes one exact maximum and applies the category threshold.
 No candidate sorting or novelty/secondary evaluation occurs. Text reuse retains
-0.992; images and authored-language videos compete in one search at **0.95**.
+0.95; images and authored-language videos compete in one search at **0.95**.
 Missing authored language excludes videos; interface locale does not supply it.
 Changes and removals update the local index; account changes clear cached vectors.
 
@@ -177,7 +177,7 @@ remains enabled. Exposure/manifest ownership is unchanged. Joint explanation/que
 generation remains disabled because question lookup depends on the realized explanation.
 
 Video search uses plain teaching-target text against transcript vectors at a provisional
-0.80 cutoff; image search uses the complete need at 0.992 after a video miss. The
+0.80 cutoff; image search uses the complete need at 0.95 after a video miss. The
 controlled same-meaning passage test supports the change, but broader precision remains
 unmeasured. No catalog reindex, history rewrite, or model-setting change is required.
 
@@ -357,13 +357,13 @@ is required.
 started at cosine similarity 0.90. The user approved retaining primitive type and question
 response format as candidate restrictions. Exact-context matching and the calibration
 gate are removed. The highest-scoring eligible match is reused; otherwise the primitive
-is generated. After the shared-representation evaluation, reuse defaults to 0.992
+is generated. After the shared-representation evaluation, reuse defaults to 0.95
 for text and images. The user approved an independent question-repetition
 cutoff, currently 0.88 in the shared similarity settings, and specified that feedback must
 recognize correctness rather than merely repeat an accurate correction. That requirement
 guides evaluation of matches; no additional runtime matching rule enforces it.
 Images and text now share the instructional-need projection/serializer and primary
-vector representation. Reuse is 0.992 for both, with question repetition at 0.88;
+vector representation. Reuse is 0.95 for both, with question repetition at 0.88;
 `SPARC_LIBRARY_SIMILARITY` owns these values. **User correction, October 20:** the
 question-repetition cutoff applies only to library retrieval. On a retrieval miss,
 generate the question once. The initial prompt uses earlier questions as reference
@@ -722,7 +722,7 @@ During instruction, the visual content call describes what the learner needs to 
 The system embeds teaching-target prose for video search, then the complete instructional
 need including the reusable visual brief for image search after a video miss, and generates an image only when both searches
 complete successfully without an eligible match at or above the configured relevance
-cutoff (video 0.80 provisionally, image 0.992). Both searches use the same embedding
+cutoff (video 0.80 provisionally, image 0.95). Both searches use the same embedding
 model with separate query representations. Video eligibility retains the existing explicitly authored contentLanguage match:
 packages omitting that optional metadata have no eligible videos, without inferring a
 language or changing their package files. Missing packages, malformed language, and catalog
