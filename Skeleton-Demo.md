@@ -8,7 +8,10 @@ body or hand positions.
 A left palette offers Cube (square icon) and Pyramid (triangle icon), with the
 active figure on the right. Initially neither is selected. Place camera-tracked
 thumb/index fingertips over a button and pinch, with the middle finger apart;
-both tips must hit the button. Open before selecting again. Click, touch and
+both tips must hit the button. Opening anywhere in the preview arms selection;
+closing just before reaching the button keeps it armed until selection succeeds.
+Open before selecting again. Body/hand tracking lines appear above the icons,
+with the camera image behind them. Click, touch and
 keyboard activation are also supported. Palette space consumes gestures without
 rotating or resizing. A second hand does not take over while the controlling
 hand remains identifiable.
