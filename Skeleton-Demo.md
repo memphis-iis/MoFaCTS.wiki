@@ -5,16 +5,21 @@ body landmarks plus detailed tracking of both hands and all five fingers.
 Each hand has 21 landmarks. It does not score movements, record video, or save
 body or hand positions.
 
-A left palette offers Cube (square icon) and Pyramid (triangle icon), with the
-active figure on the right. Initially neither is selected. Place camera-tracked
+A left palette offers Cube and Pyramid as miniature labeled 3D wireframes,
+using the same exact geometry, projection, solid/faded dashed edges, midpoint
+equality ticks, and AB annotation as the active figure on the right. Initially neither is selected. Place camera-tracked
 thumb/index fingertips over a button and pinch, with the middle finger apart;
-both tips must hit the button. Opening anywhere in the preview arms selection;
+the center between those tips must hit the button. Opening anywhere in the preview arms selection;
 closing just before reaching the button keeps it armed until selection succeeds.
-Open before selecting again. Body/hand tracking lines appear above the icons,
-with the camera image behind them. Click, touch and
+Open before selecting again. Brief tracking loss preserves the open/consumed pinch latch while clearing
+motion references, so a held pinch cannot repeat and an opening is not lost.
+Body/hand tracking lines appear above the icons, with the camera image behind them. Click, touch and
 keyboard activation are also supported. Palette space consumes gestures without
-rotating or resizing. A second hand does not take over while the controlling
-hand remains identifiable.
+rotating or resizing. Rotation/resizing retain the controlling hand while it
+remains identifiable. Either valid hand can select a figure from the palette;
+an accepted selection transfers control and establishes a fresh reference.
+The existing status area explains blocked targeting, reopening, middle-finger
+separation, and missing or uncertain hand tracking.
 
 Away from the palette, spread thumb, index and middle tips about an inch apart.
 The figure follows their full orientation: both tilt and twist rotate it at
@@ -29,6 +34,10 @@ are A-H; pyramid A-D surround its square base with E at the apex. All edges star
 at 1 unit, and the AB label updates on resizing. Pyramid height is 1/sqrt(2), with
 its volume centroid one-quarter of that height above the base. A fixed
 orthographic view fits maximum size; text and ticks retain screen-sized dimensions.
+Letters and the AB annotation have fixed 3D anchors that rotate and scale with
+the solid. Text stays upright; labels are not rearranged to avoid overlaps or
+clamped independently at viewport edges. Anchors that project to the same
+screen position can overlap.
 
 Slow movements apply, fast movements are ignored, and the next slower increment
 resumes immediately without holding still or replaying motion. Each mode/hand
@@ -41,9 +50,15 @@ triangle, lost/ambiguous hand, or tracking gap requires a new reference
 observation, followed by immediate evaluation of the next movement.
 Motion thresholds are prototype defaults that need physical-camera tuning.
 Rotation enters at all pairwise fingertip distances >=25.4 mm and exits below
-20 mm. Triple pinch enters at all distances <=12 mm and exits above 18 mm.
-Selection closes thumb-index distance at 12 mm and reopens at 20 mm, with the
-middle finger >=25.4 mm from both. Distances are model estimates, not calibrated
+20 mm, subject to triple-pinch priority. Both pinches close at 50% of estimated
+3D palm width and open at 70%. Palm width uses the index and little-finger base
+landmarks. Selection uses the thumb-index gap, with the middle finger more than
+50% of palm width from both. Triple pinch uses the largest of the three gaps
+and takes priority over selection and rotation. Markers need not touch: for a
+60 mm estimated palm width, the thresholds are 30 mm and 42 mm. These ratios are
+prototype values to tune through physical use. Finite palm landmarks can extend
+past a preview edge while all three fingertips remain visible.
+Distances are model estimates, not calibrated
 physical measurements.
 The speed cutoffs are now three times the initial demo values: 720 degrees/s
 for turning, 6 palm widths/s for screen movement, and 4.5/s for apparent-size
