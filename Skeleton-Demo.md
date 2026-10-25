@@ -5,17 +5,31 @@ body landmarks plus detailed tracking of both hands and all five fingers.
 Each hand has 21 landmarks. It does not score movements, record video, or save
 body or hand positions.
 
-A shaded cube and labeled XYZ axes appear over the preview. The cube is offset
-from the axes' origin. The cube and axes rotate together around that origin;
-the cube's coordinates and orientation relative to the axes stay fixed, and
-the labels follow the rotating axes. Spread your thumb, index fingertip,
-and middle fingertip; the first valid hand acquires
-control. Turn your hand to rotate the cube and axes. Tilting the finger plane changes the
-rotation axis. Movements below the speed cutoffs rotate it; faster movements
-are ignored. The very next slower movement resumes rotation without holding
-still or replaying the ignored motion. Reversals follow the same speed rule.
-A second hand
-does not take over while the controlling hand remains identifiable.
+A left palette offers Cube (square icon) and Pyramid (triangle icon), with the
+active figure on the right. Initially neither is selected. Place camera-tracked
+thumb/index fingertips over a button and pinch, with the middle finger apart;
+both tips must hit the button. Open before selecting again. Click, touch and
+keyboard activation are also supported. Palette space consumes gestures without
+rotating or resizing. A second hand does not take over while the controlling
+hand remains identifiable.
+
+Away from the palette, spread thumb, index and middle tips about an inch apart.
+The figure follows their full orientation: both tilt and twist rotate it at
+1:1 gain about its solid-volume centroid. Triple pinch all three tips, then move
+up to increase edge length/display size or down to decrease them. A quarter of
+the preview height doubles/halves length, within 0.25-4 units. Rotation stays
+unchanged during resizing. Each figure remembers its own rotation and size.
+
+Both are exact labeled wireframes with solid visible edges, 30%-opacity dashed
+hidden edges, matching midpoint equality ticks, and no XYZ axes. Cube letters
+are A-H; pyramid A-D surround its square base with E at the apex. All edges start
+at 1 unit, and the AB label updates on resizing. Pyramid height is 1/sqrt(2), with
+its volume centroid one-quarter of that height above the base. A fixed
+orthographic view fits maximum size; text and ticks retain screen-sized dimensions.
+
+Slow movements apply, fast movements are ignored, and the next slower increment
+resumes immediately without holding still or replaying motion. Each mode/hand
+change establishes a fresh reference. Triple pinch takes priority over selection.
 
 Lowering the hand quickly disengages through screen movement. Apparent hand-size
 changes provide only a coarse cue for movement toward/away from the camera;
@@ -23,6 +37,11 @@ hand-centered 3D landmarks are not room-position measurements. An unstable finge
 triangle, lost/ambiguous hand, or tracking gap requires a new reference
 observation, followed by immediate evaluation of the next movement.
 Motion thresholds are prototype defaults that need physical-camera tuning.
+Rotation enters at all pairwise fingertip distances >=25.4 mm and exits below
+20 mm. Triple pinch enters at all distances <=12 mm and exits above 18 mm.
+Selection closes thumb-index distance at 12 mm and reopens at 20 mm, with the
+middle finger >=25.4 mm from both. Distances are model estimates, not calibrated
+physical measurements.
 The speed cutoffs are now three times the initial demo values: 720 degrees/s
 for turning, 6 palm widths/s for screen movement, and 4.5/s for apparent-size
 change. There is no hold-still timer, separate reconnection speed threshold,
@@ -41,9 +60,18 @@ existing completion state is the only saved information. Leaving the unit or
 switching to another tab stops the camera and tracking. Return and choose Start
 camera to resume the display.
 Stopping, switching, or hiding the camera clears gesture acquisition but retains
-the cube's displayed orientation within the mounted unit. Leaving the unit
-discards it. Only the previous gesture sample and its timestamp are kept
-in browser memory; nothing is recorded or uploaded.
+both figures' displayed orientations and lengths within the mounted unit.
+Leaving discards them. Only current landmarks, a previous gesture reference,
+pinch recognition, and per-figure transforms/lengths exist in browser memory;
+nothing is recorded or uploaded.
+
+**Camera** and **Wireframe** visibility buttons are independent. Camera hides
+the video view; Wireframe hides the body/hand tracking lines and dots. The
+geometric figure remains visible in all four combinations. Hiding either or
+both keeps capture and gesture tracking running; **Stop camera** releases it.
+Both visibility settings initially start On and persist across camera restarts
+and switching until this demo unit is left. Pressed states are announced and
+the buttons work with the keyboard.
 
 **Start camera** opens the default/preferred camera, including desktop webcams
 that do not identify themselves as front or rear cameras. **Switch camera**
@@ -58,18 +86,26 @@ The lesson heading appears once in the application header. Small side margins,
 buttons, colors, and typography follow the main application's theme. The preview
 uses the remaining screen space and shrinks proportionally to fit both width and
 height, preserving the complete video and overlay without a scrollbar.
+The controls, demonstration canvas, and figure palette use the shared `card`
+style, including theme-controlled surface, border and rounding. The application
+theme also owns toggle/selection buttons and the figure's text/accent colors.
 
 Both models run in the browser using locally hosted assets. No camera images or
 body positions are transmitted. Hidden joints may have no overlay; inferred
 depth is not a calibrated room measurement. The demo's labels are English.
-Three.js renders the cube locally and is loaded only for this demo. WebGL2 is
-required; a graphics failure stops the camera and shows an explicit error.
+Three.js math projects both figures into a theme-owned SVG display loaded only
+for this demo. No WebGL context is required. Display loading/projection failure
+stops the camera and shows an explicit error.
 The distributed MIT notice is at `/licenses/three-LICENSE.txt`.
 
 For acceptance, try both hands with repeated slow/fast/slow strokes, lowering
-the hand, finger bending, and movement toward the camera. Confirm the cube stays
+the hand, finger bending, and movement toward the camera. Confirm the figure stays
 still during fast movement and resumes immediately on slower movement without jumping. Automated synthetic and
 layout checks do not establish physical gesture quality.
+Also test both palette targets, full-plane tilt, approximate-inch spread, triple
+pinch resizing in both directions, size-limit reversal and per-figure restoration.
+Automated browser checks cover all four layer combinations while retaining the
+camera stream and gesture control, plus Default/Dark Industrial card styling.
 
 Implementation, setup, reuse boundaries, and verification commands are documented
 in the application repository's `docs/skeleton-demo.md`.
