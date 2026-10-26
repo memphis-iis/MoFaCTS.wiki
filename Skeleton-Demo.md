@@ -1,29 +1,28 @@
 # Skeleton Demo
 
 The standalone skeleton demo displays a live camera view with estimated
-body landmarks plus detailed tracking of both hands and all five fingers.
+hand landmarks and connections for both hands and all five fingers.
+The full-body wireframe is not drawn.
 Each hand has 21 landmarks. It does not score movements, record video, or save
 body or hand positions.
 
 A left palette offers Cube and Pyramid as miniature labeled 3D wireframes,
 using the same exact geometry, projection, solid/faded dashed edges, midpoint
-equality ticks, and AB annotation as the active figure on the right. Initially neither is selected. Place camera-tracked
-thumb/index fingertips over a button and pinch, with the middle finger apart;
-the center between those tips must hit the button. Opening anywhere in the preview arms selection;
-closing just before reaching the button keeps it armed until selection succeeds.
-Open before selecting again. Brief tracking loss preserves the open/consumed pinch latch while clearing
-motion references, so a held pinch cannot repeat and an opening is not lost.
-Body/hand tracking lines appear above the icons, with the camera image behind them. Click, touch and
+equality ticks, and AB annotation as the active figure on the right. Initially neither is selected. Place the midpoint of your thumb and index fingertips anywhere inside a figure
+button. Whenever those fingertips are pinched, that button selects immediately.
+No prior opening or closing motion is required. Keep the pinch held while moving
+between buttons to switch figures. Middle-finger position does not block selection;
+a three-finger pinch over a button also selects it. Tracking reacquisition accepts
+an already pinched hand immediately. Selection preserves each figure's size and rotation.
+Hand tracking lines appear above the icons, with the camera image behind them. Click, touch and
 keyboard activation are also supported. Palette space consumes gestures without
 rotating or resizing. Rotation/resizing retain the controlling hand while it
 remains identifiable. Either valid hand can select a figure from the palette;
 an accepted selection transfers control and establishes a fresh reference.
-The existing status area explains blocked targeting, reopening, middle-finger
-separation, and missing or uncertain hand tracking.
+The existing status area explains targeting, pinch distance, and missing or uncertain hand tracking.
 
-Away from the palette, spread thumb, index and middle tips about an inch apart.
-The figure follows their full orientation: both tilt and twist rotate it at
-1:1 gain about its solid-volume centroid. Triple pinch all three tips, then move
+Away from the palette, extend and spread thumb, index, and middle fingers.
+The figure follows their fingertip triangle in all three rotation axes, with smoothing. Triple pinch all three tips, then move
 up to increase edge length/display size or down to decrease them. A quarter of
 the preview height doubles/halves length, within 0.25-4 units. Rotation stays
 unchanged during resizing. Each figure remembers its own rotation and size.
@@ -41,23 +40,32 @@ screen position can overlap.
 
 Slow movements apply, fast movements are ignored, and the next slower increment
 resumes immediately without holding still or replaying motion. Each mode/hand
-change establishes a fresh reference. Triple pinch takes priority over selection.
+change establishes a fresh reference. Button selection takes priority inside the palette; triple pinch activates resizing outside it.
 
 Lowering the hand quickly disengages through screen movement. Apparent hand-size
 changes provide only a coarse cue for movement toward/away from the camera;
-hand-centered 3D landmarks are not room-position measurements. An unstable finger
-triangle, lost/ambiguous hand, or tracking gap requires a new reference
-observation, followed by immediate evaluation of the next movement.
-Motion thresholds are prototype defaults that need physical-camera tuning.
-Rotation enters at all pairwise fingertip distances >=25.4 mm and exits below
-20 mm, subject to triple-pinch priority. Both pinches close at 50% of estimated
-3D palm width and open at 70%. Palm width uses the index and little-finger base
-landmarks. Selection uses the thumb-index gap, with the middle finger more than
-50% of palm width from both. Triple pinch uses the largest of the three gaps
-and takes priority over selection and rotation. Markers need not touch: for a
-60 mm estimated palm width, the thresholds are 30 mm and 42 mm. These ratios are
-prototype values to tune through physical use. Finite palm landmarks can extend
-past a preview edge while all three fingertips remain visible.
+hand-centered 3D landmarks are not room-position measurements.
+
+Rotation uses an ordered 3D triangle of thumb, index, and middle fingertips.
+All three fingers must be extended: each base-to-tip distance must be at least
+90% of its three-segment joint-chain length. This uses world coordinates, not
+screen direction. Rotation enters when every fingertip pair is at least 25.4 mm
+apart and exits below 20 mm. A triangle area ratio below 0.08 disables rotation;
+a normalized side-proportion change above 0.12 rejects that movement.
+The full relative orientation includes tilt and twist. A 100 ms time-constant
+spherical orientation filter reduces jitter while retaining slow movement.
+Resizing only requires the three tips together, with no finger-extension check.
+Outside the palette, triple pinch takes priority over rotation. Ambiguous directions, tracking gaps over 250 ms,
+mode/owner changes, and rejected motion establish a fresh smoothing reference.
+Angular speed above 720 degrees/s, translation above 6 palm widths/s, or apparent
+size change above 4.5/s is ignored without replaying that movement.
+Selection accepts a thumb-index gap up to 60% of estimated 3D palm width,
+independently of prior frames or middle-finger spacing. Triple pinch activates
+resizing immediately at 50% and remains active up to 70% to avoid mode jitter.
+Its first observation establishes the position from which up/down movement changes size;
+there is no arming step, opening requirement, or dwell timer. Palm width is measured between index
+and little-finger bases in 3D, so ratios do not directly use foreshortened 2D
+camera distances. For a 60 mm palm, selection accepts a 36 mm estimated gap. These are model estimates requiring physical testing.
 Distances are model estimates, not calibrated
 physical measurements.
 The speed cutoffs are now three times the initial demo values: 720 degrees/s
@@ -72,7 +80,7 @@ in `C:\dev\mofacts_config\Skeleton Demo`. It contains exactly one demo unit and 
 empty stimulus file, with no questions or placeholder answers.
 
 Use HTTPS or localhost. Choose **Start camera**, allow camera access, and move
-your head, shoulders, and arms to inspect alignment. **Stop camera** releases the
+your hands and fingers to inspect alignment. **Stop camera** releases the
 camera; **Continue** finishes the unit through normal lesson progression. That
 existing completion state is the only saved information. Leaving the unit or
 switching to another tab stops the camera and tracking. Return and choose Start
@@ -80,11 +88,11 @@ camera to resume the display.
 Stopping, switching, or hiding the camera clears gesture acquisition but retains
 both figures' displayed orientations and lengths within the mounted unit.
 Leaving discards them. Only current landmarks, a previous gesture reference,
-pinch recognition, and per-figure transforms/lengths exist in browser memory;
+and per-figure transforms/lengths exist in browser memory;
 nothing is recorded or uploaded.
 
 **Camera** and **Wireframe** visibility buttons are independent. Camera hides
-the video view; Wireframe hides the body/hand tracking lines and dots. The
+the video view; Wireframe hides the hand tracking lines and dots. The
 geometric figure remains visible in all four combinations. Hiding either or
 both keeps capture and gesture tracking running; **Stop camera** releases it.
 Both visibility settings initially start On and persist across camera restarts
@@ -120,10 +128,31 @@ For acceptance, try both hands with repeated slow/fast/slow strokes, lowering
 the hand, finger bending, and movement toward the camera. Confirm the figure stays
 still during fast movement and resumes immediately on slower movement without jumping. Automated synthetic and
 layout checks do not establish physical gesture quality.
-Also test both palette targets, full-plane tilt, approximate-inch spread, triple
+Also test both palette targets, three-finger tilt and twist, extended three-finger gesture, triple
 pinch resizing in both directions, size-limit reversal and per-figure restoration.
 Automated browser checks cover all four layer combinations while retaining the
 camera stream and gesture control, plus Default/Dark Industrial card styling.
 
 Implementation, setup, reuse boundaries, and verification commands are documented
 in the application repository's `docs/skeleton-demo.md`.
+
+
+### Partial hand visibility
+
+Fingertip validation is specific to each gesture: button selection requires thumb
+and index; rotation and resizing require thumb, index, and middle. Rotation also
+requires finite joint estimates for those three fingers to check extension.
+A missing middle fingertip does not block button selection. Missing ring or little
+fingertips do not block these gestures. Each gesture requires its own tips in view.
+Palm estimates and confident hand identity remain necessary for scale and motion
+continuity; the tracker must still detect a hand. Missing points are not fabricated.
+Losing a required point stops that gesture; reacquiring it establishes a fresh
+motion reference, so rotation or resizing does not jump. Button selection remains
+immediate. Synthetic tests cover missing/invalid points and all four frame edges;
+physical camera reliability still requires testing with the actual device.
+
+
+The **Wireframe** toggle shows or hides only hand landmark dots and connections.
+Body landmarks are not rendered. Camera visibility, figure visibility, and gesture
+controls keep their existing behavior. This display change does not change the
+tracking service's model loading or inference contract.
