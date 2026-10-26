@@ -9,7 +9,9 @@ body or hand positions.
 A left palette offers Cube and Pyramid as miniature labeled 3D wireframes,
 using the same exact geometry, projection, solid/faded dashed edges, midpoint
 equality ticks, and AB annotation as the active figure on the right. Initially neither is selected. Place the midpoint of your thumb and index fingertips anywhere inside a figure
-button. Whenever those fingertips are pinched, that button selects immediately.
+button. The compact buttons use half-spacing padding and translucent theme-colored
+backgrounds so the camera remains visible behind fully opaque icons and labels.
+Whenever those fingertips are pinched, that button selects immediately.
 No prior opening or closing motion is required. Keep the pinch held while moving
 between buttons to switch figures. Middle-finger position does not block selection;
 a three-finger pinch over a button also selects it. Tracking reacquisition accepts
@@ -21,8 +23,8 @@ remains identifiable. Either valid hand can select a figure from the palette;
 an accepted selection transfers control and establishes a fresh reference.
 The existing status area explains targeting, pinch distance, and missing or uncertain hand tracking.
 
-Away from the palette, extend and spread thumb, index, and middle fingers.
-The figure follows their fingertip triangle in all three rotation axes, with smoothing. Triple pinch all three tips, then move
+Away from the palette, turn your palm. The figure follows the palm plane in all
+three rotation axes with smoothing; no finger pose is required. Triple pinch all three tips, then move
 up to increase edge length/display size or down to decrease them. A quarter of
 the preview height doubles/halves length, within 0.25-4 units. Rotation stays
 unchanged during resizing. Each figure remembers its own rotation and size.
@@ -46,26 +48,36 @@ Lowering the hand quickly disengages through screen movement. Apparent hand-size
 changes provide only a coarse cue for movement toward/away from the camera;
 hand-centered 3D landmarks are not room-position measurements.
 
-Rotation uses an ordered 3D triangle of thumb, index, and middle fingertips.
-All three fingers must be extended: each base-to-tip distance must be at least
-90% of its three-segment joint-chain length. This uses world coordinates, not
-screen direction. Rotation enters when every fingertip pair is at least 25.4 mm
-apart and exits below 20 mm. A triangle area ratio below 0.08 disables rotation;
-a normalized side-proportion change above 0.12 rejects that movement.
-The full relative orientation includes tilt and twist. A 100 ms time-constant
-spherical orientation filter reduces jitter while retaining slow movement.
-Resizing only requires the three tips together, with no finger-extension check.
+Rotation uses the wrist and index/little-finger base landmarks (0, 5, 17) in
+estimated 3D world coordinates. These define a palm plane and an in-plane axis,
+independent of fingertip positions, finger extension, or fingertip overlap.
+A palm triangle area ratio below 0.08 disables rotation; a normalized side-proportion
+change above 0.12 rejects that movement. The full relative orientation includes
+tilt and twist. Forward/backward wrist tilt is reversed about the camera-horizontal
+axis; side-to-side turning and clockwise/counterclockwise rotation keep their
+existing directions. This mapping is applied after smoothing in both mirrored
+and unmirrored views. A One Euro-style adaptive spherical orientation filter uses a 225 ms resting
+time constant and reduces it toward 100 ms during deliberate turns. Signed 3D angular
+velocity is low-pass filtered at 1 Hz before its magnitude sets the orientation
+cutoff (base 0.707 Hz plus 1 Hz per rad/s, capped at 1.592 Hz). Filtering the velocity
+vector lets alternating jitter cancel instead of automatically accelerating the filter.
+Both filters use elapsed-time exponential integration; orientation follows the shortest
+3D rotation without Euler-angle averaging or a dead zone. This is an SO(3) adaptation
+of the [One Euro filter](https://gery.casiez.net/publications/CHI2012-casiez.pdf), with a
+bounded cutoff. It does not predict motion or interpolate display frames between observations.
+Resizing requires the three fingertips together and takes priority over palm rotation.
 Outside the palette, triple pinch takes priority over rotation. Ambiguous directions, tracking gaps over 250 ms,
-mode/owner changes, and rejected motion establish a fresh smoothing reference.
+mode/owner changes, and rejected motion establish a fresh smoothing reference and clear the angular-velocity estimate.
 Angular speed above 720 degrees/s, translation above 6 palm widths/s, or apparent
 size change above 4.5/s is ignored without replaying that movement.
-Selection accepts a thumb-index gap up to 60% of estimated 3D palm width,
+Selection accepts a thumb-index gap up to 80% of estimated 3D palm width,
 independently of prior frames or middle-finger spacing. Triple pinch activates
-resizing immediately at 50% and remains active up to 70% to avoid mode jitter.
+resizing immediately at 80% and remains active up to 95% to avoid mode jitter.
 Its first observation establishes the position from which up/down movement changes size;
 there is no arming step, opening requirement, or dwell timer. Palm width is measured between index
 and little-finger bases in 3D, so ratios do not directly use foreshortened 2D
-camera distances. For a 60 mm palm, selection accepts a 36 mm estimated gap. These are model estimates requiring physical testing.
+camera distances. For a 60 mm palm, both selection and resizing accept gaps up to 48 mm (all three pairs for resizing).
+Fingertips do not need to touch or press together. These are model estimates requiring physical testing.
 Distances are model estimates, not calibrated
 physical measurements.
 The speed cutoffs are now three times the initial demo values: 720 degrees/s
@@ -128,7 +140,7 @@ For acceptance, try both hands with repeated slow/fast/slow strokes, lowering
 the hand, finger bending, and movement toward the camera. Confirm the figure stays
 still during fast movement and resumes immediately on slower movement without jumping. Automated synthetic and
 layout checks do not establish physical gesture quality.
-Also test both palette targets, three-finger tilt and twist, extended three-finger gesture, triple
+Also test both palette targets, palm tilt and twist, palm rotation, triple
 pinch resizing in both directions, size-limit reversal and per-figure restoration.
 Automated browser checks cover all four layer combinations while retaining the
 camera stream and gesture control, plus Default/Dark Industrial card styling.
@@ -139,11 +151,11 @@ in the application repository's `docs/skeleton-demo.md`.
 
 ### Partial hand visibility
 
-Fingertip validation is specific to each gesture: button selection requires thumb
-and index; rotation and resizing require thumb, index, and middle. Rotation also
-requires finite joint estimates for those three fingers to check extension.
-A missing middle fingertip does not block button selection. Missing ring or little
-fingertips do not block these gestures. Each gesture requires its own tips in view.
+Validation is specific to each gesture: button selection requires thumb and index
+tips; resizing requires thumb, index, and middle tips. Palm rotation needs no
+fingertips, only usable wrist and index/little-knuckle estimates. Missing, invalid,
+or off-screen fingertips do not block palm rotation. Missing middle fingertips
+do not block button selection. Pinches require their own fingertips in view.
 Palm estimates and confident hand identity remain necessary for scale and motion
 continuity; the tracker must still detect a hand. Missing points are not fabricated.
 Losing a required point stops that gesture; reacquiring it establishes a fresh
