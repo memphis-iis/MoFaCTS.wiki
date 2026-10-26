@@ -1,5 +1,22 @@
 # SPARC Instructional Cycle Specification
 
+## Conversation turn markers, October 25, 2026
+
+Categorized SPARC conversations label instructional turns **Turn 1**, **Turn 2**,
+and so on using the interface locale. Feedback closes each turn; the next instruction
+or student choice begins the next one. Labels are presentation-only and reconstruct
+on resume without new saved fields or changes to assessment counts. Completed
+feedback does not create an empty trailing heading. The conversation reserves
+scrollbar space and applies resize-driven following and Progress clearance before
+paint to avoid intermediate scroll positions and width changes.
+
+Saved-conversation restoration uses the retained-history snapshot to hold the initial
+conversation hidden and inert until content checks and image decoding settle. It then
+reveals the same mounted nodes after layout; the existing loading status is shown while
+preparing them. Failures remain inline and failed figures still block their questions.
+New tutor output retains progressive rendering. This also covers a saved first question
+with no learner answer and requires no stored-data changes.
+
 ## Image generation model, October 24, 2026
 
 New SPARC images use Nano Banana 2 (`google/gemini-3.1-flash-image-preview`)
