@@ -1,5 +1,13 @@
 # SPARC Instructional Cycle Specification
 
+## Lesson execution access, October 26, 2026
+
+Execution uses server-verified lesson access for both dynamic-instruction policies. The existing enrollment, released-assignment and experiment-membership resolver owns access. Course execution uses the learner’s durable assignment context. Authentication alone, a client policy label or a retained history row does not grant execution access. Administrators retain author testing; participants are never promoted to administrators.
+
+Runtime provider calls, own-history writes, shared retrieval/components and private/canonical media reads enforce that boundary. Editing, library inspection/curation/deletion, server credentials, unrelated private assets and other learners’ records retain their administrative or ownership restrictions. Fresh sessions resolve lesson credentials on the server without requiring an earlier history row; raw credential-returning permissions are not broadened.
+
+Automatic demos and directly provisioned participants in server-marked demo lessons share 24-hour expiry and the existing 60 AI calls/hour per account and IP limit. Ordinary enrolled learners are not classified as demo accounts. Runtime failures dismiss the loading overlay and display an accessible retry message. The implementation is recorded in application commit 0235180948eb59d66dbe8a9c9139c93eb2282a25. Full Meteor verification on October 26 passed 803 server tests and 1,160 client tests, with 15 and 7 pending respectively. Production release evidence is tracked separately.
+
 ## Conversation turn markers, October 25, 2026
 
 Categorized SPARC conversations label instructional turns **Turn 1**, **Turn 2**,
@@ -653,7 +661,7 @@ Start with separate new versions of the one Confidence Interval test package for
 
 ### Inherited cycle and numerical contract
 
-The supported categorized policies are `dynamic-instruction-student-v2` and `dynamic-instruction-agent-v2`, implemented in `learning-components/units/sparcsession/sparcDynamicInstructionRules.ts`. Retain its admin-only delivery and server authorization; client visibility is not authorization. Resolve new version identities through existing contracts without reinterpreting saved attempts. Inherit the family's evaluation, separate feedback production, target transitions, and completion behavior. Feedback for the accepted response precedes either instructional selection or terminal handling, using the existing assessment without a second scoring call. Feedback may explain the correction but does not ask another learner question or choose the instructional move. Its accepted node supplies readiness through existing production conditions; no additional feedback state machine is introduced. Both conditions stop under their existing dynamic completion conditions; the KC remains independently selectable before completing the instructional choices. A combined Next KC submission binds the selected move to the saved offered next target without an intervening menu or assessment, and does not introduce indefinite completed-target practice.
+The supported categorized policies are `dynamic-instruction-student-v2` and `dynamic-instruction-agent-v2`, implemented in `learning-components/units/sparcsession/sparcDynamicInstructionRules.ts`. Authorize execution through server-verified lesson membership for enrolled students and demo participants; client visibility is not authorization. Keep library administration, credentials, unrelated private assets and other-user records restricted. Resolve new version identities through existing contracts without reinterpreting saved attempts. Inherit the family's evaluation, separate feedback production, target transitions, and completion behavior. Feedback for the accepted response precedes either instructional selection or terminal handling, using the existing assessment without a second scoring call. Feedback may explain the correction but does not ask another learner question or choose the instructional move. Its accepted node supplies readiness through existing production conditions; no additional feedback state machine is introduced. Both conditions stop under their existing dynamic completion conditions; the KC remains independently selectable before completing the instructional choices. A combined Next KC submission binds the selected move to the saved offered next target without an intervening menu or assessment, and does not introduce indefinite completed-target practice.
 
 Initial operational knowledge and the expectation floor remain 0.2, OET remains fixed at probability 0.8, and selection temperature is 0.2. For an eligible move on the already selected target, `utility = -abs(expectancyLogit + assistance - logit(0.8))`, and its Boltzmann probability is `exp(utility / T) / sum(exp(eligibleUtility / T))`, evaluated with numerically stable softmax. Here `expectancyLogit` is the existing history-derived, floored learner estimate, `assistance` is the complete-move logit value in the approved table, and `T` is selection temperature, separate from LLM generation temperature. Exact utility ties receive equal probability. There is no OET ramp or salience term in this extension.
 
@@ -786,7 +794,7 @@ returns no video ID and never chooses among catalog resources.
 The actual returned resource grounds the explanation and question. A video transcript
 cannot establish unseen visual details. New visual requests follow this ordering even
 when cached rich primitives exist. Accepted learner decisions resume their original
-resource; an interrupted image generation retains its saved brief. The existing admin-only
+resource; an interrupted image generation retains its saved brief. The lesson-authorized
 visual resolver shares the authenticated OpenRouter rate limit. No live video search,
 transcript segmentation, visual inspection, or frame-analysis pipeline runs in instruction.
 Private incomplete supported prompts retain their image-only behavior.
@@ -796,7 +804,7 @@ controls. History retains the selected clip and question; administrative deletio
 prevents reuse and displays **Administrative removal** on reload without rewriting learner records. A playback failure is
 reported inline and does not silently replace the clip or advance the lesson.
 
-This first version remains admin-only. Credential-free contracts and app checks are
+Catalog preparation, browsing and curation remain admin-only. Authorized lesson participants may use saved video resources through the runtime resolver. Credential-free contracts and app checks are
 separate from live catalog/playback acceptance. See the repository's
 [video setup and implementation contract](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/sparc-instructional-cycle.md#optional-youtube-video-catalog)
 for server-only keys, preparation behavior, operating bounds, and verification commands.
