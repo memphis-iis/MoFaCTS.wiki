@@ -249,13 +249,19 @@ for flat, grouped, and reloaded instruction nodes.
 
 ## October 20 efficiency revision
 
-This revision supersedes earlier full-target assessment and feedback-before-selection
-descriptions below. Assessment uses the current expectation KC plus its three strongest
+Evaluation rules belong to the selected production rule set. For the agent and student
+instructional-cycle rule sets, this revision supersedes earlier full-target assessment
+and feedback-before-selection descriptions below. Assessment uses the current expectation KC plus its three strongest
 graph neighbors. Up to four misconceptions are ranked by embedding similarity to that
 KC, with an active misconception retained within the budget. The provider caches up to four
 sets of authored-text embeddings in memory, keyed by account, lesson, model, and exact text. No learner
 answers enter these vectors. Unassessed scores and evidence carry forward; distant
 transfer may therefore be detected later rather than on the current turn.
+
+AutoTutor's progressive-scaffolding production rules retain full authored-rubric
+evaluation in one assessment request, without a current-KC prerequisite or assessment
+embeddings. The shared SPARC scoring adapter follows the runtime's rule-set selection;
+the bounded evaluation above is not a framework-wide SPARC rule.
 
 Agent feedback and instruction generation overlap after durable assessment.
 Authorized SPARC provider calls release the connection's DDP queue before awaiting

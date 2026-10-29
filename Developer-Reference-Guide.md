@@ -270,6 +270,8 @@ Core flow:
 
 The machine distinguishes idle, presentation, awaiting input, review/study, feedback, transition, video, and error phases. Exact state names and nested transitions live in `machine/constants.ts` and the `contentRuntimeMachine*` files; inspect those definitions before sending an event or adding a guard.
 
+Fade-out completion belongs to an invoked actor in `transition.fadingOut`. The app injects a DOM-bound wait that observes the outgoing element's opacity animation and verifies its hidden final state. The machine's `onDone` guards perform the existing prepared-card handoff or clearing; `onError` handles genuine animation/element failures. State exit aborts the wait, so a late completion cannot advance another card. A wall-clock deadline must not classify browser rendering throttling as a lesson failure. Configured zero-duration fades complete after the DOM update confirms the outgoing card is hidden. The CSS theme, history finalization order, and next-card selection contracts are unchanged. Native transition events remain diagnostic and cannot separately commit a trial.
+
 Use these rules when editing trial behavior:
 
 - input should only be accepted in input-accepting states
