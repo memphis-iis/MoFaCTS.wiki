@@ -27,11 +27,13 @@ MoFaCTS stores learning and course operations data in MongoDB collections (see `
 
 The [Data Output](Data-Output) page describes the current exports and their ownership boundaries. Authenticated learners can download their own history. Content owners can export learner history for their own lessons; teacher/admin role, public visibility and shared access alone do not grant that permission. This flow does not offer class-based export. A column labeled `Anon Student Id` can contain the account username and must not be assumed anonymous.
 
+Owned-lesson export preparation sorts projected history in private temporary files on the application server. Those files contain sensitive learner data and require the same storage protections as the export. The application removes each run on completion, failure or cancellation; startup cleanup removes marked runs whose process is no longer alive. Download links expire after five minutes, can be used once and must not be shared. This operational cleanup does not establish a research-data retention policy.
+
 AI tutoring and AI-assisted authoring send the applicable prompts, source material and dialogue context to the configured provider. Speech features can send audio or text to their configured service. Document these external data flows, provider terms and retention choices in the institutional review. Saved Profile and administrator provider keys are encrypted in server storage, but usable personal keys can be supplied to the authenticated browser for authorized requests; do not describe this as keeping all credentials exclusively on the server.
 
 Prolific participation records contain participant, study and submission identities, and authorized history exports include those columns. Return links grant private participant entry and must not be shared. Public demonstration sessions have a separate 24-hour expiry and cleanup policy; that policy does not delete ordinary learner accounts or establish a research retention schedule. The gaze prototype does not record gaze samples or camera video.
 
-Browser diagnostics can contain learner answers and dialogue excerpts when an administrator enables logging. Persisted citation warnings are text-free, but that does not make captured browser logs text-free. Treat diagnostic exports, backups and screenshots according to the same data plan.
+SPARC citation and speech-recognition browser diagnostics omit learner answers, quotations, transcripts and dialogue excerpts even when administrator logging is enabled. They retain structural counts, timings and outcomes; persisted citation warnings remain text-free. Saved learner history and provider requests still carry the content required by their respective contracts. Treat diagnostic captures, backups and screenshots according to the institutional data plan.
 
 ## Data Lifecycle Checklist for IRB Protocols
 

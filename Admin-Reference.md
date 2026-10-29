@@ -41,6 +41,8 @@ Click a thumbnail to inspect it above the grid; the selected thumbnail is highli
 
 Image inspection retains the saved description, creation date and generator model. Click the inspected image to open its full-size view in a new browser tab, where normal browser zoom is available. Full-size viewing follows the existing authorization and security policy; see the [image-access contract](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/theme-presentation.md#library-image-access). **Delete** removes the image, its saved assets and support entries that depend on it. Video deletion likewise removes dependent support. **Revise image** accepts an administrator's PNG, JPEG, or WebP file of at most 8 MB; review its preview and description before **Save revision**. Use a replacement that serves the same instructional need. Replacement keeps one current catalog entry. No earlier image copies are retained.
 
+Bulk uploaded-file deletion follows the same removal contract for SPARC teaching images, including generated images without a library entry. It preserves learner decisions, history and model values, records administrative removal, and removes dependent content before image files. Unrelated standalone text and video library entries remain outside the bulk uploaded-file operation.
+
 The library follows the selected theme's fonts, text size, spacing, card surfaces, corner radii, and controls. Images and text can belong to the same semantic group. Topic and subgroup counts are selected automatically using the same clustering method at both levels. The hierarchy stops after two levels. Singleton topics are allowed; a topic with no supported split has one subgroup. Additions and deletions invalidate grouping; deletion removes the content from future retrieval. Topic and subgroup labels use the model and key configured in the Admin Control Panel, so rebuilding labels makes provider requests while subsequent visits use the saved grouping.
 
 Retrieval uses the same canonical instructional-need encoding for saving and lookup, with embedding similarity deciding meaning and component type plus question response format restricting candidates. Question repetition compares embeddings of question text with earlier question text. There is no exact-context or calibration gate. See the [SPARC instructional specification](SPARC-Instructional-Cycle-Specification) for the shared representation, operating cutoffs, resume behavior, and dated verification evidence.
@@ -51,7 +53,7 @@ Before deployment, run **Deployment Readiness** in Admin Tests and require `tdf.
 
 ### Recoverable system warnings
 
-Persisted citation warnings contain counts and a lesson reference. The admin-controlled browser logger at verbosity level 1 can also include the actual quotation, latest learner answer and bounded recent/referenced dialogue context, with credential-pattern redaction. Treat captured browser diagnostics as learner data; a text-free persisted warning does not make the browser log text-free. Level 0 remains silent.
+Persisted citation warnings contain counts and a lesson reference. The admin-controlled browser logger at verbosity level 1 contains structural citation summaries, without quotations, learner answers or dialogue excerpts. Speech-recognition diagnostics also omit transcripts and answer grammar while retaining counts, timings and acceptance outcomes. Level 0 remains silent. Learner content needed for scoring and saved progress retains its existing storage and access rules.
 
 Open **Admin Tests → Recoverable system warnings** to inspect minor recoverable events reported by the application. The log shows the newest 50 records; use **Older warnings** for earlier pages and **Refresh** to return to the newest records. Only administrators can read it.
 
@@ -212,6 +214,8 @@ Current page behavior:
 - **Condition-root export scope**: Root-based export includes the selected owned root plus any owned condition children resolved from that root.
 - **No teacher/class scope selector**: This flow no longer supports selecting another teacher or a class for export.
 
+Owned-lesson downloads prepare and stream the TSV through a short-lived, single-use download link. The selected scope is checked again before the download starts. If lesson ownership or condition membership changes while the file is being prepared, request a new download. The columns and student/time ordering remain the same; the server processes history in bounded batches rather than assembling the whole file in memory.
+
 ## <a id="User-Admin"></a>User Admin
 
 User Admin is an administrator-only page. It includes deployment provider settings, a paginated account list and batch account import.
@@ -287,6 +291,8 @@ Use **Theme → Branding and Landing Page** to edit the deployment Brand Profile
 ## Backup archives
 
 Administrators use the backup tool to inspect archive jobs and their available actions. A failed job can still have an archive file. **Delete** is available for complete, verified, or failed backup jobs with an archive filename; type `DELETE` and choose **Confirm**. Deletion removes the archive while preserving its registry history. Failed status does not establish that an archive is restorable: restore is offered only for complete or verified backup jobs. Review the manifest and verification result before treating an archive as a recovery source.
+
+Restore validates dashboard history positions before replacing database collections. It preserves learner history and personal lesson settings, reconciles committed history counters, and clears derived dashboard totals and processed positions so the next dashboard entry reconstructs them from the restored data. Normal later visits process only new activity. Invalid or duplicate committed history sequences fail restore preparation; they are not silently renumbered.
 
 ## <a id="Content-Generation"></a>Content Generation
 

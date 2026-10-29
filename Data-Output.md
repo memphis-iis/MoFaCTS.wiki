@@ -18,9 +18,10 @@ Where to download:
 What the current code actually does:
 
 - `Download your history across all TDFs` creates a one-time download URL and streams the current learner's history as TSV instead of returning the full file through a Meteor method.
-- Own-history links expire after five minutes and can be used once. Request a new download if the link expires or has already been used; do not share it.
+- Both personal-history and owned-lesson downloads use links that expire after five minutes and can be used once. Request a new download if the link expires or has already been used; do not share it.
 - Only TDFs you own are listed in the Data Download page.
 - `Download all data for TDFs you own` exports history for every TDF whose `ownerId` is your user id.
+- Owned-lesson exports stream through HTTP after bounded preparation and sorting. They do not return the complete TSV through a Meteor method. Current ownership and the exact lesson scope are checked again before the download starts.
 - Per-row downloads are also owner-only. Shared accessors and public visibility do not grant export permission in this flow.
 - Class-based export is not available in this flow.
 - Owned-TDF export rows are sorted by student, then by client `Time`, then by `recordedServerTime`, then by `eventId`.
@@ -29,7 +30,7 @@ What the current code actually does:
 
 ## Current Download Behavior
 
-The page shows owned TDFs. Standard row downloads address the selected TDF by its canonical ID. For a condition root, the sitemap action requests its family by root ID; owned condition members are included, while members not owned by the current user are excluded. Filenames are display labels, not export identities.
+The page shows owned TDFs. Standard row downloads address the selected TDF by its canonical ID. For a condition root, the sitemap action requests its family by root ID and requires the canonical condition members to retain the same owner and filename/ID alignment. An invalid family fails explicitly rather than returning a partial family export. Filenames are display labels, not export identities. If the authorized scope changes during preparation, request a new download.
 
 A course can assign a root lesson that resolves to a condition-specific child lesson. History retains the lesson actually delivered and the course assignment context. These identities can differ without indicating a logging error. Authorization validates the assigned root and its resolved child relationship; it does not permit unrelated lessons to write under an assignment. When interpreting a condition study, retain both the assigned root and delivered condition identity.
 

@@ -1,5 +1,40 @@
 # SPARC Instructional Cycle Specification
 
+## Approved no-repeat principle, October 28, 2026
+
+**Current source behavior; deployment is a separate operation.** A user must not receive the
+same instructional content again in a new turn. This covers explanations, written
+support, questions, feedback, hints, summaries, other tutor messages, images and
+video segments, across lessons and sessions. Restoring an existing saved turn
+retains its original content. Shared library material remains available to other
+users who have not received it.
+
+Check each component separately, including newly generated output. An instruction
+with a new record ID can still contain an old explanation or image. Reordered
+answer choices do not make an old question new. Links to the earlier material do
+not satisfy this requirement. Retrieval must select the best eligible unseen
+material, and durable acceptance must prevent stale-cache and simultaneous-tab
+duplicates. Historical presentations must contribute to eligibility; resetting
+progress must not silently erase that memory.
+
+The existing saved decisions retain compact component identities. A bounded,
+restartable initialization adds missing metadata from original saved output while
+leaving the conversation's text and images intact. New-turn selection excludes used
+components; restoring the same accepted turn keeps its original decision. A missed
+save acknowledgement checks that decision before generating another draft, even
+when the used item has left the eligible browser index. Shared library content
+continues to serve other users who have not received it.
+
+The server also checks directly generated tutor messages when saving their output.
+Usage and history commit together; a rejected duplicate is not displayed as a new
+accepted turn. Existing errors remain explicit. No conversation deletion, reset
+requirement, paraphrase detector or automatic provider retry is introduced.
+
+The full implementation and acceptance requirements are maintained in the
+public repository's [same-user no-repeat specification](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/sparc-instructional-cycle.md#approved-same-user-no-repeat-requirement-october-28-2026).
+This requirement supersedes the earlier reuse/highlight and unrestricted maximum
+selection descriptions below; it does not claim a production fix or deployment.
+
 ## Lesson execution access, October 26, 2026
 
 Execution uses server-verified lesson access for both dynamic-instruction policies. The existing enrollment, released-assignment and experiment-membership resolver owns access. Course execution uses the learner’s durable assignment context. Authentication alone, a client policy label or a retained history row does not grant execution access. Administrators retain author testing; participants are never promoted to administrators.
@@ -147,8 +182,9 @@ structured publication-ticket contract together.
 Practice search and vector caches are browser-owned. An admin-only live vector
 publication initializes the category indexes before the first learner response,
 transferring IDs and vectors only. Database selectors define category membership;
-the local search computes one exact maximum and applies the category threshold.
-No candidate sorting or novelty/secondary evaluation occurs. Feedback reuse uses
+the local search computes one exact maximum among that user's eligible unseen
+items and applies the category threshold. No candidate sorting or semantic novelty
+evaluation occurs. Feedback reuse uses
 0.975; other text uses 0.95. Images and authored-language videos compete in one
 search at **0.95**.
 Missing authored language excludes videos; interface locale does not supply it.
@@ -374,11 +410,10 @@ zero errors and 28 existing warnings. No new full Meteor CI or deployment was ru
 The menu's generic "in progress" grouping includes completed used lessons; completion
 persistence itself was verified. Automatic validation-error retry remains undecided.
 
-Retrieved support already shown in the same conversation is linked and highlighted
-instead of printed again, using the selected move's unchanged assistance level.
-Questions check this learner's accepted questions across attempts in the lesson.
-Repetition is checked by embedding the actual question text. There are no generated
-question descriptors, evidence/judgment rules, or additional AI reviews of candidates.
+The earlier link/highlight and lesson-only question repetition policy is superseded
+by the approved same-user no-repeat requirement above. Existing saved turns retain
+their original artifacts; new turns require eligible unseen content for every
+component.
 
 The **Instructional content library** extends the original embedding-grouped browser
 to every instructional component, including images. Topics are the default: click a

@@ -178,7 +178,7 @@ For exports and analysis, also see:
 
 If the AI cites a nonempty quotation with the wrong conversation reference (including a tutor or missing history entry), or wording that does not exactly match the referenced learner statement, AutoTutor continues using the otherwise valid score unchanged. Administrators can inspect these events under **Admin Tests → Recoverable system warnings**. The quotation and reference remain unverified and are not automatically corrected. Citation format, evaluation direction, and score validation remain in place. The warning log stores counts and lesson references, not student answers or quoted text.
 
-For citation troubleshooting, enable client logging at verbosity level 1 and preserve browser console output. Citation diagnostics include the actual AI quotation, latest student answer, recent conversation text, and any older referenced or matching entries, with original indices and an omitted-entry count. Credential patterns are redacted. These detailed browser logs contain learner data; they are distinct from the persisted Admin Tests warning counts. Validation and scoring behavior are unchanged by the additional diagnostics.
+For citation troubleshooting, enable client logging at verbosity level 1. Citation diagnostics contain source/index validity, speaker and match counts, quote length, and bounded matching indices. They omit the quotation, learner answer and conversation wording. Persisted Admin Tests warnings retain their existing count and lesson reference. These diagnostics do not change validation or scoring behavior.
 
 ## SPARC response-size recovery
 

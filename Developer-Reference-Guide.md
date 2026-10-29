@@ -50,6 +50,18 @@ Learner delivery uses `/content/:tdfId`, mounted through `contentRoute.ts`, with
 
 `mofacts/client/lib/lessonLaunchInitializer.ts` owns shared launch-ready content and progress preparation for the dashboard and route launcher. It applies `initializeLessonLaunchEntry` before returning, so first-unit instruction identity exists even when a cold route defers navigation. Keep audio warmup, learner overrides and loading feedback in their owning callers; do not duplicate instruction Session initialization there.
 
+Progressive course launch rechecks the current course, owner/admin status or live section enrollment, course dates and assignment release before returning member lesson content. Cached course snapshots provide browsing data and cannot authorize former enrollment. Removing a section removes its enrollment references and invalidates existing assigned/public snapshots that reference the course.
+
+Course snapshot version 5 includes a server-owned `expiresAt` deadline for the next relevant course start/end, assignment release or overdue-label change. Hidden future courses contribute their start boundary. Each response adds a fresh `serverNow` timestamp without persisting it; the browser uses the server-relative interval and a monotonic clock rather than its wall clock. The cache rebuilds on expiration without requiring new practice history, and the open Courses page schedules one deadline refresh plus a focus/visibility expiration check. Old derived caches rebuild lazily; learner data is not migrated. Teacher discovery uses current Roles assignments rather than historical fields on user documents.
+
+Required experiment-state initialization and transition saves must acknowledge a persisted state identity before publishing local state. Rejections enter the existing terminal runtime error state, disable input, and stop audio; the current inline error/reload workflow owns recovery. A saved resume state and intentionally transient progressive practice retain their existing paths. Failure diagnostics omit raw state, event and learner payloads.
+
+Mapped stimulus retrieval validates the saved permutation against the loaded cluster count and rejects missing mappings, invalid shuffled indexes and missing mapped clusters at `runtimeStimuli.getStimCluster`. Engine selection and card construction retain the concrete failure through the existing runtime error path. An authored empty cluster remains valid; a missing cluster is never replaced with an empty one.
+
+The app's `runtimeStimuli.ts` now reuses one interpreted deck snapshot and one permutation validation across engine construction. Reactive source/mapping changes evict them immediately; `clearRuntimeStimulusCache` releases both at launch preparation and full cleanup. Each lookup clones only the selected cluster, preserving mutation isolation. The shared interpretation and shuffle/swap algorithms remain in `learning-components/content/tdf/`; assessment final ordering uses that same permutation owner.
+
+Pedagogical dialogue policy lives in `learning-components/units/sparcsession/sparcDialogueOpenRouterAdapter.ts`, behind explicit transport, embedding, checkpoint/persistence, media and diagnostic dependencies. Its app factory retains Meteor and browser cache ownership. Blocks placement, scoring, question gates and replenishment live in `learning-components/runtime/blocksGameEngine.ts`; app machine/session state and Svelte presentation remain in `mofacts/`. These ownership changes preserve the current dialogue policies and Blocks practice alternative.
+
 Cold instruction URLs with persisted progress enter the existing content-resume lifecycle, preserving the active lesson/course descriptor. That lifecycle restores the saved unit; history writers must not invent a unit number or weaken canonical history validation. Completed lessons retain their existing completion restriction.
 
 Practice dashboard totals can be unknown (`null`). The shared `practiceMetrics.ts` formatter displays the practiced count alone in that case; only a supplied numeric total produces a denominator. Do not coerce an unknown total to zero or fetch full stimulus sets merely for this display.
@@ -130,6 +142,8 @@ Primary collection groups:
 Important relationships:
 
 Course assignment authority comes from `Assignments` and `SectionUserMap`, not a copied list in learner `loginParams`. Dashboard caches are derived summaries. Rebuilds must use projected history fields, bounded cursor batches, supporting indexes, and progress reporting; listing pages must not hydrate full TDF/stimulus documents. History-write diagnostics may report timing, payload size, field presence, and event category, but must not log raw learner values.
+
+Dashboard entry normally applies only newly committed history to lessons with new activity. Each accepted history row receives a per-user `historySequence` atomically with the server-only `HistoryCommitState` counter; duplicates receive no new position. The dashboard reads the range after `lastHistorySequence` and commits totals plus the processed position in one snapshot transaction. It retains unchanged lesson statistics and preserves the existing distinct-item/day and SPARC counting rules. The cached `historyTdfTargets` records which root each source lesson contributed to; a changed grouping encountered with new activity triggers an explicit repair. Full reconstruction is reserved for initialization, old/incomplete caches and repair, including reset, archival and restore. Existing histories require no backfill. See the public repository's `docs/architecture.md` for ownership, indexes and verification.
 
 - course -> section -> assignment
 - TDF -> items -> histories
@@ -217,9 +231,11 @@ High-value methods to know:
 - `getAllCourseAssignmentsForInstructor`
 - `insertHistory`
 
-Server-internal reporting helper:
+Owned-lesson exports issue five-minute single-use URLs through `downloadDataByTeacher` and `downloadDataById`; `/data-download/owned-history` revalidates the exact owned scope before source reads and again before headers. Projected history queries group up to 500 lesson IDs with 500-row cursor batches. `boundedExternalSort.ts` preserves the existing student/time ordering with bounded memory and private temporary files; normal completion, cancellation and failure remove the run. Canonical startup removes abandoned marked runs only after verifying the owning process is gone. Treat scratch files as sensitive learner data. The personal-history endpoint retains its separate authenticated-self scope.
 
-- `getHistoryByTDFID` is exported for server-only reporting code and should not be treated as a public Meteor method.
+`filteredUsers` retains bounded page membership and publishes live role assignments only for those page users, projected to the fields consumed by the role UI. The obsolete `userHistory` publication and `getOutcomesForAdaptiveLearning` method are removed. Use the incremental dashboard cache and `getAdaptiveOutcomeRows`, respectively. `listSparcMoveLibrary` remains available pending confirmation of external consumers; the current management UI uses the unified instructional listing.
+
+Course startup migration v2 (`course_assignment_contract.ts`) must complete before normal startup completion. It preserves courses over the new-editor assignment limit, stages a durable ordering plan before mutating order, commits bounded pages with revision-guarded transactional checkpoints, validates results, invalidates snapshots and removes plan fields before recording completion. Failure requires correcting the cause and resuming the checkpoint; it is not a warning that permits readers to consume incomplete assignments. See the public [course assignment migration contract](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/course-assignments.md#startup-migration-contract).
 
 Important publication groups:
 

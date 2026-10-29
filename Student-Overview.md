@@ -54,6 +54,8 @@ Courses groups lessons under expandable course rows. Expand a course to see its 
 
 **My Courses** contains courses you have joined. Public courses appear below it. Choose **Join** on a public course; if it has several sections, select the section your teacher specified before joining. Start/Continue becomes available when membership and assignment dates permit it. Private courses require enrollment arranged by the teacher and do not appear as public join options.
 
+An open Courses page refreshes when a course starts or ends, an assignment is released, or a due date passes. Returning to the page after leaving the browser tab also checks whether its displayed information has expired. A passed due date changes the overdue label and does not prevent practice.
+
 Open **Courses** to see lessons assigned through your classes. A progressive lesson appears as an ordered series of ordinary lesson rows. You can start any member by itself. On the second and later members, **Progressive** starts one adaptive practice session containing that member and all earlier members in the series.
 
 Use **Settings** beside a learning-session lesson in Courses or Practice to edit your personal practice settings. Both menus use the same editor, and changes save automatically. These settings follow the lesson across launches and reloads. For progressive practice through a selected lesson, that lesson's settings apply to the combined session; earlier lessons' personal settings do not replace them.
