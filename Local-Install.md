@@ -1,8 +1,8 @@
 # Local Install (Development)
 
-**Last Updated:** 2026-10-09 | **For:** Developers and local verification
+**Last Updated:** 2026-10-29 | **For:** Developers and local verification
 
-`deploy/hotfix-local.ps1` owns the single localhost application: the native Meteor/Rspack source watcher at `http://localhost:3200`. Docker Compose supplies MongoDB and replica-set initialization. Source edits rebuild and reload automatically.
+`deploy/hotfix-local.ps1` owns the single localhost application: the Linux Docker Meteor/Rspack source watcher at `http://localhost:3200`. Docker Compose owns the watcher, MongoDB and replica-set initialization. Source edits rebuild and reload automatically.
 
 ## On this page
 
@@ -15,13 +15,13 @@
 
 ## Prerequisites
 
-- Git and the existing MoFaCTS checkout
-- Docker Desktop with Compose
-- Node.js `24.15.0` and npm `11.12.1`, pinned in `mofacts/package.json`
-- The pinned Meteor tool matching `mofacts/.meteor/release`, currently `METEOR@3.5`
-- Windows for the supported supervisor, which owns its process tree with Windows Job Objects
+- Git, PowerShell and the existing MoFaCTS checkout
+- Docker Desktop using Linux containers, with Compose 2.24.4 or newer
 
-From the application's `mofacts/` directory, install locked dependencies with `npm ci`. Meteor UI, persistence, and server integration belong in `mofacts/`; pedagogical engines and models belong in `learning-components/`. See [Developer Reference](Developer-Reference-Guide) for the source map.
+The container provides Meteor `3.5.4`, Node `24.22.1` and npm `11.19.1`.
+No host Meteor installation is required. Locked dependencies and generated
+caches live in Linux Docker volumes. Application integration belongs in
+`mofacts/`; pedagogical engines and models belong in `learning-components/`.
 
 ## Private local configuration
 
@@ -34,7 +34,7 @@ Copy-Item settings.local.example.json settings.local.json
 
 If private files already exist, review them in place; do not replace working configuration with templates. Replace placeholders before startup and keep credentials out of commits.
 
-`METEOR_SETTINGS_HOST_PATH` must identify an existing private settings file with the configured owner for local administrator bootstrap. `.env.local` must supply `MOFACTS_NATIVE_MONGO_URL` using the host-accessible MongoDB address and configured replica-set identity. The container address `mongodb:27017` is not the native host connection. Keep the canonical database name and replica-set configuration consistent with the launcher.
+`METEOR_SETTINGS_HOST_PATH` must identify an existing private settings file with the configured owner for local administrator bootstrap. `.env.local` supplies `MONGO_URL` using `mongodb:27017` and the configured replica-set identity. Keep the database and replica-set configuration consistent with the launcher.
 
 The private MongoDB member keyfile must exist at `MONGO_REPLICA_SET_KEYFILE_HOST_PATH`. For initial local setup use:
 
@@ -43,6 +43,13 @@ The private MongoDB member keyfile must exist at `MONGO_REPLICA_SET_KEYFILE_HOST
 ```
 
 Converting an existing standalone database requires the documented maintenance procedure and a restorable backup. Starting from templates is not authorization to reinitialize a database. The launcher validates configuration and database readiness before starting Meteor.
+
+After primary election, the initializer ensures the application account has the
+`mofactsReadDefaultConcern` role. It permits only `getDefaultRWConcern`, the
+read-only command Meteor uses to inspect consistency defaults. Existing database
+roles are preserved; learner records and passwords are not changed. The step is
+restartable for new and existing installations and rejects a conflicting role
+definition. See the repository deployment guide's Security Notes for rollback.
 
 ## Start and manage the watcher
 
@@ -53,7 +60,7 @@ From `deploy/`:
 .\hotfix-local.ps1 -Action status
 ```
 
-Open `http://localhost:3200`. The launcher owns the supervisor, Meteor process, and Rspack descendants. Use the same owner for lifecycle actions:
+Open `http://localhost:3200`. Compose owns the Linux Meteor/Rspack container and its descendants. Use the same owner for lifecycle actions:
 
 ```powershell
 .\hotfix-local.ps1 -Action logs -LogTail 120
@@ -63,7 +70,7 @@ Open `http://localhost:3200`. The launcher owns the supervisor, Meteor process, 
 
 Ordinary source edits do not require a restart. Use restart for changes that require a new process or after diagnosing a failed development run. Stop manages the application process tree; it does not delete database volumes or learner data.
 
-Do not start a second native or containerized localhost application, patch generated bundles, or replace source watching with a manual build loop. Failure logs are retained under ignored `deploy/local-hotfix/runs/`; status reports ownership and readiness.
+Do not start a second native or containerized localhost application, patch generated bundles, or replace source watching with a manual build loop. Docker retains bounded logs; status reports container ownership and readiness.
 
 ## Local HTTPS
 
@@ -86,13 +93,13 @@ Use the paired stop helper when finished:
 
 ## Verification
 
-The watcher manager owns a durable supervisor and its complete Meteor/Rspack process tree. Status checks validate PID identity and report readiness and the last recognized failure. Previous logs are archived under ignored `deploy/local-hotfix/runs/`; generated output is rebuilt by the watcher. A bounded startup retry follows repeated database-primary readiness checks, and recurring failures remain visible.
+The manager checks stable MongoDB primary/authentication readiness, app health, browser bundle, HMR and active Change Streams. Docker owns process lifetime and bounded logs. Startup failures remain visible without an automatic restart loop.
 
-From the application's `mofacts/` directory:
+From `deploy/`, run checks inside the managed Linux container:
 
 ```powershell
-npm run typecheck
-npm run lint
+docker compose --env-file .env.local -f docker-compose.yml -f docker-compose.local.yml exec -T mofacts meteor npm run typecheck
+docker compose --env-file .env.local -f docker-compose.yml -f docker-compose.local.yml exec -T mofacts meteor npm run lint
 ```
 
 Run the full app typecheck for TypeScript changes and lint for lintable TypeScript, JavaScript, or Svelte changes. Schema changes also require `npm run generate:schemas` and inspection of generated diffs. Required failures must be resolved or explicitly accepted before staging, committing, or pushing.
@@ -105,7 +112,7 @@ Stay on the current branch unless a branch change is requested. Review intention
 
 | Symptom | Check |
 | --- | --- |
-| Missing settings or native MongoDB URL | Review `.env.local` and its existing private settings path. |
+| Missing settings or MongoDB URL | Review `.env.local` and its existing private settings path. |
 | MongoDB not ready | Inspect authenticated access and the configured replica-set primary; do not substitute another database. |
 | Port occupied | Use launcher status to identify ownership and preserve unrelated listeners. |
 | Source edits do not rebuild | Inspect watcher and Rspack status/logs; do not patch compiled output. |

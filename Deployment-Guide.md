@@ -1,14 +1,14 @@
 # Deployment Guide
 
-**Last Updated:** 2026-10-09 | **For:** System administrators and developers
+**Last Updated:** 2026-10-29 | **For:** System administrators and developers
 
-MoFaCTS uses the root `deploy/` Docker Compose workflow for image builds and deployment. The application is pinned to Meteor 3.5, Node 24.15.0, and npm 11.12.1. Runtime configuration is private and mounted separately from the image.
+MoFaCTS uses the root `deploy/` Docker Compose workflow for image builds and deployment. The application is pinned to Meteor 3.5.4, Node 24.22.1, and npm 11.19.1. This Node release includes Undici 7.30.1 for server HTTP requests. The official DDP and Rspack packages replace the superseded local package copies. Runtime configuration is private and mounted separately from the image.
 
 ## Choose a workflow
 
 | Purpose | Guide and owner |
 | --- | --- |
-| Edit source and observe local rebuilds | [Local Install](Local-Install); `deploy/hotfix-local.ps1` owns one native Meteor/Rspack watcher at port 3200, while Compose owns MongoDB |
+| Edit source and observe local rebuilds | [Local Install](Local-Install); `deploy/hotfix-local.ps1` manages one Linux Docker Meteor/Rspack watcher at port 3200; Compose also owns MongoDB |
 | Build or qualify an application image | Root `Dockerfile`, `deploy/docker-compose.yml`, and CI |
 | Install a server or switch AWS traffic | [Remote Install](Remote-Install); image deployment, Apache/TLS, and explicit cutover |
 | Configure authentication, mail, and providers | [Settings Reference](Settings-json-Reference) and private env files |
