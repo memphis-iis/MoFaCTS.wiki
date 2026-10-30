@@ -50,6 +50,7 @@ Assessment sessions use a fixed schedule, but resume is still history-first.
 - On resume, the next assessment question is derived from the number of completed assessment history rows plus that schedule artifact.
 - MoFaCTS does not need to persist ordinary per-question pointer state after each displayed assessment question.
 - If a question was displayed but not answered before reload, there is no new committed history, so resume returns to that same derived schedule position.
+- Schedule construction rejects overlapping template positions and unassigned positions before practice begins. It does not compact gaps or overwrite an earlier trial. For two blocks of ten words, each word's two template entries use position offsets `0` and `10`; `permutefinalresult: "0-9 10-19"` then shuffles the blocks independently. Two entries with offset `0` would overwrite the same position and are invalid.
 
 ### Field reference (`assessmentsession`)
 

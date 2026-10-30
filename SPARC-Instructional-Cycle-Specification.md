@@ -60,16 +60,19 @@ preparing them. Failures remain inline and failed figures still block their ques
 New tutor output retains progressive rendering. This also covers a saved first question
 with no learner answer and requires no stored-data changes.
 
-## Image generation model, October 24, 2026
+## Image generation model, October 29, 2026
 
-New SPARC images use Nano Banana 2 (`google/gemini-3.1-flash-image-preview`)
-through OpenRouter's image API, pinned to Google AI Studio with provider fallback
-disabled. Requests generate one image at 1K resolution and leave the aspect ratio
-to the model. No OpenAI quality parameter is sent. Asset metadata records model
-and resolution; the dialogue model remains account-configured.
+New SPARC images are requested by GPT-6.1 Sol (`openai/gpt-6.1-sol`) through
+OpenRouter's Responses API and its `openrouter:image_generation` tool. The tool
+uses GPT Image 2.5 Sunburst (`openai/gpt-image-2.5-sunburst`) at Medium quality
+with PNG output. The controller request is pinned to OpenAI with provider
+fallback disabled, response storage disabled, and one tool call. The image
+boundary requires exactly one completed raster result and fails rather than
+substituting another model or text. Asset metadata records the image model and
+quality; the dialogue model remains account-configured.
 
 The existing model-specific retrieval selector restricts new image searches to
-Nano Banana 2 entries. Previously saved images and learner decisions remain
+Sunburst entries. Previously saved images and learner decisions remain
 readable without migration, deletion, or regeneration.
 
 ## Joint instruction composition and durable stages, October 24, 2026
@@ -856,10 +859,14 @@ Generated instructional-text size thresholds are advisory. Responses exceeding t
 
 Mobile image gestures use the browser's native scrolling, panning, and zooming. A swipe can start on the image to scroll the conversation, and an enlarged image can be panned left and right. The shared theme must not restrict images to pinch-only gestures.
 
-Learner reply bubbles preserve the response's line breaks without rendering template whitespace as extra lines. While the tutor works, a compact spinner displays its current activity: assessment, feedback, instructional support, explanation, question, or visual support. The progress card overlays the conversation with transparency around its opaque card in both open and closed states. Touch devices automatically focus the response region; the learner taps the text field to open the keyboard. Multiple-choice and true/false selections show answer-key correctness immediately while the tutor prepares its assessment and feedback. This immediate review does not write assessment scores or alter instructional progression.
+Learner reply bubbles preserve the response's line breaks without rendering template whitespace as extra lines. While the tutor works, a compact spinner displays its current activity: assessment, feedback, instructional support, explanation, question, or visual support. The progress card overlays the conversation with transparency around its opaque card in both open and closed states. The conversation owns scrolling and the positioning of its descendants, including visually hidden accessibility text; focusing an answer must leave the outer surface stationary, Progress visible in the top right, and the conversation at its available height. Touch devices automatically focus the response region; the learner taps the text field to open the keyboard. Multiple-choice and true/false selections show answer-key correctness immediately while the tutor prepares its assessment and feedback. This immediate review does not write assessment scores or alter instructional progression.
 
 ## Generated text reading level (2026-10-21)
 
 Source now supports `unit.sparcsession.readingLevel`: `unbiased` (also the default when omitted), `junior-high-freshman` (grade 6), `high-school-freshman` (grade 9), or `college-freshman` (first year). The biased options add audience directions to learner-facing text production, including feedback, explanations, questions/choices, written support, and figure descriptions. They simplify vocabulary and sentence structure while preserving concepts, qualifications, reasoning, and assistance. Scoring and instructional control do not receive the directions; image generation, existing media, and authored content are unchanged. Prompt guidance does not guarantee a measured reading grade.
 
 Shared instructional text is reused only within the same reading level; stored entries lacking this field remain unbiased. Saved decisions continue to replay accepted content. Use a separately titled lesson for comparisons. See the public repository's `docs/sparc-instructional-cycle.md` for the implementation contract. This source change alone does not establish production deployment or learner verification.
+
+### Library inspection when an image cannot load
+
+The instructional library keeps an entry's existing inspection control available while its image is loading or its authorized file read fails. The loading/error remains visible, and inspection exposes the same revision and permanent-deletion controls as a successfully loaded image. Selection does not depend on image bytes. Administrative removal notices and saved learner histories retain their existing contracts.
