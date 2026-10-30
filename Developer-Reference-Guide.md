@@ -46,6 +46,8 @@ MoFaCTS/
 
 ### Lesson launch preparation
 
+Experiment sign-in uses the template's existing `isLoggingIn` state to own form visibility during launch. The theme autorun and its queued paint callback must not reveal the form while that state is true or after the computation has stopped. Failed launches restore the form through `restoreVisibleSignInScreen`. Run `node --test scripts/signInVisibility.test.cjs` from `mofacts/` to check the authentication/paint timing cases without starting a Meteor test server.
+
 Learner delivery uses `/content/:tdfId`, mounted through `contentRoute.ts`, with instruction entry through `/instructions/:tdfId`. `lessonRoute.ts` and `activeLessonRoute.ts` carry the root lesson, course-assignment launch descriptor, and practice mode across navigation and reloads. A course-only lesson requires its course descriptor; an arbitrary direct URL cannot create enrollment or assignment access. `contentSurfaceInit.ts` coordinates bootstrap; `contentLaunchCoordinator.ts` tracks content resolution, progress restoration, engine initialization, first-trial preparation, first render, and activation. Input opens only after activation and runtime readiness. Launch identity retains learner, root TDF, active TDF, unit, and attempt separately. Missing identity or an invalid phase transition fails clearly.
 
 `mofacts/client/lib/lessonLaunchInitializer.ts` owns shared launch-ready content and progress preparation for the dashboard and route launcher. It applies `initializeLessonLaunchEntry` before returning, so first-unit instruction identity exists even when a cold route defers navigation. Keep audio warmup, learner overrides and loading feedback in their owning callers; do not duplicate instruction Session initialization there.
