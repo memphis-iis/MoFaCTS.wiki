@@ -3,8 +3,8 @@
 The standalone skeleton demo displays a live camera view with estimated
 hand landmarks and connections for both hands and all five fingers.
 The full-body wireframe is not drawn.
-Each hand has 21 landmarks. It does not score movements, record video, or save
-body or hand positions.
+Each hand has 21 landmarks. The existing gestures are not graded. The optional
+comparison panel reports pose similarity; video and positions are not persisted.
 
 A left palette offers Cube and Pyramid as miniature labeled 3D wireframes,
 using the same exact geometry, projection, solid/faded dashed edges, midpoint
@@ -168,3 +168,25 @@ The **Wireframe** toggle shows or hides only hand landmark dots and connections.
 Body landmarks are not rendered. Camera visibility, figure visibility, and gesture
 controls keep their existing behavior. This display change does not change the
 tracking service's model loading or inference contract.
+
+## Experimental 3D pose comparison
+
+At localhost, open Skeleton Demo and expand **3D pose matcher comparison** in
+the preview's lower corner. Start the camera yourself. Keep both shoulders,
+elbows and wrists visible, capture a template, then choose **Calibrate person**
+and move both arms across 45 well-tracked frames. Return to the reference pose
+to compare simple distances with a skeleton corrected using fixed target-to-person
+segment-length ratios. Calibration uses segment medians independently of scores.
+Lower normalized squared error means closer geometry; no recognition threshold
+is claimed. One optional global scale fit applies to both methods; calibrated
+error without that fit is also shown. Labels remain left/right, and reflected
+geometry is treated as equivalent. Fingers are outside this first comparison.
+
+The template, calibration samples and scores stay only in browser memory until
+Clear comparison or leaving the unit. Stop camera clears current scores and
+pauses collection. Existing selection, rotation and resizing remain active.
+The panel overlays the preview and scrolls when expanded on small screens.
+
+The detailed method and deterministic/synthetic test protocol are in the app
+repository's [pose matcher plan](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/pose-matcher-plan.md).
+Physical camera quality and recognition accuracy require a person to test them.

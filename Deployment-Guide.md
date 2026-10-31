@@ -1,6 +1,6 @@
 # Deployment Guide
 
-**Last Updated:** 2026-10-29 | **For:** System administrators and developers
+**Last Updated:** 2026-10-30 | **For:** System administrators and developers
 
 MoFaCTS uses the root `deploy/` Docker Compose workflow for image builds and deployment. The application is pinned to Meteor 3.5.4, Node 24.22.1, and npm 11.19.1. This Node release includes Undici 7.30.1 for server HTTP requests. The official DDP and Rspack packages replace the superseded local package copies. Runtime configuration is private and mounted separately from the image.
 
@@ -31,6 +31,10 @@ Start from `deploy/.env.self-hosted.example` and `deploy/settings.self-hosted.ex
 For an existing database, stop writers, verify a restorable backup, and use the documented standalone-to-replica-set maintenance procedure. Reusing a volume is not evidence that credentials, replica state, or indexes are correct. Review existing-data recovery separately from empty-install startup.
 
 ## Build and image verification
+
+For the hosted production system, use the existing official `C:\dev\mofacts_config\deploy production.txt` procedure. Define its video-key preparation function and execute the complete production block in PowerShell 7.4 or newer. Native-command and PowerShell failures stop that block. Deployment pulls the published digest, starts Compose without resolving the tag again, and compares the running image ID to the digest-addressed image before recording success.
+
+The release record also requires an operator to run authenticated Deployment Readiness at `/admin/tests` and verify login, content listing, practice/response/resume, export, and media. Check SPARC and speech providers when affected; localhost administrator keys are not transferred to production. This acceptance is explicitly recorded as operator-confirmed, not an automated readiness result. Failed command, identity, or acceptance checks stop before writing the release record; they do not automatically roll back services already changed. The separate settings-only block reuses the same video-key preparation function.
 
 The following commands are for an explicitly authorized build/release operation. Run from root `deploy/` after preparing private configuration:
 

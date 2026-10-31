@@ -26,6 +26,7 @@ What the current code actually does:
 - Class-based export is not available in this flow.
 - Owned-TDF export rows are sorted by student, then by client `Time`, then by `recordedServerTime`, then by `eventId`.
 - The streamed current-learner own-history export is ordered by `recordedServerTime`, then client `time`, then `eventId`.
+- Cancelling a personal-history download stops pending response writes and closes its history cursor. A consumed download link remains single-use; request a new download to try again.
 - Export text is whitespace-normalized and trimmed to DataShop-style length limits before writing the TSV.
 
 ## Current Download Behavior
