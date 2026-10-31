@@ -1,6 +1,6 @@
 ﻿# Audio & Speech Settings
 
-**Last Updated:** 2026-10-09 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+**Last Updated:** 2026-10-31 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
 ---
 
@@ -25,7 +25,7 @@ The lesson's headphones and microphone indicators reflect the effective audio se
 | Setting | Location | Options | Default | Description |
 |---------|----------|---------|---------|-------------|
 | `speechAPIKey` | `setspec` | Google Cloud Speech API key | _unset_ | Required for SR; without a key the microphone toggle is hidden. |
-| `audioInputEnabled` | `setspec` | `"true"` \| `"false"` | `"false"` | Enables SR for the lesson. Must be `"true"` _and_ the user must toggle the mic on in the UI. |
+| `audioInputEnabled` | `setspec` | `"true"` \| `"false"` | `"false"` | Enables SR for the lesson. Must be `"true"`; untagged lessons also require the learner's voice-input switch. Experiment-tagged lessons use authored settings automatically. |
 | `audioInputEnabled` | `unit` | `"true"` \| `"false"` | inherited | Overrides the lesson SR setting for this unit. Omitting it inherits `setspec.audioInputEnabled`. |
 | `audioInputSensitivity` | `setspec` | `20`-`80` (integer) | `60` in profile defaults | Microphone energy threshold presented on the profile slider. Higher values ignore quieter audio. |
 | `speechIgnoreOutOfGrammarResponses` | `setspec` | `"true"` \| `"false"` | `"true"` | When `"true"`, SR ignores transcripts that are not in the current answer set. Missing or blank values use the enabled default. |
@@ -72,7 +72,7 @@ Use top-level unit fields to vary audio behavior within one lesson:
 }
 ```
 
-Unit values override the matching lesson values. Personal microphone and spoken-audio choices remain gates: a unit cannot force a learner to use a disabled audio feature. Language, credentials, voices, rates, volume, grammar behavior, and sensitivity continue to come from lesson or profile settings.
+Unit values override the matching lesson values. For untagged lessons, personal microphone and spoken-audio choices remain gates. A lesson with `Experiment` in `tutor.setspec.tags` instead uses the condition and unit audio settings automatically, even when launched from the dashboard. Matching ignores case and surrounding whitespace. Participants do not need a profile setup visit; personal settings and saved personal audio overrides are not changed. Voices, rates, volume, and sensitivity use the condition values and existing audio defaults when omitted. Speaking units enable microphone input; typing units disable it; `audioPromptMode: "silent"` keeps post-tests silent. Browser microphone permission and a working speech API key are still required. The tag changes audio policy only; it does not grant access or supply credentials.
 
 ---
 
@@ -124,7 +124,7 @@ In the normal profile flow (`useEmbeddedAPIKeys` remains `false`):
 
 - **Field names are case-sensitive.** Many legacy TDF values are serialized as strings, but current delivery display settings also accept booleans/numbers where the schema defines them.
 - **When no `textToSpeechAPIKey` is present**, MoFaCTS falls back to the browser's built-in `speechSynthesis` for any enabled prompts.
-- **Learners can override** prompt modes (`silent`, `question`, `feedback`, `all`) and mic use during a session; the values above only establish the starting configuration.
+- **Personal audio controls** apply to untagged lessons. Experiment-tagged lessons use the authored condition and unit settings instead.
 - **Runtime behavior depends on valid media references**; unresolved audio/media references can fail delivery instead of silently skipping.
 - **Speech matching preserves numeric distinctions.** Close-response matching checks the numbers in the recognized response against the target before accepting a phonetic match. The current number-word normalization handles common English forms; do not assume equivalent number-word handling in every language.
 
