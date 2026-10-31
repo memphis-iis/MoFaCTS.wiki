@@ -10,6 +10,8 @@ The system runs in a modern web browser and supports multiple question types inc
 
 Whether you're using MoFaCTS for classroom learning, homework assignments, or research experiments, the system adapts to fit your needs.
 
+Use **Save and return to practice menu** to leave a lesson. If your answer is still being checked or feedback is showing, the button displays **Saving...** while the answered trial finishes saving. Wait for the practice menu before closing the page. Leaving during a correction prompt saves the original attempt without requiring you to enter the correction first. If saving fails, an inline message keeps you on the lesson page; returning to the menu has not been confirmed.
+
 ## Sign In
 
 ![MoFaCTS sign-in screen](images/screenshots/01-sign-in.png)
