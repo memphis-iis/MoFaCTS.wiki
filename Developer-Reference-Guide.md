@@ -184,6 +184,14 @@ inputs with their own digest. CI runs that harness inside a captured workspace t
 check that its input closure is complete; private settings and local state remain
 excluded.
 
+The CI Meteor harness also retains bounded server/browser outcome records,
+joined to the verified source and supplemental-input digests and GitHub
+commit/run/attempt. Missing discovery or incomplete execution fails the harness;
+pending tests remain explicit. These are unqualified observations, with evidence
+authentication, the required-test catalog and release/image proof still open.
+See the [development guide](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/development.md)
+for the output-file contract and artifact details.
+
 Rspack's `_build`, public/private `build-assets` and `build-chunks`, and `.rsdoctor`
 output trees also stay outside source acquisition, including standard local-directory
 suffix variants. Compiler source, configuration and locks remain included, and
