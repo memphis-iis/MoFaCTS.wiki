@@ -190,3 +190,38 @@ The panel overlays the preview and scrolls when expanded on small screens.
 The detailed method and deterministic/synthetic test protocol are in the app
 repository's [pose matcher plan](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/pose-matcher-plan.md).
 Physical camera quality and recognition accuracy require a person to test them.
+
+## Camera suite lifecycle
+
+Gaze and this demo share the application's `cameraTrackingSession.ts` ownership
+boundary. Starting this camera releases a paused gaze stream and invalidates its
+calibration. On return, a gaze-enabled unit prompts for calibration again; ordinary
+disabled units still retain it. Models and observations remain separate, and a unit
+still cannot enable both modes. Route exit, logout/account change, lesson change,
+page hide, unit unmount, Stop camera, and switching cancel pending work and release
+owned resources. A pending browser permission request must settle before a new
+owner opens its camera. A late stream is stopped before handoff proceeds.
+
+`poseTracking.ts` schedules at most one inference frame at a time and at most 15 Hz,
+skipping duplicate decoded video frames. It transfers one temporary `ImageBitmap`
+to `poseTrackingWorker.ts`, which loads the same pinned local CPU pose/hand models.
+The worker closes each bitmap after inference; stopping terminates the worker,
+including pending WASM/model loading. No frames are recorded, retained as history,
+or uploaded. Observation timestamps are monotonic inference-input times, not
+physical camera capture times. Pose and hand landmarks/confidence reach the app;
+`FigureOverlay.svelte` applies the existing 0.7 handedness-confidence policy at the
+gesture-consumer boundary. Gesture interpretation stays in `learning-components/`.
+
+The worker provides runtime isolation because WebGazer's older FaceMesh WASM and
+Tasks Vision both use Emscripten globals. Loading them in the same window reproduced
+a `Module.noExitRuntime` initialization failure. Separate globals resolve that
+collision without changing dependencies, upstream bundles, served assets, or CSP.
+A browser must support workers, transferable `ImageBitmap`, and `OffscreenCanvas`;
+unsupported/failed inference reports the existing explicit unavailable state.
+There is no substitute model or main-thread inference path.
+
+Run `node --test scripts/cameraTrackingSuite.test.cjs scripts/gazeTracking.test.cjs
+scripts/skeletonDemo.test.cjs` for controlled lifecycle checks, and
+`node --test scripts/skeletonDemoBrowser.test.cjs` with the supported localhost
+watcher for the real-library transition and existing gesture/display checks.
+The latter uses synthetic video and does not establish physical tracking accuracy.
