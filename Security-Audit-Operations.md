@@ -6,6 +6,22 @@ The configured workflow audits confidentiality and account-compromise risks at `
 
 The scanners are separate from application deployment, but their sanitized reports are delivered to MoFaCTS through one authenticated ingestion endpoint. Administrators review them at `/admin/security-audits`. The audit still has no authority to deploy, reconfigure, block, or remediate production.
 
+## V2 candidate status (2026-11-11)
+
+The application source now activates the V2 receiver and V2 admin presentation
+at the existing admin URL. It accepts only `/internal/security-audits/v2`,
+keeps the existing admin guards and method names, and uses separate private V2
+storage. Existing V1 records are preserved without a current application reader.
+This source change does not establish staging2 or production deployment.
+
+Production still runs its V1 receiver. The scheduled production workflow stays
+on reviewed scanner commit `09f0c32fc2af6d220c699dd805133df3c0507c2e`
+until a separately authorized coordinated production cutover. Its report source
+identity is the scanner checkout, which can differ from the workflow commit.
+See [the scanner cutover procedure](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/scanner-cutover.md)
+and [the current acceptance ledger](https://github.com/memphis-iis/MoFaCTS/blob/main/docs-developer/security-audit-durable-redesign-status.md).
+Unknown authorization selections remain unresolved; a timeout, missing route or
+unrelated application error cannot supply successful denial evidence.
 ## What runs
 
 - Daily at 06:00 UTC: external network and internal host exposure controls.
