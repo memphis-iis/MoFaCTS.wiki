@@ -1,5 +1,7 @@
 # SPARC Instructional Cycle Specification
 
+The local [PhET simulation-node pilot](PhET-Simulation-Pilot) adds an authored `simulation` node, a separate-origin observation bridge, and dedicated research telemetry. It uses static production rules; it does not change the instructional-cycle or AutoTutor selection policies below.
+
 ## Approved no-repeat principle, October 28, 2026
 
 **Current source behavior; deployment is a separate operation.** A user must not receive the

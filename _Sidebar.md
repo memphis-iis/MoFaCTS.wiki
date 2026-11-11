@@ -50,6 +50,7 @@
 - [Data Privacy, IRB, and FERPA Notes](Data-Privacy-IRB-FERPA-Notes)
 - [Experiment Routes](Experiment-Routes)
 - [SPARC Instructional Cycles](SPARC-Instructional-Cycle-Specification)
+- [PhET Simulation Pilot](PhET-Simulation-Pilot)
 - [Public Demonstrations](Public-Demos)
 - [Learning Algorithms Reference](Learning-Algorithms-Reference)
 - [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic))

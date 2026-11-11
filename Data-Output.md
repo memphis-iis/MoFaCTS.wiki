@@ -219,6 +219,10 @@ Current behavior documented above comes from these code paths:
 - Svelte trial history rows: `mofacts/client/views/experiment/svelte/services/historyLogging.ts`
 - Video control history rows: `mofacts/client/views/experiment/svelte/components/VideoSessionMode.svelte`
 
+## Simulation research traces
+
+The local [PhET simulation pilot](PhET-Simulation-Pilot#trace-integrity-and-research-access) stores broad model traces in the separate server-only `simulation_telemetry` collection. Ordinary scored-history exports do not include those batches. Authorized research export includes attempt completeness metadata; SPARC instructional decision traces retain the supporting observation references.
+
 ## Operational history and assessment copies
 
 Operational exports retain saved answers and non-answer events. Historical rows combining `levelUnitType: "model"` with `modelEvidenceSource: "assessment"` are redundant assessment copies and are excluded from ordinary TSV exports, analytics and model hydration. Original `schedule` assessment answers remain usable model evidence without making assessment delivery adaptive. Raw backups retain the historical records. Release operators must complete the [assessment-history audit and cutover checks](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/history.md); this wiki review did not run a database audit or rewrite history.
