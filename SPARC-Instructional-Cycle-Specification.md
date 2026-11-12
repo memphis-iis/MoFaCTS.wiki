@@ -1,5 +1,16 @@
 # SPARC Instructional Cycle Specification
 
+## Text-response submission
+
+Submit and Enter use the same empty-response guard. An empty or whitespace-only
+answer leaves the current question and draft unchanged, returns focus through the
+existing desktop/touch response-focus policy, and does not start assessment,
+generation, history writes, or progress changes. Nonempty answers are captured
+before the input clears; failures before acceptance restore the draft. Accepted
+turns retain the existing durable recovery and no-repeat contracts. Menu and
+multiple-choice bindings remain separate, and controller validation still rejects
+malformed submissions.
+
 The local [PhET simulation-node pilot](PhET-Simulation-Pilot) adds an authored `simulation` node, a separate-origin observation bridge, and dedicated research telemetry. It uses static production rules; it does not change the instructional-cycle or AutoTutor selection policies below.
 
 ## Approved no-repeat principle, October 28, 2026
