@@ -59,6 +59,27 @@ the earlier report. Recovery source is `a0fab958`; 25 focused Windows cases,
 full lint and Linux V2 source tests (309 passes, six conditional skips, zero
 failures) pass. The known UDP gap remains. Six Meteor slots remain; P1-04 and
 the production exit gate still require explicit production authorization.
+## Read-only production observation (2026-11-12)
+
+Phil approved the prepared production image observation. It exposed a Windows
+OpenSSH startup bug in the helper's restricted environment: ProgramData must be
+retained as a standard OS path. The corrected helper passes five native
+observer/recorder tests, full lint and Linux V2 source tests (309 passes, seven
+conditional skips, zero failures). Source/failure record is `08036723`.
+
+The corrected live attempt received both fixed metadata responses, but archive
+stream/graph validation did not complete. The final diagnostic lasted about
+123 seconds against a 120-second stream deadline; timing suggests that boundary,
+but the trace lacks byte/failure-category counters. No fingerprint or release
+record was accepted or changed; no production configuration/service/data change
+or app request occurred. Phase 1 remains 16/17 and six Meteor slots remain.
+
+The [reviewed follow-up](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/production-image-observation.md)
+proposes one explicitly authorized ten-minute stream diagnostic with the same
+size/memory/entry caps and safe counters. It is not yet approved or executed;
+the original read-only approval is reconciled as incomplete rather than silently
+reused for further production attempts. Production deployment/recording remain
+separate permission boundaries.
 ## What runs
 
 - Configured production daily schedule at 06:00 UTC: external network and internal host exposure controls; a schedule is not proof of execution while GitHub is locked.
