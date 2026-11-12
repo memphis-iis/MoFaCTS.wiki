@@ -49,10 +49,16 @@ Bounded OS/Node probes confirm EAI_AGAIN/ETIMEOUT; Windows signer/browser readba
 worked. The final assertion correctly exits 1. This proves workflow integrity,
 not complete security clearance. No DNS setting, production access, new grant,
 application deployment or Meteor invocation occurred; six Meteor slots remain.
-The worker has existing interactive shells and Docker integration, so its restart
-is a real operator interruption decision. Do not restart all WSL/Docker or hardcode
-DNS/IP substitutions. The current ledger closes P1-08 and P1-17 (16 of 17);
-P1-04 and the Phase 1 production exit gate remain open.
+Phil subsequently approved restarting only Ubuntu-MoFaCTS. Its normal DNS
+resolution recovered without global WSL/Docker restart or DNS configuration
+changes. Docker engine and MoFaCTS/Mongo/JEDM API container lifecycle metadata
+stayed unchanged; the scheduler continued its pre-existing restart loop. The
+four affected HTTP controls now PASS through the same shared scanner probes
+and evaluator, without repeating port/TLS/host/authorization checks or rewriting
+the earlier report. Recovery source is `a0fab958`; 25 focused Windows cases,
+full lint and Linux V2 source tests (309 passes, six conditional skips, zero
+failures) pass. The known UDP gap remains. Six Meteor slots remain; P1-04 and
+the production exit gate still require explicit production authorization.
 ## What runs
 
 - Configured production daily schedule at 06:00 UTC: external network and internal host exposure controls; a schedule is not proof of execution while GitHub is locked.
