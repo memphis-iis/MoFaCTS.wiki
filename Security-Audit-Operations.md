@@ -84,10 +84,10 @@ Linux V2 contracts (313 passes, seven conditional skips, zero failures) pass.
 No Meteor invocation was consumed; six slots remain.
 
 Phase 1 stays 16/17 because actual post-deployment production recording/cutover
-has not run. Proposed P1-D9 would continue remaining source/staging2 work and
-combine per-phase production gates into one final coordinated cutover, preserving
-every required test and separate final production authorization. It is not yet
-approved. See the [written proposal](https://github.com/memphis-iis/MoFaCTS/blob/main/docs-developer/security-audit-durable-redesign-plan.md#proposed-p1-d9-one-final-production-cutover-pending-decision)
+has not run. P1-D9 was approved on 2026-11-12: continue Phase 2-4 source/staging2
+work after their applicable checks, and combine per-phase live production gates
+into one final coordinated cutover. Every acceptance criterion and separate final
+production authorization remains required. See the [approved sequence](https://github.com/memphis-iis/MoFaCTS/blob/main/docs-developer/security-audit-durable-redesign-plan.md#p1-d9-one-final-production-cutover-approved-2026-11-12)
 and [observation acceptance](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/production-image-observation.md).
 ## What runs
 
