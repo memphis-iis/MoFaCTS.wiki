@@ -1,6 +1,6 @@
 # Security Audit Operations
 
-**Last Updated:** 2026-10-09 | **For:** Production administrators and security reviewers | **Level:** Advanced
+**Last Updated:** 2026-11-11 | **For:** Production administrators and security reviewers | **Level:** Advanced
 
 The configured workflow audits confidentiality and account-compromise risks at `https://mofacts.optimallearning.org`. Its configuration does not establish that a scheduled run completed successfully; review the stored report and its freshness. A red report is evidence for remediation. The audit does not stop services, change the reverse proxy or UFW, block traffic, deploy code, or affect real accounts. Authentication probes may change only their dedicated synthetic fixtures.
 
@@ -12,7 +12,7 @@ The application source now activates the V2 receiver and V2 admin presentation
 at the existing admin URL. It accepts only `/internal/security-audits/v2`,
 keeps the existing admin guards and method names, and uses separate private V2
 storage. Existing V1 records are preserved without a current application reader.
-This source change does not establish staging2 or production deployment.
+The exact 1c72734b image is now accepted on staging2; production deployment remains excluded.
 
 Production still runs its V1 receiver. The scheduled production workflow stays
 on reviewed scanner commit `09f0c32fc2af6d220c699dd805133df3c0507c2e`
@@ -20,8 +20,12 @@ until a separately authorized coordinated production cutover. Its report source
 identity is the scanner checkout, which can differ from the workflow commit.
 See [the scanner cutover procedure](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/scanner-cutover.md)
 and [the current acceptance ledger](https://github.com/memphis-iis/MoFaCTS/blob/main/docs-developer/security-audit-durable-redesign-status.md).
-Unknown authorization selections remain unresolved; a timeout, missing route or
-unrelated application error cannot supply successful denial evidence.
+The five unidentified publication selections were replaced with explicit progress-privacy cases under the operator's approval. Source-owned intent, allowed-user baselines and real-Mongo publication tests pass; a timeout, missing route or unrelated application error still cannot establish denial.
+
+The exact Meteor-accepted candidate 1c72734b is built, image/source-verified and published to the separate staging2 repository. Its isolated candidate/previous/candidate trial passed all three generations' list/latest/get/download and exclusion checks, preserved both stored report generations, and restored identical candidate download hashes. Cleanup and unchanged deployed MoFaCTS/JEDM services were independently verified. P1-16 is closed. The live staging2 V2 application/receipt/host cutover and a separate live V1 rollback/V2 restoration also passed. Independent stored-record hashes and restored JSON/HTML download hashes match; Mongo, Redis and unrelated JEDM services were unchanged. The actual ingested exposure report contains 22 PASS and one honest UDP evidence-incomplete ERROR: all seven external UDP results were inconclusive, not proven closed. Production is unchanged. See the linked ledger for exact image and evidence hashes.
+
+The V2 host/access replacement carries frozen raw measurements plus the shared V2 receipt through the same restricted SSH command. Its actual restricted-channel acquisition and receipt MATCH passed with all eleven host controls PASS, plus arbitrary-command and PTY denial. Staging2 now selects the V2 checker at c79735ff; its SSH/sudo/Tailscale permissions are unchanged. The corrected live selected-authorization qualification passes 29/29 cases, and both disposable fixture attempts have independently verified account/role/data cleanup. The prepared scope is four disposable staging2 accounts, only two teacher grants, reuse of the existing administrator and exact cleanup; the operator explicitly approved this ordinary synthetic qualification scope on 2026-11-11, so further permission is not needed for those fixtures. See the [fixture review](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/staging2-authorization-fixtures.md).
+The existing GitHub staging2 identity still has only its explicitly approved read-only host authority. The V2 report-writing workflow is an inactive review template until approval for the additional staging2 signing binding and separate operator-owned report-encryption key. No new key/grant or hosted dispatch is claimed. Phase 1 has 13 of 17 deliverables complete; the sole current ledger identifies the four remaining items. See the [operating baseline](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/staging2-v2-operations.md) and [report-writer review](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/staging2-report-writer-review.md).
 ## What runs
 
 - Daily at 06:00 UTC: external network and internal host exposure controls.
