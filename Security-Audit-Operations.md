@@ -61,25 +61,34 @@ failures) pass. The known UDP gap remains. Six Meteor slots remain; P1-04 and
 the production exit gate still require explicit production authorization.
 ## Read-only production observation (2026-11-12)
 
-Phil approved the prepared production image observation. It exposed a Windows
-OpenSSH startup bug in the helper's restricted environment: ProgramData must be
-retained as a standard OS path. The corrected helper passes five native
-observer/recorder tests, full lint and Linux V2 source tests (309 passes, seven
-conditional skips, zero failures). Source/failure record is `08036723`.
+The initial helper needed Windows ProgramData in its restricted SSH environment;
+that source correction is tested without inheriting credential/provider values.
+The initial two-minute image read stayed incomplete. Phil then approved one
+explicit ten-minute diagnostic, and committed observer source `a8cc2559` completed
+it: 379,755,008 bytes in 310,803 ms, three successful metadata reads, process exit
+0, zero stderr and confirmed termination. The final read verified the same running
+container. No image layers were retained.
 
-The corrected live attempt received both fixed metadata responses, but archive
-stream/graph validation did not complete. The final diagnostic lasted about
-123 seconds against a 120-second stream deadline; timing suggests that boundary,
-but the trace lacks byte/failure-category counters. No fingerprint or release
-record was accepted or changed; no production configuration/service/data change
-or app request occurred. Phase 1 remains 16/17 and six Meteor slots remain.
+Observed source `18677291993b66b890a090e55d65f703b45ff653`, Linux/amd64 and config
+`sha256:214793c9cf7534eb4568934fc83843328b202a23b99d108fc323ead2ceafb697`
+match the already approved November 5 P1-D2 baseline exactly. The older `bddd0895`
+local authority remains unchanged; its mismatch is already reviewed. Do not ask
+to choose that rollback target again or invent missing build/acceptance history.
+No production service/configuration/data, app request, deployment or release
+record write occurred.
 
-The [reviewed follow-up](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/production-image-observation.md)
-proposes one explicitly authorized ten-minute stream diagnostic with the same
-size/memory/entry caps and safe counters. It is not yet approved or executed;
-the original read-only approval is reconciled as incomplete rather than silently
-reused for further production attempts. Production deployment/recording remain
-separate permission boundaries.
+Source `2343b03d` records acceptance and explicitly selects the measured ten-minute
+remote budget in the standard post-acceptance recorder; shared/local and bare
+observer defaults remain two minutes. Nine focused Windows cases, full lint and
+Linux V2 contracts (313 passes, seven conditional skips, zero failures) pass.
+No Meteor invocation was consumed; six slots remain.
+
+Phase 1 stays 16/17 because actual post-deployment production recording/cutover
+has not run. Proposed P1-D9 would continue remaining source/staging2 work and
+combine per-phase production gates into one final coordinated cutover, preserving
+every required test and separate final production authorization. It is not yet
+approved. See the [written proposal](https://github.com/memphis-iis/MoFaCTS/blob/main/docs-developer/security-audit-durable-redesign-plan.md#proposed-p1-d9-one-final-production-cutover-pending-decision)
+and [observation acceptance](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/production-image-observation.md).
 ## What runs
 
 - Configured production daily schedule at 06:00 UTC: external network and internal host exposure controls; a schedule is not proof of execution while GitHub is locked.
