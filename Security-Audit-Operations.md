@@ -89,6 +89,19 @@ work after their applicable checks, and combine per-phase live production gates
 into one final coordinated cutover. Every acceptance criterion and separate final
 production authorization remains required. See the [approved sequence](https://github.com/memphis-iis/MoFaCTS/blob/main/docs-developer/security-audit-durable-redesign-plan.md#p1-d9-one-final-production-cutover-approved-2026-11-12)
 and [observation acceptance](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/production-image-observation.md).
+## Phase 2 source comparison milestone (2026-11-12)
+
+Source `c99de5d9` adds source-owned login/reset comparison intent and sanitized,
+versioned response-equality/timing proofs without changing the active catalog or
+stored report meanings. Typecheck/lint and Linux source gate pass (321 passes,
+seven conditional skips). One authorized isolated Meteor run passes: 1,021 server
+and 1,249 client tests, zero failures; five standing invocations remain. Both new
+registered shared-contract cases passed. Source/isolation/limits/cleanup and local
+service continuity are verified. This is source/runtime evidence, not a deployment
+or live mailbox acceptance. A staging-only mailbox binding is still needed for
+reset delivery and expiry qualification. See the
+[comparison procedure](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/authentication-comparisons.md).
+
 ## What runs
 
 - Configured production daily schedule at 06:00 UTC: external network and internal host exposure controls; a schedule is not proof of execution while GitHub is locked.
