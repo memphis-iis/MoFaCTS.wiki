@@ -155,6 +155,30 @@ unattended acquisition by the standalone scanner. Keep that limitation visible
 while continuing the remaining reset/session, lease and coverage work. Historical
 IMAP qualification is superseded and is not live-mail acceptance.
 
+## Connected reset/session acceptance (2026-11-13)
+
+The existing connected Gmail access supplied one exact synthetic reset message.
+The live staging2 scenario passed all three current-reset cases, including replay
+rejection. The new password worked and the old password was denied. Two independent
+pre-reset sessions had distinct capabilities and successful protected baselines;
+both lost guarded-method access and both old capabilities failed fresh resume.
+A fresh identity-bound session had 29.999981550925927 days remaining, within the
+shared positive/30-day bounds. P2-10 is checked off in the sole worklist.
+
+Both disposable accounts were removed. A separate fresh admin session verified
+their absence; private body/capability handoffs were consumed and removed. No new
+provider credential, production access or application deployment occurred. The
+initial one-session observation is retained as narrower evidence, not the complete
+two-session proof. Genuinely aged unused-token expiry remains open.
+
+The connected adapter uses one exact Gmail X-Received ingestion timestamp;
+missing/malformed/duplicate metadata fails before body reading. The observed
+connector internal_date had only whole-second precision; the request window is
+not rounded or moved. Full lint passes and the Linux source gate passes 349 cases,
+with zero failures and seven existing skips. No Meteor run was consumed; three
+remain. Shared environment lease/recovery tests pass; integration across all
+protocol families and the catalog-complete authentication artifact remain pending.
+
 ## What runs
 
 - Configured production daily schedule at 06:00 UTC: external network and internal host exposure controls; a schedule is not proof of execution while GitHub is locked.
