@@ -204,14 +204,20 @@ preserves Linux's allowlist and explicitly supports Windows browser bootstrap
 paths; provider/signing/fixture environment data and Node injection are rejected.
 
 [P2-D2](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/passwordless-identity-review.md)
-is the next login-policy decision. The current public provisioning method can
-infer experiment identity from any prior learning progress and bind an unmarked
-historical username to the caller's target. A source-only synthetic factory
-characterization confirms the branch; no deployed account inventory or live
-exploit is claimed. Recommend requiring an explicit experiment marker and an
-already matching target, preserving all histories/accounts and requiring explicit
-repair for missing markers. That eligibility change is pending approval; no
-application gate, migration or production change has been made.
+is resolved by Phil's laboratory requirement clarification: learning progress
+intentionally grants return access in temporary passwordless experiments.
+Participants must not need remembered passwords or personal identifying
+information. The stricter marker-gate recommendation and inferred defect are
+withdrawn. No application gate, account data or migration was changed. Audit the
+intended participant/progress/experiment boundaries while preserving that allowed
+return path; missing markers alone do not establish a failure.
+
+The repository already has Prolific-specific start/resume methods, a participation
+service and a server-side API client. Phil identified API validation for genuine
+Prolific entry as a possible improvement. Review those existing owners separately;
+this does not replace general laboratory participation, authorize provider actions
+or block the current audit. Accepted P2-01/06/07/10 and slot 8 remain closed. Two
+Meteor invocations remain; this documentation correction consumes none.
 
 ## What runs
 
