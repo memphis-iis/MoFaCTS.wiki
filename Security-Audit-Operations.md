@@ -98,8 +98,18 @@ seven conditional skips). One authorized isolated Meteor run passes: 1,021 serve
 and 1,249 client tests, zero failures; five standing invocations remain. Both new
 registered shared-contract cases passed. Source/isolation/limits/cleanup and local
 service continuity are verified. This is source/runtime evidence, not a deployment
-or live mailbox acceptance. A staging-only mailbox binding is still needed for
-reset delivery and expiry qualification. See the
+or complete live reset/expiry acceptance. On 2026-11-12 the operator approved
+reusing the connected inbox. Existing staging aliases route there; a bounded
+one-account inspection received a fresh reset email with the exact staging2
+link/recipient. The first unescaped-address lookup failed before reset delivery;
+the same fixture was recovered, its guarded deletion and absence were verified,
+and its DPAPI credential was removed. Only the selected reset body was read for
+acceptance; no reset link was followed or password changed. No production
+credential recovery, mailbox setting change or new provider permission occurred.
+The private message-selection/link validator has four new Node cases; full lint
+and Linux source checks pass (325 passes, seven conditional skips). Five Meteor
+runs remain. Complete protocol leases, unused aged tokens, replay/session checks
+and unattended transport integration are still pending. See the
 [comparison procedure](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/authentication-comparisons.md).
 
 ## What runs
