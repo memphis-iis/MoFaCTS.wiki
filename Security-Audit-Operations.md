@@ -140,8 +140,18 @@ coverage and catalog/receiver integration remain open.
 The original leakage implementation already distinguished normal account storage
 from unintended disclosure checks. A literal reading of its broad title was
 withdrawn; no finding establishes that Daybreak was wrong or authorizes weakening
-the check. P2-D1 now requests only an optional standalone mail-reader dependency;
-it installs nothing in the application and grants no mailbox/recovery access.
+the check. P2-D1 was approved on 2026-11-13: the optional standalone reader pins
+ImapFlow 2.11.0 in its own locked package, excluded from the application image.
+It grants no mailbox/provider credential or production/recovery access. Linux
+qualification passes all 14 cases, including real loopback TLS/IMAP exchanges;
+Windows passes 13 with one explicit OpenSSL-dependent skip. The locked runtime
+dependency audit has zero advisories. Explicit tool lint and full application
+lint pass (330 reviewed surfaces); the source gate passes 335 cases with seven
+existing conditional skips. No Meteor invocation or live mailbox connection was
+used for this batch; three authorized Meteor slots remain. Live reset testing
+still needs an approved existing credential location. Do not substitute outbound
+SMTP credentials or recover production secrets. See the
+[reader contract](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/mailbox-reader/README.md).
 See the [prepared review](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/mailbox-reader-review.md).
 
 ## What runs
