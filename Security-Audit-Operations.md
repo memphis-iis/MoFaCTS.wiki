@@ -112,6 +112,38 @@ runs remain. Complete protocol leases, unused aged tokens, replay/session checks
 and unattended transport integration are still pending. See the
 [comparison procedure](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/authentication-comparisons.md).
 
+## Phase 2 reset and logout continuation (2026-11-12 local)
+
+P2-06 publication isolation and P2-07 download mint/content/replay are checked off
+in the written plan using their accepted selected-case and real-Mongo evidence.
+Future Phase 3 registry scenarios do not reopen these Phase 2 proofs.
+
+Reset/session source `f3d21e74` added six reset cases and a versioned positive,
+at-most-30-day lifetime proof. Its native run failed one new fixture because a
+mixed-case seeded email did not match canonical identity. The corrected source
+`efa3bd73` passed 1,024 server/1,249 client tests, zero failures/hooks, 15/seven
+existing pending. Actual native password checks confirm unused-expired rejection,
+current reset, replay denial and stored-session-token removal. The isolated
+synthetic age is not live wall-clock/mailbox-expiry or transport-revocation proof.
+Source/isolation/resources/cleanup and unchanged local services were verified.
+Three standing Meteor invocations remain; the failure consumed its own slot.
+
+Operator adapter `524aec55` passed the live staging2 logout subcase against the
+unchanged `1c72734b` app: original and same-token clone baselines worked, logout
+completed, cloned guarded-method access and fresh same-token resume were denied,
+and a new password login worked. Job-owned sessions/contexts were logged out and
+closed. No password, role, content, provider or production change occurred.
+Full lint and Linux source gate pass: 335 passes, seven conditional skips.
+Complete live reset/expiry, password-reset session revocation, protocol leases,
+coverage and catalog/receiver integration remain open.
+
+The original leakage implementation already distinguished normal account storage
+from unintended disclosure checks. A literal reading of its broad title was
+withdrawn; no finding establishes that Daybreak was wrong or authorizes weakening
+the check. P2-D1 now requests only an optional standalone mail-reader dependency;
+it installs nothing in the application and grants no mailbox/recovery access.
+See the [prepared review](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/mailbox-reader-review.md).
+
 ## What runs
 
 - Configured production daily schedule at 06:00 UTC: external network and internal host exposure controls; a schedule is not proof of execution while GitHub is locked.
