@@ -179,6 +179,40 @@ with zero failures and seven existing skips. No Meteor run was consumed; three
 remain. Shared environment lease/recovery tests pass; integration across all
 protocol families and the catalog-complete authentication artifact remain pending.
 
+## Protocol source milestone and current decision (2026-11-13)
+
+Committed source fe08499c passes the full isolated Linux Meteor suite: 1,027
+server and 1,249 client tests, zero failures/hooks, 15/seven existing pending.
+All three registered passwordless/catalog cases pass individually. Clean source,
+measured 6-GiB/two-CPU isolation, unchanged original local services and owned
+Docker-resource cleanup were verified; all 26 native proof files were retained
+and byte-verified. This is native/source evidence, not GitHub or image acceptance.
+Two of the ten authorized Meteor invocations remain.
+
+P2-01 is checked off: source intent references all 22 authentication controls and
+68 unique verification entries without changing the accepted 29 selected cases.
+P2-06/07/10 stay closed. The active producer still truthfully leaves unintegrated
+protocols ERROR. Live aged expiry, remaining acquisitions and the complete
+artifact are not closed by source coverage.
+
+The subsequent Node-only protocol binding/process work passes five focused
+Windows cases, full lint and the Linux source gate (364 passes, zero failures,
+seven existing skips). Seven scoped credentials can be prepared for eight actor
+bindings including the existing operator; no new live account is created by the
+parser. Each child gets only its necessary subset. The shared environment owner
+preserves Linux's allowlist and explicitly supports Windows browser bootstrap
+paths; provider/signing/fixture environment data and Node injection are rejected.
+
+[P2-D2](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/passwordless-identity-review.md)
+is the next login-policy decision. The current public provisioning method can
+infer experiment identity from any prior learning progress and bind an unmarked
+historical username to the caller's target. A source-only synthetic factory
+characterization confirms the branch; no deployed account inventory or live
+exploit is claimed. Recommend requiring an explicit experiment marker and an
+already matching target, preserving all histories/accounts and requiring explicit
+repair for missing markers. That eligibility change is pending approval; no
+application gate, migration or production change has been made.
+
 ## What runs
 
 - Configured production daily schedule at 06:00 UTC: external network and internal host exposure controls; a schedule is not proof of execution while GitHub is locked.
