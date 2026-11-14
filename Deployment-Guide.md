@@ -1,6 +1,6 @@
 # Deployment Guide
 
-**Last Updated:** 2026-10-30 | **For:** System administrators and developers
+**Last Updated:** 2026-11-01 | **For:** System administrators and developers
 
 MoFaCTS uses the root `deploy/` Docker Compose workflow for image builds and deployment. The application is pinned to Meteor 3.5.4, Node 24.22.1, and npm 11.19.1. This Node release includes Undici 7.30.1 for server HTTP requests. The official DDP and Rspack packages replace the superseded local package copies. Runtime configuration is private and mounted separately from the image.
 
@@ -18,6 +18,12 @@ MoFaCTS uses the root `deploy/` Docker Compose workflow for image builds and dep
 
 The canonical Compose stack contains the app, authenticated MongoDB, a one-time replica-set initializer, and authenticated Redis. MongoDB uses database `MoFACT-meteor3` and replica set `mofacts-rs`. A single-member replica set supplies the required database behavior; it does not supply high availability. The app waits for database, replica initialization, and Redis health.
 
+The replica initializer waits for the local server's `hello.isWritablePrimary`
+before provisioning application roles. An elected member in replica status alone
+does not establish that writes are accepted. Mongo initialization source mounts
+must remain readable after the official entrypoint drops to the MongoDB user;
+private settings, environment files and key material retain restrictive modes.
+
 Compose fixes Meteor reactivity to `changeStreams` and DDP transport to `sockjs`. Use the supported runtime contract rather than an older polling environment example. MongoDB and Redis are internal services. Bind the app to loopback when a host reverse proxy owns public HTTP/HTTPS.
 
 The server validates the replica-set connection and strict Change Streams driver before serving application traffic. Polling-only configuration or a polling observer is a runtime-contract error. Deployment readiness reports this boundary; do not reconfigure to polling to bypass a failure.
@@ -31,6 +37,16 @@ Start from `deploy/.env.self-hosted.example` and `deploy/settings.self-hosted.ex
 For an existing database, stop writers, verify a restorable backup, and use the documented standalone-to-replica-set maintenance procedure. Reusing a volume is not evidence that credentials, replica state, or indexes are correct. Review existing-data recovery separately from empty-install startup.
 
 ## Build and image verification
+
+Hosted staging has its own `C:\dev\mofacts_config\deploy staging.txt` and
+`deploy staging.ps1` entry points. They use the canonical app Compose definition
+with a staging identity/storage overlay, fixed staging host checks, an immutable
+image digest, and the same authenticated readiness/participant acceptance
+boundary. The retired site's database, assets, settings, and images are archived;
+the new staging database starts empty in separate volumes. Routine staging
+deployments preserve those new volumes. See the public repository's
+`docs/deployment/hosted-staging.md` for deployment, deferred acceptance, and
+recovery contracts. Production and MCP sidecar operations remain separate.
 
 For the hosted production system, use the existing official `C:\dev\mofacts_config\deploy production.txt` procedure. Define its video-key preparation function and execute the complete production block in PowerShell 7.4 or newer. Native-command and PowerShell failures stop that block. Deployment pulls the published digest, starts Compose without resolving the tag again, and compares the running image ID to the digest-addressed image before recording success.
 
