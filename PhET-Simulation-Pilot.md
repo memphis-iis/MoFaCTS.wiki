@@ -214,3 +214,21 @@ All three fresh SPARC nodes passed live feedback while research writes were held
 The production Apache virtual host preserves a Content-Security-Policy supplied by the application and applies its normal site policy only when the response has none. Uploaded simulation HTML therefore retains the shared asset route sandbox policy, including same-site frame ancestors, no same-origin sandbox capability, and restricted network access. Main application pages retain frame-ancestors none. Other assets without an application policy still receive the normal site policy. No build-specific or lesson-specific proxy configuration is required.
 
 The official deployment procedure still requires exactly one enforced site default, compares the live main-page policy, and preserves its authenticated readiness and participant acceptance gate. Verify an uploaded simulation response as well as the main page when changing proxy headers.
+
+## Production acceptance (November 14, 2026)
+
+Application revision `206488737f8fe3e9ad6c98d02c14bce38ac5f67a` was built and deployed through the official production procedure as `ppavlikmemphis/mofacts-mini:prod-206488737f8f`, manifest digest `sha256:f3bd7f7470166a32c2c2ee56f91f825dc587127bd3f33421dd6c0070de7e4542`. The build succeeded on its first Meteor attempt. Its dependency audit reported five moderate findings; this is not a zero-vulnerability claim. The production Apache correction preserves application-owned simulation policies without adding per-lesson configuration.
+
+All 11 authenticated Deployment Readiness checks passed, including strict MongoDB Change Streams, Redis, storage and backup configuration. The separately authorized single synthetic OpenRouter strict-schema preflight passed with the configured production model. No learner data was sent in that provider check.
+
+The three canonical standalone ZIPs were uploaded through the normal production Content UI as separate copies under the main production administrator. Each received four media assets. The original lessons and their progress were preserved. Chrome verification used normal simulation controls and observed:
+
+| Simulation | Live instructional result | Ordinary activity export |
+| --- | --- | --- |
+| Density | Increased volume and mass while preserving the authored 400 kg/m³ relationship | 7 rows, including unsuccessful check, hint, volume adjustment and successful check |
+| Pendulum Lab | Length change followed by motion to both sides and return | 9 rows, including length adjustments and authored motion conditions |
+| Circuit Construction Kit: DC | Component creation and removal, followed by a closed battery/resistor circuit carrying current | 13 rows, including component additions, reset and conducting-circuit observation |
+
+All three retained task completion after reload, required explicit startup for a fresh physical attempt, and advanced through Done to the completion instruction. Each individual export from the normal Data menu contained one successful check, one completion, attempt-interruption history and simulation activity metadata. No internal inventory rows appeared. These are manual production attempts, so their counts differ from the local scripted fixtures. All three uploaded HTML responses returned HTTP 200 with the shared sandbox policy, same-site frame ancestors and no same-origin sandbox capability. Browser error logs were empty during the checks.
+
+This is production upload/runtime and ordinary-history acceptance. It does not establish a new ten-minute performance comparison, a new full Meteor suite result, or independent release qualification. The shared event-based collector was unchanged during deployment; no polling was introduced. Minimized receipts and screenshots remain in ignored `tmp/phet-pilot/production-*-20261114.*`; learner exports and screenshots are not committed.
