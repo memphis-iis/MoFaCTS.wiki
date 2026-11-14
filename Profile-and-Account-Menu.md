@@ -1,8 +1,8 @@
 # Profile and Account Menu
 
-**Last Updated:** 2026-10-09 | **For:** Students, Teachers, Admins
+**Last Updated:** 2026-11-09 | **For:** Students, Teachers, Admins
 
-The Account menu is the top-right menu in the authenticated MoFaCTS app. Use **Profile** from that menu to manage your visible account identity and your personal OpenRouter configuration.
+The Account menu is the top-right menu in the authenticated MoFaCTS app. Use **Profile** from that menu to manage your visible account identity, personal OpenRouter configuration, and optional learning profile.
 
 These settings are for ordinary accounts. Passwordless study participants are restricted to their assigned experiment and cannot read, save, test or delete personal OpenRouter settings.
 
@@ -56,6 +56,39 @@ OpenRouter may use another compatible provider for the selected model when the f
 The API key field is password-style. The key is stored encrypted on the MoFaCTS server and returned to the browser for client-side OpenRouter requests. You can replace it by entering a new key and saving, or delete it from Profile.
 
 The configuration test sends a tiny test request directly from the browser. It does not send lesson content.
+
+## Learning profile
+
+At the bottom of Profile, describe how you like explanations, the knowledge and
+skills you bring, relevant learning and experience, and your interests or hobbies.
+These optional descriptions help SPARC personalize explanations and examples.
+Reported skills do not count as assessed mastery, and the descriptions do not change
+how answers are assessed.
+
+Enter one description per line, up to eight per field and 240 characters per
+description. Select **Save learning profile** to save this section independently
+of the account settings above. Clear a field and save to remove its descriptions.
+Inline messages report validation errors and successful saves.
+
+When you navigate away with unsaved edits, Profile keeps the draft and asks whether
+to **Save changes** or **Discard changes**. Save changes saves both edited sections
+before continuing; validation or save errors keep you on Profile. Press Escape to
+dismiss the confirmation and keep editing. Saving either profile section independently
+preserves the other section's unsaved draft.
+
+Descriptions are sent to the AI tutor and retained with shared instructional-library
+records. Avoid sensitive personal information. Changes apply to newly generated
+instruction; resuming a saved turn preserves its accepted content.
+
+If a lesson is already open, it reads your updated descriptions when its next
+instructional request starts, once the saved profile has reached that browser.
+An instruction already being generated keeps the descriptions it started with.
+Clearing a field removes it from your current learning profile; it does not erase
+descriptions retained with earlier instructional-library records.
+
+The teacher persona is configured by the lesson author in the lesson TDF. See
+[Configuring personas](SPARC-Instructional-Cycle-Specification#configuring-personas)
+for the categories and authoring example.
 
 ## See Also
 

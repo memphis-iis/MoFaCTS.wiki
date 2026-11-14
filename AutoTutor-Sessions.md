@@ -1,6 +1,6 @@
 # AutoTutor Sessions — SPARC and Historical Standalone Runtime
 
-**Last Updated:** 2026-10-09 | **For:** Teachers, content authors, experimenters, and researchers | **Level:** Advanced
+**Last Updated:** 2026-11-10 | **For:** Teachers, content authors, experimenters, and researchers | **Level:** Advanced
 
 Audience: Advanced authors and researchers. AutoTutor sessions require structured content authoring, an OpenRouter model configuration, and study/privacy review before learner use.
 
@@ -34,6 +34,8 @@ learner messages. Saved answer evidence and scoring are unchanged.
 ## Supported AutoTutor instruction
 
 Current AutoTutor dialogue runs through `sparcsession`, the `sparc` engine, and the `sparc-autotutor-v1` instructional adapter. Use [Introduction to TutorScript](Introduction-to-TutorScript#autotutor-instructional-control) and [SPARC Instructional Cycle Specification](SPARC-Instructional-Cycle-Specification) for supported authoring and runtime behavior.
+
+For categorized SPARC lessons, `unit.sparcsession.orientationMode` controls KC/progress headings and transition bridges: `full` (default), `headings`, or `off`. Saved turns retain their accepted mode when this setting changes. See the [TDF field reference](Content-Creation-Reference-Tables#sparc-turn-orientation) and [configuration example](SPARC-Instructional-Cycle-Specification#turn-orientation-and-transitions-november-9-2026).
 
 The original standalone `autotutorsession` engine, deterministic planner/state machine, and dedicated chat surface have been removed. Upload and launch reject that selector; it is never translated automatically into SPARC. All eight SPARC policies and their account-based effective routing remain unchanged.
 

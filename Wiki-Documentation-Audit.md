@@ -16,6 +16,53 @@ For each commit: inspect its changes, determine wiki relevance, check or update 
 
 ## Commit review ledger
 
+### Focused working-tree review, November 10, 2026
+
+Reviewed the uncommitted SPARC persona/profile and orientation work against application
+HEAD `ba87985e` plus its current working changes. This bounded review does not extend
+the chronological whole-repository commit audit above or claim publication.
+
+- Verified `Profile-and-Account-Menu` and `SPARC-Instructional-Cycle-Specification`
+  against the profile editor, persona parser/method, generation adapter, browser
+  retrieval, server acceptance and saved-turn contracts. Clarified active-session
+  timing and historical retention after clearing; removed obsolete admin-only and
+  authored-language retrieval restrictions. Recorded the direct-profile-write
+  validation gap instead of claiming the save method is the exclusive write path.
+- Existing sidebar and profile-to-persona links resolve locally. The teacher example
+  uses the current `sparcsession.teacherPersona` categories; `orientationMode` documents
+  `full`, `headings`, and `off`. Targeted config searches found no existing authored
+  persona or orientation settings requiring a companion content change.
+- Application typecheck and lint passed; 575 isolated SPARC/client-contract tests,
+  15 profile/persona/heading tests, and 13 presentation/theme tests passed. A synthetic
+  check confirmed the default Meteor profile-write rule accepts data rejected by the
+  persona parser. No account data was written for that check.
+- Canonical localhost health, bundle, HMR and Change Streams passed. The user authorized
+  their existing local admin for testing. Actual editor tests with synthetic text
+  passed independent saves, save/reload, clearing/reload, overlength validation,
+  keyboard progression, Spanish labels and narrow layout. An injected client-call
+  rejection preserved the draft and displayed an error. Browser tests exposed draft
+  loss on navigation and low-contrast dark-theme focus placeholders; documented both.
+  Original profile values, locale, theme and viewport were restored and rechecked.
+  Actual screen-reader speech, real transport/database failure handling and live
+  provider quality remain unverified. No full Meteor integration suite, paid provider
+  call, code repair, commit, push or deployment was performed during the review.
+
+**Authorized repair follow-up, November 10:** fixed all three findings locally. The
+Profile return route now stops before remounting the editor during confirmation;
+shared form-control focus colors remain theme-owned; server startup denies direct
+client user updates while preserving authenticated account/persona methods. Updated
+the security-surface contract notes, public source documentation and both wiki pages.
+Full typecheck and lint passed, as did 24 focused profile/persona/presentation tests
+and 14 library-browsing/theme-registry tests. The rich-HTML check passed with duplicate
+Tiptap `link`/`underline` extension warnings, outside these fixes.
+Actual localhost tests verified save/discard/escape, validation failure, browser Back,
+reload, normal method saves and denied direct nested/replacement/rename/unset writes.
+Dark Industrial focus passed at 390 pixels and Default at desktop width. Original
+visible settings and viewport were restored and checked after reload. No migration,
+full Meteor integration suite, paid provider call, commit, push or deployment occurred.
+
+### Historical chronological ledger
+
 | Commit | Date | Change | Status | Documentation action and evidence |
 | --- | --- | --- | --- | --- |
 | `8f6bb994` | 2026-06-19 | Support durable SPARC progress history | Done: updated | TutorScript now explains durable document replay, stable identities, and canvas editing. Checked commit history, current sparcDocumentReplay.ts, unitEngineService.ts, sparcRuntimeState.ts, and editor hierarchy handlers. |

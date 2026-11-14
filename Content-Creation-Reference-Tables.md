@@ -1,6 +1,6 @@
 # Content Creation Reference Tables
 
-**Last Updated:** 2026-10-09 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+**Last Updated:** 2026-11-10 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
 
 This page is the field-level lookup companion to [Quick Start: Content Creation](Quick-Start-Content-Creation).
 
@@ -12,6 +12,7 @@ This page is the field-level lookup companion to [Quick Start: Content Creation]
 2. [TDF File Structure](#tutor-definition-file-tdf)
    - [Setspec (Lesson Settings)](#setspec)
    - [Units](#unit)
+   - [SPARC Turn Orientation](#sparc-turn-orientation)
    - [Delivery Settings](#deliverysettings)
 3. [Related Guides](#see-also)
 
@@ -173,6 +174,7 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 | buttontrial | False | Whether the trials are displayed on the button interface if it is a learning session
 | assessmentsession | n/a  | Set of values describing a fixed schedule/pattern of trials for an assessment unit.
 | learningsession |n/a  | Set of values describing adaptive selection by a learning model for a learning unit.
+| `sparcsession` | n/a | SPARC lesson configuration. See [Turn orientation](#sparc-turn-orientation) for KC/progress headings and transition bridges, and the [SPARC instructional-cycle specification](SPARC-Instructional-Cycle-Specification) for the full behavior. |
 | videosession | n/a | Video playback and optional checkpoint questions. See [Video Session Settings](videosession-(video-units-and-adaptive-logic)#video-session-settings) for all fields, defaults, restrictions, replay behavior, and implementation gaps. |
 | buttonOptions |n/a  | If option for buttontrial is true, this is a comma delimited list of possible options
 | instructionminseconds | 0 | This is the minimum time the student may may view the instructions (to better ensure reading)
@@ -185,6 +187,21 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 
 Session selectors include `learningsession`, `assessmentsession`, `videosession`, `sparcsession`, and `gazecalibrationsession`. A unit with instruction fields such as `unitinstructions` or `picture` and no session object is an instruction-only unit. H5P display configuration is unsupported and is rejected by authoring and package upload.
    
+### SPARC turn orientation
+
+Set this optional field inside the lesson unit's `sparcsession` object, not in
+`setspec` or `deliverySettings`.
+
+| Field | Type / allowed values | Default | Behavior |
+| --- | --- | --- | --- |
+| `sparcsession.orientationMode` | String: `full`, `headings`, or `off` | `full` when omitted | For categorized SPARC turns, `full` adds KC/progress headings and conditional transition bridges; `headings` adds only the KC/progress headings; `off` uses the preceding turn presentation and prompt behavior. Invalid values are rejected. |
+
+The accepted mode is saved with each turn. Changes apply to new turns; saved
+headings, counts, content, and interrupted-turn retries retain their accepted
+mode. Reference policies retain their existing behavior. See
+[Turn orientation and transitions](SPARC-Instructional-Cycle-Specification#turn-orientation-and-transitions-november-9-2026)
+for the TDF example, policy coverage, and detailed behavior.
+
 ## deliverySettings
 
 `deliverySettings` is the unified settings object for learner-runtime behavior. It replaces the old split between delivery parameters and UI settings.

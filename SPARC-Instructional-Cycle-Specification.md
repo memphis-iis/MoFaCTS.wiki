@@ -13,6 +13,171 @@ malformed submissions.
 
 The local [PhET simulation-node pilot](PhET-Simulation-Pilot) adds an authored `simulation` node, a separate-origin observation bridge, and dedicated research telemetry. It uses static production rules; it does not change the instructional-cycle or AutoTutor selection policies below.
 
+## Personas and embedding-based descriptive matching, November 9, 2026
+
+Student and teacher personas guide instructional generation, never target/move
+selection or assessment. Student categories are traits, abilities, experiences,
+and personalInterests; teacher categories are traits, abilities, experiences,
+and teachingStyle. Each category contains up to eight nonempty descriptions of
+at most 240 characters. Omitted categories are unknown (empty arrays), not inferred.
+Reported student abilities are not mastery observations; teacher descriptions are
+intended tutor behavior, not verified credentials. The selected target, category,
+move, assistance, response format, and component restrictions remain authoritative.
+
+The learner record is profile.sparcPersona, edited in the optional **Learning profile**
+section at the bottom of the profile page. The editor saves through the authenticated-self
+updateOwnSparcPersona method. Its four fields collect explanation preferences,
+self-reported knowledge and skills, relevant experience, and interests, one description
+per line. Saving an empty field clears that category. It has a separate save button,
+inline validation/status, and unsaved-change protection; saving either profile section
+preserves the other's unsaved edits. The page explains that descriptions go to the AI
+tutor and are retained with shared instructional-library records, and asks learners to
+avoid sensitive information. Changes apply to newly generated instruction, not accepted
+saved content. The teacher record is unit.sparcsession.teacherPersona in the TDF.
+No automatic persona learning is introduced.
+The adapter reads the current published student profile and the engine's loaded lesson
+configuration on document load and submit, then supplies their descriptions
+to generation, including questions, support/visual briefs, feedback, and orientation.
+Scoring and instructional competition receive no persona descriptions.
+
+Library context retains requested reading level, language, support kind, components,
+and persona descriptions for inspection. These are generation context, not measurements
+of the output. Image entries retain requestedLanguage; video.language remains the
+cataloged language. Persona descriptions also enter the canonical instructional-need
+embedding input for text and visuals. Optional personas extend the existing
+representation without changing historical serialized inputs: old vectors remain
+compatible and old records acquire no invented persona attributes. The existing
+explicit reindex workflow accepts the extended representation. No live library rewrite
+or automatic reindex is needed solely to add this optional context.
+
+Reading level, language, support/composition labels, and personas never partition
+browser indexes, filter database candidates, rerank results, or independently reject
+the selected result. Keep the approved component-type and question-response-format
+boundaries, the separately approved orientation-owned text boundary, compatible
+vectors, authorization, availability, and the same-user no-repeat requirement. Choose the single maximum cosine similarity at 0.95,
+or 0.975 for feedback.
+
+Actual payload integrity remains required: a selected instruction lacking required
+support, or lacking the required actual medium, is blocked without accepting it,
+reranking, substituting content, or changing the move. Metadata labels alone cannot
+trigger that block. Saved decisions retain their existing event identity and accepted
+content; persona changes do not invalidate or regenerate a saved turn.
+
+Implementation and automated checks do not establish deployed behavior or live
+provider quality.
+
+### Profile boundary and verification, November 10, 2026
+
+The navigation guard restores the Profile route without rerunning its route action
+while confirmation is pending. This keeps the mounted editor and both drafts intact.
+Save changes saves edited sections before departure; errors keep the draft and
+confirmation available. Discard changes explicitly releases the draft. Escape keeps
+the learner on Profile. Browser Back uses the same protection.
+
+Shared form-control focus styles retain theme-owned background and text colors,
+including Dark Industrial placeholders. Server startup installs
+`runtime/userProfileWrites.ts`, denying direct client updates to user documents.
+This overrides Meteor's default self-profile allowance for nested changes, whole-profile
+replacement, rename and unset operations. Account and persona changes continue through
+authenticated server methods. Existing records and instructional histories are not
+rewritten; malformed stored personas still fail validation rather than being replaced
+with invented or empty descriptions.
+
+The local fixes passed full typecheck, lint and focused regression checks. Actual
+localhost admin-account tests with synthetic descriptions verified save/discard/escape,
+validation failure during navigation, browser Back, reload, normal method saves and
+rejection of direct nested/replacement/rename/unset writes. Dark Industrial focus was
+verified at 390 pixels, and Default focus at desktop width. Earlier review also checked
+independent saves, clearing, keyboard progression and Spanish labels. An injected
+client-call rejection tested the editor's failed-save response, not a real database or
+network failure. Original profile values, locale, theme and viewport were restored.
+Live provider quality and actual screen-reader speech remain untested; local verification
+does not establish production deployment.
+
+## Turn orientation and transitions, November 9, 2026
+
+Set the lesson's `sparcsession.orientationMode` in its TDF `tutor.unit` entry:
+
+```json
+{
+  "sparcsession": {
+    "orientationMode": "headings"
+  }
+}
+```
+
+This fragment shows the field's location within a unit; retain the lesson's other
+`sparcsession` fields. Omitting the field selects `full`. Allowed values are:
+
+| Mode | Behavior for new categorized instructional turns |
+| --- | --- |
+| `full` (default) | KC/progress headings plus short generated bridges at meaningful changes. |
+| `headings` | KC/progress headings only; no generated bridge, including at completion. |
+| `off` | Original turn-number headings and original component prompts/text retrieval, without added KC/progress headings or bridges. |
+
+Upload and editor saves reject other supplied values, including in unit templates.
+
+The accepted mode is saved with the turn. Editing the setting affects new turns,
+not accepted content or historical counts. Retry and reload preserve an interrupted
+turn's saved mode and accepted components. Switching to `off` does not hide earlier
+saved headings or bridges; switching to `full` does not add them to older turns.
+There is no history rewrite or content migration. Reference policies keep their
+existing behavior.
+Older interrupted events without mode or orientation-ownership markers finish
+under their original contract, even if interrupted during submission, assessment,
+or feedback before an instructional selection was saved.
+
+In `full` and `headings`, new categorized instructional turns identify their KC
+using its stable authored wording beside the localized turn number and show how
+many learning goals are met and remain. Remaining counts distinct required KCs below the existing lesson
+criterion, including the current KC when unfinished. Misconception repairs and
+additional turns do not add learning goals. Each turn saves its own progress
+snapshot; later answers do not change earlier headings or counts. Existing saved
+turns without that snapshot keep their original presentation.
+
+In `full`, the tutor adds a short generated bridge at the first KC, changes of KC,
+misconception repair and return, lesson completion, and newly earned incidental
+goals while the active KC stays unchanged. Staying on the same KC without new gains
+retains the heading and progress line without another transition speech. A learner
+who changes topics before meeting the current goal receives a neutral transition.
+Meeting the lesson criterion permits varied wording such as initial mastery,
+meeting this goal, or being ready to move on; it does not establish durable mastery.
+The prose mentions the remaining count at startup, when it decreases, and at
+completion, with useful connections to the lesson's purpose when supported.
+
+Previous-answer feedback precedes the new heading and bridge, followed by the
+selected explanation, support, and question. Question-only instruction receives
+the same orientation. A student menu does not commit a new KC; the destination's
+bridge follows the accepted choice, with one turn heading for the menu and its
+instruction. Both enabled modes display the accepted final progress count at
+completion without creating an empty extra turn; `headings` generates no bridge.
+
+The application uses a dedicated production phase after instructional selection
+and a separate generation prompt. That phase cannot change the selected target,
+scores, or criterion. The prompt reviews the last five bridges and adjacent
+feedback to avoid repeated openings, praise, or generic purpose statements.
+Generated bridges pass the existing learner-wide no-repeat acceptance check and
+are saved with the turn separately from reusable instructional content. Stable
+labels and factual progress counts are navigation metadata. Retry and reload
+restore accepted output; failures remain visible through existing recovery.
+Orientation is excluded from assessment evidence. The authoring field is optional;
+it does not change targets, scoring, or advancement criteria.
+
+New categorized reusable feedback, instructions, and questions in `full` and `headings`
+use the internal `orientationOwned: true` generation/retrieval category. Browser
+and server selection require matching content, preventing older library introductions and
+achievement announcements from duplicating the bridge. `off` uses the original
+text pool and prompt contract. Visuals remain shared across all modes.
+Previously accepted decisions and saved conversations replay their original
+output without migration.
+An older selected instruction that is only partly generated also finishes under
+its saved realization contract, without injecting a new bridge during retry.
+The following new instructional selection uses the then-configured mode.
+
+These are local implementation contracts; verification and deployment are reported
+separately. The [application specification](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/sparc-instructional-cycle.md#turn-orientation-and-transitions-november-9-2026)
+owns implementation detail.
+
 ## Approved no-repeat principle, October 28, 2026
 
 **Current source behavior; deployment is a separate operation.** A user must not receive the
@@ -119,7 +284,7 @@ then-explanation generation sequence described in older sections below.
 
 The existing library stores an `instruction` entry as one matched unit: `text`
 is its explanation and optional `support` contains the companion text, heading,
-and media reference. Browser indexes distinguish instruction support types and
+and media reference. Browser indexes retain component-type and question-format boundaries and
 use 0.95 for instruction and question reuse. Feedback uses 0.975; visual retrieval
 remains one local maximum at 0.95. Browser search and server acceptance use the
 same category-specific threshold. Old separate entries are not combined into pairs,
@@ -195,15 +360,18 @@ structured publication-ticket contract together.
 
 ## October 23 browser retrieval revision
 
-Practice search and vector caches are browser-owned. An admin-only live vector
-publication initializes the category indexes before the first learner response,
-transferring IDs and vectors only. Database selectors define category membership;
+Practice search and vector caches are browser-owned. A live vector publication
+authorized for the caller's lesson access initializes each category index when an
+actual component request first needs it, transferring IDs and vectors only. The
+request's saved orientation ownership and response format determine the category;
+startup does not preload unrelated categories. Later requests reuse the cache.
+Database selectors define category membership;
 the local search computes one exact maximum among that user's eligible unseen
 items and applies the category threshold. No candidate sorting or semantic novelty
 evaluation occurs. Feedback reuse uses
-0.975; other text uses 0.95. Images and authored-language videos compete in one
-search at **0.95**.
-Missing authored language excludes videos; interface locale does not supply it.
+0.975; other text uses 0.95. Images and videos compete in one search at **0.95**.
+Authored language is descriptive context, not a video eligibility filter; missing
+authored language does not exclude videos. Interface locale remains separate.
 Changes and removals update the local index; account changes clear cached vectors.
 
 Query embeddings are cached locally after completion. The server proxies only
@@ -695,14 +863,16 @@ Use **112 reusable primitive specifications: four compositions × four response 
 | Fact | Memory and fluency through retrieval and recall |
 | Rule | Induction and refinement through varying cases, generalization, discrimination, and application |
 | Model | Understanding and sense-making through relational interpretation, self-explanation, prediction, reconstruction, or comparison of explanations |
-| Fact–rule | Memory/retrieval/recall combined with induction and refinement |
+| Fact–rule | Recall of an invariant factual relationship combined with functional application within its validity conditions |
 | Fact–model | Memory/retrieval/recall combined with understanding and sense-making |
 | Model–rule (principle) | Induction/refinement combined with the model-based explanatory rationale |
-| Fact–model–rule | All three focuses integrated around the same knowledge |
+| Fact–model–rule | All three focuses integrated around the same knowledge, including transfer to unfamiliar target-relevant cases |
 
 This mapping is the MoFaCTS adaptation of [KLI Table 4 and its discussion](https://pact.cs.cmu.edu/pubs/KLI-KoedingerCorbettPerfetti2012-pre.pdf), not an assertion that our seven combinations are the seven rows in the paper's Table 3. Each constituent contributes its focus. Combine the focuses into one coherent move within the selected composition and response format, rather than separate mini-lessons or every possible method on each turn. A principle combines a rule with its explanatory model. Do not add category assignments merely because instructional prose includes factual statements or could include a rationale; broad fact–model–rule assignment is not required.
 
 The four rows determine support: question alone, explanation plus question, explanation plus written support plus question, or explanation plus visual support plus question. For rules, practice on structurally analogous new cases supports induction/refinement; for models, elicit reasoning about the represented relationships; for facts, retrieve the selected association without merely copying visible wording. Multiple-choice and true/false express the selected focuses through judgments or discrimination; they do not establish independently generated explanations. Cloze retains whole-statement semantic interpretation. Naming a model alone does not establish relational understanding, reciting a rule alone does not establish generalization, and one correct answer does not establish fluency. These instructions introduce no new scoring dimension, fixed credit rule, assistance adjustment, authored field, or production family. Existing semantic evidence scoring and assistance values remain in force.
+
+Fact-rule generation joins an invariant factual relationship, often a formula worth recalling, to functional selection, application, or rearrangement within its validity conditions. Its lawlike character belongs to that combination; recitation alone does not establish correct use, and a deep model derivation is required only when the authored KC calls for it. Use varied applications and boundary cases when appropriate. Fact-model-rule generation integrates all three focuses and promotes transfer to unfamiliar but target-relevant contexts, examples, or representations while preserving the underlying relationship. Match novelty and support to the selected move, response format, and learner need. Transfer may be scaffolded; do not add new KCs or force every activity into one turn. These are generation instructions, not new scoring criteria or a spaced-practice schedule.
 
 ### Generation knows the selected move
 
@@ -878,8 +1048,68 @@ Learner reply bubbles preserve the response's line breaks without rendering temp
 
 Source now supports `unit.sparcsession.readingLevel`: `unbiased` (also the default when omitted), `junior-high-freshman` (grade 6), `high-school-freshman` (grade 9), or `college-freshman` (first year). The biased options add audience directions to learner-facing text production, including feedback, explanations, questions/choices, written support, and figure descriptions. They simplify vocabulary and sentence structure while preserving concepts, qualifications, reasoning, and assistance. Scoring and instructional control do not receive the directions; image generation, existing media, and authored content are unchanged. Prompt guidance does not guarantee a measured reading grade.
 
-Shared instructional text is reused only within the same reading level; stored entries lacking this field remain unbiased. Saved decisions continue to replay accepted content. Use a separately titled lesson for comparisons. See the public repository's `docs/sparc-instructional-cycle.md` for the implementation contract. This source change alone does not establish production deployment or learner verification.
+Reading level is recorded generation metadata and never an exact-match retrieval requirement; stored entries lacking it remain unchanged. Saved decisions continue to replay accepted content. Use a separately titled lesson for comparisons. See the public repository's `docs/sparc-instructional-cycle.md` for the implementation contract. This source change alone does not establish production deployment or learner verification.
 
 ### Library inspection when an image cannot load
 
 The instructional library keeps an entry's existing inspection control available while its image is loading or its authorized file read fails. The loading/error remains visible, and inspection exposes the same revision and permanent-deletion controls as a successfully loaded image. Selection does not depend on image bytes. Administrative removal notices and saved learner histories retain their existing contracts.
+
+## Configuring personas
+
+Learners can open their profile page and scroll to **Learning profile**. All four
+fields are optional:
+
+- **How you like explanations** describes communication preferences (`traits`).
+- **Knowledge and skills you bring (self-reported)** records reported abilities,
+  independently of assessed mastery (`abilities`).
+- **Relevant learning and experience** describes coursework and practical experience
+  (`experiences`).
+- **Interests and hobbies** supplies useful example contexts (`personalInterests`).
+
+Enter one short description per line, up to eight per field and 240 characters per
+description, then select **Save learning profile**. Clear a field and save to remove
+its descriptions. Saving this section is independent of the account settings above
+it. Changes affect newly generated instruction; accepted saved turns retain their
+content. Descriptions go to the AI tutor and remain in shared instructional-library
+records, so avoid sensitive personal information.
+
+Student descriptions are read again when an instructional request starts on document
+load or submission. In an already open lesson, a profile change becomes available
+after the updated user record reaches that browser; it does not alter an in-flight
+request or accepted content. Teacher descriptions come from the engine's loaded
+lesson configuration. Reload or reopen the updated lesson to use an edited TDF;
+this is not a promise of live configuration refresh. Clearing profile fields removes
+the current descriptions, not copies retained with earlier library requests or entries.
+
+Set the teacher persona in the lesson TDF (existing lessons may omit it):
+
+```json
+{
+  "sparcsession": {
+    "teacherPersona": {
+      "traits": ["Patient", "Concise"],
+      "abilities": ["Explain introductory statistics"],
+      "experiences": ["Instruction for students new to statistics"],
+      "teachingStyle": ["Emphasize conceptual understanding and explain why procedures work"]
+    }
+  }
+}
+```
+
+The authenticated learner can supply their own record through the application method:
+
+```javascript
+await Meteor.callAsync('updateOwnSparcPersona', {
+  traits: ['Prefers direct wording'],
+  abilities: ['Comfortable with basic algebra'],
+  experiences: ['New to statistics'],
+  personalInterests: ['Plays soccer']
+});
+```
+
+The method accepts no target-user identifier, updates only the caller, and preserves
+other profile fields. Supply an empty object to clear the descriptions. Use brief
+instructionally relevant descriptions: these become generation context retained in
+the instructional library. Generation may use soccer to illustrate sampling, but
+it must still teach the selected KC within the chosen move. Interests and reported
+abilities cannot award mastery. Teacher style cannot choose a different activity.
