@@ -24,7 +24,7 @@ an accepted selection transfers control and establishes a fresh reference.
 The existing status area explains targeting, pinch distance, and missing or uncertain hand tracking.
 
 Away from the palette, turn your palm. The figure follows the palm plane in all
-three rotation axes with smoothing; no finger pose is required. Triple pinch all three tips, then move
+three rotation axes directly, without temporal smoothing; no finger pose is required. Triple pinch all three tips, then move
 up to increase edge length/display size or down to decrease them. A quarter of
 the preview height doubles/halves length, within 0.25-4 units. Rotation stays
 unchanged during resizing. Each figure remembers its own rotation and size.
@@ -55,19 +55,10 @@ A palm triangle area ratio below 0.08 disables rotation; a normalized side-propo
 change above 0.12 rejects that movement. The full relative orientation includes
 tilt and twist. Forward/backward wrist tilt is reversed about the camera-horizontal
 axis; side-to-side turning and clockwise/counterclockwise rotation keep their
-existing directions. This mapping is applied after smoothing in both mirrored
-and unmirrored views. A One Euro-style adaptive spherical orientation filter uses a 225 ms resting
-time constant and reduces it toward 100 ms during deliberate turns. Signed 3D angular
-velocity is low-pass filtered at 1 Hz before its magnitude sets the orientation
-cutoff (base 0.707 Hz plus 1 Hz per rad/s, capped at 1.592 Hz). Filtering the velocity
-vector lets alternating jitter cancel instead of automatically accelerating the filter.
-Both filters use elapsed-time exponential integration; orientation follows the shortest
-3D rotation without Euler-angle averaging or a dead zone. This is an SO(3) adaptation
-of the [One Euro filter](https://gery.casiez.net/publications/CHI2012-casiez.pdf), with a
-bounded cutoff. It does not predict motion or interpolate display frames between observations.
+existing directions in both mirrored and unmirrored views. Each accepted observation applies its complete shortest 3D rotation immediately. There is no application-level temporal smoothing, angular-velocity filter, or delayed catch-up after the hand stops. Sensor and model-estimation jitter may therefore be visible directly.
 Resizing requires the three fingertips together and takes priority over palm rotation.
 Outside the palette, triple pinch takes priority over rotation. Ambiguous directions, tracking gaps over 250 ms,
-mode/owner changes, and rejected motion establish a fresh smoothing reference and clear the angular-velocity estimate.
+mode/owner changes, and rejected motion establish a fresh motion reference.
 Angular speed above 720 degrees/s, translation above 6 palm widths/s, or apparent
 size change above 4.5/s is ignored without replaying that movement.
 Selection accepts a thumb-index gap up to 80% of estimated 3D palm width,
@@ -225,3 +216,18 @@ scripts/skeletonDemo.test.cjs` for controlled lifecycle checks, and
 `node --test scripts/skeletonDemoBrowser.test.cjs` with the supported localhost
 watcher for the real-library transition and existing gesture/display checks.
 The latter uses synthetic video and does not establish physical tracking accuracy.
+
+## Worker bundle regression coverage
+
+The pose worker shares the application browser bundle output contract. Its library export uses globalThis, which is available in both pages and workers. A window export crashes worker startup and releases the camera. The browser regression suite uses the same output contract for real inference and gaze-to-pose handoff checks.
+
+## Native camera view and orientation-independent selection
+
+Skeleton capture acquires the selected device with resizeMode set to none, then prefers its reported maximum native width and height. It no longer requests 960 by 720. The preview and tracking overlays use the delivered aspect ratio without cropping. Camera hardware and its driver determine the native modes exposed to Chrome.
+
+A valid thumb/index pinch over a figure selects it regardless of uncertain left/right hand classification. Continuous rotation and resizing still require an unambiguous identity with confidence at least 0.7, and reacquisition starts a fresh motion reference.
+## Hand tracking latency and optional body comparison
+
+The normal hand demo loads and runs only the hand model. Opening the existing 3D pose matcher comparison explicitly requests the body model and its body observations; closing the panel releases that model and stops body inference. The comparison continues to use the same input frames and timestamps as hand tracking while requested.
+
+Raw hand landmark lines have no gesture smoothing. The rotating figure now applies each accepted orientation change directly, without an additional smoothing delay. Frame-copy, worker inference, and drawing costs should be measured separately; an inference turnaround measurement does not include camera exposure, decoding, or display latency.

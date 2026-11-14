@@ -52,3 +52,7 @@ synthetic calibration is accepted programmatically to test lifecycle rather than
 accuracy. App identity/session inputs and the practice surface are controlled test
 boundaries. No physical webcam is opened. The existing manual accuracy check is
 still required.
+
+## Calibration preview layout
+
+The camera preview occupies reserved space inside the calibration panel. It does not overlay the calibration controls. Closing the panel returns the hidden preview to the gaze service, which retains camera ownership and releases it when leaving the lesson.
