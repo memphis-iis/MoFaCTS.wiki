@@ -1,12 +1,12 @@
 # PhET simulation pilot
 
-This is a local feasibility pilot, not a deployed service or catalog-wide compatibility claim. Density 1.2.9, Pendulum Lab 1.0.34, and Circuit Construction Kit: DC 1.5.1 compile from pinned public source with one shared collector. The selected manifests match the latest publicly retained numeric release-branch tips checked on November 9, 2026. They do not represent current private PhET releases.
+PhET simulations use ordinary lesson ZIP packages containing TDF/stimulus JSON, compiled simulation HTML, a monitoring catalog, corresponding source and notices. Upload uses the standard content pipeline without per-lesson server configuration. Validation evidence is limited to the three pinned builds; it does not establish catalog-wide compatibility or production deployment. Density 1.2.9, Pendulum Lab 1.0.34, and Circuit Construction Kit: DC 1.5.1 compile from pinned public source with one shared collector. The selected manifests match the latest publicly retained numeric release-branch tips checked on November 9, 2026. They do not represent current private PhET releases.
 
 ## Author a simulation node
 
-The SPARC authoring catalog includes an atomic `simulation` node. It requires an accessible `label` and a `simulation` object containing an operator-approved `buildId` and one to 32 declarative bindings:
+The SPARC authoring catalog includes an atomic `simulation` node. It requires an accessible `label` and a `simulation` object containing a packaged `buildId`, `asset` references with SHA-256 hashes, and one to 32 declarative bindings:
 
-In the visual editor, select **Simulation** from the palette, enter its label, choose an approved build, and edit **Observation bindings (JSON)**. Changes apply when the field loses focus; invalid changes show an inline error and are not applied. The starter address is an explicit placeholder and must be replaced with a validated catalog address before launch. Authoring preview displays the label without starting a simulation or collecting telemetry.
+In the visual editor, select **Simulation** from the palette, enter its label, enter its packaged build ID, edit **Simulation package assets (JSON)**, and edit **Observation bindings (JSON)**. Changes apply when the field loses focus; invalid changes show an inline error and are not applied. The starter address is an explicit placeholder and must be replaced with a validated catalog address before launch. Authoring preview displays the label without starting a simulation or collecting telemetry.
 
 ```json
 {
@@ -16,6 +16,11 @@ In the visual editor, select **Simulation** from the palette, enter its label, c
   "label": "Density: mass and volume",
   "simulation": {
     "buildId": "replace-with-the-validated-pinned-build-id",
+    "asset": {
+      "url": "simulation.html",
+      "sha256": "<SHA-256 of packaged HTML>",
+      "catalog": { "url": "simulation.catalog.json", "sha256": "<SHA-256 of packaged catalog>" }
+    },
     "bindings": [
       {
         "name": "mass",
@@ -37,7 +42,7 @@ Bindings become slots in an `interface-event` fact with `eventType: "simulation-
 
 Guard completed tasks with persistent SPARC state. The example activities set `simulation.completed` and require it before the learner selects **Done**. Repeated observations cannot repeatedly award task completion. Completed work and prior instructional history survive reload; the physical simulation state does not.
 
-## Local builds and activities
+## Builds and ordinary ZIP upload
 
 The application repository owns `packages/phet-monitor/` and `tools/phet-pilot/`. `releases.json` pins the original dependency manifests and supplemental locale metadata. Acquisition and builds reject unexpected source edits. Density and CCK have the explicitly approved `supportedBrands` metadata addition for `adapted-from-phet`; Pendulum's baseline is unmodified. Shared changes are confined to Axon, Joist, Scenery, Tandem, and the Chipper preload list.
 
@@ -47,12 +52,13 @@ After building all three monitored artifacts with the current shared sources:
 node tools/phet-pilot/generate-catalogs.mjs
 node tools/phet-pilot/create-activities.mjs 'C:/dev/mofacts_config/SPARC PhET Pilot'
 node tools/phet-pilot/verify-activities.cjs 'C:/dev/mofacts_config/SPARC PhET Pilot'
-node tools/phet-pilot/serve-pilot.mjs
 ```
 
-The canonical lesson directory contains three TDF/stimulus pairs. The upload package is `C:/dev/mofacts_config/SPARC PhET Pilot.zip`. The generator binds each activity to the current verified build identity; regenerate and update the local lessons when shared sources change.
+The canonical directory `C:/dev/mofacts_config/SPARC PhET Pilot/` contains the editable lesson JSON and each simulation HTML, catalog, source archive and notices. Three individual upload ZIPs are written at the config repository root: `SPARC PhET density.zip`, `SPARC PhET pendulum-lab.zip`, and `SPARC PhET circuit-construction-kit-dc.zip`. The combined `SPARC PhET Pilot.zip` contains all three. These are normal lesson packages.
 
-The simulation server binds only `127.0.0.1:3212`, verifies artifact hashes, and serves only the three approved HTML artifacts and their hash-verified descriptive catalogs. It writes an ignored `tmp/phet-pilot/settings-fragment.json` containing `public.simulationBuilds`. Merge that public catalog into an isolated ignored local settings file and restart the canonical Docker watcher at `http://localhost:3200` through `deploy/hotfix-local.ps1`. Do not edit production settings. The pilot bridge permits only that host origin. No second MoFaCTS application server is used.
+The uploader recognizes JSON attachments separately from TDF and stimulus JSON, verifies packaged HTML/catalog hashes and required observed addresses before content persistence, and resolves filenames only against assets written by that upload in the lesson stimulus set. It stores application-relative immutable asset IDs, preserving launch query parameters. Telemetry authorization checks the exact page/node/build in the authorized lesson rather than a global build registry. No simulation server, custom domain or per-lesson settings are required.
+
+The existing asset route serves simulation HTML with HTTP CSP `sandbox allow-scripts`, a restricted resource policy and `frame-ancestors self`; the iframe also grants scripts only. Its effective browser origin is unique and opaque even though bytes come from ordinary application storage. It cannot access the parent DOM, application local storage or authenticated APIs. Both filesystem and S3 asset delivery apply this policy; ordinary assets retain their delivery behavior. The host validates exact source window, origin `null`, protocol, build and unpredictable attempt identity. Sending to an opaque iframe requires target origin `*`; the window/attempt checks remain mandatory. The child accepts initialization only from its actual parent and the embedding origin derived from browser-provided origin-only referrer metadata. This removes hard-coded deployment origins without exposing learner identity.
 
 Import the ZIP under the intended author/admin account through **Content → Upload MoFaCTS Package**, then launch the new activities from Practice. They demonstrate:
 
@@ -85,13 +91,13 @@ Use normal **Download** for meaningful Selection–Action–Input–Outcome hist
 
 | Information | Owner |
 | --- | --- |
-| Build identity, supported descriptive addresses | Hash-verified build catalog referenced by approved settings |
+| Build identity, supported descriptive addresses | Hash-verified build catalog referenced by the lesson simulation asset |
 | Selected variables, labels/units, event/task conditions, hints and KC effects | Stimulus production rules and simulation configuration |
 | Actual initial values, dynamic IDs | Attempt metadata and detailed research trace |
 | Start, meaningful changes, unsuccessful checks, hints, completion, interruption and failure | Ordinary canonical history |
 | Internal notifications, catalogs and reconstruction state | Separate indexed research collection |
 
-The catalog is a credential-free, same-simulation-origin asset with SHA-256 in `public.simulationBuilds[].catalog`: `{ "url": "http://127.0.0.1:3212/density.catalog.json", "sha256": "<64 lowercase hexadecimal characters>" }`. Generate it after a matching successful monitor probe with `node tools/phet-pilot/generate-catalogs.mjs`. The host verifies its hash, build/artifact/protocol identity, and required addresses before enabling Start. It contains no attempt values or runtime object identities.
+The catalog is a credential-free package asset whose filename and SHA-256 are declared in `simulation.asset.catalog`. Generate it after a matching successful monitor probe with `node tools/phet-pilot/generate-catalogs.mjs`. The host verifies its hash, build/artifact/protocol identity, and required addresses before enabling Start. It contains no attempt values or runtime object identities.
 
 Lifecycle writes reuse authenticated canonical history ingestion and deterministic retry IDs. Interrupted attempts keep their original times and completed tasks; re-entry requires explicit Start. Host actions after reload may refer to last recorded evidence, marked `last-recorded-state-after-reload`, and do not claim restored physics. The pilot associates general host buttons only with an unambiguous single simulation node. Multiple simulations per page need explicit authored association before this convenience is extended.
 
@@ -135,7 +141,7 @@ Each attempt has an ordered JSON trace: object catalogs and initial state; prope
 
 Research batches live in the separate indexed `simulation_telemetry` collection. SPARC history retains instructional decisions and their attempt/sequence evidence references. The current short launch-probe recordings contain 18,143 records for Density, 522 for Pendulum and 1,218 for Circuit, including catalogs and initial state. Their complete compressed JSON files remain under each simulation's ignored `monitored/monitor-trace.json.gz`. Live SPARC verification also confirmed actual database ingestion. The ten-minute benchmark files retain frame timings, action checks and cached inventory counts.
 
-## Current protocol-3 verification (2026-11-11 and 12 local)
+## Recorded protocol-3 verification (2026-11-11 and 12 local)
 
 The shared event collector passes supported-state reconstruction, startup ordering, native pointer/keyboard/reset/screen-switch checks, and resource cleanup in all three builds. One thousand idle frame callbacks inspect zero objects in each pilot. A 100-cycle CCK create/reset probe retained none of the 200 tested component/property WeakRefs after forced garbage collection; this is not a complete heap audit.
 
@@ -172,3 +178,33 @@ This is one local sequential pair per simulation. The comparison isolates collec
 One explicitly authorized full Meteor run used clean committed source `19334b49` (including PhET commit `64cc3edb`) in the isolated 6 GiB/two-CPU Linux worker. It exited 1: 1,009 server cases passed, one timed out, 15 were pending; 1,249 client cases passed, zero failed, seven were pending; zero hook failures. The failing case was `course method authorization / denies assignment edits by teachers who do not own the course`, exceeding its 2,000 ms timeout. Its cause is not established. Retained source before/after matched, cleanup preserved the pre-existing containers, and no success receipt is claimed. A retry requires fresh authorization under the repository guide.
 
 `tmp/phet-pilot/qualification-20261111.json` joins that revision's performance/coverage evidence, the failed Meteor result and the existing recording inventory. `event-history-example.json` contains small examples extracted from the original short-probe traces. Previous timing files are preserved as `performance-before-registration-<timestamp>.json`; they do not qualify the current builds.
+
+## ZIP integration revision (2026-11-13)
+
+The shared collector is unchanged. The portable bridge/bootstrap changes build identities; the earlier performance/full-suite results remain tied to their recorded snapshots. Current builds pass standalone monitor reconstruction and a browser embedding probe confirming opaque message origins, parent DOM/local-storage denial, complete event delivery and no page errors in all three simulations. All three ordinary uploads, live SPARC feedback/completion, asynchronous research writes, iframe preservation and reload checks pass. Normal Download agrees across own, owned and individual scopes (9 Density, 12 Pendulum and 16 Circuit activity rows); internal inventory rows are absent. Normal package export retains HTML, catalogs, source/notices, hashes and launch parameters, including repeated cached downloads. Identity preflight now treats binary assets as opaque rather than enumerating their bytes. The ordinary packaging revision must be deployed with the application before its packages can run on production; uploading a package does not deploy application code.
+
+The shared collector and registration declarations match across all three builds. Updated build IDs are `density-1.2.9-8d66196d990aa317`, `pendulum-lab-1.0.34-0f9056ce5bd04f84`, and `circuit-construction-kit-dc-1.5.1-3d62e5ab33ecc244`. Current targeted evidence: 62 monitor/history/host/package/helper cases, 30 localization cases, 25 identity-preflight cases and seven export/asset-route cases pass. The startup, reconstruction, native interaction/reset/screen-switch, 1,000-idle-frame zero-inspection and CCK disposal probes pass. Complete corresponding sources retain upstream licenses and `MoFaCTS/LICENSE`.
+
+The first authorized full-suite snapshot `dc2ca10ebbed803bcc3b6b76715b9862096f7108` exited 1: 1,030 server passed/one failed/15 pending; 1,247 client passed/two failed/seven pending, zero hook failures. Client failures were missing Spanish text for the new asset field; all 30 localization cases pass after correction. The existing concurrent Mongo allocation case exceeded its 2,000 ms timeout. Its cause is not established. Source before/after matched and worker resources were removed. `tmp/phet-pilot/zip-meteor-first-20261113.json` retains this failed result; a full retry needs fresh authorization and is not claimed as passed.
+
+## Package resource ownership (November 14)
+
+PhET model execution, event observation, selected-state projection and production-rule evaluation remain in the browser. Research persistence is asynchronous. These storage changes add no model polling or simulation-specific collector code.
+
+The server streams ZIP entries into an owned temporary directory, hashing each entry during extraction. Only authored JSON is retained in memory. Limits are 10,000 entries, 512 MiB per binary entry, 64 MiB per JSON entry and total authored JSON, and 2 GiB total expanded bytes. Simulation HTML/catalog/source bounds remain 64/8/512 MiB. The upload workflow disposes staging on preflight confirmation, success and failure; repair uses the same lifetime contract. Source archives and notices remain intact.
+
+Declared simulation dependencies are uploaded only to their declaring stimulus-set scopes. Shared dependencies accumulate their declaring scopes. Ordinary package media retains its existing scoping behavior. The three-simulation combined package therefore needs 12 extracted media records instead of 36. Existing uploaded copies are left intact; this changes new uploads, not durable lessons or learner history.
+
+Package SHA-256 checks read streams. FilesCollection's public addFile API registers durable filesystem copies. Exports lazily open one asset stream at a time, generate the ZIP into owned temporary storage and register that file. S3 writes receive streams with ContentLength; S3 downloads stream with backpressure and close on disconnect. Buffered storage reads remain explicit for bounded consumers such as readiness checks. Independent server-side telemetry validation produces the serialization used for both byte limits and the batch digest; sequence, ownership and transaction checks remain unchanged.
+
+No lesson configuration or simulation rebuild is required for these server changes. Temporary disk space must accommodate expanded assets, durable copies and exports. This removes package-size RAM buffering; it does not claim a measured concurrency or capacity limit.
+
+### Verified efficiency result (November 14)
+
+Private detached snapshot cc8c06198a30ff10a7f033d0145833cdef24401a passed the one authorized full Meteor run: 1,036 server and 1,249 client tests, zero failures or hook failures, 15/seven pending. Test source matched before/after, existing containers were unchanged, and the worker removed its owned containers/network/cache. This closes the earlier pending full-suite check for this implementation; the earlier failed receipt is retained. The native receipt is in ignored tmp/phet-pilot/efficiency-meteor-20261114.json.
+
+Full typecheck and lint (including all 330 security surfaces) pass. Focused collector, bridge, registration, telemetry, package, storage and sandbox checks pass. All three distribution ZIPs validate with streamed extraction, complete corresponding source and unchanged hashes. No TDF/schema fields changed in this efficiency revision.
+
+An actual fresh combined normal upload produced three lessons with 12 media records, 267,930,569 total bytes and three intact source archives. Compared with the former 36 copies (803,791,707 bytes), extracted-media storage is reduced by two thirds. The initial five-minute browser-harness transfer wait expired; the same normal UI upload completed with a ten-minute bound. The repeatable helper now uses that measured transfer allowance. This is a harness bound, not a claimed upload-speed improvement.
+
+All three fresh SPARC nodes passed live feedback while research writes were held, keyboard operation, task completion, stable iframe identity, explicit restart after reload and preserved completed work. Normal streamed package downloads retain all portable filenames, queries, hashes, source and notices. Ordinary history Download agrees across scopes with 9/12/16 activity rows and no inventory or duplicate activity rows. Completed upload/export operations left zero package/export staging directories. Results are local verification, not deployment or new ten-minute frame-performance qualification.
