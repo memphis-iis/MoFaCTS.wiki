@@ -293,3 +293,24 @@ Use a dedicated IMAPS mailbox for reset links. Retain messages older than the co
 Run the first manual `full` audit only after the forced host command, UFW management CIDRs, encryption public key, matching ingestion key, mailbox, and fixtures are installed. Passwordless experiment sessions are expected to receive anonymous resume tokens; the audit tests that they remain contained to the sealed experiment target. Other initial findings may include unauthenticated Redis or missing CSP.
 
 Do not change those systems while interpreting the report. Open separately scoped remediation work, verify it, and let the next scheduled report record the result.
+
+## Staging2 audit connection qualification (2026-11-15)
+
+The separate audit connection is installed on staging2 from committed source
+`0592752b`. Nine exact-image cases pass, including actual service startup and
+shutdown. Live HTTPS metadata, unauthenticated denial, private socket ownership,
+a real systemd restart and unchanged existing application/JEDM containers passed.
+The connection container has networking disabled; Apache reaches a separate HTTP
+Unix socket. It cannot access the private scanner socket or connection state.
+The service has no Gmail, database, shell, signing or report-decryption credential.
+
+The private connection package is registered; the operator's one-time consent
+is pending. Installation is not proof of cloud tool access, real reset-message
+carriage, unattended scheduling or a complete authentication audit. Those gates
+remain open. Existing progress-backed passwordless return remains intentional
+and unchanged. No production or original-staging change is included.
+
+The [connection procedure](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/connection/README.md)
+owns access, recovery and revocation. The
+[sole audit checklist](https://github.com/memphis-iis/MoFaCTS/blob/main/docs-developer/security-audit-durable-redesign-status.md)
+records exact evidence and remaining acceptance.
