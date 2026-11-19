@@ -320,7 +320,7 @@ Confirm each approval, message batch, or bonus preview explicitly. Bonus `accept
 
 Reminders are queued once per saved lockout and processed in batches of up to 20 each minute. Completed/superseded sessions cancel pending reminders. Only definitively failed reminders offer an explicit retry. An uncertain send stays visible for review and is never automatically resent. Prolific controls email notifications for its messages. Ordinary experiment lockout/countdown/Continue behavior remains unchanged.
 
-Study and participant views show 20 rows per page. The panel shows the most recent 50 operations/reminders and 100 returned messages for the selected study, including explicitly labeled messages with no study specified; use Prolific for its full history. Authorized history exports append participant, study, and submission identity columns, leaving ordinary participants blank. Do not share participant return links or export data publicly.
+Study and participant views show 20 rows per page. The panel shows the most recent 50 operations/reminders and 100 returned messages for the selected study, including explicitly labeled messages with no study specified; use Prolific for its full history. Routine history downloads identify Prolific participants by the opaque participation key in Anon Student Id. Operational participant, study, and submission IDs stay in the restricted researcher workflow. Do not share participant return links or export data publicly.
 
 For setup, validation, and test commands, see the application repository's [authoring guide](https://github.com/memphis-iis/mofacts/blob/main/docs/authoring.md#prolific-participation-and-researcher-controls) and [Prolific API documentation](https://docs.prolific.com/api-reference).
 

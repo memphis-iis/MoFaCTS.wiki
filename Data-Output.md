@@ -42,7 +42,7 @@ A course can assign a root lesson that resolves to a condition-specific child le
 - Files download as `.tsv`.
 - The header row is generated from `outputFields` in code.
 - The exported header repeats the generic labels `Condition Name` and `Condition Type` four times. Internally these map to A-D condition slots.
-- The ordinary field order is fixed. Authorized downloads also append the three Prolific identity columns described below; these are not dynamic `CF (...)` fields.
+- Researcher and self-downloads use the same trial columns and study-scoped participant key.
 
 ## Columns Actually Exported
 
@@ -50,7 +50,7 @@ A course can assign a root lesson that resolves to a condition-specific child le
 
 | Header in TSV | Current behavior |
 | --- | --- |
-| `Anon Student Id` | Username from the logged-in learner record. |
+| `Anon Student Id` | Opaque Prolific participation ID, study-scoped key for other experiments, or learner username for ordinary practice. |
 | `Session Id` | Not a simple integer. Svelte trial/video rows use a string built from trial start time plus current TDF name; instruction rows use the Meteor connection session id. |
 | `Condition Name` (1st pair) | Fixed label `tdf file`. |
 | `Condition Type` (1st pair) | Current TDF name. |
@@ -229,4 +229,4 @@ Operational exports retain saved answers and non-answer events. Historical rows 
 
 ## Prolific participation identity
 
-Authorized history downloads append `Prolific Participant ID`, `Prolific Study ID`, and `Prolific Submission ID`. Values are joined from the private participation record in bounded batches; ordinary experiment participants have empty cells. Existing columns and stored learner histories are preserved. The initial paid submission completes at the first saved session; subsequent MoFaCTS sessions and researcher-entered bonuses remain associated with that submission. See [Admin Reference](Admin-Reference#prolific-researcher-panel).
+Researcher and self-downloads use `Anon Student Id` for the opaque Prolific participation ID. Other experiment participants receive a stable key derived from the canonical lesson root and internal account ID. The researcher panel retains the Prolific linkage needed for approvals, reminders, and bonuses.
