@@ -251,7 +251,7 @@ Course startup does not convert historical assignments. Assignments without a su
 
 Important publication groups:
 
-- content listing and editing: `allTdfsListing`, `dashboardTdfsListing`, `tdfForEdit`, `ownedTdfs`
+- content listing and editing: `allTdfsListing`, `dashboardTdfsListing`, `tdfForEdit`
 - runtime/session: `userExperimentState`, `currentTdf`
 - assets/settings/theme: `assets`, `settings`, `theme`, `themeLibrary`
 
