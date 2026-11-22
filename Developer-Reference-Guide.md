@@ -243,6 +243,8 @@ High-value methods to know:
 - `getAllCourseAssignmentsForInstructor`
 - `insertHistory`
 
+Ordinary private course lessons require a current assignment. Removing an assignment ends course-based access, and reassigning it lets the learner use their saved progress. Separate lesson sharing and experiment participants’ progress-backed passwordless return continue to work. Course sign-in saves navigation state only.
+
 Owned-lesson exports issue five-minute single-use URLs through `downloadDataByTeacher` and `downloadDataById`; `/data-download/owned-history` revalidates the exact owned scope before source reads and again before headers. Projected history queries group up to 500 lesson IDs with 500-row cursor batches. `boundedExternalSort.ts` preserves the existing student/time ordering with bounded memory and private temporary files; normal completion, cancellation and failure remove the run. Canonical startup removes abandoned marked runs only after verifying the owning process is gone. Treat scratch files as sensitive learner data. The personal-history endpoint retains its separate authenticated-self scope.
 
 `filteredUsers` retains bounded page membership and publishes live role assignments only for those page users, projected to the fields consumed by the role UI. The obsolete `userHistory` publication and `getOutcomesForAdaptiveLearning` method are removed. Use the incremental dashboard cache and `getAdaptiveOutcomeRows`, respectively. `listSparcMoveLibrary` remains available pending confirmation of external consumers; the current management UI uses the unified instructional listing.
