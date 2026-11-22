@@ -253,7 +253,7 @@ Instructor reporting obtains each lesson name and effective due date from the in
 
 Important publication groups:
 
-- content editing: `tdfForEdit`
+- content editing: `tdfForEdit` (owner only). Saved speech, text-to-speech and OpenRouter key values stay on the server during editing. Leave a configured field blank to keep its key, enter a replacement to change it, or remove the configured field through Edit Properties and save to clear it. Shared lesson edits preserve the keys.
 - runtime/session: `userExperimentState`, `currentTdf` (one lesson ID per subscription)
 - assets/settings/theme: `assets`, `settings`, `theme`, `themeLibrary`
 
