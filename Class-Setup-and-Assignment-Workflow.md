@@ -40,6 +40,8 @@ Use **New progressive lesson**, enter a group name, select an uploaded package a
 
 Students can always launch each member individually. Starting with member 2, the Courses page also offers a progressive action that combines every member from the beginning through the selected member. The selected endpoint supplies the instructions and adaptive-learning settings. Progressive practice is open-ended: it has no combined completion state, trial limit, or practice-time limit.
 
+If a lesson owner stops sharing a lesson with you, you can keep it in its existing assignment while changing dates, order, or other course settings. You can also remove it. Adding it back, moving it to a different assignment, or changing the assignment type requires access to the lesson again.
+
 An open progressive session retains the ordering revision with which it launched, including after reload. Inserting or reordering members changes later launches. Removing a member prevents further course-context work for that member; removing the endpoint revokes the open session. If a saved prefix includes a removed member, start again from Courses. Existing history remains attached to its original lessons. Older progressive links without a revision also require a fresh launch from Courses.
 
 ![Annotated assignment workflow](images/workflows/assign-lesson-annotated.svg)
@@ -52,6 +54,8 @@ Annotations:
 ### 4. Verify the student view
 
 Public courses are discoverable to signed-in learners. Learners use **Join** on the Courses page and select a section when several are available. They must join before launching course assignments. Private courses remain visible to enrolled learners, the owner, and administrators; a learner can also join through a direct invitation to their section. The enrollment screen lists only instructors with a public section or a section the learner already belongs to in the current semester. It shows each instructor's current display label, which can be an email address. Owner/admin access is not evidence that an ordinary learner can launch the assignment.
+
+An instructor can add, change, or remove an individual deadline exception while the student is enrolled in the course. Leaving the course preserves the exception, and rejoining allows it to be edited again.
 
 - Use a student account (or safe impersonation workflow) to verify the lesson appears.
 - Confirm sign-in completes and the student is enrolled in the expected class/section.
