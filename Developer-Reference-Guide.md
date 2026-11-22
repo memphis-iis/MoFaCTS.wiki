@@ -234,7 +234,7 @@ High-value methods to know:
 - `generateTdfsFromApkg`
 - `saveTdfStimuli`
 - `saveTdfContent`
-- `copyTdf`
+- `copyTdf` retains the three lesson provider keys when the source owner makes the copy. Copies made by a shared user or another administrator start without those keys or a link to the source ZIP. The new owner can configure keys in the lesson editor.
 - `tdfUpdateConfirmed`
 - `downloadDataByTeacher`
 - `downloadDataByFile`
