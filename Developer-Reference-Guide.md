@@ -239,7 +239,6 @@ High-value methods to know:
 - `downloadDataByTeacher`
 - `downloadDataByFile`
 - `downloadDataById`
-- `getAllCourseAssignmentsForInstructor`
 - `insertHistory`
 
 Ordinary private course lessons require a current assignment. Removing an assignment ends course-based access, and reassigning it lets the learner use their saved progress. Separate lesson sharing and experiment participants’ progress-backed passwordless return continue to work. Course sign-in saves navigation state only.
