@@ -1,4 +1,4 @@
-﻿# Class Setup and Assignment Workflow
+# Class Setup and Assignment Workflow
 
 **Last Updated:** 2026-10-09 | **For:** Instructors and administrators
 
@@ -51,7 +51,7 @@ Annotations:
 
 ### 4. Verify the student view
 
-Public courses are discoverable to signed-in learners. Learners use **Join** on the Courses page and select a section when several are available. They must join before launching course assignments. Private courses remain visible to enrolled learners, the owner, and administrators; arrange private enrollment through the course controls. Owner/admin access is not evidence that an ordinary learner can launch the assignment.
+Public courses are discoverable to signed-in learners. Learners use **Join** on the Courses page and select a section when several are available. They must join before launching course assignments. Private courses remain visible to enrolled learners, the owner, and administrators; a learner can also join through a direct invitation to their section. The enrollment screen lists only instructors with a public section or a section the learner already belongs to in the current semester. It shows each instructor's current display label, which can be an email address. Owner/admin access is not evidence that an ordinary learner can launch the assignment.
 
 - Use a student account (or safe impersonation workflow) to verify the lesson appears.
 - Confirm sign-in completes and the student is enrolled in the expected class/section.
