@@ -249,10 +249,12 @@ Owned-lesson exports issue five-minute single-use URLs through `downloadDataByTe
 
 Course startup does not convert historical assignments. Assignments without a supported `lesson` or `progressive` type are retired and must be recreated through the current assignment editor; current-format assignments remain usable. Creation and editing validate the current contract and invalidate course snapshots. Removing the conversion does not delete lesson packages, learner histories, memberships, or model state. Retained migration checkpoints and plan fields are inert and are not resumed during startup. See the public [assignment creation and retirement contract](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/course-assignments.md#assignment-creation-and-retirement-contract).
 
+Instructor reporting obtains each lesson name and effective due date from the instructor-scoped course assignment query. An assignment date takes precedence over the authored lesson date.
+
 Important publication groups:
 
-- content listing and editing: `allTdfsListing`, `tdfForEdit`
-- runtime/session: `userExperimentState`, `currentTdf`
+- content editing: `tdfForEdit`
+- runtime/session: `userExperimentState`, `currentTdf` (one lesson ID per subscription)
 - assets/settings/theme: `assets`, `settings`, `theme`, `themeLibrary`
 
 When documenting or changing a method, capture:
