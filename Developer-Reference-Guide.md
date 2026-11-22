@@ -99,7 +99,7 @@ The current experiment runtime uses a history-first persistence model:
 - Learning resume reconstructs model state from history, then recomputes the next best card at resume time instead of restoring a persisted per-card cache.
 - Assessment resume derives question position from completed history count plus the persisted schedule artifact.
 - Video resume derives checkpoint position from completed history count plus checkpoint metadata in the TDF.
-- `GlobalExperimentStates` is now sparse control-plane state only: unit bootstrap, mapping/signature setup, schedule artifact storage, and other non-trial resume metadata.
+- `GlobalExperimentStates` is now sparse control-plane state only: unit bootstrap, mapping/signature setup, schedule artifact storage, and other non-trial resume metadata. The browser saves changes through authorized server methods. Direct collection inserts and updates are denied. Progress-backed participant return uses the saved state.
 - Ordinary per-trial or per-question experiment-state writes are intentionally avoided.
 
 SPARC continuation replays canonical document events for the authenticated learner, TDF, unit, and page, with course-assignment scope when applicable. `sessionID` identifies the attempt that wrote an event; it does not delimit durable document continuation. Authors supply `sparcPages[].pageId`; runtime derives `pageKey` and nested state addresses. Keep those IDs stable and use the app's `sparcRuntimeState.ts` hydration/replay boundary instead of treating model-practice history as document state.
@@ -158,7 +158,7 @@ Notes:
 
 - Meteor 3 server code should prefer async collection APIs.
 - JS variable names and Mongo collection names do not always match.
-- `DynamicSettings` still uses the historical collection name `dynaminc_settings`.
+- `DynamicSettings` still uses the historical collection name `dynaminc_settings`. Admin screens change settings through their server methods. Direct collection updates from the browser are denied, including for administrators.
 
 ## API Surface
 
