@@ -239,7 +239,6 @@ High-value methods to know:
 - `downloadDataByTeacher`
 - `downloadDataByFile`
 - `downloadDataById`
-- `getTdfsAssignedToStudent`
 - `getAllCourseAssignmentsForInstructor`
 - `insertHistory`
 
