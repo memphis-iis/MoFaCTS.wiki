@@ -64,7 +64,7 @@ Generate the package, then either:
 - download the package for manual handling
 - upload it to MoFaCTS immediately
 
-MoFaCTS assigns new lesson IDs to new imports. Updating existing content requires the IDs in its downloaded package; matching a filename alone does not identify an update.
+MoFaCTS assigns new lesson IDs to new imports. Updating existing content requires the IDs in its downloaded package; matching a filename alone does not identify an update. A repeated import uploads a separate archive. The existing lesson changes after you confirm and the save succeeds. Cancelling leaves the original in place.
 
 ### Step 5: Assign to a Class
 
