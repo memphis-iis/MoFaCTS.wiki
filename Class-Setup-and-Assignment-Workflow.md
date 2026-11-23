@@ -12,6 +12,7 @@ This is the end-to-end operational flow for: create class/section -> upload pack
 - Enter the course name, semester, time zone, and sections. If no section names are supplied, the system creates section `001`.
 - Course names must be unique for the same teacher and semester.
 - To rename an existing section, edit its name and save the course. Its invitation link and enrollments stay valid. To remove a section and its enrollments, select **Delete** beside that section and save. Enter additional sections in the new-name field.
+- Teachers create courses for themselves. Administrators can assign a course to an existing teacher or administrator. If an owner later loses that role, an administrator can transfer the course to another eligible owner.
 - Confirm the course and section names before assignment. Use the enrollment link for the intended section; an assignment is not available to an unenrolled learner merely because a link to it exists.
 
 ### 2. Upload the package
