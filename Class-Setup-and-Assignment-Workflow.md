@@ -55,7 +55,7 @@ Annotations:
 
 ### 4. Verify the student view
 
-Public courses are discoverable to signed-in learners. Learners use **Join** on the Courses page and select a section when several are available. They must join before launching course assignments. Private courses remain visible to enrolled learners, the owner, and administrators; a learner can also join through a direct invitation to their section. The enrollment screen lists only instructors with a public section or a section the learner already belongs to in the current semester. It shows each instructor's current display label, which can be an email address. Owner/admin access is not evidence that an ordinary learner can launch the assignment.
+Public courses are discoverable to signed-in learners. Learners use **Join** on the Courses page and select a section when several are available. They must join before launching course assignments. Private courses remain visible to enrolled learners, the owner, and administrators; a learner can also join through a direct invitation to their section. Once the section membership is saved, the learner can continue even if the confirmation email cannot be sent. The enrollment screen lists only instructors with a public section or a section the learner already belongs to in the current semester. It shows each instructor's current display label, which can be an email address. Owner/admin access is not evidence that an ordinary learner can launch the assignment.
 
 An instructor can add, change, or remove an individual deadline exception while the student is enrolled in the course. Leaving the course preserves the exception, and rejoining allows it to be edited again.
 
