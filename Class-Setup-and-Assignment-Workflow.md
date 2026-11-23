@@ -36,6 +36,8 @@ Previously saved progressive runs with shuffled mappings may be rejected by the 
 
 ### Progressive lessons
 
+Learners start and reopen progressive assignments while signed in to their ordinary course account. Passwordless study participants return through the experiment entry.
+
 A progressive lesson is an ordered course assignment containing at least two compatible lessons. Each member must have exactly two units: Unit 1 instructions and Unit 2 a named, unbounded learning session with a valid cluster list and canonical stimulus identities. A lesson can appear only once across a course's individual and progressive assignments.
 
 Use **New progressive lesson**, enter a group name, select an uploaded package and choose **Add package to progression**. The editor adds its eligible lessons in package order and reports blocked packages inline. Use the member remove and arrow controls to establish the final order. The required, visible-on, and due-on settings apply to the group. Teachers may insert, remove, or reorder members after students begin; saved history is retained, and the next launch uses the latest order.
