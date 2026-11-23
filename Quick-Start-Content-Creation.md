@@ -152,7 +152,7 @@ Keep source formats and persisted uploads distinct:
 - **Upload Package** persists MoFaCTS `.zip` packages only.
 - **Import from Anki** analyzes `.apkg` in the browser and persists only the generated MoFaCTS `.zip`.
 - **Import from Canvas/Common Cartridge** analyzes `.imscc` in the browser and persists only the generated MoFaCTS `.zip`.
-- **Manage media** uploads image, audio, or video files directly into a specific lesson and stimulus set. If a filename is already present, the media list skips it. Use the lesson editor to replace the file in a specific field, or rename the new file to keep both.
+- **Manage media** uploads image, audio, or video files directly into a specific lesson and stimulus set. If a filename is already present, the media list skips it. Use the lesson editor to replace the file in a specific field, or rename the new file to keep both. Delete Selected checks the entire selection before starting. If a selected file has disappeared, review the refreshed list and select again. The result shows how many deletions were confirmed.
 
 In the content editor, select an image thumbnail to inspect it at full size; click the preview or press Escape to close it. You can drop a replacement image on its thumbnail or upload target. Review the saved question and downloaded package after replacing media.
 - AI working images remain only in browser-local storage until the final package save.
