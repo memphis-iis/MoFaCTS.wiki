@@ -62,7 +62,6 @@ Interface locale selection uses the explicit user preference first, then institu
 | `public.systemName` | string | Recommended | Initial product/system name used to create the deployment Brand Profile on first startup. After initialization, the published Brand Profile owns runtime identity. |
 | `public.forceSSL` | boolean | Recommended | Redirect HTTP to HTTPS on client startup. |
 | `public.admin` | string | Recommended | Contact/admin email shown in UI. |
-| `public.enableDeleteAllButton` | boolean | Optional | Enables destructive admin UI deletion button. |
 | `public.testLogin` | boolean | Optional | Development-only login behavior. |
 | `public.packages.accounts.clientStorage` | string | Yes | Must be `"session"`; authentication is per browser tab. |
 
@@ -104,7 +103,6 @@ Replace all sample identities, URLs, mail credentials, and the encryption-key pl
     "systemName": "Research Learning Lab",
     "forceSSL": true,
     "admin": "admin@yourdomain.edu",
-    "enableDeleteAllButton": false,
     "testLogin": false,
     "packages": { "accounts": { "clientStorage": "session" } }
   }
