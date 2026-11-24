@@ -154,7 +154,7 @@ Keep source formats and persisted uploads distinct:
 - **Import from Canvas/Common Cartridge** analyzes `.imscc` in the browser and persists only the generated MoFaCTS `.zip`.
 - **Manage media** uploads image, audio, or video files directly into a specific lesson and stimulus set. If a filename is already present, the media list skips it. Use the lesson editor to replace the file in a specific field, or rename the new file to keep both. Delete Selected checks the entire selection before starting. If a selected file has disappeared, review the refreshed list and select again. The result shows how many deletions were confirmed.
 
-Regular accounts can upload three lesson packages per UTC day. Media uploaded separately do not use that allowance. The regular-account size limit is 10 MiB per file.
+Regular accounts have a soft limit of three lesson packages per UTC day. New uploads can start while the recorded count is below three. Packages already in progress can finish, even if that takes the count above three. Media uploaded separately do not use that allowance. The regular-account size limit is 10 MiB per file.
 
 In the content editor, select an image thumbnail to inspect it at full size; click the preview or press Escape to close it. You can drop a replacement image on its thumbnail or upload target. Review the saved question and downloaded package after replacing media.
 - AI working images remain only in browser-local storage until the final package save.
