@@ -297,7 +297,7 @@ The Instructor Reporting function provides a detailed report of student performa
 
 ## <a id="Admin-Controls"></a>Admin Controls
 
-The Admin Control Panel is available to users with the `admin` role. It provides server status information, a display-cache maintenance action, and persisted logging controls.
+The Admin Control Panel is available to users with the `admin` role. It provides server status information and persisted logging controls.
 
 1. **Server Status**: Shows server storage utilization.
 2. **Server Logging**: Controls MoFaCTS `serverConsole` output across server processes.
@@ -308,7 +308,6 @@ The Admin Control Panel is available to users with the `admin` role. It provides
    - **Off**: Suppresses `clientConsole` output.
    - **Important Diagnostics**: Shows level-1 diagnostics.
    - **Detailed Trace**: Shows level-1 and level-2 diagnostics.
-4. **Display Cache Maintenance**: Rebuilds the stimulus display-type cache.
 
 Logging selections are saved immediately. While a save is pending, that radio group is disabled and displays inline status. A successful save displays confirmation; a failed save restores the previous selection and displays the error.
 
