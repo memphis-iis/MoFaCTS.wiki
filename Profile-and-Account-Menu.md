@@ -87,7 +87,7 @@ Clearing a field removes it from your current learning profile; it does not eras
 descriptions retained with earlier instructional-library records.
 
 The teacher persona is configured by the lesson author in the lesson TDF. See
-[Configuring personas](SPARC-Instructional-Cycle-Specification#configuring-personas)
+[Configuring personas](Content-Creation-Reference-Tables#teacher-persona)
 for the categories and authoring example.
 
 ## See Also

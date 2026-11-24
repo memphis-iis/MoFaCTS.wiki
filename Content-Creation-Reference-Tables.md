@@ -189,18 +189,88 @@ Session selectors include `learningsession`, `assessmentsession`, `videosession`
    
 ### SPARC turn orientation
 
-Set this optional field inside the lesson unit's `sparcsession` object, not in
-`setspec` or `deliverySettings`.
+Set the lesson's `sparcsession.orientationMode` in its TDF `tutor.unit` entry:
 
-| Field | Type / allowed values | Default | Behavior |
-| --- | --- | --- | --- |
-| `sparcsession.orientationMode` | String: `full`, `headings`, or `off` | `full` when omitted | For categorized SPARC turns, `full` adds KC/progress headings and conditional transition bridges; `headings` adds only the KC/progress headings; `off` uses the preceding turn presentation and prompt behavior. Invalid values are rejected. |
+```json
+{
+  "sparcsession": {
+    "orientationMode": "headings"
+  }
+}
+```
 
-The accepted mode is saved with each turn. Changes apply to new turns; saved
-headings, counts, content, and interrupted-turn retries retain their accepted
-mode. Reference policies retain their existing behavior. See
-[Turn orientation and transitions](SPARC-Instructional-Cycle-Specification#turn-orientation-and-transitions-november-9-2026)
-for the TDF example, policy coverage, and detailed behavior.
+This fragment shows the field's location within a unit; retain the lesson's other
+`sparcsession` fields. Omitting the field selects `full`. Allowed values are:
+
+| Mode | Behavior for new categorized instructional turns |
+| --- | --- |
+| `full` (default) | KC/progress headings plus short generated bridges at meaningful changes. |
+| `headings` | KC/progress headings only; no generated bridge, including at completion. |
+| `off` | Original turn-number headings and original component prompts/text retrieval, without added KC/progress headings or bridges. |
+
+Upload and editor saves reject other supplied values, including in unit templates.
+
+The accepted mode is saved with the turn. Editing the setting affects new turns,
+not accepted content or historical counts. Retry and reload preserve an interrupted
+turn's saved mode and accepted components. Switching to `off` does not hide earlier
+saved headings or bridges; switching to `full` does not add them to older turns.
+There is no history rewrite or content migration. Reference policies keep their
+existing behavior.
+Older interrupted events without mode or orientation-ownership markers finish
+under their original contract, even if interrupted during submission, assessment,
+or feedback before an instructional selection was saved.
+
+In `full` and `headings`, new categorized instructional turns identify their KC
+using its stable authored wording beside the localized turn number and show how
+many learning goals are met and remain. Remaining counts distinct required KCs below the existing lesson
+criterion, including the current KC when unfinished. Misconception repairs and
+additional turns do not add learning goals. Each turn saves its own progress
+snapshot; later answers do not change earlier headings or counts. Existing saved
+turns without that snapshot keep their original presentation.
+
+In `full`, the tutor adds a short generated bridge at the first KC, changes of KC,
+misconception repair and return, lesson completion, and newly earned incidental
+goals while the active KC stays unchanged. Staying on the same KC without new gains
+retains the heading and progress line without another transition speech. A learner
+who changes topics before meeting the current goal receives a neutral transition.
+Meeting the lesson criterion permits varied wording such as initial mastery,
+meeting this goal, or being ready to move on; it does not establish durable mastery.
+The prose mentions the remaining count at startup, when it decreases, and at
+completion, with useful connections to the lesson's purpose when supported.
+
+Previous-answer feedback precedes the new heading and bridge, followed by the
+selected explanation, support, and question. Question-only instruction receives
+the same orientation. A student menu does not commit a new KC; the destination's
+bridge follows the accepted choice, with one turn heading for the menu and its
+instruction. Both enabled modes display the accepted final progress count at
+completion without creating an empty extra turn; `headings` generates no bridge.
+
+### Starting knowledge component
+
+Supply an expectation’s exact `clusterKC` identifier in `unit.sparcsession.startingKC` to start the generated chain there. Omit it to start with the most central expectation. See [Target progression](SPARC-Instructional-Cycle-Specification#target-progression).
+
+### Generated text reading level
+
+Available settings for `unit.sparcsession.readingLevel` are `unbiased` (also the default when omitted), `junior-high-freshman` (grade 6), `high-school-freshman` (grade 9), or `college-freshman` (first year). The biased options add audience directions to learner-facing text production, including feedback, explanations, questions/choices, written support, and figure descriptions. They simplify vocabulary and sentence structure while preserving concepts, qualifications, reasoning, and assistance. Scoring and instructional control do not receive the directions; image generation, existing media, and authored content are unchanged. Prompt guidance does not guarantee a measured reading grade.
+
+### Teacher persona
+
+Set the teacher persona in the lesson TDF (existing lessons may omit it):
+
+```json
+{
+  "sparcsession": {
+    "teacherPersona": {
+      "traits": ["Patient", "Concise"],
+      "abilities": ["Explain introductory statistics"],
+      "experiences": ["Instruction for students new to statistics"],
+      "teachingStyle": ["Emphasize conceptual understanding and explain why procedures work"]
+    }
+  }
+}
+```
+
+Each category accepts up to eight descriptions of up to 240 characters. Teacher descriptions guide wording and examples. Learners can enter their own preferences under [Learning profile](Profile-and-Account-Menu#learning-profile).
 
 ## deliverySettings
 

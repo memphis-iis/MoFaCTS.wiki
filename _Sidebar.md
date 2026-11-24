@@ -32,7 +32,7 @@
 - [Learning Units](learningsession-(learning-units))
 - [Assessment Units](assessmentsession-(assessment-units))
 - [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic))
-- [AutoTutor Sessions](AutoTutor-Sessions)
+- [AutoTutor Sessions](AutoTutor-Sessions) · [Knowledge component categories](AutoTutor-Sessions#knowledge-component-categories)
 
 **Reports and Help**
 - [Data Output and Reports](Data-Output)

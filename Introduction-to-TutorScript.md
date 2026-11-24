@@ -89,7 +89,7 @@ Expectancy, assistance, and the instructional target are on the logit scale in t
 
 Lower positive `T` concentrates selection on the highest utility; higher `T` spreads probability across alternatives. Low temperature is nearly deterministic when one move has a unique advantage. Equal best utilities remain tied probabilistically, and `T = 0` is rejected. Strict deterministic execution is a separate retained mechanism described at the bottom.
 
-The dynamic agent uses a fixed instructional target. The competitive scaffold policy increases OET through production actions. These are distinct policy choices. The [SPARC Instructional Cycle Specification](SPARC-Instructional-Cycle-Specification#inherited-cycle-and-numerical-contract) defines the inherited dynamic parameters and approved assistance values; the [dated implementation record](SPARC-Instructional-Cycle-Historical-Record#dynamic-instruction-october-12-2026) preserves the earlier values and account restrictions. Do not duplicate those parameter tables here.
+The dynamic agent uses a fixed instructional target. The competitive scaffold policy increases OET through production actions. These are distinct policy choices. See [Instructional moves and assistance](SPARC-Instructional-Cycle-Specification#instructional-moves-and-assistance) for the categorized policies.
 
 ### Student selection
 
@@ -400,7 +400,7 @@ The parts form one learner-facing instructional move, while their saved node ide
 
 Productions can also classify a response, assert a fact, change addressed node state, write a message, record model practice, or grow the document. Atomic nodes represent individual objects; groups organize them; semantic exercise nodes compile into concrete controls, response mappings, and correctness rules. The [language reference](#language-reference) lists these constructs.
 
-Figures are represented by the generated instruction and its saved asset reference and accessible description. TutorScript does not require a production to contain drawing code or image bytes. Shared figure-library ownership and preservation requirements belong to the system's [instructional-cycle specification](SPARC-Instructional-Cycle-Specification#shared-figure-library-dependency); provider, retrieval, and storage details are retained in the [dated implementation record](SPARC-Instructional-Cycle-Historical-Record#shared-sunburst-teaching-figure-library--october-12-2026).
+Figures are represented by the generated instruction and its saved asset reference and accessible description. TutorScript does not require a production to contain drawing code or image bytes. See [Images and video passages](SPARC-Instructional-Cycle-Specification#images-and-video-passages) for instructional use and [Shared instructional content library](Admin-Reference#shared-instructional-content-library) for curation.
 
 ## State, evidence, and continuity
 
@@ -815,7 +815,7 @@ Do not duplicate those targets as `learningTarget.source`, `diagnostic.misconcep
 | Video checkpoint setup | [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic)#worksheet-checkpoints) |
 | General runtime, persistence, and server ownership | [Developer Reference Guide](Developer-Reference-Guide) |
 | Current instructional policy parameters and figure services | [SPARC Instructional Cycle Specification](SPARC-Instructional-Cycle-Specification) |
-| Removed standalone runtime (historical record) | [AutoTutor Sessions](AutoTutor-Sessions) |
+| AutoTutor dialogue and lesson authoring | [AutoTutor Sessions](AutoTutor-Sessions) |
 
 The language reference should explain the meaning of TutorScript constructs. Editor button locations, package instructions, and database/service procedures should have one home in the relevant workflow or system documentation.
 

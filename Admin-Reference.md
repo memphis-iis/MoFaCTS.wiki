@@ -43,13 +43,42 @@ Image inspection retains the saved description, creation date and generator mode
 
 The library follows the selected theme's fonts, text size, spacing, card surfaces, corner radii, and controls. Images and text can belong to the same semantic group. Topic and subgroup counts are selected automatically using the same clustering method at both levels. The hierarchy stops after two levels. Singleton topics are allowed; a topic with no supported split has one subgroup. Additions and deletions invalidate grouping; deletion removes the content from future retrieval. Topic and subgroup labels use the model and key configured in the Admin Control Panel, so rebuilding labels makes provider requests while subsequent visits use the saved grouping.
 
-Retrieval uses the same canonical instructional-need encoding for saving and lookup, with embedding similarity deciding meaning and component type plus question response format restricting candidates. Question repetition compares embeddings of question text with earlier question text. There is no exact-context or calibration gate. See the [SPARC instructional specification](SPARC-Instructional-Cycle-Specification) for the shared representation, operating cutoffs, resume behavior, and dated verification evidence.
+Retrieval uses the same canonical instructional-need encoding for saving and lookup, with embedding similarity deciding meaning and component type plus question response format restricting candidates. Past presentations remain in learner history. The same question can be selected on a later turn. There is no exact-context or calibration gate. See [Finding reusable instruction](SPARC-Instructional-Cycle-Specification#finding-reusable-instruction) for matching and resume behavior.
+
+### Preparing a video catalog
+
+Catalog preparation is an explicit administrator action: choose a package in Content
+and click **Build video catalog**. The build action and KC-limit control appear only
+for a selected SPARC package or condition with an authored AutoTutor page; other lesson
+types are rejected by the server as well. **First KCs (blank = all)** can limit preparation
+to the first N authored targets; failed targets count toward this limit.
+It is never performed automatically on upload,
+package update, or lesson startup. Each authored expectation
+and misconception seeds one search using its complete authored KC text unchanged,
+yielding only the top captioned, embeddable video. Package titles and condition labels
+are omitted from the query; KCs are not summarized or screened.
+Repeated videos share a transcript. Supadata fetches existing captions only; unavailable
+captions, empty searches, and transcripts without useful passages are reported as
+failures for the current build without trying another video. They are not persistent
+exclusions and may be tried again by a later explicit build. Successful preparation
+checkpoints remain reusable.
+
+Before instruction, the configured dialogue model identifies coherent passages of at
+most 30 seconds through caption IDs. Code determines their timestamps and stores their
+embeddings in the shared instructional library, with originating package/KC provenance.
+Video passages are included in library listings and topic/subgroup browsing.
+Their thumbnails use YouTube poster images, and playback opens at the saved snippet
+interval. These browsing groups do not restrict instructional retrieval.
+Those origins do not permanently assign clips to KCs. Saved preparation checkpoints
+allow the explicit action to resume without repeating completed downloads or embeddings.
 
 ### Deployment readiness
 
 Before deployment, run **Deployment Readiness** in Admin Tests and require `tdf.expressions` to pass. The result identifies invalid authored expressions by TDF ID and field path, with bounded counts and an omitted-failure count when needed. Correct the authored field and rerun the check; the result does not expose formula text or learner records. See [Learning Algorithms](Learning-Algorithms-Reference) for the supported expression language.
 
 ### Recoverable system warnings
+
+After an outdated SPARC answer choice is rejected, inspect `sparc.staleQuestion`. This client report includes the submitted, displayed, and current question IDs, node and cycle IDs, and button state. Answer text is excluded. The reporting result does not change the rejection or saved progress.
 
 Persisted citation warnings contain counts and a lesson reference. The admin-controlled browser logger at verbosity level 1 contains structural citation summaries, without quotations, learner answers or dialogue excerpts. Speech-recognition diagnostics also omit transcripts and answer grammar while retaining counts, timings and acceptance outcomes. Level 0 remains silent. Learner content needed for scoring and saved progress retains its existing storage and access rules.
 
@@ -221,7 +250,8 @@ User Admin is an administrator-only page. It includes deployment provider settin
 - **User list:** Filter accounts and use the page controls. Loading and error states distinguish an unfinished request from an empty result.
 - **Role controls:** Administrators can add or remove admin and teacher roles using the row controls. Another administrator must remove your own admin role. If site settings grant the selected role, update those settings first, then remove the role here.
 - **Delete:** Remove any deployment role settings for this account first. Review the account identifier in the inline confirmation. Deletion permanently erases its learner history and saved experiment progress.
-- **Import user file:** Select the prepared roster file, choose the batch import action, and review the returned status.
+- **Import user file:** Import the roster CSV to create new accounts. The summary lists rows skipped because the account already exists. Those users keep their passwords and existing course enrollments. New users join their course separately.
+- **Compose News Email** opens a BCC draft with one current contact per account. Accounts sharing an address appear once. Review the draft in your mail app before sending.
 - **Provider settings:** Set the deployment OpenRouter model/reasoning and provider keys through the controls described under [Administrator API keys](#administrator-api-keys).
 
 The current page does not provide the historical teacher-secret reset or impersonation controls. Teachers use the class and assignment tools for their teaching workflow.
