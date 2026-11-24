@@ -4,6 +4,14 @@
 
 ---
 
+## SPARC
+
+- [Project overview](SPARC)
+- [Knowledge component categories](SPARC#knowledge-component-categories)
+- [Instructional cycle](SPARC-Instructional-Cycle-Specification)
+
+---
+
 ## For Students
 
 - [Student Overview](Student-Overview)
@@ -32,7 +40,7 @@
 - [Learning Units](learningsession-(learning-units))
 - [Assessment Units](assessmentsession-(assessment-units))
 - [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic))
-- [AutoTutor Sessions](AutoTutor-Sessions) · [Knowledge component categories](AutoTutor-Sessions#knowledge-component-categories)
+- [AutoTutor Sessions](AutoTutor-Sessions)
 
 **Reports and Help**
 - [Data Output and Reports](Data-Output)
@@ -49,7 +57,6 @@
 - [Data Output and Reports](Data-Output)
 - [Data Privacy, IRB, and FERPA Notes](Data-Privacy-IRB-FERPA-Notes)
 - [Experiment Routes](Experiment-Routes)
-- [SPARC Instructional Cycles](SPARC-Instructional-Cycle-Specification)
 - [PhET Simulation Pilot](PhET-Simulation-Pilot)
 - [Public Demonstrations](Public-Demos)
 - [Learning Algorithms Reference](Learning-Algorithms-Reference)

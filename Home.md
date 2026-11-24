@@ -6,6 +6,10 @@ MoFaCTS, the Mobile Fact and Concept Training System, is a web-based adaptive le
 
 ![MoFaCTS home main menu](images/screenshots/04-home-main-menu.png)
 
+## SPARC
+
+The [SPARC project overview](SPARC) introduces the project’s approach to studying instruction. See [knowledge component categories](SPARC#knowledge-component-categories) for learning goals and the [instructional cycle](SPARC-Instructional-Cycle-Specification) for how a lesson uses learner evidence.
+
 ## Start Here
 
 ### Students
@@ -36,7 +40,7 @@ MoFaCTS unit types include learning sessions, assessment sessions, video session
 - [Learning Sessions](learningsession-(learning-units))
 - [Assessment Sessions](assessmentsession-(assessment-units))
 - [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic))
-- [AutoTutor Sessions](AutoTutor-Sessions) · [Knowledge component categories](AutoTutor-Sessions#knowledge-component-categories)
+- [AutoTutor Sessions](AutoTutor-Sessions)
 - [Stimulus Files](Stimulus-files-(content))
 - [Audio and Speech Settings](Audio-and-Speech-Settings)
 

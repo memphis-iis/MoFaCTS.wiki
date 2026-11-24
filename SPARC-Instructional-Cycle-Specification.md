@@ -1,6 +1,6 @@
 # SPARC Instructional Cycle
 
-A categorized SPARC lesson starts with an expectation, presents instruction, assesses the learner’s answer, and chooses what to teach next. The agent and student conditions share the same targets, response formats, and assessment rules. They differ in who chooses the instructional move. For the seven KLI categories, see [Knowledge component categories](AutoTutor-Sessions#knowledge-component-categories).
+A categorized SPARC lesson starts with an expectation, presents instruction, assesses the learner’s answer, and chooses what to teach next. The agent and student conditions share the same targets, response formats, and assessment rules. They differ in who chooses the instructional move. For the seven KLI categories, see [Knowledge component categories](SPARC#knowledge-component-categories).
 
 [Target progression](#target-progression) · [Moves and assistance](#instructional-moves-and-assistance) · [Assessment and feedback](#assessment-and-feedback) · [Conversation and progress](#conversation-and-progress) · [Saving and resuming](#saving-answers-and-resuming-a-lesson) · [Reusable instruction](#finding-reusable-instruction) · [Media](#images-and-video-passages) · [Access](#lesson-access)
 

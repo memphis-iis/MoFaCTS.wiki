@@ -4,25 +4,9 @@
 
 Audience: Advanced authors and researchers. AutoTutor sessions require structured content authoring, an OpenRouter model configuration, and study/privacy review before learner use.
 
-## Knowledge component categories
+## Categorized dialogue targets
 
-Set `category` on each entry in `autoTutorTargets.expectations` and `autoTutorTargets.misconceptions`. Use `fact`, `model`, `rule`, `fact-model`, `fact-rule`, `model-rule`, or `fact-model-rule`. Upload validation reports a missing or invalid category against the affected target. For an expectation, classify what the learner should know. For a misconception, classify the knowledge that corrects it. The tutor uses the authored category throughout instruction.
-
-| Adapted category | Focus for constructing instruction and elicitation |
-| --- | --- |
-| Fact | Memory and fluency through retrieval and recall |
-| Rule | Induction and refinement through varying cases, generalization, discrimination, and application |
-| Model | Understanding and sense-making through relational interpretation, self-explanation, prediction, reconstruction, or comparison of explanations |
-| Fact–rule | Recall of an invariant factual relationship combined with functional application within its validity conditions |
-| Fact–model | Memory/retrieval/recall combined with understanding and sense-making |
-| Model–rule (principle) | Induction/refinement combined with the model-based explanatory rationale |
-| Fact–model–rule | All three focuses integrated around the same knowledge, including transfer to unfamiliar target-relevant cases |
-
-These seven combinations adapt the learning processes in [KLI Table 4](https://pact.cs.cmu.edu/pubs/KLI-KoedingerCorbettPerfetti2012-pre.pdf). Choose the category that captures the learning goal. For example, use **fact–rule** when learners must recall a formula and decide when it applies. Use **model–rule** when learners must apply a rule and explain why it works. A factual statement in an explanation does not by itself make the target a fact.
-
-The category guides what a question elicits. The response format determines what the answer can show. Selecting a sound explanation shows that the learner can recognize it. Independently explaining the same relationship requires a different task.
-
-For generation, combine the learning processes within one coherent move. A rule calls for varying cases so the learner can discriminate when it applies. A model calls for reasoning about relationships, such as predicting how changing one quantity affects another. A fact calls for retrieval of the association. A fact–model–rule target can bring all three together in an unfamiliar case. Match the novelty and the support to the learner’s needs.
+Use the [SPARC knowledge component categories](SPARC#knowledge-component-categories) when authoring a categorized dialogue package. Set `category` on each entry in `autoTutorTargets.expectations` and `autoTutorTargets.misconceptions`. Use `fact`, `model`, `rule`, `fact-model`, `fact-rule`, `model-rule`, or `fact-model-rule`. Upload validation reports a missing or invalid category against the affected target. For an expectation, classify what the learner should know. For a misconception, classify the knowledge that corrects it. The tutor uses the authored category throughout instruction.
 
 ## Student-selected SPARC move menu
 
