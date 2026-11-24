@@ -26,7 +26,7 @@ Use the Prolific researcher panel to connect your own account, link an owned exp
 
 ## Data Export
 
-Content owners can download detailed per-trial data in DataShop-compatible format. Instructor Reporting remains the class-focused grading flow.
+Content owners can download detailed per-trial data in DataShop-compatible format. Instructor Reporting shows totals for enrolled learners on lessons assigned to the selected course. All qualifying practice on the lesson counts, including independent practice and practice through another course. The deadline and individual exceptions determine which totals appear before and after the cutoff.
 
 How to download:
 
