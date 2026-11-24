@@ -219,7 +219,7 @@ Owned-lesson downloads prepare and stream the TSV through a short-lived, single-
 User Admin is an administrator-only page. It includes deployment provider settings, a paginated account list and batch account import.
 
 - **User list:** Filter accounts and use the page controls. Loading and error states distinguish an unfinished request from an empty result.
-- **Role controls:** Administrators can add or remove admin and teacher roles using the row controls; inspect the save result before repeating the change.
+- **Role controls:** Administrators can add or remove admin and teacher roles using the row controls. Another administrator must remove your own admin role. If site settings grant the selected role, update those settings first, then remove the role here.
 - **Delete:** Review the account identifier and inline confirmation before deleting an account. This is an account-management action, not a way to reset lesson progress.
 - **Import user file:** Select the prepared roster file, choose the batch import action, and review the returned status.
 - **Provider settings:** Set the deployment OpenRouter model/reasoning and provider keys through the controls described under [Administrator API keys](#administrator-api-keys).
