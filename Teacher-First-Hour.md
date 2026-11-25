@@ -1,33 +1,13 @@
-# Teacher: First Hour
+# Teachers
 
-**Last Updated:** 2026-10-09 | **For:** Teachers and content creators
+Start with your class and an existing lesson you can assign. Use the class workflow to confirm learner access and review practice. [Class setup and assignment](Class-Setup-and-Assignment-Workflow)
 
-Use this page for the default teacher path. If you can finish the checklist below, you are through the initial setup stage.
+## Make or import a lesson
 
-## First-Hour Checklist
+If you need your own material, follow the shared authoring procedure to create a lesson from an example, import material, upload it, and test it. [Create and test a lesson](Quick-Start-Content-Creation#create-and-test-a-lesson)
 
-1. Build or import one lesson.
-2. Upload it successfully.
-3. Assign it to the correct class or section.
-4. Confirm a real student can see and launch it.
-5. Confirm one attempt appears in data export.
+## Monitor a class
 
-## Do This in Order
+Review practice totals, due dates, and each learner’s deadline exceptions in **Instructor Reporting**. [Instructor reporting](Class-Setup-and-Assignment-Workflow#instructor-reporting)
 
-1. Create your first lesson:
-   [Quick Start: Content Creation](Quick-Start-Content-Creation)
-2. If your source is Anki:
-   [Anki Import Guide](Anki-Import-Guide)
-3. Assign and verify:
-   [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow)
-4. Check exported activity:
-   [Data Output](Data-Output)
-5. If something fails:
-   [Troubleshooting](Troubleshooting)
-
-## Quality Checks Before Students Use It
-
-1. Confirm media references resolve for at least one item with audio, image, or video.
-2. Confirm the lesson appears in the correct class-selection or sign-in context.
-3. Confirm a test attempt appears in Data Output after launch.
-4. If using condition-root assignments, confirm the expected condition labels appear in export output.
+For detailed trial records from a lesson you own, use **Data Download**. [Download trial data](Data-Output#overview)

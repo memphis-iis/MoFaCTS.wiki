@@ -1,32 +1,26 @@
 # Video Units and Adaptive Logic
 
-**Last Updated:** 2026-10-13 | **For:** Teachers, researchers, and developers | **Level:** Basic playback through advanced adaptive authoring
-
 ## Overview
 
 For fixed video questions, start with [Stimulus Files](Stimulus-files-(content)) and [Trial Types Reference](Trial-Types-Reference). Before adding prequiz-dependent video questions, also read [Assessment Sessions](assessmentsession-(assessment-units)).
 
 MoFaCTS supports embedding YouTube videos (or local video files) as video units, with the ability to pause the video at specific timestamps and ask questions. The **adaptive logic** system allows you to dynamically insert or modify video units based on student performance on previous assessments.
 
-Boolean literals in adaptive conditions are case-insensitive: `TRUE`, `True`, and `true` are equivalent, as are the corresponding forms of `false`. These are rule literals, not TDF settings.
-
 Control conditions must place their videos in `tutor.unit` in playback order. Merely listing videos in `setspec.unitTemplate` does not run them; templates require an `adaptive` directive. Adaptive template insertion still creates the video when no question rules match, so that video plays without questions. If adaptive rewind is enabled, its anchor list must still be valid; see [Checkpoint Modes and Rewind Anchors](#checkpoint-modes-and-rewind-anchors).
 
-Generated adaptive units and selected questions are saved with progress and restored on resume. Missing saved sequence state is reported as a concrete failure rather than skipping to Final; existing attempts are not reset. See [Resume and Persistence Behavior](#resume-and-persistence-behavior).
+Generated adaptive units and selected questions are saved with progress and restored on resume. Missing saved sequence state produces an error so the attempt can be investigated. See [Resume and Persistence Behavior](#resume-and-persistence-behavior).
 
-This page covers:
-
-- Basic video units (`videosession`)
-- All video-session fields, defaults, playback restrictions, and known implementation gaps
-- Adaptive unit templates (`unitTemplate`)
-- Dynamic unit insertion with adaptive logic
-- Template vs. modification modes (`t` vs `f`)
-
----
+| Scenario | Approach |
+|----------|----------|
+| All students see same video with same questions | Static videosession unit |
+| Students see different questions based on performance | Adaptive with templates (`t` mode) |
+| Everyone sees base questions + some get extra questions | Adaptive with modify (`f` mode) |
+| Control condition (no adaptation) | Static videosession units in `tutor.unit` |
 
 ## Table of Contents
 
 1. [Basic Video Units](#basic-video-units)
+   - [Worksheet checkpoints](#worksheet-checkpoints)
 2. [Video Session Settings](#video-session-settings)
    - [Source and Question Schedule](#source-and-question-schedule)
    - [Checkpoint Modes and Rewind Anchors](#checkpoint-modes-and-rewind-anchors)
@@ -45,14 +39,6 @@ This page covers:
 12. [Advanced Topics](#advanced-topics)
 
 ---
-
-## Worksheet checkpoints
-
-Set `videosession.checkpointBehavior` to `"worksheet"` and provide `videosession.worksheet.pageIds`, one TutorScript page ID per entry in `questiontimes`. Timestamps must be nonnegative and strictly increasing. Each page owns `display.worksheet` with `workDurationSeconds`, `reviewDurationSeconds` and `randomizeQuestions`; do not duplicate these fields on the video. The ordinary `questions` list is not used in this mode.
-
-The video pauses for editable work, then read-only feedback. Each answer/change writes normal model-eligible history without updating the live adaptive model. Work submission/deadline opens feedback after pending writes; review Continue/deadline resumes playback. At a final-timestamp checkpoint, review completes before the normal video-end state, without restarting the video. Participant pause/seek restrictions remain applicable, while worksheet pauses are system actions. No wrong-answer rewind is requested by worksheet completion.
-
-Worksheet phase, absolute deadlines, realized order and answer history resume within learner/lesson/unit/page/checkpoint/course-assignment scope. Completion events, rather than the number of changed answers, determine completed checkpoints. Unanswered questions acquire incorrect empty-response outcomes before review; lifecycle events do not count as dashboard trials. Worksheet history and resume use the launch-root lesson ID; player activity uses the selected condition ID. The player waits for metadata and reacts to the saved resume anchor even when it arrives after player readiness. Each actual feedback appearance logs a non-answer exposure. See [Timed worksheets](Introduction-to-TutorScript#timed-worksheets) for blanks, feedback and history rules. Local schema and pure-controller verification is distinct from HTML5/YouTube browser and persisted-history verification.
 
 ## Basic Video Units
 
@@ -115,9 +101,17 @@ To show a video without checkpoint questions:
 
 `questions: []` and `questiontimes: []` mean continuous playback with no checkpoint questions. The `videosource` is still required.
 
+## Worksheet checkpoints
+
+Set `videosession.checkpointBehavior` to `"worksheet"` and provide `videosession.worksheet.pageIds`, one TutorScript page ID per entry in `questiontimes`. Timestamps must be nonnegative and strictly increasing. Each page owns `display.worksheet` with `workDurationSeconds`, `reviewDurationSeconds` and `randomizeQuestions`; do not duplicate these fields on the video. The ordinary `questions` list is not used in this mode.
+
+The video pauses for editable work, then read-only feedback. Each answer/change writes normal model-eligible history without updating the live adaptive model. Work submission/deadline opens feedback after pending writes; review Continue/deadline resumes playback. At a final-timestamp checkpoint, review completes before the normal video-end state, without restarting the video. Participant pause/seek restrictions remain applicable, while worksheet pauses are system actions. No wrong-answer rewind is requested by worksheet completion.
+
+Worksheet phase, absolute deadlines, realized order and answer history resume within learner/lesson/unit/page/checkpoint/course-assignment scope. Completion events, rather than the number of changed answers, determine completed checkpoints. Unanswered questions acquire incorrect empty-response outcomes before review; lifecycle events do not count as dashboard trials. Worksheet history and resume use the launch-root lesson ID; player activity uses the selected condition ID. The player waits for metadata and reacts to the saved resume anchor even when it arrives after player readiness. Each actual feedback appearance logs a non-answer exposure. See [Timed worksheets](Introduction-to-TutorScript#timed-worksheets) for blanks, feedback and history rules. Test worksheet timing, provider playback and saved-history behavior together before assigning the lesson.
+
 ## Video Session Settings
 
-These fields belong inside `tutor.unit[].videosession` or a reusable `tutor.setspec.unitTemplate[].videosession`. This reference covers all 14 fields declared in the current video-session registry. Boolean playback/replay fields default to `false` when omitted; use `true`/`false` or the existing string forms `"true"`/`"false"`.
+These fields belong inside `tutor.unit[].videosession` or a reusable `tutor.setspec.unitTemplate[].videosession`. This reference covers the video-session registry, including ordinary questions and worksheet checkpoints. Boolean playback/replay fields default to `false` when omitted; use `true`/`false` or the existing string forms `"true"`/`"false"`.
 
 The descriptions below reflect the current application source. They do not establish which revision is deployed or the values saved in a particular lesson.
 
@@ -126,12 +120,13 @@ The descriptions below reflect the current application source. They do not estab
 | Field | Default or requirement | Current behavior |
 | --- | --- | --- |
 | `videosource` | Required; no playable default | YouTube URL or supported HTML5 video URL/file. Local files must be included in the content package and resolve through its media assets. |
-| `questions` | Required; `[]` is valid | Zero-based cluster indices to ask during playback, supplied as an array or a range string. Each scheduled video question currently uses stimulus index `0` of its cluster. |
-| `questiontimes` | Required; `[]` is valid | Video timestamps in seconds, paired by position with `questions`. The lists must have the same length. Author them in playback order; the player advances through the list in that order. The authoring schema uses integer timestamps. |
-| `checkpointBehavior` | Runtime default `none` when omitted | Selects how rewind anchors are built. Authored modes are `pause`, `adaptive`, and `none`; it does not independently determine whether scheduled questions pause playback. |
+| `questions` | Required for ordinary questions; `[]` is valid | Zero-based cluster indices to ask during playback, supplied as an array or a range string. Each scheduled video question currently uses stimulus index `0` of its cluster. |
+| `questiontimes` | Required; `[]` is valid | Video timestamps in seconds, paired by position with `questions`. For ordinary questions, the lists must have the same length; worksheets pair times with page IDs instead. Author them in playback order; the player advances through the list in that order. The authoring schema uses integer timestamps. |
+| `checkpointBehavior` | Runtime default `none` when omitted | Selects how rewind anchors are built. Authored modes are `pause`, `adaptive`, `none`, and `worksheet`. Ordinary questions pause in the first three modes; worksheet mode uses TutorScript pages. |
+| `worksheet.pageIds` | Required in worksheet mode | TutorScript page IDs paired with `questiontimes`; see [Worksheet checkpoints](#worksheet-checkpoints). |
 | `checkpoints` | No default list | Explicit objects such as `{ "time": 30 }`, measured in seconds. Used as rewind anchors for `checkpointBehavior: "adaptive"`; matching adaptive rules may append anchors. |
 
-For `questions: [2, 5]` and `questiontimes: [30, 60]`, the player pauses at 30 seconds for cluster 2 and at 60 seconds for cluster 5. Scheduled questions pause playback in every checkpoint mode, including `none`. Empty lists disable checkpoint questions; `checkpointBehavior: "none"` does not.
+For `questions: [2, 5]` and `questiontimes: [30, 60]`, the player pauses at 30 seconds for cluster 2 and at 60 seconds for cluster 5. Ordinary scheduled questions pause playback in `pause`, `adaptive`, and `none` modes. Empty lists disable checkpoint questions; `checkpointBehavior: "none"` does not.
 
 ### Checkpoint Modes and Rewind Anchors
 
@@ -143,7 +138,7 @@ A question timestamp tells the player when to ask a question. A rewind anchor te
 | `adaptive` | The explicit `checkpoints[].time` list. A nonempty valid list is required when automatic rewind is enabled. This name describes anchor selection; prequiz-dependent question insertion is configured separately through top-level adaptive rules. |
 | `none` | No authored anchors. With automatic rewind enabled, a wrong answer returns to the beginning. Scheduled questions still appear and pause playback. |
 
-The runtime also accepts `all` and `some`, but the current authoring schema permits only the three modes above. `all` builds the same anchors as `pause`; `some` selects question times through a runtime-only `checkpointQuestions` list (one-based question positions) or stimulus checkpoint flags. `checkpointQuestions` is not in the video-session authoring registry. These paths are implementation/schema discrepancies, not supported authoring choices.
+The runtime also accepts `all` and `some`, but the authoring schema permits the three ordinary modes above and `worksheet`. `all` builds the same anchors as `pause`; `some` selects question times through a runtime-only `checkpointQuestions` list (one-based question positions) or stimulus checkpoint flags. `checkpointQuestions` is not in the video-session authoring registry. These paths are implementation/schema discrepancies, not supported authoring choices.
 
 ### Participant Playback Restrictions
 
@@ -157,8 +152,7 @@ use the existing video Boolean convention (`true`/`false` or `"true"`/`"false"`)
 | `preventScrubbing` | Keeps the existing disabled seek bar/shortcuts and blocks forward jumps into unwatched material. | Authorized runtime seeks. |
 
 Enable all three restrictions to prevent participant pausing and seeking in either
-direction. Volume and fullscreen controls remain available. The existing fullscreen
-exit for questions and return on question completion are unchanged.
+direction. Volume and fullscreen controls remain available. The player exits fullscreen for questions and returns when they finish.
 
 ```json
 {
@@ -233,7 +227,7 @@ There are no dedicated authored video-session controls for autoplay, playback sp
 
 ## Shared Unit and Delivery Settings
 
-Video checkpoint questions are drill trials (`d`). Answer feedback is controlled by trial type and duration. Drill trials (`d`) use `deliverySettings.correctprompt` for correct responses and `deliverySettings.reviewstudy` for incorrect responses or timeouts; zero skips the applicable feedback phase. Tests (`t` and button tests `h`) do not show answer feedback regardless of those durations. Study trials (`s`) display the answer using `purestudy`. Separate correct/incorrect feedback visibility switches are not supported. History records leave feedback text and type empty when there is no answer-feedback phase. Playback resumes after the answer history and engine progress are saved. A missing required feedback message still reports a concrete error; a valid zero-duration question can complete without one.
+Ordinary video checkpoint questions are drill trials (`d`), with the feedback semantics in [Trial Types](Trial-Types-Reference#types-and-feedback). Playback resumes after answer history and engine progress are saved. A missing required feedback message still reports a concrete error; a valid zero-duration question can complete without one.
 
 These settings are outside `videosession`. `deliverySettings` may supply lesson defaults, unit overrides, or template defaults; see [Content Creation Reference Tables](Content-Creation-Reference-Tables#deliverysettings) for the complete shared settings reference.
 
@@ -342,7 +336,7 @@ To enable adaptive logic, a unit needs three properties:
 Specifies **where** and **how** to insert/modify units.
 
 **Format:** `"position,mode"`
-- **position** (number): The final position number in the unit sequence
+- **position** (number): One-based target position at the time this directive is applied
 - **mode** (letter): `t` = template, `f` = modify existing
 
 **Example:**
@@ -503,6 +497,8 @@ IF <condition> THEN <action> AT <timestamp>
 
 ### Condition Syntax
 
+Boolean literals in adaptive conditions are case-insensitive: `TRUE`, `True`, and `true` are equivalent, as are the corresponding forms of `false`. These are rule literals, not TDF settings.
+
 **Cluster/Stimulus Notation:**
 - **C5S0** = Cluster 5, Stimulus 0
   - **C** = Cluster
@@ -577,6 +573,8 @@ With `checkpointBehavior: "adaptive"`, matching rules add these anchors to `vide
 ---
 
 ## Complete Examples
+
+These examples supply the TDF structure. A runnable package also needs the matching stimulus file with every referenced cluster and usable video sources. Test the complete package before assignment.
 
 ### Example 1: Adaptive Video Experiment
 
@@ -677,12 +675,14 @@ With `checkpointBehavior: "adaptive"`, matching rules add these anchors to `vide
    - Student got C5 (Producer) wrong
    - Student got C2 (Photosynthesis) correct
    - Student got C4 (Carbon Cycle) wrong
+   - Student got C3 (Cellular Respiration) and C6 (Consumer) correct
 3. **System builds Video 1 unit:**
    - Takes `unitTemplate[0]`
    - Evaluates logic for position "2":
      - `IF NOT C5S0 THEN C8S0 AT 174`  TRUE (got C5 wrong)  Add C8 at 174s
      - `IF NOT C2S0 OR NOT C4S0 THEN C9S0 AT 215`  TRUE (got C4 wrong)  Add C9 at 215s
      - `IF NOT C6S0 THEN C10S0 AT 308`  FALSE (got C6 correct)  Skip
+     - `IF NOT C3S0 THEN C13S0 AT 568`  FALSE (got C3 correct)  Skip
    - Inserts video at position 2 with questions [C8, C9] at times [174s, 215s]
 4. **System builds Video 2 unit** (similar process for position "3")
 5. **Final sequence:**
@@ -752,7 +752,7 @@ Saved positions are retained after an owner-approved update. If a saved unit/que
 
 ## Resume and Persistence Behavior
 
-Video sessions now follow the same history-first rule as other unit types.
+Committed history determines ordinary video checkpoint progress.
 
 - Committed checkpoint-question history is the canonical record of video question progress.
 - Checkpoint responses retain `levelUnitType: "video"` on initial entry and after refresh or resume. The video engine establishes its runtime unit identity during every initialization; canonical history validation remains required before playback continues.
@@ -819,7 +819,7 @@ The position numbers in `adaptive` are **one-based target positions** at the tim
 
 **Can multiple units have adaptive properties?**
 
-Yes! Each unit can have its own `adaptive` logic that triggers when that unit completes.
+Each unit can have its own `adaptive` logic, evaluated when that unit completes.
 
 **Example:**
 ```text
@@ -831,7 +831,7 @@ Yes! Each unit can have its own `adaptive` logic that triggers when that unit co
       "adaptiveUnitTemplate": [0, 1],
       "adaptiveLogic": { ... }
     },
-    // After pretest: [pretest, video1, video2, Final]
+    // After pretest: [pretest, video1, video2, midtest, Final]
 
     {
       "unitname": "midtest",
@@ -857,13 +857,13 @@ Yes! Each unit can have its own `adaptive` logic that triggers when that unit co
 1. **Match video content:** Pause when the video is explaining the concept being tested
 2. **After explanation:** Pause after the explanation, not during
 3. **Natural breaks:** Choose moments when the speaker pauses or finishes a sentence
-4. **Spacing:** Don't cluster questions too close together (give 20-30 seconds between)
+4. **Spacing:** Leave enough uninterrupted explanation between checkpoints for the intended task. A 20–30 second interval is an authoring example, not a required or validated universal spacing rule.
 
 **Example:**
 ```
 Video timeline:
 0:00-1:45  Introduction to producers
-1:46-2:54  Explanation of photosynthesis  Good time for producer question
+1:46-2:54  Examples of producers  Good time for producer question
 2:55-4:20  Discussion of consumers
 4:21-5:15  Examples of food chains  Good time for consumer question
 ```
@@ -886,29 +886,6 @@ Inspect playback and adaptive-transition diagnostics using the deployment's conf
 2. **Wrong questions appear:** Verify cluster indices in adaptiveLogic match your stimulus file
 3. **Questions at wrong time:** Check timestamp values (they're in seconds, not minutes)
 4. **Logic doesn't trigger:** Ensure adaptiveLogic keys ("2", "3") match position numbers in `adaptive`
-
----
-
-## Summary
-
-**Key Takeaways:**
-
-1. **Basic videos** use `videosession` with hardcoded questions/times
-2. **Adaptive videos** use `unitTemplate` + `adaptive` + `adaptiveLogic`
-3. **Mode `t`** creates new units from templates (most common)
-4. **Mode `f`** modifies existing units (less common)
-5. **Adaptive logic syntax:** `IF <condition> THEN <action> AT <timestamp>`
-6. **C5S0** means Cluster 5, Stimulus 0 (first question in cluster 5)
-7. **Target positions are one-based**; these examples use position 2 to insert immediately after the pretest at array index 0.
-
-**When to use each approach:**
-
-| Scenario | Approach |
-|----------|----------|
-| All students see same video with same questions | Static videosession unit |
-| Students see different questions based on performance | Adaptive with templates (`t` mode) |
-| Everyone sees base questions + some get extra questions | Adaptive with modify (`f` mode) |
-| Control condition (no adaptation) | Static videosession units in `tutor.unit` |
 
 ---
 

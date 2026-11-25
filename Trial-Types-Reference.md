@@ -1,7 +1,5 @@
 # MoFaCTS Trial Types Reference
 
-**Last Updated:** 2026-10-09 | **For:** Teachers and content creators | **Level:** Intermediate
-
 Trial types control presentation, response and feedback. The current runtime supports `s`, `d`, `t`, `h`, `m` and `n`. Assessment units use a fixed authored schedule; learning units choose study, drill or test trials through their learning model. A unit's title does not determine its trial type.
 
 ## Types and feedback
@@ -41,14 +39,7 @@ The lesson editor changes the TDF. Course assignment tools select uploaded lesso
 
 ## Correction settings
 
-| Setting | Purpose |
-| --- | --- |
-| `forceCorrectPrompt` | Text shown when correction is required. |
-| `forcecorrecttimeout` | Maximum correction wait for type `n`, in milliseconds. |
-| `forceCorrection` | Also requests correction after an incorrect response where the feedback flow permits it. |
-| `correctprompt` | Ordinary correct-answer feedback duration. |
-| `reviewstudy` | Ordinary incorrect-answer/timeout feedback duration. |
-| `purestudy` | Study presentation duration. |
+Configure the correction instruction and timeout through `forceCorrectPrompt` and `forcecorrecttimeout`; `forceCorrection` can also request correction where the feedback flow permits it. Their defaults and the ordinary study/feedback durations are defined in [Delivery Settings](Content-Creation-Reference-Tables#timing-scheduling-and-answer-controls).
 
 There is no current trial-type contract that enables a Help button specifically for `t` or an instructional-test code. Use the lesson's actual authored instructional content and supported controls.
 
@@ -63,9 +54,7 @@ These examples describe pedagogical order, not complete schedule templates:
 
 ## Timer Behavior
 
-In the current source contract, drill, study, and feedback timers cover the learner-visible presentation envelope. The timer starts when the trial content begins fading in, and fade-out time is included before the next trial appears. Pre-recorded prompt audio counts against the response window, so content authors should set `drill` long enough for any required media. Generated TTS may hold an expired timer only until active playback completes; it does not restart the timer. Text entry and speech-recognition activity reset response timers.
-
-Older deployed builds can start the response countdown after the question audio completes, even though latency measurement starts at reveal. A ten-second countdown can then appear as a 14-15-second no-input timeout when the audio lasts about four seconds. See [Timer Behavior Depends on the Collection Build](Data-Output#timer-behavior-depends-on-the-collection-build) before interpreting historical records.
+Use the [runtime timer contract](Content-Creation-Reference-Tables#runtime-timer-contract) to configure the presentation and response window, including audio and activity resets. For historical data, first identify the collection build using [Timer Behavior Depends on the Collection Build](Data-Output#timer-behavior-depends-on-the-collection-build).
 
 An internal trial type such as `t` is not determined by the unit's label: a unit named `Posttest` can contain drill-style trials. Exported `0`/`-1` timing sentinel values and study-only rows require type-specific interpretation. See [Interpreting Trial Timing](Data-Output#interpreting-trial-timing) for timestamp origins, no-input substitutions, and duration formulas.
 

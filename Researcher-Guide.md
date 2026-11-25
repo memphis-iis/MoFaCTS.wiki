@@ -1,47 +1,68 @@
 # Researcher Guide
 
-**Last Updated:** 2026-10-09 | **For:** Experimenters and researchers
+Use MoFaCTS to author instructional content, configure a study, and interpret learner data. Content creation is shared by researchers, teachers, and students making their own material. Study-specific recruitment, consent, and analysis guidance follows it here.
 
-Audience: Experimenters and researchers. This page does not assume code access or deployment responsibility.
+<a id="start-here"></a>
 
-This is the canonical researcher page. It replaces the old overview, consent/privacy, and citation stub pages.
+## Create instructional content
 
-## Start Here
+Start by building a small lesson, uploading it, and testing the learner experience. This procedure applies to lessons for personal practice, classes, and studies. [Create and test a lesson](Quick-Start-Content-Creation#create-and-test-a-lesson)
 
-1. export the data you need
-2. verify privacy and compliance responsibilities locally
-3. record the exact deployment revision and settings context
-4. cite the software and learning-model literature used in the study
+- [TDF fields and settings](Content-Creation-Reference-Tables)
+- [Stimulus files and prompt examples](Stimulus-files-(content))
+- [Trial types](Trial-Types-Reference)
+- [Anki import](Anki-Import-Guide)
+- [Audio and speech](Audio-and-Speech-Settings)
+- [TutorScript authoring](Introduction-to-TutorScript)
 
-## Researcher Map
+<a id="researcher-map"></a>
 
-- Use [Experiment Routes](Experiment-Routes) to understand launch context, login routes, and assignment context.
-- Use [TDF field tables](Content-Creation-Reference-Tables), [Stimulus Files](Stimulus-files-(content)), and [Trial Types Reference](Trial-Types-Reference) for reproducible content configuration.
-- Use [Assessment Sessions](assessmentsession-(assessment-units)) for fixed schedules, [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic)) for adaptive video studies, [AutoTutor Sessions](AutoTutor-Sessions) for conversational tutoring studies, and [Learning Algorithms Reference](Learning-Algorithms-Reference) for adaptive practice interpretation.
-- Use [Data Privacy, IRB, and FERPA Notes](Data-Privacy-IRB-FERPA-Notes) before collecting identifiable or educational-record data.
+## Design a study
 
-## Prolific studies
+- Trace assignment, sign-in, and launch context. [Experiment routes](Experiment-Routes)
+- Choose a learning or assessment schedule. [Learning sessions](learningsession-(learning-units)) · [Assessment sessions](assessmentsession-(assessment-units))
+- Configure video checkpoints or dialogue. [Video units and adaptive logic](videosession-(video-units-and-adaptive-logic)) · [AutoTutor sessions](AutoTutor-Sessions)
+- Interpret adaptive practice and SPARC instructional decisions. [Learning algorithms](Learning-Algorithms-Reference) · [SPARC](SPARC)
+- Inspect demonstration and experimental features. [Public demonstrations](Public-Demos) · [PhET simulation pilot](PhET-Simulation-Pilot) · [Gaze tracking prototype](Gaze-Tracking-Prototype) · [Skeleton demo](Skeleton-Demo)
 
-Use the Prolific researcher panel to connect your own account, link an owned experiment to a study, inspect participation, approve submissions, enter bonuses, and send authorized reminders. The initial paid submission completes after the first saved session; later study visits use private return links. Test-study preparation is a separate workflow. Review the launch contract in [TDF field tables](Content-Creation-Reference-Tables#prolific-participation) and the controls in [Admin Reference](Admin-Reference#prolific-researcher-panel).
+<a id="prolific-studies"></a>
+
+## Prolific researcher panel
+
+### Test setup
+
+Use **Add test participant** to create a Prolific test account with an unused email address. The tester sets a password through Prolific's password-reset flow. Prolific must enable testing for the workspace; MoFaCTS cannot enable it. Test account receipts do not create learner answers or participation records.
+
+Select an existing Prolific draft and a separately uploaded unused MoFaCTS experiment, then choose **Prepare test-study setup**. Review the workspace, experiment, launch URL and completion code; select the code if several are available. **Create test study from draft** configures the external URL, creates the Prolific test study and binds its returned identity and completion URL automatically. An unconfigured experiment can be selected without first editing its TDF. Existing study use, history, progress or assignments prevent automatic configuration.
+
+**Test setup history** shows ready links and incomplete operations. Continue a known created study to finish its local setup without creating another study. An uncertain creation is never automatically repeated; investigate on Prolific. Definitive failures can be retried explicitly; a fresh review can replace an unsent or definitively failed setup. Uncertain reservations remain in place. This is separate from real recruitment and does not automatically approve, pay bonuses or message participants. Before recruitment, test the full launch-to-completion workflow on the intended deployment, including expansion of Prolific's study placeholders.
+
+### Existing study management
+
+Administrators open **Prolific** under **Admin** in the sidebar or compact menu. Teachers can open `/prolific` directly. Each researcher connects their own API token, selects a workspace/project and existing study, and links it to their own MoFaCTS experiment with reminder text. Tokens are encrypted server-side using the deployment's existing encryption key and are never published. The study ID and root `prolificCompletionUrl` must already be configured in the experiment. Linked identities cannot be reassigned to another account or lesson.
+
+The panel provides study/participant progress, individual or selected-group approvals, manually entered bonuses with currency and fee/tax previews, individual or selected-group messages, and lockout-expiry reminders. Live-study creation/publishing, rejection, local participant removal, and longitudinal wave management stay outside MoFaCTS. Prolific participation records are separate from retained records of other recruitment systems.
+
+The initial Prolific submission is completed after the first saved session, not after all return visits. A session ends at a positive lockout after completed work, or at the end of the entire assigned lesson. An initial lockout before any work does not count; saved adaptive units and the participant's selected condition determine completion. MoFaCTS saves local completion before requesting the redirect. Prolific owns completion-code actions, approval, and payment. Later visits use the private return links included in Prolific reminder messages and researcher-entered bonuses. Return links do not bypass lockouts. Ordinary experiment participants retain their existing entry and navigation.
+
+Confirm each approval, message batch, or bonus preview explicitly. Bonus `accepted` means Prolific accepted the request, not that payment settled. Prolific's bonus payment endpoint is not idempotent; MoFaCTS durably claims each operation before sending and never repeats a claimed request. `review-required` indicates an uncertain result and blocks conflicting operations. Verify the result on Prolific and record an external review before deciding whether to prepare another operation. A recorded review is the researcher's assertion, not a provider receipt. Submitted operations retain their per-recipient outcomes for partial batches.
+
+Reminders are queued once per saved lockout and processed in batches of up to 20 each minute. Completed/superseded sessions cancel pending reminders. Only definitively failed reminders offer an explicit retry. An uncertain send stays visible for review and is never automatically resent. Prolific controls email notifications for its messages. The experiment's configured lockout and Continue controls also govern returning participants.
+
+Study and participant views show 20 rows per page. The panel shows the most recent 50 operations/reminders and 100 returned messages for the selected study, including explicitly labeled messages with no study specified; use Prolific for its full history. Routine history downloads identify Prolific participants by the opaque participation key in Anon Student Id. Operational participant, study, and submission IDs stay in the restricted researcher workflow. Do not share participant return links or export data publicly.
+
+Use the [experiment fields](Content-Creation-Reference-Tables#prolific-participation) when configuring a package. Deployment maintainers can inspect the application repository's [Prolific integration contract](https://github.com/memphis-iis/mofacts/blob/main/docs/authoring.md#prolific-participation-and-researcher-controls); external provider behavior is defined in the [Prolific API documentation](https://docs.prolific.com/api-reference).
+
+### Compatibility with older experiment packages
+
+Mechanical Turk operations and their management page have been removed. MoFaCTS no longer creates Turk credential profiles, sends Turk messages, schedules reminders, or issues bonuses. Existing stored profiles and message records are not migrated or deleted. The old `mturkSandbox` setting is unused.
+
+Old `turkemail`, `turkemailsubject`, and `turkbonus` unit and unit-template fields are accepted silently with any JSON value, hidden from authoring controls, and preserved during saves. They have no effect. Ordinary experiment login, lockout timing, Continue navigation, and existing Prolific entry remain available. The default login label is the localized Participant ID text; authored overrides still apply.
+
 
 ## Data Export
 
-Content owners can download detailed per-trial data in DataShop-compatible format. Instructor Reporting shows totals for enrolled learners on lessons assigned to the selected course. All qualifying practice on the lesson counts, including independent practice and practice through another course. The deadline and individual exceptions determine which totals appear before and after the cutoff.
-
-How to download:
-
-- Main menu -> Data Download
-- use [Data Output](Data-Output) for the full column reference
-
-Key points:
-
-- exports include per-trial timing, correctness, response text, and scheduling metadata
-- fields prefixed with `CF` are MoFaCTS-specific extensions
-- instruction-screen rows are lighter than learning/assessment rows
-- Data Download is restricted to TDFs owned by the current user
-- condition-root exports can include the owned root plus owned condition branches tied to that root
-
-For timing analyses, use [Interpreting Trial Timing](Data-Output#interpreting-trial-timing). `Time` generally identifies first input on card attempts, while `Problem Start Time` identifies trial reveal. Start/end latencies are elapsed milliseconds; equal values can indicate a no-input timeout with a substituted first-input timestamp. Preserve both collection and export versions: older records may have timestamps reconstructed during export, and older deployed timers may start after question audio rather than at reveal. Do not treat a unit named `Posttest` as proof of internal trial type `t`, or the configured `drill` value as the complete trial duration.
+Download and interpret per-trial records. Record both the collection and export revisions when analyzing timing. [Data Output and Reports](Data-Output)
 
 ## Consent and Privacy
 
@@ -72,17 +93,6 @@ Use all of the following in serious research documentation:
 3. record the deployment date and settings context
 4. use [`CITATION.cff`](https://github.com/memphis-iis/mofacts/blob/main/CITATION.cff) when you need machine-readable software citation data
 
-## Experiment Routes
+## Related guidance
 
-Use these pages when your study depends on route or launch context:
-
-| Behavior | Where documented |
-|----------|------------------|
-| Experiment-oriented login and API-key mode | [Audio and Speech Settings](Audio-and-Speech-Settings) |
-| Route context and launch targeting checks | [Experiment Routes](Experiment-Routes) |
-| Adaptive unit orchestration | [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic)) |
-| Learning unit behavior and scheduling | [Learning Sessions](learningsession-(learning-units)) |
-| Assessment/pretest/posttest behavior | [Assessment Sessions](assessmentsession-(assessment-units)) |
-| Conversational tutoring behavior | [AutoTutor Sessions](AutoTutor-Sessions) |
-| Trial type definitions | [Trial Types Reference](Trial-Types-Reference) |
-| Scheduling and algorithms | [Learning Algorithms Reference](Learning-Algorithms-Reference) |
+For deployment responsibilities, consult [Settings.json Reference](Settings-json-Reference) and [Data Privacy, IRB and FERPA Notes](Data-Privacy-IRB-FERPA-Notes). The authoring and study-design links above provide the shared instructions for lesson formats and participant entry.

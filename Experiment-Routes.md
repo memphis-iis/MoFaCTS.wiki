@@ -1,7 +1,5 @@
 # Experiment Routes
 
-**Last Updated:** 2026-10-13 | **For:** Experimenters, researchers, and developers
-
 Audience: Researchers can use this page to diagnose launch context without source-code access. Developers can use it with the route implementation when code changes are needed.
 
 This page summarizes route behavior that affects experiment launch, sign-in, and assignment context.
@@ -28,11 +26,11 @@ Shared `/content/:tdfId` and `/instructions/:tdfId` routes continue an active or
 
 Experiment participants enter the lesson without the ordinary Practice header and sidebar. After instructions, the lesson fills the available viewport, including its question controls and video surfaces.
 
-The shared `DefaultLayout` theme wrapper passes the viewport's flex space to either the lesson directly or the ordinary Practice shell. Keep that height chain intact: sizing only the inner lesson cannot make content visible when its parent has no height. This layout contract does not alter experiment identity, saved progress, or focus-loss navigation.
+For implementation details, see [Lesson launch preparation](Developer-Reference-Guide#lesson-launch-preparation).
 
 ## Prolific entry and return visits
 
-A Prolific launch uses `/experiment/<study-id>` and includes `PROLIFIC_PID`, `STUDY_ID`, and `SESSION_ID` exactly once. The study ID must match the experiment target, the experiment must support passwordless entry, and the root must have a valid completion URL. Invalid launches stop with an error. Reusing the same identity triple resumes the saved participation account, condition, and progress. Private return links retain the ordinary lockout restrictions. See [Prolific participation](Content-Creation-Reference-Tables#prolific-participation) for the exact study URL.
+A Prolific launch uses `/experiment/<study-id>` and includes `PROLIFIC_PID`, `STUDY_ID`, and `SESSION_ID` exactly once. The study ID must match the experiment target, the experiment must support passwordless entry, and the root must have a valid completion URL. Invalid launches stop with an error instead of switching to manual login. Reusing the same identity triple resumes the saved participation account, condition, and progress. Different studies use separate participation accounts. The parameters establish local participation identity; they do not verify Prolific eligibility or submission ownership. Ordinary launches without these parameters retain manual IDs, password-protected entry, authored prompts, and ordinary completion navigation even when the lesson has Prolific configuration. Private return links retain the ordinary lockout restrictions. See [Prolific participation](Content-Creation-Reference-Tables#prolific-participation) for the exact study URL.
 
 ## Common Route Context Dependencies
 
@@ -65,11 +63,11 @@ Use [Troubleshooting](Troubleshooting) for symptom-level triage and [Class Setup
 - [Settings.json Reference](Settings-json-Reference)
 - [Troubleshooting](Troubleshooting)
 
-## Removed Legacy Routes
+## Unsupported class sign-in URLs
 
 Legacy public class-coupled sign-in routes were removed from the auth flow:
 
 - `/classes/:teacher`
 - `/classes/:teacher/:class`
 
-Class selection is now an authenticated workflow step and does not occur on public sign-in routes.
+Use the authenticated [class enrollment workflow](Enrolled-Students#access-your-class) instead.

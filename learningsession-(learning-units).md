@@ -1,38 +1,12 @@
 ﻿# Learning Sessions (Learning Units)
 
-**Last Updated:** 2026-09-04 | **For:** Teachers & Content Creators | **Level:** Advanced
-
 ---
 
-##  What is a Learning Session?
+## What is a learning session?
 
-A **learning session** is a unit where MoFaCTS uses AI-style adaptive scheduling, implemented through configurable cognitive memory models and probability calculations, to select which question to show the student next. Unlike assessment sessions (which have a fixed sequence), learning sessions continuously adapt based on:
+A learning session uses a cognitive memory model to select the next practice question. It estimates performance from prior answers, elapsed time, and the model's configured history variables, then applies a selection policy. Use it for adaptive practice and review. For a predetermined question schedule, use an [assessment session](assessmentsession-(assessment-units)).
 
-- Student's correct and incorrect answers
-- Time since last seeing each question
-- Overall performance trends
-- Spacing and retention intervals
-
-This supports the testing effect by giving learners repeated retrieval practice and concentrating practice on items that the model predicts need more work.
-
-A learning unit may also include `unitinstructions`; these display before adaptive practice. For a screen with only instructions and no practice items, omit `learningsession` and use an instruction-only unit instead.
-
----
-
-##  When to Use Learning Sessions
-
- **Use learning sessions for:**
-- Practice and review activities
-- Long-term retention training
-- Adaptive flashcard-style learning
-- Mastery-based learning
-
- **Don't use learning sessions for:**
-- Standardized tests (use [assessment sessions](assessmentsession-(assessment-units)) instead)
-- Fixed-order tutorials
-- Pre/post tests requiring consistent ordering
-
----
+A learning unit can include `unitinstructions` before practice. Use an instruction-only unit, with no `learningsession` object, for a transition, explanation, consent, or completion screen that should not generate practice trials.
 
 ##  Learning Session Configuration
 
@@ -40,34 +14,32 @@ A learning unit may also include `unitinstructions`; these display before adapti
 
 ## Resume and Persistence Behavior
 
-Learning sessions now resume from committed history rather than a persisted per-card cache.
+Learning sessions reconstruct practice state from committed history when resumed.
 
 - After each completed trial, the canonical saved record is the history row for that trial.
 - On resume, MoFaCTS reconstructs learning state from history and recomputes probabilities fresh.
 - The next card shown after resume may differ from the card that was on screen before reload if forgetting or other time-sensitive model inputs have changed.
-- If a card was displayed but not answered before reload, there is no new committed history for that card, so the unit restarts from its deterministic unit-start state and current history.
+- A displayed but unanswered card adds no committed practice. Resume reconstructs the engine from its unit-start state and current history, preserving earlier completed work.
 
 Learning sessions are configured in a unit using the `learningsession` tag:
 
 | Fields              | Default        | Explanation                                                                                                                                                                                                                                                                                                                             |
 |---------------------|----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| clusterlist         | not specified | This is a consecutive list of x-y pairs indicating the sequential chunks of clusters. All stimuli in each cluster are always used in learning sessions. For example, 0-6 12-17 would indicate the first 7 items, followed by items 13 to item 18. The example 12-17 0-6 is invalid, since it is nonsequential.                              |
-| unitMode            | unspecified    | This is the selection algorithm that specifies a method to select the next item to display for the learning session. Thresholdceiling and distance are current options described below.                                                                                                 |
+| clusterlist         | not specified | Space-separated inclusive ranges of zero-based clusters, such as `0-6 12-17`. These make clusters available to adaptive selection; they do not prescribe presentation order. Each range must run from its lower index to its higher index.                              |
+| unitMode            | unspecified    | This is the selection algorithm that specifies a method to select the next item to display for the learning session. `thresholdCeiling` and `distance` are the selection options; exact spelling and behavior are defined in [Selection Policy](Learning-Algorithms-Reference#2-selection-policy).                                                                                                 |
 | calculateProbability| not specified | A JavaScript-like mathematical body executed by MoFaCTS's bounded interpreter. It must set `p.probability` to a finite value from 0 through 1 and end with `return p`. It may compose approved numeric/history inputs, `Math` primitives, and `pFunc` helpers, but it cannot use arbitrary JavaScript. Invalid formulas fail validation and are never executed as JavaScript. |
 | `displayMinSeconds` | 0 | Set this in `deliverySettings`; minimum time before the learner may continue from a timed learning unit. |
 | `displayMaxSeconds` | 0 | Set this in `deliverySettings`; maximum time before a timed learning unit advances automatically. |
 
 Learning-session `deliverySettings` are documented in [Content Creation Reference Tables](Content-Creation-Reference-Tables#deliverysettings).
 
-## Progressive Course Practice
+## Progressive course practice
 
-Course Assignments can combine compatible lessons into an ordered progressive lesson. Every member must contain exactly two units: Unit 1 is an instruction unit and Unit 2 is a named learning session. The Unit 2 `clusterlist` must select valid canonical stimulus clusters, and `maxTrials` and `practiceseconds` must be zero or omitted so practice can continue indefinitely.
+Teachers can combine compatible lessons through [progressive assignments](Class-Setup-and-Assignment-Workflow#progressive-lessons). The selected endpoint supplies the combined instructions and model settings. For authoring, each member's learning unit must have valid canonical clusters, with `maxTrials` and `practiceseconds` zero or omitted.
 
-When a student chooses progressive practice through a particular member, MoFaCTS combines that member with all earlier members. It uses the selected member's Unit 1 instructions and Unit 2 learning model/settings, merges clusters with the same normalized `clusterKC`, and keeps distinct stimuli separate using the pair `stimuliSetId + stimulusKC`.
+Combined practice merges clusters with the same normalized `clusterKC` while preserving distinct stimuli by `stimuliSetId + stimulusKC`. Trials retain the original member TDF, stimulus set, item, cluster, and Unit 2 identity. [Shared model evidence](Learning-Algorithms-Reference#shared-model-evidence-across-course-lessons) explains when evidence is shared; [Enrolled Students](Enrolled-Students#progressive-practice) explains the learner's choices.
 
-Every saved trial retains its original member TDF, stimulus-set, item, cluster, and Unit 2 identity. As a result, trials completed in the combined runtime reappear when that original lesson is later opened individually. There is no progressive completion state; teachers may change membership or ordering without rewriting or deleting prior learner history.
-
-`learningsession` is for units that should generate adaptive practice trials. If the intended unit is only a transition, explanation, consent, or completion screen, use an instruction-only unit with instruction fields and no `learningsession` object.
+## Probability expressions and first introductions
 
 For first-introduction behavior, `deliverySettings.studyFirst` can be set to a probability from `0` to `1` to control how often newly introduced items begin with a study trial instead of a normal drill trial. `0` means never, `1` means always, and values such as `0.1`, `0.5`, or `0.9` give that proportion of first introductions a study trial.
 
@@ -118,48 +90,43 @@ For authors who want a practical starting point, this model is a reasonable defa
 p.y = -0.77 + .665 * pFunc.logitdec( p.overallOutcomeHistory.slice( Math.max(p.overallOutcomeHistory.length-60,  0),   p.overallOutcomeHistory.length),  .966)+ .51* (p.stimSuccessCount) + 11.1 * pFunc.recency(p.stimSecsSinceLastShown,  .443) ; p.probability = 1.0 / (1.0 + Math.exp(-p.y));  return p
 ```
 
-This form was adapted from a multiday high school practice experiment supported by NSF and is included here as a useful authoring baseline rather than a universal best model.
-
+This is the implemented default expression. Choose and report a different model when the study calls for one; the [algorithm reference](Learning-Algorithms-Reference#1-probability-model) explains its terms.
 
 
 Example of Learning session unit:
 ```json
 {
-				"unitinstructions": "<p>Welcome to MoFaCTS! </p>\n <p>How it Works: fill-in-the-blank to complete each sentence from your textbook. MoFaCTS helps you practice - you are not graded on your performance, and it expects you to get answers wrong. MoFaCTS automatically moves on to the next flashcard so you can keep practicing at a good pace, and come back to difficult ones later.</p>\n <p>Progress: The Progress page shows how much practice you have done and how well you have learned the material to help you decide if you should keep practicing.</p>\n <p>Audio Settings: You can silently read and type your answers, or the system can read the questions out loud and detect your spoken answers.</p>\n <p>Practice Tips</p>\n <ul>\n <li>Read your textbook before using MoFaCTS</li>\n </ul>\n <ul>\n <li>Use the Refutation and Dialogue Feedback if you need help learning why you got an answer wrong</li>\n <li>This is not a test! It&rsquo;s ok to get answers wrong. The system will help you practice those items.</li>\n <li>If you have any technical problems, use the &ldquo;Report Error&rdquo; button to automatically alert the programmers about your issue.</li>\n </ul>",
-				"unitname": "Learning unit",
-				"learningsession": {
-					"clusterlist": "0-77",
-					"unitMode": "distance",
-					"calculateProbability": "p.y = -0.77 + .665 * pFunc.logitdec(p.overallOutcomeHistory.slice(Math.max(p.overallOutcomeHistory.length - 60, 0), p.overallOutcomeHistory.length), .966) + .51 * p.stimSuccessCount + 11.1 * pFunc.recency(p.stimSecsSinceLastShown, .443); p.probability = 1 / (1 + Math.exp(-p.y)); return p"
-				},
-				"deliverySettings": {
-					"allowPhoneticMatching": "true",
-					"studyFirst": "0.5",
-					"drill": "30000",
-					"purestudy": "16000",
-					"skipstudy": "false",
-					"reviewstudy": "6000",
-					"correctprompt": "750",
-					"fontsize": "24"
-				}
-			}
+  "unitinstructions": "<p>Practice the questions and review the feedback. The lesson selects items using your saved practice history.</p>",
+  "unitname": "Learning unit",
+  "learningsession": {
+    "clusterlist": "0-77",
+    "unitMode": "distance",
+    "calculateProbability": "p.y = -0.77 + .665 * pFunc.logitdec(p.overallOutcomeHistory.slice(Math.max(p.overallOutcomeHistory.length - 60, 0), p.overallOutcomeHistory.length), .966) + .51 * p.stimSuccessCount + 11.1 * pFunc.recency(p.stimSecsSinceLastShown, .443); p.probability = 1 / (1 + Math.exp(-p.y)); return p"
+  },
+  "deliverySettings": {
+    "allowPhoneticMatching": "true",
+    "studyFirst": "0.5",
+    "drill": "30000",
+    "purestudy": "16000",
+    "skipstudy": "false",
+    "reviewstudy": "6000",
+    "correctprompt": "750",
+    "fontsize": "24"
+  }
+}
 ```
 
 
-## unitModes 
+## Selection modes
 
-### 'distance' using function `selectCardAndHintClosestToOptimalProbability`
-Pick the item closest to optimal probability, where distance is measured in logit units (which solves problems with probability having a cieling).
-
-### 'thresholdcieling' using function `selectCardAndHintBelowOptimalProbability` 
-Pick the item closest to the optimal probability, but below
+Use the [selection policy reference](Learning-Algorithms-Reference#2-selection-policy) for `distance`, `thresholdCeiling`, eligibility constraints, and the target probability.
 
 ## See Also
 
 - [Learning Algorithms Reference](Learning-Algorithms-Reference) - Probability model and unitMode details
 - [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Delivery settings
 - [Assessment Sessions](assessmentsession-(assessment-units)) - Fixed-order tests and quizzes
-- [Trial Types Reference](Trial-Types-Reference) - Understanding d, t, s, m, n, i, f trial types
+- [Trial Types Reference](Trial-Types-Reference) - Study, drill, test, button test, and correction trials
 - [Troubleshooting](Troubleshooting) - Canonical issue triage
 
 ## Operational Validation
@@ -167,8 +134,3 @@ Pick the item closest to the optimal probability, but below
 1. Validate at least one real student launch for this unit.
 2. Verify intended response/timing behavior in Data Output rows.
 3. If media is used, verify canonical media references resolve during runtime.
-
-
-
-
-

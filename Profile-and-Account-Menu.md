@@ -1,7 +1,5 @@
 # Profile and Account Menu
 
-**Last Updated:** 2026-11-09 | **For:** Students, Teachers, Admins
-
 The Account menu is the top-right menu in the authenticated MoFaCTS app. Use **Profile** from that menu to manage your visible account identity, personal OpenRouter configuration, and optional learning profile.
 
 These settings are for ordinary accounts. Passwordless study participants are restricted to their assigned experiment and cannot read, save, test or delete personal OpenRouter settings.
@@ -53,9 +51,9 @@ Choose an explicit provider/model identifier for the workflow. A missing lesson 
 
 OpenRouter may use another compatible provider for the selected model when the first provider is unavailable. This keeps the selected model unchanged while improving request availability.
 
-The API key field is password-style. The key is stored encrypted on the MoFaCTS server and returned to the browser for client-side OpenRouter requests. You can replace it by entering a new key and saving, or delete it from Profile.
+The API key field hides typed characters. MoFaCTS stores the saved key encrypted on the server; Profile receives its configured status, model and reasoning setting rather than the saved key value. Enter a new key and save to replace it, or use Profile's delete control to remove it. Leaving the key field blank preserves a saved key.
 
-The configuration test sends a tiny test request directly from the browser. It does not send lesson content.
+The configuration test validates the model/reasoning selection and checks whether a key is stored. If you enter a new key before testing, that action stores it. It does not call OpenRouter or establish that the provider accepts the key. A successful storage check and a successful AI request are separate outcomes.
 
 ## Learning profile
 

@@ -1,38 +1,12 @@
 # Assessment Sessions (Assessment Units)
 
-**Last Updated:** 2026-10-09 | **For:** Teachers & Content Creators | **Level:** Advanced
-
 ---
 
-##  What is an Assessment Session?
+## What is an assessment session?
 
-An **assessment session** is a unit with a fixed, predetermined sequence of questions. Unlike learning sessions (which adapt to the student), assessment sessions present questions in a controlled order, making them ideal for:
+An assessment session delivers a predetermined schedule. Use it for pretests, posttests, quizzes, surveys, or controlled experiments that require specified ordering. The schedule can still be randomized according to the authored design; it is not selected adaptively from the learner's latest performance.
 
->  **Important:** Assessment sessions use **trial types** (s, d, t, h, m, n) to control how each question is presented. See the **[Trial Types Reference](Trial-Types-Reference)** for complete details on each type.
-
-- Pre-tests and post-tests
-- Standardized quizzes and exams
-- Factorial experiment designs
-- Surveys and questionnaires
-- Research studies requiring consistent ordering
-
----
-
-##  When to Use Assessment Sessions
-
- **Use assessment sessions for:**
-- Tests and quizzes with specific question order
-- Pre/post assessments
-- Controlled experiments
-- Standardized evaluations
-- Surveys
-
- **Don't use assessment sessions for:**
-- Adaptive practice (use [learning sessions](learningsession-(learning-units)) instead)
-- Long-term spaced repetition
-- Personalized learning paths
-
----
+Each scheduled trial has an input method and [trial type](Trial-Types-Reference). Those choices determine whether the learner studies an answer, responds with or without feedback, or completes a correction. Naming a unit “Posttest” does not itself suppress feedback.
 
 ##  Assessment Session Configuration
 
@@ -57,33 +31,39 @@ Assessment sessions use a fixed schedule, but resume is still history-first.
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `conditiontemplatesbygroup` | object | Yes | Core schedule template definition grouped by condition labels. |
-| `initialpositions` | string | Yes | Space-delimited placeholders (for example `A_1 B_1`) that define template start positions and act as a schedule consistency check. |
+| `initialpositions` | string | Yes, here or inside `conditiontemplatesbygroup` | Space-delimited placeholders (for example `A_1 B_1`) that define template start positions and act as a schedule consistency check. |
 | `randomizegroups` | boolean/string | Optional | Controls randomization within each group template. Prefer explicit schedule definitions. Alias: `randomizeconditionsbygroup`. |
-| `clusterlist` | string | Yes | Sequential cluster ranges used by this unit (for example `0-6 12-17`). Reversed ranges are invalid. |
+| `clusterlist` | string | Yes | Space-separated inclusive cluster ranges used by this unit (for example `0-6 12-17`). Reversed ranges are invalid. |
 | `permutefinalresult` | string | Optional | Applies final partitioned shuffling across output index ranges (for example `0-3 4-7 8-10`). |
 | `assignrandomclusters` | boolean/string | Optional | Re-randomizes cluster assignment before schedule build, useful for independent ordering across units. |
-| `randomchoices` | number/string | Optional | Number of random item choices used when `r` appears in group template entries. |
+| `randomchoices` | number/string | Optional | Stimulus-offset choices when `r` appears in a template. An integer `n` supplies `0` through `n-1`; explicit ranges can also supply offsets. |
 
 ### Field reference (`conditiontemplatesbygroup`)
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `groupnames` | string | Yes | Space-separated single-letter group labels (for example `A B C`). |
-| `clustersrepeated` | string | Yes | Space-separated integers, one per group, for cluster repeats per template. |
+| `clustersrepeated` | string | Yes | Space-separated integers, one per group, giving the number of trial entries in each template. |
 | `templatesrepeated` | string | Yes | Space-separated integers, one per group, for template repetitions. Formerly `grouptemplatenum`. |
-| `group` | array of strings | Yes | Per-group template definitions using `a,b,c,d` tokens: `a` = stim index or `r`; `b` = display mode; `c` = trial type; `d` = zero-based position offset. |
+| `group` | string for one group; array of strings for multiple groups | Yes | Per-group template definitions using `a,b,c,d` tokens: `a` = stim index or `r`; `b` = display mode; `c` = trial type; `d` = zero-based position offset. |
 
 ### Worked interpretation example
 
 Template entry: `2,f,d,0 2,f,d,18 2,f,d,36`
 
 - `2` selects the third stim in the cluster (zero-based).
-- `f` uses fill-in display mode.
-- `d` uses test-with-feedback trial type.
+- `f` selects typed input.
+- `d` selects a drill trial with feedback.
 - Offsets `0`, `18`, `36` place three trials 18 positions apart.
 - This pattern requires matching slots in `initialpositions` (for example `X_1 X_2 X_3`).
 
-Example of assessment session unit:
+### Complete unit example
+
+This unit uses three groups of 39 clusters, delivering one drill trial from each of 117 clusters and then shuffling the final schedule. The repeated zero offsets refer to different template starts; repeated trials within the same template need distinct offsets. Its `Posttest` name does not make these `d` trials feedback-free. Use `t` for a typed test without answer feedback.
+
+<details>
+<summary>117-cluster assessment unit JSON</summary>
+
 ```json
 {
 				"unitname": "Posttest",
@@ -114,7 +94,7 @@ Example of assessment session unit:
 			}
 ```
 
----
+</details>
 
 ## See Also
 
@@ -131,9 +111,8 @@ Example of assessment session unit:
 3. Validate class/assignment context before running high-stakes assessments.
 
 
-
 ## Answer history and later practice
 
 Each assessment answer is saved once as a `schedule` record with `modelEvidenceSource: assessment`. Adaptive practice and shared-course models can subsequently read that original answer. This does not make assessment delivery adaptive. The existing item, timing, outcome, lesson and course boundaries still apply.
 
-Earlier versions also wrote a redundant `model` record for each assessment answer. That exact `model` / `assessment` combination remains stored for archival purposes but is excluded from model loading, operational reports, crowd counts and ordinary TSV exports. A read-only pairing audit is required before deployment; missing or ambiguous originals block rollout. Existing learner records are not deleted or rewritten. See the application repository `docs/history.md` for the audit, testing and release procedure.
+For compatibility with older redundant model copies and the rollout audit, see [Operational history and assessment copies](Data-Output#operational-history-and-assessment-copies). The original answer remains the authoritative practice evidence.

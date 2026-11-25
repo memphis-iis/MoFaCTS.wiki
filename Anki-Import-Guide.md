@@ -1,8 +1,6 @@
 # Anki Import Guide
 
-**Last Updated:** 2026-10-09 | **For:** Teachers and researchers
-
-This is the canonical Anki workflow page. It covers import, upload, assignment, and QA in one place.
+Convert an existing Anki deck, review its field and media mapping, and save it as a MoFaCTS lesson. After import, use the shared testing and classroom-assignment workflows.
 
 ## What This Does
 
@@ -64,18 +62,11 @@ Generate the package, then either:
 - download the package for manual handling
 - upload it to MoFaCTS immediately
 
-MoFaCTS assigns new lesson IDs to new imports. Updating existing content requires the IDs in its downloaded package; matching a filename alone does not identify an update. A repeated import uploads a separate archive. The existing lesson changes after you confirm and the save succeeds. Cancelling leaves the original in place.
+MoFaCTS assigns new lesson IDs to new imports. Updating existing content requires the IDs in its downloaded package; matching a filename alone does not identify an update. For an update, review the confirmation and proposed changes. Cancelling leaves the stored lesson in place. Follow the shared [package identity and upload procedure](Quick-Start-Content-Creation#step-4-upload-the-package) to distinguish an update from a new lesson.
 
-### Step 5: Assign to a Class
+### Step 5: Test and use the lesson
 
-After import:
-
-1. assign the lesson to the target class or section
-2. verify with a student account that it appears
-3. run a short student-flow test
-4. confirm early rows appear in export data
-
-Use [Class Setup and Assignment Workflow](Class-Setup-and-Assignment-Workflow) if you need the assignment details.
+Check the imported prompts, responses, and media using [Test the lesson](Quick-Start-Content-Creation#step-5-test-the-lesson). For classroom use, continue with [Class setup and assignment](Class-Setup-and-Assignment-Workflow).
 
 ## Data Handling and Limits
 
@@ -116,15 +107,9 @@ Single-config generation typically produces:
 
 Multi-config generation bundles multiple such pairs into one package zip.
 
-## QA Checklist
+## Review the conversion
 
-1. open the imported lesson in Content Manager
-2. spot-check prompt/response mapping for at least 10 cards
-3. verify image/audio assets render in practice mode
-4. confirm assignment was saved to the intended class or section
-5. confirm no unintended overwrite occurred
-6. run a short student-flow test from login to completion
-7. confirm one export row appears for the test run
+Spot-check prompt/response mapping across the deck, including different note types, empty fields, and media cards. Review skipped counts and split large decks with note ranges if necessary. Confirm media in actual practice before assigning the lesson. Package upload and a successful conversion do not by themselves verify that the chosen fields form good questions.
 
 ## Troubleshooting
 

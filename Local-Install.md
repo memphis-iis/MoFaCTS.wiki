@@ -1,6 +1,5 @@
 # Local Install (Development)
 
-**Last Updated:** 2026-10-29 | **For:** Developers and local verification
 
 `deploy/hotfix-local.ps1` owns the single localhost application: the Linux Docker Meteor/Rspack source watcher at `http://localhost:3200`. Docker Compose owns the watcher, MongoDB and replica-set initialization. Source edits rebuild and reload automatically.
 

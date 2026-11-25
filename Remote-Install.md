@@ -1,6 +1,5 @@
 # Remote Install (Production Server)
 
-**Last Updated:** 2026-10-09 | **For:** System administrators | **Version:** Current
 
 This runbook describes image deployment with an Apache edge and AWS Elastic IP cutover. Use the actual host, domain, image revision, and private configuration for your deployment; the named site below is an example of this topology. [Deployment Guide](Deployment-Guide) explains the supported runtime and verification boundary.
 
@@ -97,9 +96,9 @@ sudo docker logs --tail 120 mofacts
 curl -I http://localhost:3000
 ```
 
-## Edge Layer (Staging-Parity Apache Setup)
+## Apache HTTPS edge
 
-Use Apache to match staging behavior.
+Apache terminates HTTPS and forwards application traffic and WebSocket connections to the loopback application port.
 
 ### 1) Install Apache + Certbot and required modules
 
@@ -137,6 +136,10 @@ sudo systemctl restart apache2
 
 ### 3) Issue TLS cert
 
+For an Elastic IP replacement, the public domain still reaches the old host while the new host is prepared. Obtain the new host's certificate with DNS-01 using an automated plugin for the actual DNS provider, then configure Apache with the resulting certificate paths. DNS-01 verifies a DNS record and can validate a host before public web traffic reaches it. Use narrowly scoped DNS credentials and configure renewal. [Let's Encrypt challenge types](https://letsencrypt.org/docs/challenge-types/) · [Certbot DNS plugins](https://eff-certbot.readthedocs.io/en/stable/using.html#dns-plugins)
+
+The Apache HTTP-01 command below applies only when public validation requests for the domain already reach this host on port 80. It cannot issue the new host's certificate while those requests still reach the old host. Do not move production traffic early merely to satisfy this command.
+
 ```bash
 sudo certbot --apache -d mofacts.optimallearning.org \
   --non-interactive --agree-tos --register-unsafely-without-email --redirect
@@ -154,7 +157,7 @@ Check `/etc/apache2/sites-enabled/000-default-le-ssl.conf` contains:
 ```apache
 RequestHeader set X-Forwarded-Proto "https"
 RequestHeader set X-Forwarded-Port "443"
-Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://d2xvti2irp4c7t.cloudfront.net https://i.ytimg.com/vi/; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' wss://mofacts.optimallearning.org https://noembed.com/embed https://cdn.plyr.io/3.8.4/plyr.svg; media-src 'self' blob: data: https://d2xvti2irp4c7t.cloudfront.net https://cloud.google.com https://docs.cloud.google.com; worker-src 'self' blob:; frame-src 'self' https://www.youtube-nocookie.com https://d2xvti2irp4c7t.cloudfront.net https://plot.ly https://cran.r-project.org; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://d2xvti2irp4c7t.cloudfront.net https://i.ytimg.com/vi/; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' wss://mofacts.optimallearning.org https://noembed.com/embed https://cdn.plyr.io/3.8.4/plyr.svg; media-src 'self' blob: data: https://d2xvti2irp4c7t.cloudfront.net https://cloud.google.com https://docs.cloud.google.com; worker-src 'self' blob:; frame-src 'self' https://www.youtube-nocookie.com https://d2xvti2irp4c7t.cloudfront.net https://plot.ly https://cran.r-project.org; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" "expr=-z resp('Content-Security-Policy')"
 
 ProxyPass /websocket ws://127.0.0.1:3000/websocket
 ProxyPassMatch ^/sockjs/(.*)/websocket ws://127.0.0.1:3000/sockjs/$1/websocket
@@ -174,9 +177,11 @@ sudo apache2ctl configtest
 sudo systemctl reload apache2
 ```
 
+The conditional header preserves a Content-Security-Policy supplied by the application and adds the site default only when none is present. This is necessary for [packaged simulations](PhET-Simulation-Pilot#production-response-policy-ownership), whose sandboxed HTML permits same-site framing while the main page forbids framing. Check both responses after proxy changes and require one effective policy for each.
+
 The bounded expression interpreter is the only supported runtime for authored probability formulas and adaptive rules. Run the admin Deployment Readiness check and require `tdf.expressions` to pass before deployment. The CSP must not include `unsafe-eval`; invalid expressions fail explicitly instead of entering a JavaScript execution path.
 
-The production CSP permits WebAssembly compilation for Anki import through the `wasm-unsafe-eval` source in `script-src`; the separate `unsafe-eval` permission remains prohibited. Voice previews now load samples directly from `https://docs.cloud.google.com`; allow that host in `media-src`. The displayed production policy also retains its existing `https://cloud.google.com` media allowance. A redirect through that host is no longer required by the preview implementation.
+The production CSP permits WebAssembly compilation for Anki import through the `wasm-unsafe-eval` source in `script-src`; the separate `unsafe-eval` permission remains prohibited. Voice previews load samples directly from `https://docs.cloud.google.com`; allow that host in `media-src`. The displayed production policy also retains its existing `https://cloud.google.com` media allowance. A redirect through that host is no longer required by the preview implementation.
 
 Use `C:\dev\mofacts_config\production\apache\000-default-le-ssl.conf` as the canonical production policy. YouTube video lessons need the iframe API and versioned player scripts in `script-src`, thumbnail images in `img-src`, and Plyr's title metadata and control-icon requests in `connect-src`, using the exact HTTPS paths shown above. Review the versioned icon URL when upgrading Plyr. Playback remains inside the `www.youtube-nocookie.com` iframe. A frame allowance alone leaves lessons at “Loading video…”. After applying the policy, verify the served header and test player readiness, playback, timestamp questions, and the completion gate.
 
@@ -185,9 +190,11 @@ Use `C:\dev\mofacts_config\production\apache\000-default-le-ssl.conf` as the can
 ```bash
 sudo ss -ltnp | egrep ':80|:443|:3000'
 curl -I http://localhost:80
-curl -I https://localhost --insecure
+curl --resolve mofacts.optimallearning.org:443:127.0.0.1 -I https://mofacts.optimallearning.org
 curl -I https://mofacts.optimallearning.org
 ```
+
+The `--resolve` request checks the new local Apache instance with the intended hostname and certificate validation, independently of public DNS. Repeat from an authorized external test machine using the new host's reachable address before cutover. The ordinary domain request still checks the currently routed host.
 
 ## Ongoing Deploy (No Source Build On Server)
 

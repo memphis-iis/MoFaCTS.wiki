@@ -1,14 +1,6 @@
 # MoFaCTS Data Privacy, IRB, and FERPA Notes
 
-**Status:** Reference
-**Last Updated:** 2026-10-09 | **For:** Researchers and instructors
-**Source:** Current wiki guidance aligned with the public repository docs.
-
-## Purpose
-
-This document helps researchers and instructors plan compliant use of MoFaCTS in studies and courses that involve student data.
-
-It is written for graduate-student researchers and instructors who may not be full-time software developers.
+Use this reference to describe MoFaCTS data flows and responsibilities in a study protocol or course data plan. It is intended for researchers and instructors planning use of student data.
 
 ## Scope and Legal Notice
 
@@ -29,9 +21,11 @@ The [Data Output](Data-Output) page describes the current exports and their owne
 
 Owned-lesson export preparation sorts projected history in private temporary files on the application server. Those files contain sensitive learner data and require the same storage protections as the export. The application removes each run on completion, failure or cancellation; startup cleanup removes marked runs whose process is no longer alive. Download links expire after five minutes, can be used once and must not be shared. This operational cleanup does not establish a research-data retention policy.
 
-AI tutoring and AI-assisted authoring send the applicable prompts, source material and dialogue context to the configured provider. Speech features can send audio or text to their configured service. Document these external data flows, provider terms and retention choices in the institutional review. Saved Profile and administrator provider keys are encrypted in server storage, but usable personal keys can be supplied to the authenticated browser for authorized requests; do not describe this as keeping all credentials exclusively on the server.
+AI tutoring and AI-assisted authoring send the applicable prompts, source material and dialogue context to the configured provider. Speech features can send audio or text to their configured service. Document these external data flows, provider terms and retention choices in the institutional review. Saved Profile and administrator provider keys are encrypted in server storage. Profile reads OpenRouter key status rather than its saved value; Google recognition and synthesis requests pass through authorized server methods. [Profile](Profile-and-Account-Menu#openrouter) and [Audio Settings](Audio-and-Speech-Settings#api-key-usage) describe the corresponding controls and checks.
 
-Prolific participation records contain participant, study and submission identities, and authorized history exports include those columns. Return links grant private participant entry and must not be shared. Public demonstration sessions have a separate 24-hour expiry and cleanup policy; that policy does not delete ordinary learner accounts or establish a research retention schedule. The gaze prototype does not record gaze samples or camera video.
+Prolific participation records contain operational participant, study and submission identities. Routine history downloads instead use the opaque participation key described in [Data Output](Data-Output#identity-and-condition-columns); operational identities remain in the restricted researcher workflow. Return links grant private participant entry and must not be shared. Public demonstration sessions have a separate 24-hour expiry and cleanup policy; that policy does not delete ordinary learner accounts or establish a research retention schedule. Gaze and skeleton prototypes keep camera data and observations in browser memory without recording or uploading them. Simulation research traces have a separate [access and storage contract](Data-Output#simulation-activity-in-ordinary-history).
+
+Optional learner-profile and teacher-persona descriptions accompany AI instruction requests and can remain in shared instructional-library records. Clearing the current profile does not erase descriptions saved with earlier instruction. Describe that retention when inviting participants to use personalization, and avoid collecting sensitive descriptions. [Learning profile](Profile-and-Account-Menu#learning-profile)
 
 SPARC citation and speech-recognition browser diagnostics omit learner answers, quotations, transcripts and dialogue excerpts even when administrator logging is enabled. They retain structural counts, timings and outcomes; persisted citation warnings remain text-free. Saved learner history and provider requests still carry the content required by their respective contracts. Treat diagnostic captures, backups and screenshots according to the institutional data plan.
 
@@ -104,9 +98,9 @@ Coordinate with institutional privacy officers for jurisdiction-specific require
 
 ## Canonical References
 
-- FERPA regulations (34 CFR Part 99): https://www.ecfr.gov/current/title-34/subtitle-A/part-99
-- HHS human-subjects regulations / Common Rule (45 CFR Part 46): https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-46
-- GDPR (EU 2016/679 consolidated text): https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng
+- [FERPA regulations and Department of Education guidance](https://studentprivacy.ed.gov/ferpa)
+- [HHS human-subjects regulations, including the Common Rule](https://www.hhs.gov/ohrp/regulations-and-policy/regulations/45-cfr-46/index.html)
+- [General Data Protection Regulation, EU 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng)
 
 ## Related MoFaCTS Docs
 
@@ -116,6 +110,3 @@ Coordinate with institutional privacy officers for jurisdiction-specific require
 - [Learning Algorithms Reference](Learning-Algorithms-Reference)
 
 Developer ownership: `mofacts/server/methods/analyticsDownloadMethods.ts` authorizes downloads, `mofacts/server/lib/historyExport.ts` formats exports, and `mofacts/common/Collections.ts` identifies stored collections. Review the configured installation and providers when describing an actual deployment.
-
-
-

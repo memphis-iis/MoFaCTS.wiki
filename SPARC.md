@@ -6,7 +6,7 @@ SPARC is a research project for studying how instructional decisions affect lear
 
 A knowledge component (KC) describes something a learner should know or be able to do. SPARC classifies KCs by the learning processes they require. Fact, model, and rule can each stand alone or occur together.
 
-| Adapted category | Focus for constructing instruction and elicitation |
+| Type | Focus for constructing instruction and elicitation |
 | --- | --- |
 | Fact | Memory and fluency through retrieval and recall |
 | Rule | Induction and refinement through varying cases, generalization, discrimination, and application |
@@ -16,7 +16,7 @@ A knowledge component (KC) describes something a learner should know or be able 
 | Model–rule (principle) | Induction/refinement combined with the model-based explanatory rationale |
 | Fact–model–rule | All three focuses integrated around the same knowledge, including transfer to unfamiliar target-relevant cases |
 
-SPARC derives these seven combinations from the learning processes in [Table 4 of the Knowledge–Learning–Instruction framework](https://pact.cs.cmu.edu/pubs/KLI-KoedingerCorbettPerfetti2012-pre.pdf). Choose the category that captures the learning goal. For example, use **fact–rule** when learners must recall a formula and decide when it applies. Use **model–rule** when learners must apply a rule and explain why it works. A factual statement in an explanation does not by itself make the target a fact.
+These seven combinations are SPARC's adaptation of the learning processes in [Table 4 of the Knowledge–Learning–Instruction framework](https://pact.cs.cmu.edu/pubs/KLI-KoedingerCorbettPerfetti2012-pre.pdf). The original table relates facts, rules and principles to memory/fluency, induction/refinement and understanding/sense-making; it does not present this seven-category taxonomy. Choose the category that captures the learning goal. For example, use **fact–rule** when learners must recall a formula and decide when it applies. Use **model–rule** when learners must apply a rule and explain why it works. A factual statement in an explanation does not by itself make the target a fact.
 
 The category guides what a question elicits. The response format determines what the answer can show. Selecting a sound explanation shows that the learner can recognize it. Independently explaining the same relationship requires a different task.
 

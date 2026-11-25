@@ -1,21 +1,16 @@
 # Data Output and Reports
 
-**Last Updated:** 2026-10-09 | **For:** Teachers, content owners, experimenters, and researchers | **Level:** Advanced
-
-Audience: teachers use this for class and lesson exports; experimenters/researchers use it for per-trial study records. Students should not use this page.
+Use this reference when downloading or interpreting lesson trial records. For class progress and deadlines, use [Instructor Reporting](Class-Setup-and-Assignment-Workflow#instructor-reporting).
 
 ## Overview
 
 The current data export is a tab-separated values download (`.tsv`), not a CSV workflow.
 
-Where to download:
-
-- Main menu -> Data Download
-- admin UI reference: [Admin Reference](Admin-Reference#data-download)
+Open **Data Download** from the main menu.
 
 ![Data Download page](images/screenshots/09-data-download.png)
 
-What the current code actually does:
+Choose a personal-history download or a lesson you own. These scopes have different permissions and sorting rules:
 
 - `Download your history across all TDFs` creates a one-time download URL and streams the current learner's history as TSV instead of returning the full file through a Meteor method.
 - Both personal-history and owned-lesson downloads use links that expire after five minutes and can be used once. Request a new download if the link expires or has already been used; do not share it.
@@ -44,7 +39,7 @@ A course can assign a root lesson that resolves to a condition-specific child le
 - The exported header repeats the generic labels `Condition Name` and `Condition Type` four times. Internally these map to A-D condition slots.
 - Researcher and self-downloads use the same trial columns and study-scoped participant key.
 
-## Columns Actually Exported
+## Exported columns
 
 ### Identity and condition columns
 
@@ -95,7 +90,7 @@ Older stored trial rows did not have separate `Problem Start Time`, `Selection`,
 
 | Header in TSV | Current behavior |
 | --- | --- |
-| `CF (Audio Input Enabled)` | `true` only when the learner has audio input enabled and the TDF has `audioInputEnabled === 'true'`. |
+| `CF (Audio Input Enabled)` | `true` when the effective speech-recognition availability check succeeds, considering lesson/unit settings, learner settings where applicable, and configured credentials. See [Audio and Speech Settings](Audio-and-Speech-Settings#unit-overrides). |
 | `CF (Audio Output Enabled)` | `true` when the effective generated spoken-audio mode is not `silent`. |
 | `CF (Display Order)` | Current displayed question order. |
 | `CF (Stim File Index)` | Original cluster index, or schedule item cluster index for schedule units. |
@@ -122,6 +117,7 @@ Older stored trial rows did not have separate `Problem Start Time`, `Selection`,
 | `CF (Video Previous Speed)` | Previous playback speed for video control rows. |
 | `CF (Video Previous Volume)` | Previous playback volume for video control rows. |
 | `CF (Video Is Playing)` | Player `playing` state for video control rows. |
+| `CF (Simulation Activity)` | Lossless JSON for authored simulation activity, including build/attempt identity, values and supporting sequence references; blank for other rows. See [Simulation activity](#simulation-activity-in-ordinary-history). |
 
 ## Interpreting Trial Timing
 
@@ -182,19 +178,19 @@ The configured `drill` timeout and the exported reveal-to-timeout latency can st
 | Runtime examined | Response-countdown origin | Interpretation |
 | --- | --- | --- |
 | Current source contract documented in [Runtime Timer Contract](Content-Creation-Reference-Tables#runtime-timer-contract) | Trial reveal, or the latest activity reset | Prompt audio and configured audio delay consume the response window. Active speech playback can defer timeout handling until playback finishes. |
-| Older deployed `cardMachine` build inspected on 2026-09-28; image digest `sha256:fe6382e15572bb0cc3181f9b6518eb02c8f4e4707fdb9b7092478e8d49225255` | Entry into the awaiting-input state after the question-audio gate completes | Exported latency starts at reveal and includes preparation/audio before the full response countdown. A roughly four-second audio file followed by a ten-second countdown can produce a 14-15-second no-input timeout. |
+| Audio-gated `cardMachine` collection build, identified by image digest `sha256:fe6382e15572bb0cc3181f9b6518eb02c8f4e4707fdb9b7092478e8d49225255` | Entry into the awaiting-input state after the question-audio gate completes | Exported latency starts at reveal and includes preparation/audio before the full response countdown. A roughly four-second audio file followed by a ten-second countdown can produce a 14-15-second no-input timeout. |
 
 In the inspected older build, `questionAudioGateService` waits for prerecorded audio playback to finish before advancing to the state that invokes `mainCardTimeout`. This is a version-specific explanation, not a universal four-second adjustment to subtract from the data. Audio duration, readiness delays, transitions, input-triggered resets, and browser scheduling can vary. The standard TSV does not separately export all those phase boundaries. Current documentation must not be used to retroactively assign newer timer behavior to older records.
 
-## Important Current Quirks
+## Export conventions and compatibility
 
-- The page historically described `Condition Namea/Typea` style headers, but the actual TSV header row collapses those to repeated `Condition Name` / `Condition Type` labels.
+- The TSV uses repeated `Condition Name` / `Condition Type` labels, rather than suffixed `Condition Namea/Typea` names.
 - The current export stores section/entry-point information internally as a fifth condition pair, but `Condition Namee` / `Condition Typee` are not included in the exported TSV.
-- The current export includes `Level (Unittype)` and `Feedback Classification`, which older docs often omitted.
+- Use `Level (Unittype)` and `Feedback Classification` to distinguish row behavior.
 - Stored standard-trial outcomes may remain lower-case for internal app compatibility, but the TSV export normalizes them to DataShop-style uppercase values.
 - `CF (Response Time)` is no longer exported because it was an absolute submit timestamp with a misleading custom-field name. Use `Time`, `Problem Start Time`, and the latency/duration fields instead.
 
-## Fields Documented Elsewhere But Not In The Current TSV
+## Fields outside the TSV
 
 The following items are not part of the current TSV export and should not be treated as current Data Download columns:
 
@@ -219,13 +215,60 @@ Current behavior documented above comes from these code paths:
 - Svelte trial history rows: `mofacts/client/views/experiment/svelte/services/historyLogging.ts`
 - Video control history rows: `mofacts/client/views/experiment/svelte/components/VideoSessionMode.svelte`
 
-## Simulation research traces
+## Interpreting retained H5P data
 
-The local [PhET simulation pilot](PhET-Simulation-Pilot#trace-integrity-and-research-access) stores broad model traces in the separate server-only `simulation_telemetry` collection. Ordinary scored-history exports do not include those batches. Authorized research export includes attempt completeness metadata; SPARC instructional decision traces retain the supporting observation references.
+Existing H5P records remain readable and exportable. H5P ran as a trial display in a learning or assessment unit. Interpret its event and scoring metadata against the collection revision and original package. Check the columns actually present in the export. The shared history envelope retains its legacy `h5p` component, and current authoring rejects new H5P content.
+
+## Simulation activity in ordinary history
+
+The shared event monitor feeds stimulus-defined bindings and production rules. A rule may emit one `history-event`: expression-valued `selection` and `action`, `input` as an expression or a template using the existing single-brace variable syntax, optional expression-valued `outcome` (default `unknown`), optional expression-valued `values`, and optional `endsAttempt: true`. For example:
+
+```json
+{
+  "type": "history-event",
+  "selection": { "type": "literal", "value": "Wood block" },
+  "action": { "type": "literal", "value": "Adjust volume" },
+  "input": "Volume {previous_volume} → {volume} m³"
+}
+```
+
+Bindings may include `label` and `unit` (up to 120 characters each). Both propagate with selected values into history; lesson authors must use the actual model units. Density's model volume is in m³ although its slider displays liters. Shared framework-declared property links associate the completed control interaction with the scientific property; no simulation-specific collector or guessed conversion is used.
+
+Shared facts include selected binding names, `previous_<name>`, `simulationEvent`, `interactionBinding`, and `changeCount`. Event names are `observation`, `interaction-completed`, `interaction-cancelled`, `reset`, `collection-added` and `collection-removed`. Collection events retain added/removed member identities and transition counts even between checkpoints. Reset produces one explicit activity and suppresses reset-induced removal rows. Detailed raw notifications are preserved separately. A property or topology change alone is an observation; only a completed interaction with trusted framework input provenance is labeled input. Historical Reset All callbacks without such provenance remain observations.
+
+Use normal **Download** for meaningful Selection–Action–Input–Outcome history. The existing columns retain their positions and a bounded, lossless JSON `CF (Simulation Activity)` column carries version, build/attempt/source-event identities, origin, selected values, labels/units, and supporting sequence references. Authored simulation activity and lifecycle rows are exported. Internal simulation state-transition and rule-trace rows remain available for replay and are omitted from ordinary export; other units and existing rows retain their behavior. Raw catalogs and detailed notifications never become thousands of ordinary activity rows. New history effects do not classify answers, award task credit or update KCs; those require separate authored effects.
+
+| Information | Owner |
+| --- | --- |
+| Build identity, supported descriptive addresses | Hash-verified build catalog referenced by the lesson simulation asset |
+| Selected variables, labels/units, event/task conditions, hints and KC effects | Stimulus production rules and simulation configuration |
+| Actual initial values, dynamic IDs | Attempt metadata and detailed research trace |
+| Start, meaningful changes, unsuccessful checks, hints, completion, interruption and failure | Ordinary canonical history |
+| Internal notifications, catalogs and reconstruction state | Separate indexed research collection |
+
+The catalog is a credential-free package asset whose filename and SHA-256 are declared in `simulation.asset.catalog`. Follow [PhET simulation preparation](PhET-Simulation-Pilot) to generate a catalog from a matching monitor probe. The host verifies its hash, build/artifact/protocol identity, and required addresses before enabling Start. It contains no attempt values or runtime object identities.
+
+Lifecycle writes reuse authenticated canonical history ingestion and deterministic retry IDs. Interrupted attempts keep their original times and completed tasks; re-entry requires explicit Start. Host actions after reload may refer to last recorded evidence, marked `last-recorded-state-after-reload`, and do not claim restored physics. The pilot associates general host buttons only with an unambiguous single simulation node. Multiple simulations per page need explicit authored association before this convenience is extended.
+
+## Trace integrity and research access
+
+Protocol 3 separates reactive instruction from research persistence. Validated ordered batches update SPARC working memory and rules directly. Browser receipt acknowledgments release the child to deliver further events while an independent ordered writer saves research batches. The shared collector remains object-event based, with no model polling. Required bindings and sequence/coverage checks still apply before instructional effects.
+
+The host retains accepted batches in a bounded 32 MiB queue until storage completes. Research failure or overflow stops further dependent instruction and marks the attempt incomplete. Decisions already made keep their attempt/sequence references and are not retroactively erased; their raw evidence can still be pending. Normal departure drains accepted writes before closing; abrupt browser loss can interrupt unsaved research. Restart preserves completed work and marks the previous attempt interrupted. This pilot does not provide a crash-proof offline outbox.
+
+Use `verify-host.mjs <activity-ids.json> --hold-research` to hold the first research write until actual instructional feedback appears, then release storage and verify normal persistence/reload. The failure and bounded-queue contracts are tested with synthetic streams.
+
+The iframe receives a random attempt identity, protocol/build metadata, and acknowledgments. Authentication and learner identity remain in MoFaCTS. Messages require the exact origin, iframe source window, protocol version, build, and attempt. Traces are split into ordered chunks of at most 4,000 records and 1 MiB of UTF-8 JSON; record notifications schedule a flush in the next event-loop task. Idle streams have no recurring timer; outstanding batches have a one-second retry and a ten-second deadline. Identical retries share the pending transaction. Conflicting retries, sequence gaps, timeouts, queue overflow, individually oversized records, and unsupported required bindings stop dependent instruction.
+
+`simulation_telemetry` is a server-only collection separate from scored history. It stores authenticated attempts and deduplicated ordered batches. Mongo transactions preserve the attempt cursor and batch atomically. Indexes support exact user/scope interruption and bounded per-attempt export. Reload interrupts the old attempt before enabling the explicit Start button. Host failures mark the attempt `incomplete` and retain a bounded reason such as `host-queue-overflow` or `transport-timeout`; ordinary departure records `interrupted` with `left-node`. Existing histories retain instructional decisions and their `observationEvidence` references.
+
+Raw research has no broad reactive publication or ordinary Download entry. Meaningful authored activities use the [ordinary history export](#simulation-activity-in-ordinary-history). `exportSimulationResearchTrace(attemptId, afterSequence)` requires an administrator and returns attempt metadata, at most four batches, and a `nextSequence` cursor. Start at zero and pass the returned cursor until the batch list is empty. Attempt status and reason must accompany research interpretation. Raw traces must not be interpreted as complete physics replay or automatic correctness observations.
+
+The existing administrator-authorized account deletion removes that user's research attempts and batches through the telemetry owner. Deleting lesson content or assets does not erase research traces.
 
 ## Operational history and assessment copies
 
-Operational exports retain saved answers and non-answer events. Historical rows combining `levelUnitType: "model"` with `modelEvidenceSource: "assessment"` are redundant assessment copies and are excluded from ordinary TSV exports, analytics and model hydration. Original `schedule` assessment answers remain usable model evidence without making assessment delivery adaptive. Raw backups retain the historical records. Release operators must complete the [assessment-history audit and cutover checks](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/history.md); this wiki review did not run a database audit or rewrite history.
+Operational exports retain saved answers and non-answer events. Historical rows combining `levelUnitType: "model"` with `modelEvidenceSource: "assessment"` are redundant assessment copies and are excluded from ordinary TSV exports, analytics and model hydration. Original `schedule` assessment answers remain usable model evidence without making assessment delivery adaptive. Raw backups retain the historical records. Release operators must complete the [assessment-history audit and cutover checks](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/history.md).
 
 ## Prolific participation identity
 

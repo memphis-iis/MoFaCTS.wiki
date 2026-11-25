@@ -1,7 +1,5 @@
 ﻿# Custom Help Page Setup
 
-**Last Updated:** 2026-09-04 | **For:** Administrators
-
 The application can serve a site-specific in-app help page. The client checks for custom help first. When custom help is not set, the Help page uses the support destination from the published deployment Brand Profile; it does not silently substitute product-branded wiki content.
 
 ## Where Custom Help Lives
@@ -44,5 +42,3 @@ Use a local custom help page for production deployments that may have restricted
 - [Admin Features Reference](Admin-Reference)
 - [Settings.json Reference](Settings-json-Reference)
 - [Troubleshooting](Troubleshooting)
-
-

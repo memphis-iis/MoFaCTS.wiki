@@ -1,16 +1,17 @@
 # Gaze tracking visual prototype
 
-**Last Updated:** 2026-10-09 | **For:** Researchers and developers | **Status:** Visual prototype
 
 This prototype displays local WebGazer estimates; it does not record or transmit gaze samples or video. Calibration is held in memory for one lesson session. Reloading requires calibration again. Ordinary response history continues unchanged.
 
 Add a unit with `"gazecalibrationsession": {}` before practice, then set `"gazeTracking": true` on each unit where the red dot should appear. False or omission disables the overlay and pauses inference. Calibration cannot share a unit with another session selector or adaptive transitions.
 
+The camera preview has reserved space inside the calibration panel so it does not cover the controls. Closing the panel hides the preview while the service retains ownership until the lesson ends.
+
 Choose Start calibration, grant camera permission, and click each blue target once, then keep looking at it for one second while five samples are collected automatically. Nine training targets are followed by five three-second validation targets. Look at the target rather than following the red dot. Continue accepts the result manually; Recalibrate restarts. Camera images and calibration are not saved. Permission denial allows Continue without tracking.
 
 On entry to a tracked practice unit without an active calibration, including a resumed later unit, the calibration panel appears before practice begins. Continue without tracking dismisses it and starts practice. During an enabled practice unit, a small red dot follows the mean of each complete bin of five valid predictions, accepted at most once every 100 ms (a maximum 10 Hz input rate and roughly 2 Hz dot updates). A slower camera or prediction loop produces fewer updates. Invalid predictions or a 250 ms gap clear any partial bin and hide the dot. Resizing invalidates calibration. The inline Calibrate gaze action remains available after practice begins; it opens the calibration panel while practice timing continues, so the entry prompt or dedicated calibration unit is preferable for an undisturbed check.
 
-Tracking is shared across drill, test, study, SPARC, video, and AutoTutor surfaces. It pauses on instructions, disabled units, and hidden tabs. The camera and calibration remain acquired across ordinary disabled units. Choosing Start camera in a skeleton unit hands ownership to pose/hand tracking: the gaze stream is stopped and its in-memory calibration is reset. Returning to a gaze-enabled unit uses the existing entry calibration prompt. Leaving the lesson, changing lessons/accounts, logging out, or page hide releases the owner, including a pending start. Use HTTPS or localhost and a desktop webcam. Chrome and Edge are the initial manual verification targets.
+Tracking is shared across drill, test, study, SPARC and video surfaces, including AutoTutor instruction delivered through SPARC. It pauses on instructions, disabled units, and hidden tabs. The camera and calibration remain acquired across ordinary disabled units. Choosing Start camera in a skeleton unit hands ownership to pose/hand tracking: the gaze stream is stopped and its in-memory calibration is reset. Returning to a gaze-enabled unit uses the existing entry calibration prompt. Leaving the lesson, changing lessons/accounts, logging out, or page hide releases the owner, including a pending start. Use HTTPS or localhost and a desktop webcam. Chrome and Edge are the initial manual verification targets.
 
 ## Setup and evaluation
 
@@ -52,7 +53,3 @@ synthetic calibration is accepted programmatically to test lifecycle rather than
 accuracy. App identity/session inputs and the practice surface are controlled test
 boundaries. No physical webcam is opened. The existing manual accuracy check is
 still required.
-
-## Calibration preview layout
-
-The camera preview occupies reserved space inside the calibration panel. It does not overlay the calibration controls. Closing the panel returns the hidden preview to the gaze service, which retains camera ownership and releases it when leaving the lesson.

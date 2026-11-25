@@ -1,8 +1,6 @@
 # License Guidance
 
-**Status:** Reference
-**Last Updated:** 2026-10-09
-**Source:** repository root `LICENSE`, `THIRD_PARTY_NOTICES.md`, `dependency-licenses.csv`, `CITATION.cff`, and `mofacts/package.json`
+The repository's `LICENSE`, `THIRD_PARTY_NOTICES.md`, dependency inventories, `CITATION.cff`, and package metadata define the licensing records discussed here.
 
 ## MoFaCTS Project License
 
@@ -27,7 +25,7 @@ Preserve notices for local third-party files, including:
 - `hark@1.2.3`-derived code in `mofacts/client/lib/hark.ts`.
 - same-origin assets under `mofacts/public/vendor/`, whose per-library README files record source, version, license, and update guidance.
 - WebGazer 3.5.3 and its packaged MediaPipe assets, including their GPL-3.0-or-later license and upstream notices.
-- the managed `ostrio:ddp-client` package override and its retained upstream provenance.
+- the maintained `ostrio-files` package and its retained upstream provenance.
 
 Keep dependency package license metadata in `package-lock.json`. If `node_modules` or other dependency bundles are distributed, include the dependency package license files and notices.
 
@@ -50,7 +48,7 @@ npm run license:audit:all
 
 ## Source Access for Deployments
 
-Deployed MoFaCTS instances must provide source access to network users as required by AGPL section 13.
+Section 13 of the [project's AGPL license](https://github.com/memphis-iis/MoFaCTS/blob/main/LICENSE) requires a modified version that supports remote network interaction to prominently offer its users the Corresponding Source at no charge. Preserve that offer when deploying MoFaCTS and review the license's distribution requirements when providing copies.
 
 The deployed app should include a visible "License / Source" link that points to the exact public repository tag or source archive corresponding to the deployed version. Docker images, source tarballs, and bundled frontend artifacts should include the AGPL license text, third-party notices, build scripts, and lockfiles so recipients can rebuild and trace bundled JavaScript back to Corresponding Source.
 

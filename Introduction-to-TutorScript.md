@@ -2,19 +2,11 @@
 
 **TutorScript makes teaching decisions explicit:** production rules determine which instructional moves are eligible, learner models or student choice select the next move, and AI generates the instruction.
 
-<img src="https://raw.githubusercontent.com/wiki/memphis-iis/MoFaCTS/images/workflows/tutorscript-instructional-cycle.svg" width="100%" alt="TutorScript instructional cycle: select a KC along the saved maximum-relationship Hamiltonian path, choose a teaching move, present instruction, assess the answer, and give feedback. Three complete confidence-interval examples show multiple choice, fill-in-the-blank, and true/false." />
-
-[Open the full-resolution figure](images/workflows/tutorscript-instructional-cycle.svg) · [Download the PDF](images/workflows/tutorscript-instructional-cycle.pdf)
-
-*Figure revised October 21, 2026. The three examples show unanswered instruction, the learner’s answer highlighted in the full question, and matching tutor feedback. Learner answer panels are adapted for presentation.*
-
-**Last Updated:** 2026-10-21 | **For:** Educators, content authors, researchers, and developers
-
 TutorScript is the JSON representation of instructional productions and the documents they act on. A production states **when an instructional action is applicable** and **what happens when that production is selected**. The tutor matches those conditions against learner evidence and instructional state, selects an eligible production, and executes its actions.
 
-This page explains the current architecture through the newer dynamic-instruction policies. The same language also represents authored exercises and other instructional policies. Language constructs are distinguished from policy choices: the language can express different teaching strategies without making one strategy part of its syntax.
+The language supports both authored exercises and runtime-controlled dialogue. In an authored exercise, rules can recognize an answer, supply feedback, and record practice. In categorized SPARC dialogue, the lesson supplies learning targets and selects a policy; that policy supplies the productions that choose and realize instruction. The same condition-and-effect language expresses both kinds of teaching.
 
-The direction is to express instructional decisions in productions and reuse primitives to carry them out. The current dynamic policies already use that structure. Automatic switching between agent and student authority is a possible extension, not an implemented feature.
+[The instructional-cycle figure](images/workflows/tutorscript-instructional-cycle.svg) illustrates a categorized lesson configured with a starting KC, including multiple-choice, cloze, and true/false examples. Its learner-answer panels reproduce the complete question for comparison. [PDF version](images/workflows/tutorscript-instructional-cycle.pdf).
 
 ## On this page
 
@@ -39,34 +31,36 @@ Three objects have different jobs:
 
 A production is not itself a primitive. Its `then` can update facts and invoke a registered action. An instructional action can compose several primitives into one move. A language model realizes the selected instruction; it does not replace the production's eligibility conditions or the selection mechanism.
 
-For ordinary authored exercises, `display.productionRules` contains the executable rules. For the current SPARC AutoTutor policies, the runtime builds those same TutorScript rule objects from the selected policy. Authors select the controller and supply target content; they must not copy the runtime-owned rules into the lesson's `productionRules`. The examples below show the actual generated rule objects, not additional package fields.
+For ordinary authored exercises, `display.productionRules` contains the executable rules. For the current SPARC AutoTutor policies, the runtime builds those same TutorScript rule objects from the selected policy. Authors select the controller and supply target content; they must not copy the runtime-owned rules into the lesson's `productionRules`. The [worked production examples](AutoTutor-Prompt-Production-Rule) show these generated objects.
 
 ## How the system selects a production
 
-The current dynamic-instruction cycle is:
+The categorized dialogue cycle connects assessment, feedback, selection, and instruction:
 
 ```mermaid
 flowchart TD
-    A[Student response] --> B[Evaluation production updates evidence]
-    B --> C[Feedback production saves and displays feedback]
-    C --> D{Any instruction remains?}
-    D -->|No| E[Stop production]
-    D -->|Yes| F[Target and cycle conditions constrain eligible productions]
-    F --> G{Configured authority}
-    G -->|Agent| H[Compare eligible moves for the same target]
-    G -->|Student| I[Menu production offers choices]
-    I --> J[Choice event matches a production]
-    H --> K[Selected production executes its then effects]
+    A[Initial document load] --> F[Establish target and eligible moves]
+    B[Learner response] --> C[Save response and assess it]
+    C --> D[Prepare feedback]
+    C --> E[Update evidence and completion state]
+    E -->|More instruction needed| F
+    E -->|Learning criteria met| Z[Complete after pending feedback]
+    F --> G{Configured selection policy}
+    G -->|Agent| H[Sample an eligible move]
+    G -->|Student| I[Show choice menu after feedback]
+    I --> J[Match the learner's choice]
+    H --> K[Save selected decision and compose instruction]
     J --> K
-    K --> L[Primitives produce instruction and document changes]
-    L --> A
+    D --> L[Present saved feedback before new instruction]
+    K --> L
+    L --> B
 ```
 
-Each step has prerequisites expressed through facts. The evaluation production responds to `response-submitted` and produces an assessment tied to that event. The feedback production requires that assessment. Instructional productions require both the assessment and its saved feedback. A production cannot use an unrelated earlier assessment simply because some scores exist in memory.
+An assessment belongs to a particular submitted answer. Conditions bind its event identity so a production cannot use an unrelated earlier assessment. On the agent path, move selection and generation can overlap feedback preparation after assessment is saved; the cycle still waits for saved feedback before displaying instruction. The student menu follows feedback. Initial document load starts instruction without requiring an earlier learner answer.
 
 **Target eligibility comes before competition among instructional moves.** The active target is retained while its cycle remains eligible. At a target boundary, candidate facts express which expectation is highest-ranked under the target policy. An eligible misconception can interrupt an expectation cycle under explicit production conditions. The competing move activations must all refer to one target; the selector rejects a competition spanning different targets.
 
-At lesson upload, the system computes and saves an exact maximum-relationship Hamiltonian path through the KCs, constrained by the author-selected starting KC. At a target boundary, it follows that saved order to the first KC below the coverage criterion, skipping KCs already covered through incidental credit. The path orders KCs; production selection is a separate decision. Current evidence and misconception eligibility still constrain the active target. It does not mean that every unfinished knowledge component competes for a new move on every response. Explicit student next-KC navigation is another production path through the same target machinery.
+Target progression follows the lesson's configuration. With `sparcsession.startingKC`, upload saves a maximum-relationship path beginning at that KC, and later target selection scans the path for the first KC below the coverage criterion. Incidental credit can therefore skip an already covered KC. Without that setting, graph centrality and the relationship to the preceding KC contribute to target ranking. Active-cycle and misconception conditions still govern whether a target changes. The [target-progression reference](SPARC-Instructional-Cycle-Specification#target-progression) gives the complete rules.
 
 A matching rule plus its bound values is an *activation*. The engine selects an activation, executes its effects, updates the facts, and matches again. Completed activations are not repeated within that execution. This is how evaluation, feedback, and instruction form a sequence without being one large procedural rule.
 
@@ -74,22 +68,9 @@ A matching rule plus its bound values is an *activation*. The engine selects an 
 
 ### Agent selection
 
-**Boltzmann selection equation.** After the KC target is established, the agent samples the next teaching move using the distribution below.
+The categorized agent compares the assistance of each eligible move with the learner's estimated knowledge of the selected target. A move is more useful when that combination puts expected success close to the policy's instructional target. Boltzmann selection converts those utilities into probabilities, allowing the tutor to sample among eligible alternatives.
 
-The newer agent policy compares the assistance of each eligible instructional move with the learner's expectancy for the selected target. In logit units:
-
-```text
-utility(move) = -abs(expectancyLogit + assistance(move) - targetLogit)
-P(move) = exp(utility(move) / T) / sum(exp(utility(other eligible move) / T))
-```
-
-An assistance level that puts the expected outcome closest to the instructional target receives the highest utility. Boltzmann selection turns those utilities into probabilities and samples one eligible production. The implementation subtracts the maximum utility before exponentiation for numerical stability; this leaves the probabilities unchanged.
-
-Expectancy, assistance, and the instructional target are on the logit scale in the comparison. A probability-authored target is converted to a logit. The inverse logit of `expectancyLogit + assistance` gives the corresponding expected success probability; that probability is not itself another logit. `T` controls selection randomness, not the language model's wording temperature.
-
-Lower positive `T` concentrates selection on the highest utility; higher `T` spreads probability across alternatives. Low temperature is nearly deterministic when one move has a unique advantage. Equal best utilities remain tied probabilistically, and `T = 0` is rejected. Strict deterministic execution is a separate retained mechanism described at the bottom.
-
-The dynamic agent uses a fixed instructional target. The competitive scaffold policy increases OET through production actions. These are distinct policy choices. See [Instructional moves and assistance](SPARC-Instructional-Cycle-Specification#instructional-moves-and-assistance) for the categorized policies.
+The [move-selection reference](SPARC-Instructional-Cycle-Specification#instructional-moves-and-assistance) gives the equation, assistance values, learner-estimate floor, and policy parameters. Selection temperature controls randomness in the teaching decision; it is separate from the language model's wording temperature. Strict deterministic execution is a separate mechanism described below.
 
 ### Student selection
 
@@ -101,302 +82,17 @@ The current dynamic menu offers Same KC or Next KC navigation, four instructiona
 
 ## A production written in TutorScript
 
-The following two examples are complete objects extracted from `createSparcDynamicInstructionRules()`. They both request `instruction.dynamic.explanation-rich-question` for an expectation: an explanation, a worked example or teaching figure, and an isomorphic question. The rich-content primitive chooses the appropriate support; a figure is supported but is not required on every invocation. Their conditions differ because one is an agent alternative and the other matches a student's choice. They share the decision/action structure. Start with the [plain-English and annotated composite production](AutoTutor-Prompt-Production-Rule) for a learning-science explanation of this same agent rule. Its numbered comments connect the teaching decision to the runtime objects, and it includes an uncommented JSON copy.
+Consider a `model-rule` target: the learner needs to apply a principle and understand the relationship that explains it. One eligible production requests an explanation, written support, and a text-response question. Its conditions require the correct point in the instructional cycle, an eligible target with that category, and no accepted decision for the same event. If the agent selects it, its effects save the decision, record the selected action, start the target cycle, and invoke generation.
 
-### Agent example
+The corresponding student-choice production matches an offered option rather than entering a probability competition. Both use the same move contract. A visual-support move has a different action identity; a written-support move does not choose an image merely because its name contains `rich`.
 
-Read `when` as the eligibility contract: this response has been evaluated, its feedback exists, the lesson is not complete, no decision exists for this assessment, and this is the applicable expectation at a new cycle boundary. The production also binds expectancy, assistance, and instructional target. Its competition module lets the selector compare it with the other eligible moves for that same expectation.
-
-The selector supplies `utility`, `temperature`, and `selectionProbability` to the selected activation. These are explicit selector-provided values, not unbound authoring mistakes or expression functions. The production's `then` saves the decision and selected action, starts the target cycle, and invokes `autotutor.generate-move`.
-
-<details>
-<summary>Complete current agent production: explanation, example or figure, and question</summary>
-
-```json
-{
-  "id": "instruction.dynamic.agent.expectation.start.instruction.dynamic.explanation-rich-question",
-  "module": "dialogue.instructional-competition",
-  "when": [
-    {
-      "factType": "interface-event",
-      "slots": {
-        "eventType": {"type":"literal","value":"response-submitted"},
-        "eventId": {"type":"bind","variable":"snapshotId"}
-      }
-    },
-    {
-      "factType": "instructional.assessmentSnapshot",
-      "slots": {"snapshotId":{"type":"bound","variable":"snapshotId"}}
-    },
-    {
-      "factType": "dialogue.utterance",
-      "slots": {
-        "eventId": {"type":"bound","variable":"snapshotId"},
-        "action": {"type":"literal","value":"instruction.feedback"},
-        "speaker": {"type":"literal","value":"tutor"}
-      }
-    },
-    {"factType":"controller.completionState","slots":{"completed":{"type":"literal","value":false}}},
-    {
-      "type": "not",
-      "pattern": {"factType":"instructional.decision","slots":{"snapshotId":{"type":"bound","variable":"snapshotId"}}}
-    },
-    {
-      "factType": "instructional.cycleStatus",
-      "slots": {"snapshotId":{"type":"bound","variable":"snapshotId"},"continuable":{"type":"literal","value":false}}
-    },
-    {
-      "factType": "instructional.candidate",
-      "slots": {
-        "snapshotId": {"type":"bound","variable":"snapshotId"},
-        "targetKind": {"type":"literal","value":"expectation"},
-        "targetId": {"type":"bind","variable":"targetId"},
-        "targetKey": {"type":"bind","variable":"targetKey"},
-        "currentValue": {"type":"bind","variable":"currentValue"},
-        "eligible": {"type":"literal","value":true},
-        "isMaximumWithinKind": {"type":"literal","value":true}
-      }
-    },
-    {
-      "type": "not",
-      "pattern": {
-        "factType": "instructional.candidate",
-        "slots": {
-          "snapshotId": {"type":"bound","variable":"snapshotId"},
-          "targetKind": {"type":"literal","value":"misconception"},
-          "eligible": {"type":"literal","value":true}
-        }
-      }
-    },
-    {
-      "factType": "instructional.candidate",
-      "slots": {
-        "snapshotId": {"type":"bound","variable":"snapshotId"},
-        "targetKind": {"type":"literal","value":"expectation"},
-        "targetId": {"type":"bound","variable":"targetId"},
-        "eligible": {"type":"literal","value":true},
-        "expectancyLogit": {"type":"bind","variable":"expectancyLogit"},
-        "oetLogit": {"type":"bind","variable":"oetLogit"}
-      }
-    },
-    {
-      "factType": "instructional.move",
-      "slots": {
-        "action": {"type":"literal","value":"instruction.dynamic.explanation-rich-question"},
-        "assistance": {"type":"bind","variable":"assistance"}
-      }
-    },
-    {"factType":"session.turnState","slots":{"turnCount":{"type":"bind","variable":"turnNumber"}}}
-  ],
-  "then": [
-    {
-      "type": "assert-fact",
-      "persist": true,
-      "identitySlots": ["snapshotId"],
-      "fact": {
-        "factType": "instructional.decision",
-        "slots": {
-          "snapshotId": {"type":"variable","name":"snapshotId"},
-          "targetKind": {"type":"literal","value":"expectation"},
-          "targetId": {"type":"variable","name":"targetId"},
-          "targetKey": {"type":"variable","name":"targetKey"},
-          "action": {"type":"literal","value":"instruction.dynamic.explanation-rich-question"},
-          "transition": {"type":"literal","value":"start"},
-          "sourceRuleId": {
-            "type": "literal",
-            "value": "instruction.dynamic.agent.expectation.start.instruction.dynamic.explanation-rich-question"
-          },
-          "reason": {"type":"literal","value":"oet-distance"},
-          "expectancyLogit": {"type":"variable","name":"expectancyLogit"},
-          "assistance": {"type":"variable","name":"assistance"},
-          "oetLogit": {"type":"variable","name":"oetLogit"},
-          "utility": {"type":"variable","name":"utility"},
-          "temperature": {"type":"variable","name":"temperature"},
-          "selectionProbability": {"type":"variable","name":"selectionProbability"}
-        }
-      }
-    },
-    {
-      "type": "assert-fact",
-      "persist": true,
-      "identitySlots": [],
-      "fact": {
-        "factType": "controller.selectedAction",
-        "slots": {
-          "targetType": {"type":"literal","value":"expectation"},
-          "targetId": {"type":"variable","name":"targetId"},
-          "targetKey": {"type":"variable","name":"targetKey"},
-          "action": {"type":"literal","value":"instruction.dynamic.explanation-rich-question"},
-          "sourceRuleId": {
-            "type": "literal",
-            "value": "instruction.dynamic.agent.expectation.start.instruction.dynamic.explanation-rich-question"
-          },
-          "snapshotId": {"type":"variable","name":"snapshotId"}
-        }
-      }
-    },
-    {
-      "type": "assert-fact",
-      "persist": true,
-      "identitySlots": [],
-      "fact": {
-        "factType": "instructional.activeCycle",
-        "slots": {
-          "cycleId": {"type":"variable","name":"snapshotId"},
-          "targetKind": {"type":"literal","value":"expectation"},
-          "targetId": {"type":"variable","name":"targetId"},
-          "targetKey": {"type":"variable","name":"targetKey"},
-          "stage": {"type":"literal","value":"DYNAMIC"},
-          "priorValue": {"type":"variable","name":"currentValue"},
-          "startedAtTurn": {"type":"variable","name":"turnNumber"},
-          "cycleTurnCount": {"type":"literal","value":0},
-          "status": {"type":"literal","value":"active"}
-        }
-      }
-    },
-    {"type":"invoke-action","actionId":"autotutor.generate-move"}
-  ]
-}
-```
-
-</details>
-
-### Student example
-
-Here `when` matches `choice-selected` with `optionId: "explanation-rich-question"`, the offered expectation, and the assessment associated with the choice. There is no assistance comparison in this production. Its `then` records the student's decision and invokes the same generation action with the selected move recorded in working memory.
-
-<details>
-<summary>Complete current student production: the learner chooses Explanation with example or figure and question</summary>
-
-```json
-{
-  "id": "instruction.dynamic.student.choose.expectation.explanation-rich-question",
-  "when": [
-    {
-      "factType": "interface-event",
-      "slots": {
-        "eventType": {"type":"literal","value":"choice-selected"},
-        "eventId": {"type":"bind","variable":"snapshotId"}
-      }
-    },
-    {
-      "factType": "instructional.assessmentSnapshot",
-      "slots": {"snapshotId":{"type":"bound","variable":"snapshotId"}}
-    },
-    {"factType":"controller.completionState","slots":{"completed":{"type":"literal","value":false}}},
-    {
-      "type": "not",
-      "pattern": {"factType":"instructional.decision","slots":{"snapshotId":{"type":"bound","variable":"snapshotId"}}}
-    },
-    {
-      "factType": "interface-event",
-      "slots": {
-        "optionId": {"type":"literal","value":"explanation-rich-question"},
-        "targetKind": {"type":"literal","value":"expectation"},
-        "targetId": {"type":"bind","variable":"targetId"}
-      }
-    },
-    {
-      "factType": "instructional.candidate",
-      "slots": {
-        "snapshotId": {"type":"bound","variable":"snapshotId"},
-        "targetKind": {"type":"literal","value":"expectation"},
-        "targetId": {"type":"bound","variable":"targetId"},
-        "targetKey": {"type":"bind","variable":"targetKey"},
-        "currentValue": {"type":"bind","variable":"currentValue"}
-      }
-    },
-    {"factType":"session.turnState","slots":{"turnCount":{"type":"bind","variable":"turnNumber"}}}
-  ],
-  "then": [
-    {
-      "type": "assert-fact",
-      "persist": true,
-      "identitySlots": ["snapshotId"],
-      "fact": {
-        "factType": "instructional.decision",
-        "slots": {
-          "snapshotId": {"type":"variable","name":"snapshotId"},
-          "targetKind": {"type":"literal","value":"expectation"},
-          "targetId": {"type":"variable","name":"targetId"},
-          "targetKey": {"type":"variable","name":"targetKey"},
-          "action": {"type":"literal","value":"instruction.dynamic.explanation-rich-question"},
-          "transition": {"type":"literal","value":"student-choice"},
-          "sourceRuleId": {"type":"literal","value":"instruction.dynamic.student.choose.expectation.explanation-rich-question"},
-          "reason": {"type":"literal","value":"offered-option-selected"}
-        }
-      }
-    },
-    {
-      "type": "assert-fact",
-      "persist": true,
-      "identitySlots": [],
-      "fact": {
-        "factType": "controller.selectedAction",
-        "slots": {
-          "targetType": {"type":"literal","value":"expectation"},
-          "targetId": {"type":"variable","name":"targetId"},
-          "targetKey": {"type":"variable","name":"targetKey"},
-          "action": {"type":"literal","value":"instruction.dynamic.explanation-rich-question"},
-          "sourceRuleId": {"type":"literal","value":"instruction.dynamic.student.choose.expectation.explanation-rich-question"},
-          "snapshotId": {"type":"variable","name":"snapshotId"}
-        }
-      }
-    },
-    {
-      "type": "assert-fact",
-      "persist": true,
-      "identitySlots": [],
-      "fact": {
-        "factType": "instructional.activeCycle",
-        "slots": {
-          "cycleId": {"type":"variable","name":"snapshotId"},
-          "targetKind": {"type":"literal","value":"expectation"},
-          "targetId": {"type":"variable","name":"targetId"},
-          "targetKey": {"type":"variable","name":"targetKey"},
-          "stage": {"type":"literal","value":"DYNAMIC"},
-          "priorValue": {"type":"variable","name":"currentValue"},
-          "startedAtTurn": {"type":"variable","name":"turnNumber"},
-          "cycleTurnCount": {"type":"literal","value":0},
-          "status": {"type":"literal","value":"active"}
-        }
-      }
-    },
-    {"type":"invoke-action","actionId":"autotutor.generate-move"}
-  ]
-}
-```
-
-</details>
-
-The corresponding menu production supplies these options through the literal `args.options` of its `instruction.offer-menu` invocation. This array is an excerpt, not a complete standalone rule:
-
-```json
-[
-  {"id": "question", "label": "Question", "action": "instruction.dynamic.question"},
-  {
-    "id": "explanation-question",
-    "label": "Explanation and question",
-    "action": "instruction.dynamic.explanation-question"
-  },
-  {
-    "id": "explanation-rich-question",
-    "label": "Explanation with example or figure and question",
-    "action": "instruction.dynamic.explanation-rich-question"
-  },
-  {"id": "next-target", "label": "Move to the next KC", "action": "instruction.next-target"}
-]
-```
-
-`autotutor.generate-move` is a registered action entry point. It reads the selected move and dispatches its implementation, including the necessary component primitives. No second generic production is needed merely to execute the move that has just won. The separate student-choice production is needed because a button event has different conditions from agent competition.
+The [worked production reference](AutoTutor-Prompt-Production-Rule) walks through the complete agent and student objects, including the conditions that bind the event and target together. The [language reference](#language-reference) below explains the reusable syntax.
 
 ## What the selected production can create or change
 
-The dynamic instruction moves compose question, explanation, and rich support. Rich support can be a worked example or a teaching figure. Visible order is explanation, support, question when all three are present. The generation dependency can differ: the actual support is obtained first so the explanation and question can refer to it accurately.
+A categorized move requests a question alone, an explanation with a question, or an explanation and written or visual support followed by a question. Explanation and requested support are composed together. For a visual move, the saved brief guides media retrieval or generation; the subsequent question uses the completed explanation and actual support. The visible order is explanation, support, question. Only the question asks the learner to respond.
 
-The student-facing renderer places a worked example in a compact bordered box with a small, centered **Worked Example** heading. The explanation and follow-up question remain outside that box. This presentation applies to saved as well as newly generated dynamic moves; it does not alter their instructional content.
-
-The parts form one learner-facing instructional move, while their saved node identities remain separate. Only the question component asks the learner a question. Feedback is its own preceding action, not an extra question hidden inside the explanation or figure description. A teaching figure may show a complete relationship; the incomplete-figure constraint belongs specifically to the retained supported-prompt move.
+The instruction is one teaching move with separately addressed document nodes. Written examples, comparisons, tables, and visual support use the application's support framing, while explanation and question prose remain outside it. See [Questions and instructional support](SPARC-Instructional-Cycle-Specification#questions-and-instructional-support) for presentation and question requirements.
 
 Productions can also classify a response, assert a fact, change addressed node state, write a message, record model practice, or grow the document. Atomic nodes represent individual objects; groups organize them; semantic exercise nodes compile into concrete controls, response mappings, and correctness rules. The [language reference](#language-reference) lists these constructs.
 
@@ -408,7 +104,7 @@ Working-memory facts are the evidence available to productions. Some are authore
 
 `initialState` supplies the document's authored baseline. Replay applies saved state transitions and document operations to that baseline. Stable page and node identities keep references meaningful across responses and reopening. `assert-fact` with persistence records durable facts; `identitySlots` controls replacement of facts with the same declared identity.
 
-The current instructional cycle saves accepted assessment evidence, decisions, feedback, and completed instruction components through existing history transitions. If a later generation step fails, retry reuses earlier saved work and the accepted decision. It does not intentionally rescore the answer or resample the move. This differs from the retained deterministic dialogue path's whole-turn commit contract.
+Categorized instruction saves the submitted answer, accepted assessment, decision, feedback, and completed instruction through durable checkpoints. Retry resumes from saved work and keeps the accepted choice. The [saving and resuming contract](SPARC-Instructional-Cycle-Specification#saving-answers-and-resuming-a-lesson) explains these boundaries.
 
 The expectancy model draws on saved logit observations rather than a separately persisted accumulator. Expectations and triggered misconceptions supply evidence with opposite meanings: expectation coverage represents knowledge, while misconception support represents the incorrect belief. The competitive model uses the complement of misconception support. An untriggered misconception does not become an instructional target simply because it exists in the authored list.
 
@@ -693,6 +389,7 @@ Supported production-rule effect types include:
 | `write-state` | Write addressed node state |
 | `assert-fact` | Add a working-memory fact; `persist` and `identitySlots` control durable state and replacement identity |
 | `terminate-production-phase` | Stop the current production execution after this rule fires |
+| `history-event` | Record a rule-produced activity event with selection, action, input, optional outcome and values; at most one per rule |
 | `credit` | Credit a KC |
 | `model-practice` | Write adaptive model-practice history for a resolved model target |
 | `append-node` | Add or replace a node at a frontier/box |
@@ -793,289 +490,35 @@ The current dynamic policies select the same registered adapter with different r
 {
   "instructionalController": {
     "adapterId": "sparc-autotutor-v1",
-    "policyId": "dynamic-instruction-agent-v1",
+    "policyId": "dynamic-instruction-agent-v2",
     "policyVersion": 1
   }
 }
 ```
 
-Use `dynamic-instruction-student-v1` for the corresponding student-choice family. Current dynamic delivery is restricted to admin accounts; that is an access policy, not a TutorScript language requirement. Other retained policies are described at the bottom.
+Use `dynamic-instruction-student-v2` for student selection, or `progressive-scaffolding-v1` for deterministic scaffolding. These are the three supported policies, all with `policyVersion: 1`. The lesson keeps its selected policy for authorized learners; account role does not substitute a different teaching strategy. [Lesson access](SPARC-Instructional-Cycle-Specification#lesson-access) is checked separately.
 
 For a `unitType: "sparc-autotutor-dialogue"` document, the dialogue thread contains a nonblank `opening-tutor-message`. That authored problem remains context for evaluation and instruction generation. Expectation targets use `clusterKC`; their clean target text comes from `autoTutorTargets.expectations` when supplied or from the selected cluster cases. Misconceptions use `id` and text from `misconceptionTable.misconceptions` or the normalized `autoTutorTargets.misconceptions` view. `clusterTargets` connects numeric cluster references to shared model identities.
 
 Do not duplicate those targets as `learningTarget.source`, `diagnostic.misconceptionSource`, or `dialogue.moveContent` facts. The runtime rejects the obsolete target-source structures. Top-level authored `productionRules` are also rejected on these AutoTutor pages: the selected controller owns the productions. New policy development changes the runtime rule family, not a private copied array in every package.
 
-### Where general authoring information belongs
+### Authoring and implementation guides
 
-| Information | Owning wiki section |
-| --- | --- |
-| Creating, packaging, uploading, and testing a lesson | [Quick Start: Content Creation](Quick-Start-Content-Creation) |
-| TDF fields and unit setup | [Content Creation Reference Tables](Content-Creation-Reference-Tables) |
-| Stimulus files, page placement, and media references | [Stimulus Files](Stimulus-files-(content)) |
-| Video checkpoint setup | [Video Units and Adaptive Logic](videosession-(video-units-and-adaptive-logic)#worksheet-checkpoints) |
-| General runtime, persistence, and server ownership | [Developer Reference Guide](Developer-Reference-Guide) |
-| Current instructional policy parameters and figure services | [SPARC Instructional Cycle Specification](SPARC-Instructional-Cycle-Specification) |
-| AutoTutor dialogue and lesson authoring | [AutoTutor Sessions](AutoTutor-Sessions) |
-
-The language reference should explain the meaning of TutorScript constructs. Editor button locations, package instructions, and database/service procedures should have one home in the relevant workflow or system documentation.
-
-<!-- BEGIN MATERIAL MARKED FOR DELETION OR RELOCATION — 2026-10-13
-Editorial review only: excluded from the rendered TutorScript reference. No passages in this block are current guidance. Destinations below are existing pages, not instructions to create duplicate pages. Unique material must move before final deletion.
-
-MARKED FOR DELETION: General lesson/package tutorial; already covered in Quick-Start-Content-Creation and Stimulus-files-(content).
-
-## Lesson structure and content
-
-TutorScript separates lesson structure from lesson content. A complete package usually contains:
-
-1. a TDF file that names the lesson, selects the stimulus file, and defines units
-2. a stimulus file containing the authored instructional content, prompts, responses, and SPARC documents
-3. optional media files referenced by the stimulus content
-
-The TDF file answers questions like:
-
-- What is the lesson called?
-- Which stimulus file does it use?
-- Which units run, and in what order?
-- Is this a learning session, assessment session, video session, AutoTutor session, or SPARC session?
-
-The stimulus file answers questions like:
-
-- What content appears on the screen?
-- What answer or learner action is expected?
-- What media, nodes, feedback, or rules belong to a stimulus?
-
-A minimal TDF points at a stimulus file:
-
-```json
-{
-  "tutor": {
-    "setspec": {
-      "lessonname": "My Lesson",
-      "stimulusfile": "my_stims.json",
-      "userselect": "true"
-    },
-    "unit": [
-      {
-        "unitname": "Practice",
-        "learningsession": {
-          "clusterlist": "0",
-          "unitMode": "distance"
-        }
-      }
-    ]
-  }
-}
-```
-
-A minimal stimulus file organizes items into clusters:
-
-```json
-{
-  "setspec": {
-    "lessonname": "My Lesson",
-    "clusters": [
-      {
-        "clusterKC": "geography.capital.france",
-        "stims": [
-          {
-            "display": {
-              "text": "What is the capital of France?"
-            },
-            "response": {
-              "correctResponse": "Paris"
-            }
-          }
-        ]
-      }
-    ]
-  }
-}
-```
-
-MARKED FOR DELETION: General TDF/unit setup; covered in Content-Creation-Reference-Tables and Stimulus-files-(content). Keep only document identity/model-reference semantics in this page.
-
-## Package anatomy and lesson units
-
-The key TDF fields are:
-
-| Field | Meaning |
-|-------|---------|
-| `tutor.setspec.lessonname` | Display name of the lesson |
-| `tutor.setspec.stimulusfile` | Stimulus JSON filename in the package |
-| `tutor.setspec.userselect` | Whether students can select the lesson |
-| `tutor.unit` | Ordered list of units in the lesson |
-| `unitname` | Name of one unit |
-| `learningsession` | Adaptive card-style practice unit |
-| `assessmentsession` | Fixed assessment unit |
-| `videosession` | Video unit |
-| `sparcsession` | SPARC instructional document unit |
-
-A SPARC unit uses `sparcsession`:
-
-```json
-{
-  "unitname": "Progressive History Practice",
-  "sparcsession": {
-    "pageId": "sparc-american-history-progressive",
-    "unitMode": "distance"
-  }
-}
-```
-
-The matching stimulus file declares the selected page once in `setspec.sparcPages`:
-
-```json
-{
-  "setspec": {
-    "sparcPages": [{
-      "pageId": "sparc-american-history-progressive",
-      "display": {
-        "schema": "tutorscript-sparc/2.0",
-        "unitType": "sparc-progressive-chapter",
-        "nodes": [],
-        "behavior": {},
-        "productionRules": []
-      }
-    }]
-  }
-}
-```
-
-The TDF selects the SPARC page for document delivery. `sparcsession.pageId` names an entry in `setspec.sparcPages`; it is required when the stimulus file contains multiple pages. Current standalone SPARC delivery derives its model clusters from the selected page's node and rule references. The empty `nodes`, `behavior`, and `productionRules` above show the enclosing structure only; they do not define a runnable exercise or its model references.
-
-SPARC model references come from the page's `clusterIndex`/`clusterIndices` attachments and model-practice effects. A separate SPARC `clusterlist` is not the current source of those references. Shared model history informs practice estimates; only SPARC document events reconstruct the SPARC interface state.
-
-MARKED FOR DELETION: Editor workflow; MOVE unique Node Rules, rich-text, and formula-template instructions into the editing section of Quick-Start-Content-Creation before final deletion. The receiving page does not yet contain that full walkthrough.
-
-## Visual rule authoring
-
-The SPARC visual editor exposes node-centered rule authoring. Select a rendered node, then use **Node Rules** above the insert palette to create or edit rules attached to that node. The panel generates executable top-level `productionRules`; it does not write descriptive `behavior.authoredProductionRules`.
-
-The canvas also supports editing authored text and control values directly. **Show node hierarchy** exposes the outline when you need to select a nested node. Text formatting tools appear for the selected rich-text node. Editing a document changes its authored content; learner responses and progress are recorded separately during delivery.
-
-Rich-text controls cover emphasis, underline and strikethrough, subscript and superscript, headings, lists, quotations, code blocks, alignment, theme colors, highlighting, links, images, embeds, and tables. Table controls add or remove rows and columns. Undo, redo, and the HTML source view support more detailed editing. Group containers organize child nodes; add a text or HTML node when you want a visible section heading.
-
-Use the image controls to supply a source URL and alt text. Embedded frames require an HTTPS URL; a localhost URL refers to the learner's own machine and will not make an author-only service available to other learners. Rich HTML uses a restricted vocabulary: inline event handlers and arbitrary inline styles are not supported, and formatting uses the supported theme classes and attributes. Task-list checkboxes inside rich text are disabled display content; use SPARC interactive nodes for learner input.
-
-Current author-facing templates include:
-
-| Template | Typical use |
-|----------|-------------|
-| Correct answer | Classify the selected node response as correct, write node state, show feedback, and optionally credit a KC |
-| Specific wrong answer | Give targeted feedback for one known wrong answer |
-| Default wrong answer | Catch answers that do not match the configured expression |
-| Buggy misconception | Mark a known misconception path as `buggy` |
-| Hint request | Emit a hint message and write hint state |
-| Procedural step | Check a step answer, assert a model fact, write node state, and credit a procedural KC |
-| Reveal or update node | Write state on this node or another node |
-| Credit/model update | Record model practice or KC credit for a node action |
-
-Formula matches use the same `SparcRuleExpression` AST as hand-authored rules. The editor stores formulas as `literal`, `variable`, or `function` expressions, not as raw text. Supported functions are the production-rule functions listed above.
-
-When a formula references variables, the Node Rules panel must bind those variables through fact patterns. For example, a fraction LCD rule that checks `lcm(d1, d2)` must bind `d1` and `d2` from a `problem` fact before the test runs. The editor validates generated rules and blocks drafts with unbound variables.
-
-The fraction presets are convenience templates over the same rule language. They cover common fraction-addition steps such as:
-
-- least common denominator: `lcm(d1, d2)`
-- common-denominator product: `multiply(d1, d2)`
-- added-denominators misconception: `add(d1, d2)`
-- converted numerator: `multiply(n, divide(D, d))`
-- added converted numerators
-- reduced denominator using `gcd`
-
-Existing node-attached rules can be loaded back into the Node Rules panel for template-level edits when they match the common generated shape. The raw Production Rules tab remains the advanced editor for arbitrary fact patterns, tests, and effects.
-
-MARKED FOR DELETION: Mixed upload checklist; generic steps belong in Quick-Start-Content-Creation. Language requirements are covered above. Do not migrate the obsolete sparcsession.clusterlist warning or the claim that every native input needs an explicit SAI mapping.
-
-## Authoring workflow and checklist
-
-Use this workflow for TutorScript packages:
-
-1. Start from a working package in the configuration repository.
-2. Give every meaningful object a stable `id`.
-3. Keep TDF structure in the TDF file and screen/content behavior in the stimulus file.
-4. For SPARC, author declarative nodes and semantic objects; let runtime expansion create concrete subnodes where supported.
-5. Put executable rules for authored-rule SPARC pages in top-level `productionRules`; omit that field for SPARC AutoTutor pages because their controller rules are runtime-owned.
-6. Use `behavior.steps.responses` to map learner node actions into SAI facts.
-7. Use `message` effects for transient correctness, hints, buggy messages, and feedback.
-8. Use progressive operations for document growth at the frontier.
-9. For model-backed SPARC practice, define `clusterTargets`, use `model-practice` effects, and add `learning-progress` or `progressReporter` only when model targets are valid.
-10. Validate JSON before upload.
-11. Upload the package and smoke-test one or two representative learner actions.
-
-Common mistakes:
-
-- `tutor.setspec.stimulusfile` does not match the actual stimulus filename
-- `sparcsession.clusterlist` points at a cluster that is missing
-- a rule message targets the wrong `nodeId`
-- a learner input node has no matching `behavior.steps.responses` entry
-- a `model-practice` effect names a cluster index absent from `clusterTargets`
-- a SPARC progress reporter is added without valid model-practice configuration
-- remediations create many new nodes when one growing feedback paragraph is intended
-- authored descriptive rule notes are left in `behavior.authoredProductionRules`, which is not executable
-- layout is treated like fixed CTAT regions instead of SPARC boxes, glue, nodes, and frontiers
-
-Keep these boundaries clear:
-
-- Authored TutorScript is the clean content representation.
-- Runtime expansion and compiled executable rules are implementation details.
-- SPARC is a declarative, node-based instructional document system.
-- CTAT examples can inform visual and pedagogical expectations, but BRD/example tracing is not the SPARC runtime architecture.
-
-MARKED FOR DELETION: Implementation/service ownership; MOVE any unique maintained source pointers into Developer-Reference-Guide before final deletion. The language-specific catalog and contracts are linked above.
-
-## Implementation ownership
-
-The machine-readable authoring catalog is maintained in `learning-components/units/sparcsession/sparcAuthoringCatalog.ts`. Editor integrations should use it directly rather than copying tables from this page.
-
-For implementation work, document replay belongs to `learning-components/units/sparcsession/sparcDocumentReplay.ts` and `sparcStateReplay.ts`. The app's `sparcRuntimeState.ts` and `unitEngineService.ts` load and hydrate durable history through `getSparcHistoryForUnit`.
-
-SPARC TutorScript has these related layers:
-
-| Layer | Purpose | Source |
-|-------|---------|--------|
-| Trial display | Learner-facing SPARC display payload, including `nodes`, `behavior`, `workingMemoryFacts`, `productionRules`, and `response` | `learning-components/trial-displays/sparc/SparcTrialDisplayAdapter.ts` |
-| Authored document | Runtime document graph with stable node addresses, state, rules, replay, and validation | `learning-components/units/sparcsession/sparcSessionContracts.ts` |
-| Editor catalog | Palette entries and schemas for authorable nodes, groups, layouts, and rule objects | `learning-components/units/sparcsession/sparcAuthoringCatalog.ts` |
-| Visual editor | Editor orchestration, node palette, selected-node controls, rich text, and rule editing | `mofacts/client/views/experimentSetup/sparc/SparcAuthoringEditor.svelte` and its neighboring editor components and helpers |
-| AutoTutor actions | Response evaluation and move generation invoked by runtime-owned productions | `learning-components/units/sparcsession/sparcAutoTutorRuleRuntime.ts` and `sparcProgressiveScaffoldingRules.ts` |
-| Rule execution and replay | Fact matching, rule ordering, effect execution, and reconstruction from retained history | `learning-components/units/sparcsession/sparcProductionRuleEvaluator.ts`, `sparcDocumentReplay.ts`, and `sparcStateReplay.ts` |
-| Model progress | Shared model-practice updates, model target identities, and progress snapshots used by SPARC and learning sessions | `learning-components/runtime/modelPracticeRuntime.ts`, `learning-components/models/adaptive-logistic/modelProgressProvider.ts`, and the document progress UI in `SparcSessionSurface.svelte` |
-
-Do not treat converted OLI output as a separate runtime. It is SPARC TutorScript generated by the converter.
-
-The source catalog contains atomic, group, and semantic nodes; layout policies and glue modes; rule conditions, tests, expressions, and effects. Model-practice identities and progress placement are part of the display/runtime contract. Removed reactive-condition authoring must not be reintroduced by copying an older catalog.
-
-Converted OLI material can contain visible diagnostic blocks for unsupported source activities. Review these diagnostics before assigning the lesson; a diagnostic is evidence of missing instructional content, not evidence that conversion or delivery succeeded.
-
-END MATERIAL MARKED FOR DELETION OR RELOCATION -->
+Use [Create and test a lesson](Quick-Start-Content-Creation) to package and upload content, including the [SPARC visual-editing workflow](Quick-Start-Content-Creation#editing-a-sparc-document). [TDF fields](Content-Creation-Reference-Tables) define lesson and unit settings; [Stimulus files](Stimulus-files-(content)) define page placement and media references. The [Developer Reference Guide](Developer-Reference-Guide#sparc-documents-and-productions) identifies the modules that implement document rendering, rule execution, and replay.
 
 ## Special conditions and retained mechanisms
 
-These mechanisms apply to explicitly selected alternatives or specialized documents. They do not define the newer dynamic-instruction selection cycle above.
+TutorScript also supports deterministic rule ordering, progressive scaffolding, and timed worksheets. Their behavior depends on the selected document or policy.
 
 ### Salience and deterministic execution
 
-Salience is being written out of the intended instructional move-selection approach. It is **still implemented** in the general evaluator and the deterministic scaffold rule family. It has not been removed from TutorScript's accepted rule type.
+Without a custom selector, the evaluator orders rules by descending `salience` (default zero), then by rule ID using `localeCompare`, and selects the first eligible activation. The optional numeric `salience` field therefore establishes priority for ordinary deterministic rules. Competitive selection uses its explicit selector and does not use salience as a probability weight.
 
-Without a custom selector, the evaluator orders rules by descending `salience` (default zero), then by rule ID using `localeCompare`, and selects the first eligible activation. Competitive instructional policies instead use the explicit selector described above. They do not use salience to weight move probabilities. Retaining this distinction lets the deterministic reference remain available while the newer selection mechanism develops.
+### Deterministic scaffolding
 
-The optional field therefore remains valid for that retained path:
+`progressive-scaffolding-v1` uses Pump, Prompt, Hint, and Assertion moves under explicit target and progress conditions. Its Pump-to-Prompt transition belongs to that policy. The categorized policies instead offer the combinations described above.
 
-| Field | Retained meaning |
-| --- | --- |
-| `salience` | Numeric priority used by default rule ordering; higher values precede lower values. |
-
-### Deterministic scaffolding and other retained policies
-
-`progressive-scaffolding-v1` retains Pump, Prompt, Hint, and Assertion progression through explicit target and progress conditions. Its Pump-to-Prompt transition belongs to that deterministic family, not the current dynamic-instruction family illustrated above.
-
-The competitive scaffold policy `oet-boltzmann-v2` and student scaffold policy `student-selected-v2` also remain intentional alternatives. They use the Pump / Prompt unsupported / Prompt supported / Hint / Assertion move set, with explicit next-target choice in the student version. The runtime action identifier `prompt` denotes the unsupported prompt; `prompt-supported` denotes the figure-supported prompt. Their detailed parameters and eligibility rules belong in the [instructional-cycle specification](SPARC-Instructional-Cycle-Specification).
-
-Current account routing preserves explicitly selected dynamic policies for admins and rejects non-admin dynamic access. For other recognized policy selections, non-admin delivery uses the deterministic reference. Admin delivery preserves the student scaffold policy and otherwise selects the competitive scaffold policy. This is current routing behavior, not an author-controlled switch between selection authorities during a dialogue.
-
-The deterministic dialogue path commits a completed turn after successful evaluation and generation. It has a different retry boundary from the checkpointed instructional cycle described above. Its general graduation calculation can apply a maximum-turn limit; that is not an operative cutoff for the newer dynamic policies. Do not generalize the deterministic path's completion or whole-turn persistence rules to every TutorScript policy.
+The deterministic dialogue path commits a completed turn after successful evaluation and generation. Its graduation calculation can apply a maximum-turn limit. Categorized instruction uses the checkpointed persistence and completion rules in the [instructional-cycle reference](SPARC-Instructional-Cycle-Specification); authors should use the contract for their chosen policy.
 
 ### Timed worksheets
 

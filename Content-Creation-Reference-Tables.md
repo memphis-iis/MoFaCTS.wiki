@@ -1,7 +1,5 @@
 # Content Creation Reference Tables
 
-**Last Updated:** 2026-11-10 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
-
 This page is the field-level lookup companion to [Quick Start: Content Creation](Quick-Start-Content-Creation).
 
 ---
@@ -20,13 +18,7 @@ This page is the field-level lookup companion to [Quick Start: Content Creation]
 
 ## Overview
 
-This page is a **reference-only** guide for field names and behavior.
-For first-lesson walkthroughs and minimal starter examples, use [Quick Start: Content Creation](Quick-Start-Content-Creation).
-
-To set up content for students, yourself, or someone else, you must create **2 files**:
-
-1. **Tutor Definition File (TDF)** - Controls lesson behavior and structure
-2. **Stimulus File** - Contains the actual questions and answers
+The TDF defines lesson structure and behavior. Its stimulus file supplies prompts, answers, media, and SPARC documents. This reference explains field meanings and interactions; the [creation workflow](Quick-Start-Content-Creation) provides the complete starter files and upload steps.
 
 Type/serialization note: many deployments store config values as JSON strings (for example `"true"` and `"30000"`). Follow existing package conventions in your environment.
 
@@ -47,12 +39,12 @@ These names align with `mofacts/client/lib/tooltipContent.ts` and [Audio & Speec
 |---|---|---|---|
 | `name` | string | n/a | Short internal identifier. |
 | `lessonname` | string | n/a | Full display name. |
-| `userselect` | `"true"` \| `"false"` | `"false"` | Show lesson on dashboard when `"true"`. |
+| `userselect` | `"true"` \| `"false"` | `"false"` | Make the lesson public to signed-in learners. The owner can practice it with `"false"`. |
 | `stimulusfile` | string filename | n/a | Must match uploaded stimulus filename. |
 | `lfparameter` | number/string `0..1` | `1` | String-match threshold for open responses. |
 | `hintsEnabled` | `"true"` \| `"false"` | `"true"` | Enables upload-time hint generation. |
 | `tags` | string array | n/a | Search/filter labels. |
-| `prolificCompletionUrl` | optional HTTPS URL | No default. Prolific first-session completion destination; ordinary participation is unaffected. |
+| `prolificCompletionUrl` | optional HTTPS URL | unset | Prolific first-session completion destination; see [Prolific participation](#prolific-participation). |
 | `experimentTarget` | string path | n/a | Direct experiment path segment. For Prolific automatic sign-in, use the Prolific study ID. |
 | `shuffleclusters` | range string | n/a | Shuffle within ranges (for example `0-3 4-7`). |
 | `swapclusters` | range string | n/a | Shuffle order of non-overlapping ranges. |
@@ -80,47 +72,19 @@ When every condition has the same count, both modes select randomly from all con
 
 Block position and participant assignment are saved together in a Mongo transaction. Concurrent launches cannot consume the same slot, and a retry/return uses the participant's saved assignment. For `countcompletion: "beginning"`, the count increment is part of that same transaction. Later count milestones retain their existing timing, so these remain milestone counts, not an additional set of assignment counts. Explicit owner-selected previews do not consume block slots or beginning counts. Replacing/resetting counts clears the block but does not change saved assignments.
 
-Returning participants keep their saved condition assignment. The server-owned block is not authored TDF content. Replacing/resetting counts clears the block without changing existing assignments. Existing `min`, `max`, and omitted settings retain their behavior.
+The block is server-owned allocation state and is not authored TDF content.
 
 ### Audio/Speech fields in `setspec`
 
-Use canonical spellings exactly:
-- `speechIgnoreOutOfGrammarResponses` (not `speechIgnoreOutOf GrammarResponses`)
-- `audioPromptMode`
-
-| Field | Type / Format | Default | Notes |
-|---|---|---|---|
-| `speechAPIKey` | string | unset | Google Speech key; see [Audio & Speech Settings](Audio-and-Speech-Settings). |
-| `textToSpeechAPIKey` | string | unset | Google TTS key. |
-| `audioInputEnabled` | `"true"` \| `"false"` | `"false"` | Enables SR availability for lesson. |
-| `audioInputSensitivity` | integer/string `20..80` | `60` in profile defaults | Mic threshold. |
-| `speechIgnoreOutOfGrammarResponses` | `"true"` \| `"false"` | `"true"` | Ignore transcripts outside answer set; omitted or blank values use this enabled default. |
-| `srfilterclose` | `"true"` \| `"false"` | `"true"` | Remove phonetically close non-target answers from the recognition grammar when requesting a correct answer. |
-| `speechOutOfGrammarFeedback` | string | `"Response not in answer set"` | Message for ignored transcripts. |
-| `audioPromptMode` | `"silent"` \| `"question"` \| `"feedback"` \| `"all"` | `"silent"` | Default generated spoken-audio mode. |
-| `audioPromptVoice` | string | `"en-US-Standard-A"` | Question voice ID. |
-| `audioPromptFeedbackVoice` | string | `"en-US-Standard-A"` | Feedback voice ID. |
-| `audioPromptQuestionSpeakingRate` | number/string `0.25..4.0` | `1` | Question speed multiplier. |
-| `audioPromptFeedbackSpeakingRate` | number/string `0.25..4.0` | `1` | Feedback speed multiplier. |
-| `audioPromptQuestionVolume` | number/string `-6..6` | `0` | Gain (dB) applied to question prompts. |
-| `audioPromptFeedbackVolume` | number/string `-6..6` | `0` | Gain (dB) applied to feedback prompts. |
-| `audioPromptSpeakingRate` | number/string `0.25..4.0` | `1` | Legacy shared speaking rate. |
-
-Units may override `audioInputEnabled` and `audioPromptMode` as top-level unit fields. An omitted unit field inherits the corresponding `setspec` value; see [Audio & Speech Settings](Audio-and-Speech-Settings#unit-overrides).
+[Audio and Speech Settings](Audio-and-Speech-Settings) is the complete reference for recognition, voices, rates, volume, language, API credentials and unit overrides. Use its [speech-recognition table](Audio-and-Speech-Settings#speech-recognition-microphone-input) and [text-to-speech table](Audio-and-Speech-Settings#text-to-speech--audio-prompts) when editing these fields. Field names are case-sensitive, including `speechIgnoreOutOfGrammarResponses`.
 
 ### Media and asset resolution constraints
 
-| Rule | Requirement |
-|---|---|
-| Canonical media references | Use canonical references generated by upload/conversion flows. |
-| Legacy filename assumptions | Do not rely on non-canonical filename recovery behavior in new content. |
-| Package scope | Ensure references resolve within the assigned package/content scope. |
-| Dynamic asset links | `/dynamic-assets/<assetId>` serves bearer-link media only for assets explicitly marked public by upload/export flows. |
-| Runtime behavior on unresolved media | Expect fail-fast behavior rather than silent substitution/skips. |
+Media references and asset scope are defined in [Stimulus files](Stimulus-files-(content)#media-reference-rules). Use that same reference for lesson and condition packages.
 
 ### Reference TDF snippet
 
-This mirrors current package usage (for example `Countries of the World`, `AllConditions_Fixed`) without embedding real keys.
+This example shows lesson metadata and delivery defaults. The empty unit array is a placeholder; add runnable units before uploading it as a lesson.
 
 ```json
 {
@@ -153,13 +117,7 @@ Use the Prolific study ID as `setspec.experimentTarget` and set root `setspec.pr
 https://your-mofacts-host/experiment/<STUDY_ID>?PROLIFIC_PID={{%PROLIFIC_PID%}}&STUDY_ID={{%STUDY_ID%}}&SESSION_ID={{%SESSION_ID%}}
 ```
 
-Replace `<STUDY_ID>` with the actual study ID and keep all three placeholders unchanged. The researcher connects their own Prolific account and links the existing study to their own experiment in the **Prolific** panel. A Prolific launch requires all three identity parameters exactly once, a matching study, valid completion configuration, and a passwordless experiment. Invalid launches show an error; they do not switch to manual login. The same identity triple resumes the existing account, condition, and saved progress. Different studies use separate participation accounts.
-
-Ordinary launches without these parameters retain manual IDs, password-protected entry, authored prompts, and ordinary completion navigation, even when the lesson has Prolific configuration.
-
-The first saved session completes the initial paid Prolific submission: completed work followed by a positive lockout before the next unit, or the end of the assigned experiment. Initial pre-work lockouts do not count. Saved adaptive units and selected conditions determine completion. Later visits use private return links, with bonuses entered explicitly by the researcher. Lockout expiry queues Prolific messages; Prolific owns email notification delivery. See [Admin Reference](Admin-Reference#prolific-researcher-panel) for management and payment safeguards.
-
-Link parameters establish local participation identity but do not verify Prolific eligibility or submission ownership. MoFaCTS saves local completion before requesting the redirect; Prolific owns completion-code actions, approval, and payment. See [Prolific's study contract](https://docs.prolific.com/api-reference/studies/the-study-object).
+Replace `<STUDY_ID>` with the actual study ID and keep all three placeholders unchanged. Configure passwordless entry for this launch. [Experiment Routes](Experiment-Routes#prolific-entry-and-return-visits) explains identity validation and resumption; the [Prolific researcher panel](Researcher-Guide#prolific-researcher-panel) covers connecting an account, linking a study, first-session completion, return visits, and payment operations.
 
 ## unit
 
@@ -177,16 +135,48 @@ A TDF is a sequence of "units" following the setspec. Units have the following f
 | `sparcsession` | n/a | SPARC lesson configuration. See [Turn orientation](#sparc-turn-orientation) for KC/progress headings and transition bridges, and the [SPARC instructional-cycle specification](SPARC-Instructional-Cycle-Specification) for the full behavior. |
 | videosession | n/a | Video playback and optional checkpoint questions. See [Video Session Settings](videosession-(video-units-and-adaptive-logic)#video-session-settings) for all fields, defaults, restrictions, replay behavior, and implementation gaps. |
 | buttonOptions |n/a  | If option for buttontrial is true, this is a comma delimited list of possible options
-| instructionminseconds | 0 | This is the minimum time the student may may view the instructions (to better ensure reading)
-| instructionmaxseconds | 0 (which implies no maximum) | This is the maximum time the student may may view the instructions (to standardize instruction)
+| instructionminseconds | 0 | This is the minimum time the student must view the instructions (to better ensure reading)
+| instructionmaxseconds | 0 (which implies no maximum) | This is the maximum time the student may view the instructions (to standardize instruction)
 | turkemailsubject | ignored | Any JSON value is accepted and preserved; hidden in the editor and has no effect.
 | turkemail | ignored | Any JSON value is accepted and preserved; hidden in the editor and has no effect.
 | turkbonus | ignored | Any JSON value is accepted and preserved; hidden in the editor and has no effect.
 | picture |n/a  | image presented with the unit instructions
 | countcompletion     | n/a | Sets where the participant count iterates at the unit level. Any unit with this tag will increment the participant count for the root TDF. Used at the selected unit milestone when root `setspec.countcompletion` does not supply the count milestone; supported allocation modes include `min`, `max`, and `not-max`.                           |
 
-Session selectors include `learningsession`, `assessmentsession`, `videosession`, `sparcsession`, and `gazecalibrationsession`. A unit with instruction fields such as `unitinstructions` or `picture` and no session object is an instruction-only unit. H5P display configuration is unsupported and is rejected by authoring and package upload.
+Session selectors include `learningsession`, `assessmentsession`, `videosession`, `sparcsession`, and `gazecalibrationsession`. A unit with instruction fields such as `unitinstructions` or `picture` and no session object is an instruction-only unit. H5P display configuration is unsupported and is rejected by authoring and package upload. The [SPARC page reference](Stimulus-files-(content)#sparc-pages) explains page selection and document placement.
    
+### Instruction unit examples
+
+An instruction-only unit displays its instructions before advancing.
+
+```json
+{
+  "unitname": "Welcome",
+  "unitinstructions": "<p>Welcome. Click Continue when ready.</p>"
+}
+```
+
+Use this form when the unit is only an instruction screen. To show instructions before practice or video playback, put the same `unitinstructions` field on a learning, assessment, or video unit.
+
+For instructions followed by practice, put the instructions and learning session on the same unit.
+
+```json
+{
+  "unitname": "Practice",
+  "unitinstructions": "<p>Answer each prompt. The system may repeat difficult items.</p>",
+  "learningsession": {
+    "clusterlist": "0-9",
+    "unitMode": "distance"
+  },
+  "deliverySettings": {
+    "drill": "30000",
+    "correctprompt": "1000"
+  }
+}
+```
+
+The same `unitinstructions` pattern can be used on `assessmentsession` and `videosession` units.
+
 ### SPARC turn orientation
 
 Set the lesson's `sparcsession.orientationMode` in its TDF `tutor.unit` entry:
@@ -206,7 +196,7 @@ This fragment shows the field's location within a unit; retain the lesson's othe
 | --- | --- |
 | `full` (default) | KC/progress headings plus short generated bridges at meaningful changes. |
 | `headings` | KC/progress headings only; no generated bridge, including at completion. |
-| `off` | Original turn-number headings and original component prompts/text retrieval, without added KC/progress headings or bridges. |
+| `off` | Turn-number headings without KC/progress headings or generated bridges. |
 
 Upload and editor saves reject other supplied values, including in unit templates.
 
@@ -274,7 +264,7 @@ Each category accepts up to eight descriptions of up to 240 characters. Teacher 
 
 ## deliverySettings
 
-`deliverySettings` is the unified settings object for learner-runtime behavior. It replaces the old split between delivery parameters and UI settings.
+`deliverySettings` controls learner-runtime timing, feedback, answer controls, and presentation.
 
 Supported scopes:
 
@@ -366,12 +356,50 @@ Configured durations, absolute timestamps, and exported elapsed latencies are di
 | `studyOnlyFields` | blank | Comma-delimited display fields used on study-only trials. |
 | `drillFields` | blank | Comma-delimited display fields used on drill/test trials and review feedback. |
 
+### Common Starting Recipes
+
+These are fragments to merge into the corresponding `tutor` or unit object of a complete TDF.
+
+#### Spelling-Tolerant Lesson
+
+```json
+{
+"setspec": {
+  "lfparameter": "0.85"
+},
+"deliverySettings": {
+  "allowPhoneticMatching": "true"
+}
+}
+```
+
+#### Timed Quiz
+
+```json
+{
+"deliverySettings": {
+  "drill": "15000",
+  "reviewstudy": "3000",
+  "correctprompt": "500"
+}
+}
+```
+
+#### Self-Paced Study
+
+```json
+{
+"deliverySettings": {
+  "drill": "0",
+  "skipstudy": "true",
+  "correctprompt": "1000"
+}
+}
+```
+
 ### Operational validation before assignment
 
-1. Verify lesson appears under intended class-selection context.
-2. Verify one launch using a real student account.
-3. Verify at least one new export row appears after launch/response.
-4. For condition-root content, verify expected condition labels in exported data.
+Follow [Test the lesson](Quick-Start-Content-Creation#step-5-test-the-lesson) before use. For classroom delivery, also [verify the student view](Class-Setup-and-Assignment-Workflow#4-verify-the-student-view). For experiments, check the selected condition and its exported label.
 
 ### Deprecated Fields and Migration
 

@@ -1,8 +1,6 @@
 # Screenshots
 
-**Last Updated:** 2026-10-09 | **For:** Documentation Maintainers | **Level:** Reference
-
-These screenshots were captured from the local MoFaCTS hotfix development server in May 2026. They illustrate the general workflows; labels and controls may differ in newer revisions. They are not current browser-acceptance evidence.
+These images illustrate the main workflows; screen labels can differ between application versions. Use [General Students](Student-Overview), [class setup](Class-Setup-and-Assignment-Workflow), [content creation](Quick-Start-Content-Creation), [Data Download](Data-Output), and [Audio Settings](Audio-and-Speech-Settings) for current controls and navigation.
 
 ## Authentication
 

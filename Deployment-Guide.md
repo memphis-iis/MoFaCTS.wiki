@@ -1,8 +1,7 @@
 # Deployment Guide
 
-**Last Updated:** 2026-11-01 | **For:** System administrators and developers
 
-MoFaCTS uses the root `deploy/` Docker Compose workflow for image builds and deployment. The application is pinned to Meteor 3.5.4, Node 24.22.1, and npm 11.19.1. This Node release includes Undici 7.30.1 for server HTTP requests. The official DDP and Rspack packages replace the superseded local package copies. Runtime configuration is private and mounted separately from the image.
+MoFaCTS uses the root `deploy/` Docker Compose workflow for image builds and deployment. The application is pinned to Meteor 3.5.4, Node 24.22.1, and npm 11.19.1. This Node release includes Undici 7.30.1 for server HTTP requests. The pinned Meteor release supplies the official DDP and Rspack packages. Runtime configuration is private and mounted separately from the image.
 
 ## Choose a workflow
 
@@ -42,9 +41,7 @@ Hosted staging has its own `C:\dev\mofacts_config\deploy staging.txt` and
 `deploy staging.ps1` entry points. They use the canonical app Compose definition
 with a staging identity/storage overlay, fixed staging host checks, an immutable
 image digest, and the same authenticated readiness/participant acceptance
-boundary. The retired site's database, assets, settings, and images are archived;
-the new staging database starts empty in separate volumes. Routine staging
-deployments preserve those new volumes. See the public repository's
+boundary. Staging uses separate identities, private configuration and storage volumes. Routine deployments preserve those volumes; site replacement and recovery require their own explicit procedure. See the public repository's
 `docs/deployment/hosted-staging.md` for deployment, deferred acceptance, and
 recovery contracts. Production and MCP sidecar operations remain separate.
 
@@ -63,8 +60,10 @@ Use an immutable release reference and retain the prior reference for rollback. 
 
 The local watcher is local verification. It does not establish image compatibility, successful staging delivery, production deployment, or release acceptance. A recorded staging result applies only to its revision, environment, and checks; partial acceptance retains its stated limits.
 
-The repository's `docs-developer/meteor-3.5-production-cutover-steps-4-13.md` records the August 5, 2026 cutover and its maintenance/continuity checks. That dated record explains the transition; use current Compose and validation owners for a new operation rather than treating its past results as a check of today's host.
-
 ## Troubleshooting and operation
 
 Use [Troubleshooting](Troubleshooting) for settings, database, proxy, and startup symptoms. Read readiness errors at the owning boundary rather than changing database names or runtime modes to bypass validation. Use [Remote Install](Remote-Install) for the detailed Apache/TLS and Elastic IP sequence, and the repository's deployment scripts for backup/restore and runtime maintenance.
+
+### Simulation asset response policy
+
+When changing proxy headers, verify a main-page response and an uploaded simulation HTML response. Preserve the application-owned policy on simulation assets. [Production response-policy ownership](PhET-Simulation-Pilot#production-response-policy-ownership)

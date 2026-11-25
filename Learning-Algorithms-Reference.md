@@ -1,12 +1,6 @@
 # Learning Algorithms Reference
 
-**Last Updated:** 2026-10-09 | **For:** Experimenters, researchers, and developers
-
-Audience: Experimenters/researchers who need to interpret adaptive behavior, and developers who maintain it. Teachers usually need [Learning Sessions](learningsession-(learning-units)) instead.
-
-This page explains the learning-session scheduling logic currently implemented in MoFaCTS and ties it to relevant literature.
-
-This page describes `learningsession` scheduling and the shared adaptive-model identities also used by model-linked SPARC practice. It does not describe assessment schedules, video checkpoints, conversational move selection, or instruction-only units.
+This reference explains adaptive learning-session scheduling and the model identities shared with model-linked SPARC practice. Use it when selecting or interpreting a model for a study. Authors can configure units through [Learning Sessions](learningsession-(learning-units)); categorized dialogue move selection has its own [SPARC instructional cycle](SPARC-Instructional-Cycle-Specification).
 
 ## Practical Summary
 
@@ -36,7 +30,7 @@ Course-scoped model evidence and assignment progress serve different purposes: s
 - Shared scope and cluster identities: `learning-components/runtime/sharedModelPracticeIdentity.ts`
 - Author-facing tooltip definitions for `unitMode` and `calculateProbability`: `mofacts/client/lib/tooltipContent.ts`
 
-Runtime boundary note: current learning, assessment, video, instruction, and AutoTutor unit types register through learning-component manifests under `learning-components/`. Manifest capability checks fail clearly when required runtime capabilities are missing; the app-owned Meteor/Svelte layer supplies routing, persistence, UI, and server-method integration.
+Unit registration and application integration follow the [developer runtime contract](Developer-Reference-Guide#card-runtime-and-state-machine).
 
 ## 1) Probability Model
 
@@ -60,7 +54,7 @@ The model composes multiple signals from practice history:
 - recent correctness history (decayed),
 - per-stimulus prior successes/failures,
 - recency (time since last shown),
-- additional contextual history available in `p.*` when custom probability expressions is provided.
+- additional contextual history available in `p.*` when a custom probability expression is provided.
 
 ### Why this is "stripped-down LKT"
 
@@ -86,9 +80,9 @@ Interpretation:
 - `p_optimal` is the desired challenge level (from delivery params or item parameters),
 - choosing minimum distance aims to keep practice near an instructional sweet spot.
 
-### `thresholdceiling` mode
+### `thresholdCeiling` mode
 
-Picks the highest-probability eligible item that is still below a ceiling threshold.
+Use the exact case-sensitive value `thresholdCeiling`. It selects the highest-probability eligible item below the ceiling. If that search finds no eligible item, the implementation uses the distance selector. Unknown or omitted mode values also reach distance selection, so a misspelled mode does not establish that the ceiling policy ran.
 
 ## 3) Worked Interpretation of Distance
 
@@ -98,7 +92,7 @@ Suppose target probability is `0.80`.
 2. Convert both `p_item` and `0.80` to logits.
 3. Pick the item with smallest absolute logit gap.
 
-Compared with plain probability subtraction, logit-space distance behaves better near probability extremes and matches the model's logistic form.
+The comparison is in the model's log-odds scale. Equal differences in probability need not be equal logit distances, especially near 0 or 1.
 
 ## 4) Relationship to Literature
 

@@ -1,6 +1,5 @@
 # Settings.json Reference
 
-**Last Updated:** 2026-10-09 | **For:** Administrators and developers
 
 This page describes runtime `settings.json` used by Meteor/MoFaCTS.
 
@@ -8,7 +7,7 @@ Primary implementation owners are `mofacts/server/lib/openCoreSettingsValidation
 
 ## Where settings are used
 
-Compose mounts the private host file named by `METEOR_SETTINGS_HOST_PATH` read-only at `/run/mofacts/settings.json`. The container entrypoint reads `METEOR_SETTINGS_FILE` and supplies its JSON to Meteor. Settings and credentials are not baked into the image. The local watcher receives an explicit `-SettingsPath`; see [Local Install](Local-Install).
+Compose mounts the private host file named by `METEOR_SETTINGS_HOST_PATH` read-only at `/run/mofacts/settings.json`. The container entrypoint reads `METEOR_SETTINGS_FILE` and supplies its JSON to Meteor. Settings and credentials are not baked into the image. The local Compose watcher uses the private path configured in `.env.local`; see [Local Install](Local-Install#private-local-configuration).
 
 ## Quick Start
 
@@ -144,11 +143,9 @@ Replace all sample identities, URLs, mail credentials, and the encryption-key pl
   - server-side IP + identifier throttles for signup, password reset, verification resend, and password login
   - soft lockouts for repeated password-login failures
 
-### MFA-Ready State
+### Session metadata
 
-- The app remains password-only today.
-- User records now carry `authState` metadata and sessions carry `loginParams.authSessionState`.
-- These fields are intentionally shaped to support later MFA/step-up flows without changing current user behavior.
+User records include `authState`, and sessions include `loginParams.authSessionState`. These fields do not by themselves enable multi-factor authentication. Configure only the authentication features supported by the deployed application.
 
 ## Common Mistakes
 

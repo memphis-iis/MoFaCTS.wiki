@@ -1,61 +1,31 @@
-# MoFaCTS Implementation Cost Analysis
+# Planning implementation costs
 
-**Last Updated:** 2026-10-09 | **For:** Administrators & Decision Makers | **Level:** Overview
+Budget for infrastructure, maintenance, and the services your lessons use. Class count helps estimate demand, but simultaneous learners, media delivery, reporting load, and AI requests determine different parts of the cost. Use the [deployment requirements](Deployment-Guide#runtime-contract) to identify the services, then obtain prices and capacity evidence for the intended environment.
 
----
+## Build the annual estimate
 
-## Introduction
+Include the application host, database and supporting services, off-server backup storage, transfer, monitoring, and support. Add speech and AI-provider usage when lessons call those services. Separate recurring costs from one-time setup, content preparation, migration, and training. Allow for incident response and maintenance outside routine teaching hours.
 
-This document provides an illustrative one-year cost estimate for operating MoFaCTS at different class scales (3, 10, and 100 classes). It focuses on infrastructure and support effort, using historical assumptions that should be revalidated for your deployment environment.
+A useful calculation is:
 
-## Assumptions
+`first-year total = annual infrastructure + recurring service usage + annual support + one-time setup`
 
-- **Server Costs**: Uses a historical AWS `t2.medium` baseline and reserved-pricing assumption. Treat these numbers as examples, not current AWS quotes.
-- **Tech Support Costs**: Estimated at $50 per hour. We assume a base cost of 3 hours, with an additional hour for every 10 classes.
-- **Backup Support Costs**: 30 minutes of tech support time is required for backup configuration per server. This is a one-time fixed cost for all class sizes.
+For later years, omit completed one-time work and include any planned replacement or expansion. Divide by the expected number of participating learners to estimate cost per learner; this arithmetic does not establish the server's capacity.
 
-## Cost Breakdown
+## Worked example
 
-### Server Costs with Reserved Instance
+The following inputs are illustrative budget assumptions, not current vendor quotes or measured staffing requirements. Assume 20 learners per class, $282.07 in annual server expense, support at $50/hour, three base support hours plus one hour per ten classes rounded down, and a one-time half-hour backup setup.
 
-- **All Class Sizes**: $282.07/year
+| Classes | Learners | Annual server | Annual support | One-time backup setup | First-year subtotal | Subtotal per learner |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 | 60 | $282.07 | $150.00 | $25.00 | $457.07 | $7.62 |
+| 10 | 200 | $282.07 | $200.00 | $25.00 | $507.07 | $2.54 |
+| 100 | 2,000 | $282.07 | $650.00 | $25.00 | $957.07 | $0.48 |
 
-### Tech Support Costs
+These subtotals exclude AI and speech usage, backup storage, data transfer, and variable support. Holding the server input constant demonstrates how a shared cost spreads across learners; it does not show that one host can serve every scale. Replace each input and include the omitted categories before using the estimate for a real deployment.
 
-- **3 Classes**: Base 3 hours = $150/year
-- **10 Classes**: Base 3 hours + 1 additional hour = $200/year
-- **100 Classes**: Base 3 hours + 10 additional hours = $650/year
+## Check capacity and operating effort
 
-### Backup Support Costs
+Measure representative concurrent activity on the proposed configuration, including the lesson types, media, imports, and reports that will be used. Confirm backup and restore procedures, maintenance responsibility, and expected provider usage. A successful small class does not establish capacity for a larger deployment.
 
-- **All Class Sizes**: $25/year
-
-### Total Costs
-
-- **3 Classes**: $457.07/year
-- **10 Classes**: $507.07/year
-- **100 Classes**: $957.07/year
-
-### Cost Per Pupil
-
-- **3 Classes (60 pupils)**: $7.62/pupil/year
-- **10 Classes (200 pupils)**: $2.54/pupil/year
-- **100 Classes (2000 pupils)**: $0.48/pupil/year
-
-## Summary
-
-Under these historical assumptions, the arithmetic cost per pupil decreases as class count increases. This does not establish current hosting prices, operating effort, or capacity. The model omits AI-provider usage, off-server backup storage, data transfer, and incident/support variability; price these for an actual deployment.
-
-## Rejoinder
-
-The original estimate reported testing at 10 classes of approximately 20 students on a t2.medium server. This audit did not recover that test evidence. Treat the reported result as historical and the 100-class projection as unverified.
-
----
-
-## See Also
-
-- [Deployment Guide](Deployment-Guide.md) - Installation options and requirements
-- [Deployment Guide](Deployment-Guide#runtime-contract) - Production deployment guidance
-- [Settings-json-Reference](Settings-json-Reference) - Runtime configuration reference
-- [Admin-Reference](Admin-Reference) - Administrative features
-- [Troubleshooting](Troubleshooting) - Canonical issue triage
+Use [Site Administration](Admin-Reference) for operating workflows, [runtime settings](Settings-json-Reference) for configuration, and [Troubleshooting](Troubleshooting#administrator-and-developer-diagnostics) when evaluating failures.

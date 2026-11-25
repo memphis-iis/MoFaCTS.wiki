@@ -1,6 +1,6 @@
 ﻿# Audio & Speech Settings
 
-**Last Updated:** 2026-10-31 | **For:** Teachers & Content Creators | **Level:** Intermediate to Advanced
+For researchers and other content authors configuring lesson audio. Learners can start with [Audio Settings](Student-Overview#speech-recognition).
 
 ---
 
@@ -24,7 +24,7 @@ The lesson's headphones and microphone indicators reflect the effective audio se
 
 | Setting | Location | Options | Default | Description |
 |---------|----------|---------|---------|-------------|
-| `speechAPIKey` | `setspec` | Google Cloud Speech API key | _unset_ | Required for SR; without a key the microphone toggle is hidden. |
+| `speechAPIKey` | `setspec` | Google Cloud Speech API key | _unset_ | Optional lesson credential. Speech recognition requires an authorized lesson, personal, or administrator key; see [API key usage](#api-key-usage). |
 | `audioInputEnabled` | `setspec` | `"true"` \| `"false"` | `"false"` | Enables SR for the lesson. Must be `"true"`; untagged lessons also require the learner's voice-input switch. Experiment-tagged lessons use authored settings automatically. |
 | `audioInputEnabled` | `unit` | `"true"` \| `"false"` | inherited | Overrides the lesson SR setting for this unit. Omitting it inherits `setspec.audioInputEnabled`. |
 | `audioInputSensitivity` | `setspec` | `20`-`80` (integer) | `60` in profile defaults | Microphone energy threshold presented on the profile slider. Higher values ignore quieter audio. |
@@ -42,11 +42,11 @@ The **Test Voice** control uses the free documentation samples for the ten offer
 `https://docs.cloud.google.com/text-to-speech/docs/audio/<voice>.wav`. It does not
 call paid synthesis or require a provider key. Starting another preview stops the
 previous one; leaving Audio Settings stops playback. Playback failures appear in
-the existing inline TTS status area in the interface language. The October 9 staging2 acceptance record includes Chrome sample playback and inline failure display for candidate `a3155584`. That result applies to the representative repair batch; it does not establish every browser or production deployment. See [Security Audit Operations](Security-Audit-Operations) for the evidence boundary.
+the existing inline TTS status area in the interface language.
 
 | Setting | Location | Options | Default | Description |
 |---------|----------|---------|---------|-------------|
-| `textToSpeechAPIKey` | `setspec` | Google Cloud TTS key | _unset_ | If set, server-side TTS is used; otherwise the browser speech voice handles prompts. |
+| `textToSpeechAPIKey` | `setspec` | Google Cloud TTS key | _unset_ | Optional lesson credential. Google synthesis uses the configured authorized key; browser speech is available when no provider key is configured. |
 | `audioPromptMode` | `setspec` | `"silent"` \| `"question"` \| `"feedback"` \| `"all"` | `"silent"` | Default generated spoken-audio mode applied when a learner opens the lesson. Users can toggle modes in the Audio dialog. |
 | `audioPromptMode` | `unit` | `"silent"` \| `"question"` \| `"feedback"` \| `"all"` | inherited | Overrides the lesson TTS mode for this unit. Omitting it inherits `setspec.audioPromptMode`; `"silent"` explicitly disables unit TTS. |
 | `audioPromptVoice` | `setspec` | Google/SSML voice id | `"en-US-Standard-A"` | Voice used for question prompts (when TTS is available). |
@@ -76,45 +76,27 @@ Unit values override the matching lesson values. For untagged lessons, personal 
 
 ---
 
-## Delivery Timing & Feedback
-
-### Language ownership
+## Language ownership
 
 Interface language, authored lesson language, recognized-response language, and spoken-output language are separate settings. Platform prompts use the interface locale's voice mapping. Authored speech uses `textToSpeechLanguage` or an explicit voice locale; missing required language information produces an error. Speech recognition defaults to English (`en-US`) when the language is absent or blank, including audio-settings warmup outside a lesson. Existing lessons do not need a language field added. An optional `speechRecognitionLanguage` override may select another supported Google Speech-to-Text code. Repeated authored values retain their first nonblank selection; explicitly malformed or unsupported values report a configuration error. The English default and explicit overrides are independent of the interface locale. Changing the interface language does not translate a lesson or authorize microphone use. Authors should test the actual language and voice configuration for their lesson.
 
-| Setting | Location | Options | Default | Description |
-|---------|----------|---------|---------|-------------|
-| `timeuntilaudio` | `deliverySettings` | integer (ms) | `0` | Delay before playing question audio/TTS for a prompt. |
-| `prestimulusdisplaytime` | `deliverySettings` | integer (ms) | `0` | Optional pre-stimulus display period before SR/TTS begins. |
+## Delivery Timing & Feedback
 
-Timing behavior in the current source contract:
+Choose a response window that leaves time to hear the prompt and answer. Pre-recorded audio consumes part of that window; generated TTS has its own end-of-playback behavior. The [delivery settings reference](Content-Creation-Reference-Tables#audio-related-delivery-settings) defines `timeuntilaudio` and `prestimulusdisplaytime`, and the [runtime timer contract](Content-Creation-Reference-Tables#runtime-timer-contract) specifies timer starts, resets, and audio interactions.
 
-- Trial timers begin when the card content starts fading in. Fade-in and fade-out are part of the configured duration.
-- Pre-recorded prompt audio and `timeuntilaudio` are included in the configured response window. Avoid very short `drill` values when prompt media must play before a learner can reasonably answer.
-- Generated TTS can push an expired timer forward only until active playback finishes; it does not restart the timer from the beginning.
-- Text-entry activity and speech-recognition activity reset the response timeout.
-
-Older deployed builds can start the response countdown after prerecorded question audio finishes. Their exported reveal-to-timeout latency therefore includes audio plus the configured response window: approximately four seconds of audio followed by `drill = 10000` can yield a 14-15-second timeout without any input. This differs from the current contract above. Use the collection build to select the interpretation; see [Timer Behavior Depends on the Collection Build](Data-Output#timer-behavior-depends-on-the-collection-build).
-
-Exported `Time` generally marks first input on a card attempt; `Problem Start Time` marks reveal. Start and end latencies are durations from reveal, and equal start/end latency on a no-input timeout results from substituting the timeout for missing first input. See [Interpreting Trial Timing](Data-Output#interpreting-trial-timing) for the complete field definitions and formulas.
+For data interpretation, use [Trial timing](Data-Output#interpreting-trial-timing). That reference distinguishes measured onset and duration fields from trial-type sentinel values and explains collection builds with an audio-gated countdown.
 
 ---
 
 ## API Key Usage
 
-### How API Keys Work
+The browser records speech and plays generated audio, while MoFaCTS server methods send Google recognition and synthesis requests. Lesson access is checked before the server uses an embedded credential. For an authorized request, credentials are considered in this order: a lesson key, an explicitly supplied personal speech key, the user's saved key, and an administrator-provided key. An access denial stops the request rather than selecting another credential.
 
-See [Glossary](Glossary) for canonical definitions of embedded API keys, profile flow, and experiment logins.
+This applies to ordinary and experiment launches. Experiment execution authorization allows eligible participants to use configured shared audio keys without exposing those keys or requiring a Profile visit. The experiment tag controls the authored audio settings described in [Unit overrides](#unit-overrides); it does not supply credentials or grant lesson access.
 
-### Experiment Logins (Embedded Keys)
+When no Google TTS key is configured, enabled prompts use browser speech synthesis. A Google audio playback error can also trigger browser speech, but a failed server/provider request is reported as an error. Do not assume every Google request failure produces spoken output. Voice previews use the public samples described above and need no provider key.
 
-In experiment logins (and other routes that set `useEmbeddedAPIKeys` to `true`), the lesson's embedded keys (`speechAPIKey`, `textToSpeechAPIKey`) are sent directly to Google for both SR and TTS.
-
-### Normal Profile Flow
-
-In the normal profile flow (`useEmbeddedAPIKeys` remains `false`):
-- **Text-to-Speech** still uses the embedded `textToSpeechAPIKey` when present; if the call fails the browser's `speechSynthesis` API handles speech output.
-- **Speech Recognition** first tries the learner's saved key (`Meteor.user().speechAPIKey`). If none is stored, prompt the learner to enter one or switch to a flow that enables `useEmbeddedAPIKeys`; otherwise SR requests only reach Google automatically during experiment sessions.
+For credentials managed by a learner, see [Profile](Profile-and-Account-Menu). For deployment-wide credentials, see [Admin Reference](Admin-Reference).
 
 ---
 
@@ -123,12 +105,14 @@ In the normal profile flow (`useEmbeddedAPIKeys` remains `false`):
 ### Important Reminders
 
 - **Field names are case-sensitive.** Many legacy TDF values are serialized as strings, but current delivery display settings also accept booleans/numbers where the schema defines them.
-- **When no `textToSpeechAPIKey` is present**, MoFaCTS falls back to the browser's built-in `speechSynthesis` for any enabled prompts.
+- **Key availability and audio enablement are separate.** A configured shared key can support audio without a key in the TDF; the lesson and learner settings still determine whether it is enabled.
 - **Personal audio controls** apply to untagged lessons. Experiment-tagged lessons use the authored condition and unit settings instead.
 - **Runtime behavior depends on valid media references**; unresolved audio/media references can fail delivery instead of silently skipping.
 - **Speech matching preserves numeric distinctions.** Close-response matching checks the numbers in the recognized response against the target before accepting a phonetic match. The current number-word normalization handles common English forms; do not assume equivalent number-word handling in every language.
 
-### Example Configuration
+### Example configuration fragment
+
+This fragment shows the fields within `tutor`. Replace or remove the key placeholders before uploading; they are not valid provider keys.
 
 ```json
 {
@@ -151,7 +135,9 @@ In the normal profile flow (`useEmbeddedAPIKeys` remains `false`):
 
 ---
 
-## Common Use Cases
+## Common use cases
+
+The following are configuration fragments to merge into `tutor`, not complete lesson packages. Replace provider-key placeholders with valid keys before upload, or omit the key field when the workflow uses a configured shared key. Placeholder strings are rejected.
 
 ### Enable Speech Recognition Only
 ```json
@@ -221,7 +207,7 @@ Quick checks:
 
 ## See Also
 
-- [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Audio/speech field definitions
+- [Content Creation Reference Tables](Content-Creation-Reference-Tables) - Shared lesson and delivery settings
 - [Student Overview](Student-Overview) - Student speech recognition setup
 - [Glossary](Glossary) - API key flow definitions
 - [Troubleshooting](Troubleshooting) - SR/TTS troubleshooting

@@ -1,23 +1,22 @@
 # Troubleshooting
 
-**Last Updated:** 2026-10-09 | **Scope:** Students, teachers, researchers, administrators, developers
 
 Canonical triage page using: **symptom -> likely cause -> fix**.
 
 ## Students and teachers
 
-| Problem | What to try |
+| Problem | Where to start |
 | --- | --- |
-| Cannot sign in | Use the link supplied by your instructor or researcher. For a normal account, use Forgot password. For an experiment, keep the full study link. Report the displayed error to site support. |
-| Page appears but keeps loading | Read the startup message: the connection, site appearance, sign-in status, or account permissions may still be loading. A visible shell does not mean a lesson is ready. If the message persists, report its wording and the site URL to support. |
-| Assigned lesson is missing | Confirm the correct account and course/section. Teachers should check enrollment, visibility dates, and the saved assignment. |
-| Microphone does not work | Allow microphone access, check Audio settings, and use HTTPS or localhost. Ask support whether speech credentials are supplied by the lesson. |
-| Image, audio, or video is missing | Reload once and report the lesson and visible error. Authors should check package media references and test the affected item. |
-| Progress cannot resume | Record the lesson and error. Teachers should review recent content changes. Do not reset or delete learner history to bypass the failure. |
-| Upload fails | Check ZIP contents, JSON syntax, stimulus filenames, and the specific validation error. Update an existing lesson using its downloaded ID-bearing package. |
-| Download is empty or unavailable | Confirm content ownership and the intended lesson/condition scope. Class grading uses Instructor Reporting; detailed trial downloads use Data Download. |
+| Cannot sign in | [Sign in and reset a password](Student-Overview#sign-in). Participants should keep the full study link supplied by the researcher. |
+| Page keeps loading | Read the startup message and send its wording and the site URL to support if it persists. |
+| Class or assignment is missing | [Class access for learners](Enrolled-Students#if-a-class-or-assignment-is-missing) · [Assignment checks for teachers](Class-Setup-and-Assignment-Workflow#when-an-assignment-is-missing) |
+| Microphone does not work | [Enable speech input](Student-Overview#speech-recognition) |
+| Image, audio, or video is missing | Report the lesson and visible error. Authors can use [media reference rules](Stimulus-files-(content)#media-reference-rules). |
+| Progress cannot resume | Record the lesson and error for support. [Review content changes and saved attempts](Quick-Start-Content-Creation#updating-content-that-has-existing-attempts) |
+| Upload fails | [Package upload and validation](Quick-Start-Content-Creation#step-4-upload-the-package) |
+| Download is empty or unavailable | [Data Download permissions](Data-Output#overview) |
 
-Students should contact their teacher or site support if these steps do not resolve the problem. Teachers and researchers can escalate deployment failures to the administrator. Include the time, lesson name, action, and error text; omit credentials and private learner records.
+Include the time, lesson name, action, and error text when contacting support. Keep credentials and private learner records out of the report.
 
 ## Administrator and developer diagnostics
 
@@ -108,7 +107,7 @@ Branch-specific follow-up:
 
 - Likely cause: assignment/config mismatch.
 - Fix:
-  - Confirm `setspec.userselect` is `"true"`.
+  - For a public dashboard lesson, confirm `setspec.userselect` is `"true"`. Private owned or class-assigned lessons do not require public visibility.
   - Confirm package upload succeeded.
   - Confirm class/section assignment context if the lesson is meant to be class-assigned.
   - Confirm the lesson is owned by, public to, or explicitly shared with the affected user.
@@ -125,7 +124,7 @@ Branch-specific follow-up:
 
 - Likely cause: keys/permissions/protocol/browser mismatch.
 - Fix:
-  - Verify `speechAPIKey` and `audioInputEnabled`.
+  - Verify `audioInputEnabled`, the applicable personal audio control, and an authorized key using [Audio Settings](Audio-and-Speech-Settings#api-key-usage).
   - Verify mic permission granted in browser.
   - Verify HTTPS in production.
   - Prefer Chrome/Edge.
@@ -135,7 +134,7 @@ Branch-specific follow-up:
 - Likely cause: TTS config disabled or invalid key/voice.
 - Fix:
   - Verify `audioPromptMode` is `"question"`, `"feedback"`, or `"all"` for the speech you expect.
-  - Verify `textToSpeechAPIKey` and voice IDs.
+  - Verify authorized key availability and voice/language configuration using [Audio Settings](Audio-and-Speech-Settings).
 
 ### Symptom: Students cannot log in
 
@@ -150,7 +149,7 @@ Branch-specific follow-up:
 - Likely cause: connectivity/session/write failure.
 - Fix:
   - Verify network connectivity.
-  - Refresh session and retry.
+  - Record the visible error and verify whether the latest response reached history before retrying. Investigate the failed connection or write; repeated refreshes do not repair a persistence problem.
   - Check server logs for write errors.
 
 ### Retired Mechanical Turk integration

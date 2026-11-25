@@ -1,22 +1,28 @@
-# Student Overview
+# General Students
 
-**Last Updated:** 2026-10-09 | **For:** Students
+<a id="what-is-the-mofacts-system"></a>
 
-## What is the MoFaCTS system?
-
-MoFaCTS, the Mobile Fact and Concept Training System, is a web-based adaptive learning system. For students, it can feel like smart flashcards that adapt to help you learn better and remember longer. Instead of making individual flashcards, choosing content, and deciding what order to practice them, your teacher creates the lessons and MoFaCTS handles the rest.
-
-The system runs in a modern web browser and supports multiple question types including multiple choice and fill-in-the-blank, with audio, video, or image content. Practice lessons usually show feedback after an answer; assessments and timed worksheets can delay or omit it. In adaptive practice, a configurable memory model estimates how likely you are to answer each item correctly from your response history and practice timing, then selects a suitable next item. Fixed assessments and video schedules follow their authored order. Submitted work saves automatically. You can continue from saved progress when the lesson remains available; if changed content cannot match that progress, ask your teacher or site support for help.
-
-Whether you're using MoFaCTS for classroom learning, homework assignments, or research experiments, the system adapts to fit your needs.
-
-Use **Save and return to practice menu** to leave a lesson. If your answer is still being checked or feedback is showing, the button displays **Saving...** while the answered trial finishes saving. Wait for the practice menu before closing the page. Leaving during a correction prompt saves the original attempt without requiring you to enter the correction first. If saving fails, an inline message keeps you on the lesson page; returning to the menu has not been confirmed.
+MoFaCTS helps you practice and review lessons and track your progress. Start here for everyday practice. For coursework, use the class guide. [Enrolled Students](Enrolled-Students)
 
 ## Sign In
 
 ![MoFaCTS sign-in screen](images/screenshots/01-sign-in.png)
 
-Use the sign-in page your teacher, researcher, or site administrator gives you. Some courses use normal email/password accounts, while some research studies use experiment-specific sign-in links.
+Open the sign-in page for your MoFaCTS site. If your teacher gave you a class or section link, follow the class guide after signing in. [Access your class](Enrolled-Students#access-your-class)
+
+### How do I create an account?
+
+Use the sign-up link on the sign-in page when your MoFaCTS site allows public account creation. Some deployments create accounts through instructors, administrators, or experiment links instead.
+
+Submit the sign-up form by choosing **Create account** or pressing **Enter** in a form field.
+
+![MoFaCTS sign-up screen](images/screenshots/02-sign-up.png)
+
+### What if I forget my password?
+
+Use **Forgot password?** from the sign-in page. Enter the email address for your account and follow the reset link sent by the system.
+
+![MoFaCTS password reset screen](images/screenshots/03-password-reset.png)
 
 ## Learning Dashboard
 
@@ -30,41 +36,33 @@ Your dashboard can include lessons from several sources at the same time:
 - lessons made public by their owner
 - lessons assigned to you through a valid class/course assignment
 
-For each lesson, the dashboard shows how many questions you've answered (Total Trials), your correctness percentage across all attempts (Overall Accuracy), and your performance on the most recent 10 trials (Last 10 Accuracy). You can also see how many minutes you've spent practicing (helpful for meeting course requirements), how many different concepts you've encountered (Items Practiced), how many separate days you've practiced, and when you last worked on the lesson. Small icons indicate whether text-to-speech (headphones icon) or speech recognition (microphone icon) features are available for that lesson.
+For each lesson, the dashboard shows how many questions you've answered (Total Trials), your correctness percentage across all attempts (Overall Accuracy), and your performance on the most recent 10 trials (Last 10 Accuracy). You can also see how many minutes you've spent practicing, how many different concepts you've encountered (Items Practiced), how many separate days you've practiced, and when you last worked on the lesson. Small icons indicate whether text-to-speech (headphones icon) or speech recognition (microphone icon) features are available for that lesson.
 
-Lessons you haven't started yet show a green **Start** button. Once you begin, that changes to a blue **Continue** button and all your statistics become visible. The dashboard automatically sorts your recently practiced lessons to the top, making it easy to jump right back in.
+Recently practiced lessons appear first.
 
 The headphones indicator appears for lessons authored with spoken prompts or feedback. Its active state also depends on your effective audio mode and an available provider key. Read its label to distinguish audio turned off from missing configuration.
+
+On narrow screens, the dashboard changes from a table into stacked lesson cards:
+
+![Learning dashboard on mobile](images/screenshots/12-learning-dashboard-mobile.png)
+
+<a id="courses-and-progressive-practice"></a>
+
+For course assignments and progressive practice, see [Enrolled Students](Enrolled-Students#find-and-complete-assignments).
+
+## Start, save, and resume a lesson
+
+Choose **Start** to open a lesson and **Continue** to resume saved work. Practice usually shows feedback after an answer. Assessments and timed worksheets can delay or omit it. Submitted work saves automatically. If a lesson changed and your saved progress cannot be resumed, ask the lesson owner or site support.
+
+Use **Save and return to practice menu** to leave a lesson. If your answer is still being checked or feedback is showing, the button displays **Saving...** while the answered trial finishes saving. Wait for the practice menu before closing the page. Leaving during a correction prompt saves the original attempt without requiring you to enter the correction first. If saving fails, an inline message keeps you on the lesson page; returning to the menu has not been confirmed.
+
+## Reset practice progress
 
 Every lesson in **Practice** has a **Settings** panel, including video, assessment, and instruction lessons. Only settings applicable to that lesson are shown. Choose **Reset test progress**, then **Confirm reset**, to restart the whole lesson, including its prequiz and adaptive video selection. Reset removes your saved history and attempt state for that lesson family and cannot be undone. Cancel leaves progress intact; personal lesson settings and authored content are preserved. Course Settings does not offer reset, and MoFaCTS also blocks Practice resets for lessons assigned through a current class in which you are enrolled.
 
 Before confirming a reset, check the lesson name shown in its Settings panel.
 
 After a successful reset, the Settings panel closes and the lesson's dashboard progress clears. A failed reset keeps its error available in the panel.
-
-If you do not see an expected lesson, confirm that your enrollment and assignment were recorded for the correct class/section. Public lessons and explicitly shared lessons can appear without any class assignment.
-
-On narrow screens, the dashboard changes from a table into stacked lesson cards:
-
-![Learning dashboard on mobile](images/screenshots/12-learning-dashboard-mobile.png)
-
-## Courses and Progressive Practice
-
-Course joins and lesson launches display progress or errors beside the affected course or lesson. Read that message before retrying. Account-menu settings report errors beside the relevant setting.
-
-Courses groups lessons under expandable course rows. Expand a course to see its assignments, status, dates, and practice information. Public courses can be visible before you enroll, but an unavailable assignment cannot be launched until the enrollment and availability requirements are met. Use the search to find a course or lesson within the grouped list.
-
-**My Courses** contains courses you have joined. Public courses appear below it. Choose **Join** on a public course; if it has several sections, select the section your teacher specified before joining. Start/Continue becomes available when membership and assignment dates permit it. Private courses require enrollment arranged by the teacher and do not appear as public join options.
-
-An open Courses page refreshes when a course starts or ends, an assignment is released, or a due date passes. Returning to the page after leaving the browser tab also checks whether its displayed information has expired. A passed due date changes the overdue label and does not prevent practice.
-
-Open **Courses** to see lessons assigned through your classes. A progressive lesson appears as an ordered series of ordinary lesson rows. You can start any member by itself. On the second and later members, **Progressive** starts one adaptive practice session containing that member and all earlier members in the series.
-
-Use **Settings** beside a learning-session lesson in Courses or Practice to edit your personal practice settings. Both menus use the same editor, and changes save automatically. These settings follow the lesson across launches and reloads. For progressive practice through a selected lesson, that lesson's settings apply to the combined session; earlier lessons' personal settings do not replace them.
-
-Turn on **Newest lesson first** at the top of the group to assemble the selected lesson first, then earlier lessons in reverse order. Leave it off for the original earliest-to-latest order. Items within each lesson keep their order, and the selected lesson still supplies the practice settings. Shared clusters remain grouped together; the adaptive model still selects each next practice item, including previously practiced items as needed under optimal learning theory. Reloading an open session keeps its chosen order.
-
-Progressive practice does not have a separate completion state or fixed ending; you can practice for as long as you choose. Your work is saved under each original lesson, so practice completed in the combined session contributes to the correct individual lesson history and is available the next time you open that lesson from Courses or Practice.
 
 ## My Learning
 
@@ -76,64 +74,91 @@ Use **Refresh** to recalculate the page from your current history, or **Continue
 
 ## Personal practice timing
 
+Use **Settings** beside a learning-session lesson in **Practice** or **Courses**. Both menus use the same editor, and changes save automatically across launches and reloads.
+
 During flashcard practice, **MENU** opens from the left edge and **PROGRESS** opens
-from the right when progress reporting is available. The tabs have matching sizes
-and align across the practice area. SPARC lessons omit the left menu tab.
+from the right when progress reporting is available. SPARC lessons provide their controls within the conversation and omit the left menu tab.
 
 Where a lesson permits learner settings, you can adjust **drill** and **review study** timing. These control how long a question remains available and how long study or feedback is shown. The available controls and allowed values depend on the lesson. Read the setting label, validation and save status.
 
 ## What is optimal learning?
 
-Optimal learning means keeping you at the right difficulty level - not too hard, not too easy - so you learn most effectively. The memory model estimates which question would be useful to practice next based on your previous correct and incorrect answers for each concept, your overall performance, when you last saw each concept, and how much time has passed.
+Adaptive practice aims to select questions at a useful level of challenge. The memory model estimates which question would be useful to practice next based on your previous correct and incorrect answers for each concept, your overall performance, when you last saw each concept, and how much time has passed.
 
 An incorrect answer can lower the estimated probability of success and lead to more practice. Correct answers and elapsed time also influence selection, so the order is not a fixed rule that repeats every wrong answer immediately. The aim is useful practice at an appropriate level of challenge. The lesson author chooses the desired challenge level. Model estimates help select practice items; they are not grades or a guarantee of future performance.
 
-## Testing vs. Studying
+## Answering questions
 
-Testing yourself is a more effective study method than simply rereading material. Research shows that actively retrieving information from memory (testing) leads to better learning and retention than passively reviewing the same content, especially for text-based learning. This is called the testing effect.
+Use practice to retrieve an answer before checking the feedback. Read the explanation after an error and try to explain the relationship in your own words. MoFaCTS can mix questions with examples, instruction, and review; the lesson determines which activities appear and when feedback is available.
 
-Each question in MoFaCTS is a test of that specific concept. By repeatedly testing yourself, you build stronger, longer-lasting memories than you would by just reading the material over and over.
+**Multiple choice** presents answer options that you can select with touch, a mouse, or the keyboard. A true/false question offers two choices. Some lessons randomize options; do not rely on a choice's position when answering a later question. Demographic questions collect information without a correct answer. Assessments may withhold correctness feedback.
 
-## Types of testing
+**Short answer and fill-in-the-blank** questions require a typed response. The lesson determines how answers are judged. Some use an authored answer key with configured tolerance for variants; SPARC dialogue can evaluate the meaning of an answer in context. Include the requested information and follow any units or precision specified in the prompt.
 
-MoFaCTS supports two main question types: multiple choice and short answer.
+## Learning with a SPARC tutor
 
-**Multiple choice** questions can appear as standard multiple-choice with two or more answer options, true/false questions, or demographic questions to collect information about you. Answer choices appear in random order. If you answer incorrectly, the system shows the correct answer and may provide explanation feedback. Demographic questions have no correct answer, so no feedback is shown.
+A SPARC tutor teaches and asks questions in a conversation. An instructional turn can contain an explanation, written or visual support, and a question. Read them in that order and respond to the question. A figure must finish loading before its question becomes available. If a figure or content check fails, use the displayed recovery control; the tutor cannot continue that question until its supporting content is available.
 
-You can select answers with touch, a mouse, or the keyboard. Keyboard focus remains visible.
+Text and fill-in responses appear as your messages. Multiple-choice and true/false selections stay marked on the original question, including after you reopen the lesson. An empty text submission leaves the question and your draft in place. On a touch device, tap the text field to open the keyboard.
 
-After you submit an answer, the current buttons become inactive and keep their size during the transition. Each new question starts with fresh buttons, so the previous selection's highlight does not carry over, even when the answer choices repeat.
+### Choosing your next activity
 
-**Short answer** questions (also called "cloze" or fill-in-the-blank) require you to type your response. The system handles this complexity by accepting synonyms, accounting for spelling errors, and managing variations in how you might phrase your answer.
+Some SPARC lessons choose the next instructional activity for you. Others present three columns: knowledge component (KC), move, and question type. A KC is the knowledge or skill you are practicing.
+
+**Same KC** is selected initially; choose **Next KC** first if you want another target. Then select one move and one question type. There is no default for either of those columns. As soon as both are selected, the activity starts without a second confirmation.
+
+| Move | What you receive |
+| --- | --- |
+| Question (Q) | A question without a preceding explanation |
+| Explain + Q | An explanation followed by a question |
+| Explain + support + Q | An explanation, written support such as a worked example or comparison, and a question |
+| Explain + visual + Q | An explanation, visual support, and a question |
+
+The question types are **Text answer**, **Fill in the blank**, **Multiple choice**, and **True / false**. You can change a selection until generation begins. Earlier choices remain visible as a read-only row showing the KC choice, move, and question type.
+
+### Reading feedback and progress
+
+Selected multiple-choice and true/false answers show answer-key correctness immediately: green for correct and pink-red for incorrect. The tutor's fuller assessment follows. A text or fill-in response becomes green when its saved assessment adds evidence of knowledge or reduces evidence of a misconception; otherwise it becomes pink-red. Pending answers remain neutral. These colors describe that response's assessment, so later progress does not recolor earlier answers.
+
+Open **Progress** to see the recorded turn count and the expectation and misconception meters. Scores update when an assessment is saved, even if feedback is still being prepared. The conversation's activity indicator tells you whether the tutor is assessing, preparing feedback, or creating instruction. Wait for the turn to finish before answering again or continuing from a completed lesson.
+
+Scroll upward to reread earlier content without being pulled back to the newest message. Return to the bottom to follow new output. Wide tables scroll within the conversation, and images support the browser's normal scrolling and zooming. Lesson settings determine whether turns show KC headings and transition text.
+
+### Returning after an interruption
+
+Once the server accepts your submitted answer, reopening the lesson restores it and completes any missing assessment or instruction. This protection does not cover unsubmitted typing or a request that never reached the server. Saved instruction and completed assessments are reused. A loading state may remain while the saved conversation and figures are checked; a failure appears beside the affected content.
+
+Use **Try again** when offered after initialization or generation fails. If the problem persists, send the lesson owner the lesson name and displayed error. See [Troubleshooting](Troubleshooting#students-and-teachers).
 
 ## Profile and Account Menu
 
-Use the Account menu in the top-right corner to open your Profile. Profile lets you set your display name, choose an avatar using initials, an icon, or an uploaded picture, and manage your personal OpenRouter settings for later AI-assisted content creation.
-
-Your email is used for login. Your display name and avatar are the public identity shown in the Account menu. See [Profile and Account Menu](Profile-and-Account-Menu).
+Use your profile to manage your public display name and avatar, private account information, language, and learning preferences. [Profile and Account Menu](Profile-and-Account-Menu)
 
 ## Speech Recognition
 
 ![Audio settings](images/screenshots/10-audio-settings.png)
 
-MoFaCTS lets you answer questions and navigate using your voice alone. To get started, open **Audio settings** from the Account menu and enable voice input.
+Supported lessons let you speak answers instead of typing them. To get started, open **Audio settings** from the Account menu and enable voice input.
 
 Allow microphone access when your browser asks. Some classes and studies provide speech access through the lesson; others require a personal Google Speech key. If Audio settings asks for a key you do not have, ask your teacher or site support how speech is configured for your lesson.
 
-Once enabled, select a practice lesson and speak your answer clearly when each question appears. The system will process your audio, tell you whether you were correct, and automatically move to the next question. For best results, speak clearly at a normal pace in a quiet environment, and make sure your microphone is working and allowed in your browser.
-
->  **For Teachers:** See the **[Audio & Speech Settings](Audio-and-Speech-Settings)** guide for detailed configuration options for speech recognition and text-to-speech in your lessons.
+When voice input is enabled for the lesson and current unit, speak your answer clearly at the question prompt. The lesson's response and feedback rules determine what happens next; a test may withhold correctness feedback. For best results, speak clearly at a normal pace in a quiet environment, and make sure your microphone is working and allowed in your browser.
 
 ## Help Page
 
 ![Student help page](images/screenshots/11-help.png)
 
-The Help page collects student-facing setup notes and links back to the wiki when you need more detail.
+Open **Help** for the instructions or support destination provided by your MoFaCTS site. Your teacher or site administrator chooses this content.
 
 ---
 
+## Make your own practice material
+
+You can create or upload lessons for your own practice using the shared authoring workflow. Start with the worked lesson package, then try it from your practice dashboard. [Create and test a lesson](Quick-Start-Content-Creation#create-and-test-a-lesson)
+
 ## See Also
 
+- [Blocks practice mode](Blocks-practice-mode)
 - [FAQ](FAQ) - Frequently asked questions
 - [Glossary](Glossary) - Canonical terminology
 - [Troubleshooting](Troubleshooting#students-and-teachers) - Help with signing in, lessons, audio, and progress

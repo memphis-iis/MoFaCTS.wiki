@@ -1,46 +1,29 @@
 # AutoTutor Sessions
 
-**Last Updated:** 2026-11-10 | **For:** Teachers, content authors, experimenters, and researchers | **Level:** Advanced
+AutoTutor dialogue in MoFaCTS uses SPARC documents and runtime-owned instructional productions. Authors define the intended knowledge and misconceptions, choose an instructional policy, and configure access to an OpenRouter model. The general [SPARC project concepts](SPARC) apply beyond this dialogue mode.
 
-Audience: Advanced authors and researchers. AutoTutor sessions require structured content authoring, an OpenRouter model configuration, and study/privacy review before learner use.
+## Prepare a dialogue lesson
+
+Start with the shared [lesson creation workflow](Quick-Start-Content-Creation#create-and-test-a-lesson), then configure a `sparcsession` unit to select its authored SPARC page. The document uses the `sparc` engine and the `sparc-autotutor-v1` instructional adapter. [SPARC pages in a stimulus file](Stimulus-files-(content)#sparc-pages) explains the package structure; [TutorScript instructional control](Introduction-to-TutorScript#autotutor-instructional-control) defines the adapter and policies.
+
+Choose the controller to suit the study or lesson. Categorized instruction supports automatic move selection and student selection. Progressive scaffolding supplies a separate supported policy. Define the expectation and misconception rubric before generating instruction, and test both successful answers and plausible errors with the resulting lesson.
 
 ## Categorized dialogue targets
 
-Use the [SPARC knowledge component categories](SPARC#knowledge-component-categories) when authoring a categorized dialogue package. Set `category` on each entry in `autoTutorTargets.expectations` and `autoTutorTargets.misconceptions`. Use `fact`, `model`, `rule`, `fact-model`, `fact-rule`, `model-rule`, or `fact-model-rule`. Upload validation reports a missing or invalid category against the affected target. For an expectation, classify what the learner should know. For a misconception, classify the knowledge that corrects it. The tutor uses the authored category throughout instruction.
+Each entry in `autoTutorTargets.expectations` and `autoTutorTargets.misconceptions` requires a `category`: `fact`, `model`, `rule`, `fact-model`, `fact-rule`, `model-rule`, or `fact-model-rule`. Upload validation identifies a missing or invalid category on the affected target.
 
-## Student-selected SPARC move menu
+For an expectation, classify what the learner should know. For a misconception, classify the knowledge that corrects it. Use the conceptual definitions and examples in [Knowledge component categories](SPARC#knowledge-component-categories); the tutor retains that authored category throughout instruction.
 
-The student-selected condition presents three compact columns: KC, move, and question
-type. **Same KC** is selected initially; **Next KC** is the alternative. Neither the
-move nor question type has a default. Choose Next KC first if you want to change
-targets: selecting both a move and question type immediately begins that move on
-the selected KC, without another confirmation or menu.
+The [SPARC instructional cycle](SPARC-Instructional-Cycle-Specification) explains target progression, the assistance values of different moves, assessment evidence, and reusable instruction. Use it to understand the experimental contrast between automatic and student choice. The learner's actual menu and response controls are documented in [Learning with a SPARC tutor](Student-Overview#learning-with-a-sparc-tutor).
 
-The move labels are **Question (Q)**, **Explain + Q**, **Explain + support + Q**, and
-**Explain + visual + Q**. Question types are **Text answer**, **Fill in the blank**,
-**Multiple choice**, and **True / false**. Each column permits one choice. Other
-choices in that column look subdued but remain clickable until generation starts.
-The menu uses the active application theme and shrinks proportionally when needed
-to fit a phone screen without wrapping its labels. Accepted choices and generated
-components retain their existing retry and resume behavior.
+## Orient learners and test the lesson
 
-Past choices appear as a compact, read-only row showing only the selected KC,
-move, and question type, using the same labels as the active menu. Existing
-history is reconstructed without rewriting learner records. The row has no
-outer selection outline, and the first history row is kept clear of the floating
-Progress control when the two would overlap on a narrow screen.
+Set `unit.sparcsession.orientationMode` to control KC/progress headings and transition bridges: `full` is the default, with `headings` and `off` available. Use the [orientation field reference](Content-Creation-Reference-Tables#sparc-turn-orientation) for the configuration example and saved-turn behavior.
 
-Multiple-choice and true/false answer buttons use compact padding. A clicked
-answer stays marked in the original question and is not repeated as a learner
-chat message, including after reload. Typed and fill-in answers still appear as
-learner messages. Saved answer evidence and scoring are unchanged.
+Check that the selected page loads, the intended controller is active, targets and categories are correct, responses save, and the lesson can resume after interruption. Review model credentials and the study's consent and data-handling requirements before use with participants. [Researcher Guide](Researcher-Guide#consent-and-privacy)
 
-## Supported AutoTutor instruction
+## Unsupported standalone packages
 
-Current AutoTutor dialogue runs through `sparcsession`, the `sparc` engine, and the `sparc-autotutor-v1` instructional adapter. Use [Introduction to TutorScript](Introduction-to-TutorScript#autotutor-instructional-control) and [SPARC Instructional Cycle Specification](SPARC-Instructional-Cycle-Specification) for supported authoring and runtime behavior.
+The standalone `autotutorsession` selector is unsupported. Upload and launch reject it; the application does not translate it into a SPARC lesson. Reauthor the lesson using the supported document and adapter contracts.
 
-For categorized SPARC lessons, `unit.sparcsession.orientationMode` controls KC/progress headings and transition bridges: `full` (default), `headings`, or `off`. Saved turns retain their accepted mode when this setting changes. See the [TDF field reference and configuration example](Content-Creation-Reference-Tables#sparc-turn-orientation).
-
-The original standalone `autotutorsession` engine, deterministic planner/state machine, and dedicated chat surface have been removed. Upload and launch reject that selector; it is never translated automatically into SPARC.
-
-Learner histories, model state, assignments, and saved SPARC decisions are retained. Historical analytics and exports can still interpret old AutoTutor records. There is no data migration or implicit content conversion.
+Retained AutoTutor records remain available to historical analytics and exports. This compatibility does not convert an old lesson or migrate its content. Existing SPARC histories, model state, assignments, and accepted instructional decisions remain attached to their own lesson identities.
