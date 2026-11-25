@@ -1,21 +1,17 @@
 # MoFaCTS Trial Types Reference
 
-Trial types control presentation, response and feedback. The current runtime supports `s`, `d`, `t`, `h`, `m` and `n`. Assessment units use a fixed authored schedule; learning units choose study, drill or test trials through their learning model. A unit's title does not determine its trial type.
+Trial types control presentation and feedback. Use `s`, `d`, `t`, and `h` when authoring assessment schedules. Learning units normally choose study or drill based on the model and delivery settings. A unit's trial behavior comes from its configuration, regardless of its title.
 
 ## Types and feedback
 
 | Code | Type | Learner behavior | Answer feedback |
 | --- | --- | --- | --- |
-| `s` | Study | Read the question and displayed answer; advance after the study timer. | The answer is visible during study. |
+| `s` | Study | Read the question and displayed answer. The configured study interval advances the trial. | The answer is visible during study. |
 | `d` | Drill | Type or select an answer. | Correct answers use `correctprompt`; incorrect answers/timeouts use `reviewstudy`. |
 | `t` | Test | Submit an answer in the authored input mode. | No answer-feedback phase. |
-| `h` | Button test | Select a button answer. | No answer-feedback phase. |
-| `m` | Mandatory correction | After an incorrect answer, enter the displayed correct answer before continuing. | Uses the force-correction stage. |
-| `n` | Timed correction | After an incorrect answer, enter the correct answer or wait for `forcecorrecttimeout`. | Uses the force-correction stage with a time limit. |
+| `h` | Button test | Use the schedule input-method code `b` with `h` for a button-choice test. | No answer-feedback phase. |
 
-Durations are milliseconds. Zero `correctprompt` or `reviewstudy` skips that outcome's ordinary feedback phase. Tests `t` and `h` show no answer feedback even if these durations are positive. Study uses `purestudy`. There are no separate correct/incorrect feedback visibility switches. History leaves feedback text and type empty when no answer-feedback phase occurs.
-
-`m` requires a matching correction; `n` also accepts a matching correction but can leave that stage after its timeout. `forceCorrectPrompt` supplies the correction instruction, not a separate question answer or scoring rule. A wrong mandatory correction does not advance. Authors should verify the intended correction flow with their actual lesson settings.
+Durations are in milliseconds. Zero `correctprompt` or `reviewstudy` skips that outcome's drill feedback phase. Tests `t` and `h` bypass answer feedback even when these durations are positive. Study uses `purestudy`. History leaves feedback text and type empty when no answer-feedback phase occurs.
 
 ## Assessment schedule entries
 
@@ -25,7 +21,7 @@ An entry has four comma-separated fields:
 stimulusIndex,inputMethod,trialType,location
 ```
 
-The first field selects the zero-based stimulus within the cluster (or the supported random choice marker); `location` positions it relative to the template start. The input method is `b` for buttons or `f` for typed input. It is separate from the trial type. In particular, `f` is not a fast-study trial code. The old trial codes `i` and `f` are unsupported.
+The first field selects the zero-based stimulus within the cluster or uses `r` with [assessment random choices](assessmentsession-(assessment-units)#field-reference-assessmentsession). The `location` positions it relative to the template start. Input method `b` requests buttons. Use `f` for typed input and omit unit-level buttons and stimulus-level choices. The old trial-type codes `i` and `f` are unsupported.
 
 ```text
 0,f,d,0
@@ -35,28 +31,29 @@ The first field selects the zero-based stimulus within the cluster (or the suppo
 
 These entries illustrate drill, button test and typed test. Put them inside the assessment group's template structure; they are not a complete TDF. Prepared transitions and resume retain the authored input method, including a button-mode study introduction with one answer.
 
-The lesson editor changes the TDF. Course assignment tools select uploaded lessons; they do not redefine trial logic. Download and edit the owning package, then review the update confirmation before applying it. See [Assessment Sessions](assessmentsession-(assessment-units)) for offsets, group positions and schedule generation.
+The assessment scheduler also accepts `z` in the third field. It chooses study with probability 0.1 and drill otherwise when building the schedule. The saved schedule records the resulting `s` or `d` for resumption and export.
+
+Edit trial logic in the owning package. [Updating content with existing attempts](Quick-Start-Content-Creation#updating-content-that-has-existing-attempts)
 
 ## Correction settings
 
-Configure the correction instruction and timeout through `forceCorrectPrompt` and `forcecorrecttimeout`; `forceCorrection` can also request correction where the feedback flow permits it. Their defaults and the ordinary study/feedback durations are defined in [Delivery Settings](Content-Creation-Reference-Tables#timing-scheduling-and-answer-controls).
+To require a correction, use a drill trial `d`, set `forceCorrection` to true, and set a positive `reviewstudy` duration. After incorrect feedback the learner enters the current correct answer. The correction check trims leading and trailing spaces and ignores case. A wrong correction keeps the prompt open. Set `forceCorrectPrompt` to customize its instruction. The learner can still leave the lesson.
 
-There is no current trial-type contract that enables a Help button specifically for `t` or an instructional-test code. Use the lesson's actual authored instructional content and supported controls.
+The runtime recognizes the older `m` (mandatory correction) and `n` (timed correction) codes. Both bypass the feedback phase in the current card runtime, so neither reaches the correction prompt. This also leaves `forcecorrecttimeout` without an active timed correction path. Use the drill configuration above when the study requires a correction. [Delivery settings](Content-Creation-Reference-Tables#timing-scheduling-and-answer-controls)
 
 ## Sequence examples
 
-These examples describe pedagogical order, not complete schedule templates:
+Use these as sequences when defining a schedule:
 
 - Initial learning: `s → s → d → d → t`.
 - Spaced review: `s → d → t → s → t`.
-- Correction practice: `s → n → d → m → t`.
-- Mastery practice: `s → d → m → m → t`.
+- Practice with correction: `s → d → d → t`, with the drill correction settings above.
 
 ## Timer Behavior
 
 Use the [runtime timer contract](Content-Creation-Reference-Tables#runtime-timer-contract) to configure the presentation and response window, including audio and activity resets. For historical data, first identify the collection build using [Timer Behavior Depends on the Collection Build](Data-Output#timer-behavior-depends-on-the-collection-build).
 
-An internal trial type such as `t` is not determined by the unit's label: a unit named `Posttest` can contain drill-style trials. Exported `0`/`-1` timing sentinel values and study-only rows require type-specific interpretation. See [Interpreting Trial Timing](Data-Output#interpreting-trial-timing) for timestamp origins, no-input substitutions, and duration formulas.
+Exported `0` and `-1` timing sentinels and study-only rows require type-specific interpretation. [Interpreting trial timing](Data-Output#interpreting-trial-timing)
 
 ---
 

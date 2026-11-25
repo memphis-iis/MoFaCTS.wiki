@@ -34,13 +34,34 @@ In the visual editor, select **Simulation** from the palette, enter its label, e
 }
 ```
 
-Paths are first-discovery addresses, not continuously updated array positions. Each address has exactly one structural `path` or supplied `tandem` name. Validate it against the pinned build's catalog. Object identity is a session-local ID; array positions are descriptive paths and must not identify dynamic components. Missing, ambiguous, unsupported, or incomplete required evidence stops the attempt. Required values must have observed notification coverage; initial-only fields are rejected.
+Use a build ID of 1 to 160 lowercase letters, digits, periods, or hyphens. Give each binding a unique name of 1 to 64 letters, digits, or underscores starting with a letter. The `previous_` prefix and system-supplied event slot names are reserved.
+
+Choose either a structural `path` or a `tandem` name, up to 1,000 characters. Validate it against the pinned build's catalog. Structural paths describe the first discovery location. Dynamic components use session-local object IDs. Required values need observed notification coverage. Missing, ambiguous, unsupported, or incomplete required evidence stops the attempt.
 
 The supported projections are `value` for scalar properties, `count` for collection size, and `any-nonzero` for an explicitly named numeric `memberProperty` of collection members. `any-nonzero` uses an absolute numerical tolerance of `1e-8`. The circuit activity uses `currentProperty`. These are declarative projections over the common catalog and snapshots; there is no circuit-specific collector.
 
 Bindings become slots in an `interface-event` fact with `eventType: "simulation-observation"`. Author conditions and effects in the existing `productionRules` DSL. The host evaluates settled frame checkpoints in order after ordered browser receipt, independently of research storage. It does not turn observations into answer submissions or KC/model updates. Those require explicitly authored effects. This pilot uses static authored rules and does not support an AutoTutor/LLM-driven simulation policy.
 
 Guard completed tasks with persistent SPARC state. The example activities set `simulation.completed` and require it before the learner selects **Done**. Repeated observations cannot repeatedly award task completion. Completed work and prior instructional history survive reload; the physical simulation state does not.
+
+### Record selected activity
+
+Bind the observed values and use one `history-event` effect per rule to record a meaningful action. Its `selection` and `action` are expressions. Its `input` can be an expression or a text template with single-brace variable names. Optional expressions supply `outcome` (default `unknown`) and `values`. Use `endsAttempt: true` for a rule that ends the attempt.
+
+```json
+{
+  "type": "history-event",
+  "selection": { "type": "literal", "value": "Wood block" },
+  "action": { "type": "literal", "value": "Adjust volume" },
+  "input": "Volume {previous_volume} → {volume} m³"
+}
+```
+
+Bind `previous_volume` and `volume` before using this effect. Binding `label` and `unit` values may each be at most 120 characters and follow selected values into the export. Use the model's units. Density represents volume in m³ even when the slider shows liters.
+
+An observation fact includes assigned binding names, `previous_<name>`, `simulationEvent`, `interactionBinding`, and `changeCount`. Event names are `observation`, `interaction-completed`, `interaction-cancelled`, `reset`, `collection-added`, and `collection-removed`. Collection events preserve member identities and transition counts. Reset emits its own activity and suppresses reset-induced removals. Shared framework property links supply the provenance for completed control interactions. A property or topology change alone remains an observation. Older Reset All callbacks without input provenance also remain observations.
+
+After reload, an action can refer to evidence labeled `last-recorded-state-after-reload`. The learner starts a new simulation instance explicitly. If a page contains multiple simulation nodes, associate actions explicitly with the intended simulation. The host can infer an association only for an unambiguous single simulation. [Simulation exports and research traces](Data-Output#simulation-activity-in-ordinary-history)
 
 ## Builds and ordinary ZIP upload
 
@@ -56,11 +77,11 @@ node tools/phet-pilot/verify-activities.cjs 'C:/dev/mofacts_config/SPARC PhET Pi
 
 The canonical directory `C:/dev/mofacts_config/SPARC PhET Pilot/` contains the editable lesson JSON and each simulation HTML, catalog, source archive and notices. Three individual upload ZIPs are written at the config repository root: `SPARC PhET density.zip`, `SPARC PhET pendulum-lab.zip`, and `SPARC PhET circuit-construction-kit-dc.zip`. The combined `SPARC PhET Pilot.zip` contains all three. These are normal lesson packages.
 
-The uploader recognizes JSON attachments separately from TDF and stimulus JSON, verifies packaged HTML/catalog hashes and required observed addresses before content persistence, and resolves filenames only against assets written by that upload in the lesson stimulus set. It stores application-relative immutable asset IDs, preserving launch query parameters. Telemetry authorization checks the exact page/node/build in the authorized lesson rather than a global build registry. No simulation server, custom domain or per-lesson settings are required.
+The uploader recognizes JSON attachments separately from TDF and stimulus JSON. Before content persistence, it checks the referenced file hashes, catalog identity, and observation coverage. Per-file limits are 64 MiB for simulation HTML, 8 MiB for the catalog, and 512 MiB for any other declared simulation dependency, within the applicable package limits. The uploader resolves names within the uploaded lesson's stimulus set and stores application-relative immutable asset IDs with the launch query intact. Telemetry authorization checks the page, node, and build in the authorized lesson. The package runs through the ordinary MoFaCTS installation.
 
 The existing asset route serves simulation HTML with HTTP CSP `sandbox allow-scripts`, a restricted resource policy and `frame-ancestors self`; the iframe also grants scripts only. Its effective browser origin is unique and opaque even though bytes come from ordinary application storage. It cannot access the parent DOM, application local storage or authenticated APIs. Both filesystem and S3 asset delivery apply this policy; ordinary assets retain their delivery behavior. The host validates exact source window, origin `null`, protocol, build and unpredictable attempt identity. Sending to an opaque iframe requires target origin `*`; the window/attempt checks remain mandatory. The child accepts initialization only from its actual parent and the embedding origin derived from browser-provided origin-only referrer metadata. This removes hard-coded deployment origins without exposing learner identity.
 
-Import the ZIP under the intended author/admin account through **Content → Upload MoFaCTS Package**, then launch the new activities from Practice. They demonstrate:
+[Upload the ZIP](Quick-Start-Content-Creation#step-4-upload-the-package) under the intended owner account, then launch the new activities from **Practice**.
 
 | Activity | Instructional condition |
 | --- | --- |
@@ -88,7 +109,7 @@ Research-only coalescing starts a 100 ms window for each pending storage group. 
 
 The shared monitor uses an explicit version-1 registration contract for properties, emitters and observable collections. Shared framework constructors supply kind, exact notification source, public value reader and collection child handles. Rendering/instrumentation exclusions use registered constructor identities. Private-field lookalikes never gain observed coverage. The declaration in `packages/phet-monitor/registration-contract.d.ts` is identical across the three adapted builds; release manifests record its hash. Framework adapters preserve startup capture, collection identity, disposal and the independent reactive SPARC/research paths. No simulation model is patched and no polling mode is introduced.
 
-The server streams ZIP entries into an owned temporary directory, hashing each entry during extraction. Only authored JSON is retained in memory. Limits are 10,000 entries, 512 MiB per binary entry, 64 MiB per JSON entry and total authored JSON, and 2 GiB total expanded bytes. Simulation HTML/catalog/source bounds remain 64/8/512 MiB. The upload workflow disposes staging on preflight confirmation, success and failure; repair uses the same lifetime contract. Source archives and notices remain intact.
+The server streams ZIP entries into a temporary directory and hashes each entry during extraction. Parsed TDF and stimulus objects remain in memory for validation. See the [shared ZIP validation limits](Quick-Start-Content-Creation#zip-validation-limits). Upload and repair clear staging after preflight, success or failure. Saved packages retain the source archives and notices.
 
 Each simulation dependency is uploaded only to the stimulus-set scopes that declare it. A shared dependency accumulates its declaring scopes. The combined three-simulation package has four dependencies per simulation—HTML, catalog, source archive and notices—for 12 extracted media records. These upload rules do not rewrite assets in already saved lessons.
 

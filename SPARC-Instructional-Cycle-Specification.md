@@ -1,20 +1,22 @@
 # SPARC Instructional Cycle
 
-A categorized SPARC lesson starts with an expectation, presents instruction, assesses the learner's answer, and chooses what to teach next. The agent and student conditions share the same targets, response formats, and assessment rules. They differ in who chooses the instructional move. For the seven KLI categories, see [Knowledge component categories](SPARC#knowledge-component-categories).
+A categorized SPARC lesson starts with an expectation, presents instruction, assesses the learner's answer, and chooses what to teach next. The agent and student policies share target categories, response formats, and assessment rules. The agent selects an eligible move. The student chooses from the menu. [Knowledge component categories](SPARC#knowledge-component-categories)
 
 [Target progression](#target-progression) · [Moves and assistance](#instructional-moves-and-assistance) · [Question design](#questions-and-instructional-support) · [Assessment](#assessment-and-feedback) · [Reusable instruction](#finding-reusable-instruction) · [Media](#images-and-video-passages) · [Access](#lesson-access)
 
 ## Target progression
 
-A categorized page requires one `dialogue.source.topic`. During upload, the server embeds expectation text with `google/gemini-embedding-001` and constructs its relationship graph. The first instruction or choice menu appears before any assessed learner turn.
+During upload, the server builds a relationship graph for the authored expectations. When they cover two or more distinct `clusterKC` identities, it embeds their text with `google/gemini-embedding-001` to compute the relationships. See [controller and policy](AutoTutor-Sessions#controller-and-policy) for lesson context and [OpenRouter configuration](AutoTutor-Sessions#openrouter-configuration) for credentials. The first instruction or choice menu appears before any assessed learner turn.
 
-Authors can set `unit.sparcsession.startingKC` to the exact expectation `clusterKC` identity. Upload then computes a maximum-weight Hamiltonian path through the complete graph, with that KC fixed first. There is no relationship cutoff. The HiGHS solver uses integer weights at six-decimal precision and adds subtour cuts until it proves an optimal path. It runs in a disposable server worker; a failed or unproved solve stops upload.
+With an [authored starting knowledge component](AutoTutor-Sessions#starting-knowledge-component), upload computes a maximum-weight Hamiltonian path through the complete graph, with that KC fixed first. There is no relationship cutoff. The HiGHS solver uses integer weights at six-decimal precision and adds subtour cuts until it proves an optimal path. It runs in a disposable server worker. A failed or unproved solve stops upload.
 
 The server saves `kcGraph.chain` facts keyed by starting KC. Different unit starts on the same page receive separate paths. Packages cannot supply `kcGraph.*` facts or relationship weights, and exports omit generated graph facts. The TDF setting is the authored start. An absent, incomplete, or mismatched generated chain is an error.
 
 During practice, the next target is the first KC on that path below the coverage criterion, normally 0.8. Incidental credit can therefore skip a KC already covered. An unfinished active cycle continues, and misconception repair has priority. Student next-KC navigation follows the chain. Resume reconstructs coverage from saved history and scans the same path while retaining accepted decisions.
 
 Without a configured start, the first target is the most central expectation, with stable target ID breaking ties. Subsequent automatic ranking combines frontier (0.5), coherence (0.3), and centrality (0.2), then subtracts remaining instructional need from that structural score. The preceding expectation is the relationship anchor, including when it has just met criterion. During a misconception interruption, the anchor remains the most recent KC from saved instruction. Active cycles and misconception priority still apply. The student's explicit next-KC choice follows authored-list order when no generated chain is configured.
+
+The [instructional-cycle figure](images/workflows/tutorscript-instructional-cycle.svg) traces an authored-start path and illustrates multiple-choice, cloze, and true/false turns. The answer panels repeat the full questions to make the submitted choices visible. [Download the figure as a PDF](images/workflows/tutorscript-instructional-cycle.pdf)
 
 ## Instructional moves and assistance
 
@@ -39,7 +41,7 @@ and Boltzmann selection probability
 
 The implementation subtracts the highest utility before exponentiation for numerical stability; this does not change the probabilities. `expectancyLogit` is the history-derived, floored learner estimate; assistance comes from the table. The inverse logit of their sum is the corresponding expected success probability. Selection temperature `T` is separate from LLM generation temperature. A lower positive temperature concentrates probability on the highest utility, while a higher temperature spreads it across alternatives. Exact utility ties receive equal probability, and zero temperature is rejected. The policy has no OET ramp or salience term.
 
-The `dynamic-instruction-agent-v2` policy compares eligible moves automatically. Under `dynamic-instruction-student-v2`, the student chooses composition and response format directly. The [worked production](AutoTutor-Prompt-Production-Rule) shows their exact conditions and effects. [TutorScript](Introduction-to-TutorScript#autotutor-instructional-control) also describes the separate progressive-scaffolding policy.
+The agent compares activations for one target. The student menu offers the four compositions and four response formats as separate choices, for 16 combinations. KC navigation is a separate choice. The authored policy determines who chooses the move for the session. The [worked production](AutoTutor-Prompt-Production-Rule) shows the exact conditions and effects for both policies.
 
 ### Interpreting the learner estimate
 
@@ -69,7 +71,7 @@ An isomorphic question varies the givens while preserving the relationship the l
 
 ## Assessment and feedback
 
-The categorized assessor considers the current KC, its three strongest graph neighbors, and up to four misconceptions ranked by embedding similarity. An active misconception remains within that budget. Progressive scaffolding instead evaluates the full authored rubric in one request.
+The categorized assessor considers up to four expectations, including the current KC and its strongest graph neighbors, plus up to four misconceptions ranked by embedding similarity. An active misconception remains within that budget. Progressive scaffolding evaluates the full authored rubric in one request.
 
 Coverage represents the fraction of minimum distinct substantive authored requirements demonstrated: 0 is none, 0.5 is half, and 1 is all. Requirements are weighted equally. A relation's participants, roles, and direction form one requirement; merely naming a participant does not partially establish an unresolved defining connection. Examples and restatements add no requirements. This is an explicit judgment rubric, not an empirically calibrated measurement scale.
 
@@ -85,15 +87,21 @@ Assessment requests include questions, learner answers, conversational feedback,
 
 Assessment is saved before credit is shown. In the agent condition, feedback and preparation of the next instruction may overlap, but the next instruction's completed display and persistence wait for saved feedback. Student choice menus follow feedback. The [developer persistence contract](Developer-Reference-Guide#durable-sparc-responses-and-assessments) explains atomic score/evidence writes and recovery.
 
+### When the lesson completes
+
+After an assessment, the categorized agent checks whether any eligible instructional candidates remain. The student policy checks whether any expectation remains below its goal or any misconception remains eligible. Both save the completion state and present pending feedback. The progressive scaffolding turn limit does not end a categorized lesson. Use the completion evidence for the configured policy when interpreting a session.
+
 ## Conversation and progress
 
 The student guide explains [SPARC responses, choices, feedback colors, progress, and recovery](Student-Overview#learning-with-a-sparc-tutor). Use that shared guide when preparing learners.
 
-Authors control KC headings and transition bridges through [turn orientation](Content-Creation-Reference-Tables#sparc-turn-orientation). Orientation provides navigation context and does not contribute assessment evidence or alter target selection, scoring, or advancement.
+Authors control KC headings and transition bridges through [turn orientation](AutoTutor-Sessions#sparc-turn-orientation). Orientation uses the accepted decision and saved coverage to supply navigation context. Its outputs describe presentation and orientation state.
 
 ## Saving answers and resuming a lesson
 
 Accepted responses, assessments, decisions, and generated components are saved at distinct checkpoints. Resume reuses accepted work and completes missing work under the same identities. This guarantee starts when the server stores a submission; it does not cover unsubmitted typing or a request that never reached the server. See the [student recovery instructions](Student-Overview#returning-after-an-interruption) and [developer persistence contract](Developer-Reference-Guide#durable-sparc-responses-and-assessments) for their respective workflows.
+
+After an administrator revises a component, a new lookup can use the current catalog content. A turn with saved text or choices replays those saved values. A saved figure reference loads the current raster for that asset ID, including an in-place replacement. If an interrupted turn has an accepted library decision but has not saved its presentation, recovery checks that the current content still matches the accepted version. A text change can stop that recovery with a saved-content error. When a saved turn's component has been deleted, its slot displays **Administrative removal**. The learner's history and model values are retained. [Library curation](Admin-Reference#shared-instructional-content-library)
 
 ## Composing and saving instruction
 
@@ -101,7 +109,7 @@ Explanation and requested support are composed together in one structured AI res
 
 The library stores the result as one matched `instruction`: `text` contains its explanation and optional `support` contains companion text, heading, and media reference. Replaying a saved instruction preserves that pairing. [Composition checkpoints](Developer-Reference-Guide#instruction-composition-checkpoints) describe how interrupted generation retains completed work.
 
-The [learner profile](Profile-and-Account-Menu#learning-profile) and [teacher persona](Content-Creation-Reference-Tables#teacher-persona) guide wording and examples. The assessor and move-selection rules receive neither persona.
+The [learner profile](Profile-and-Account-Menu#learning-profile) and [teacher persona](AutoTutor-Sessions#teacher-persona) guide wording and examples. The assessor and move-selection rules receive neither persona.
 
 ## Finding reusable instruction
 
@@ -120,7 +128,7 @@ Reading level, language, support/composition labels, and personas do not indepen
 
 The browser ranks compatible text candidates by similarity, breaking ties by entry ID. The server checks content and the required medium in score order. Removed, incomplete, or incompatible candidates yield to the next qualifying candidate. Generation begins after eligible matches are exhausted. A service failure interrupts the turn.
 
-Visual search takes one local maximum across compatible images and videos after the brief is available. Requested image language is descriptive; a video's cataloged language is likewise not an independent eligibility filter. A question previously seen by the learner remains eligible on a later turn. Feedback retrieval includes the answered question and learner answer.
+Visual search takes one local maximum across compatible images and videos after the brief is available. Requested image and cataloged video languages remain descriptive. Feedback retrieval includes the answered question and learner answer.
 
 See [Shared instructional content library](Admin-Reference#shared-instructional-content-library) for inspection and curation, and [search and publication](Developer-Reference-Guide#instruction-library-search-and-publication) for browser indexes, publication, and decision persistence.
 
@@ -130,14 +138,12 @@ Image generation uses the configured SPARC image boundary: GPT-6.1 Sol (`openai/
 
 New image searches use compatible Sunburst entries. Previously saved images and accepted learner decisions remain readable. The actual returned resource grounds instruction and the question; a video transcript cannot establish unseen visual details. An interrupted image request retains its saved brief. The lesson-authorized resolver shares the authenticated OpenRouter rate limit.
 
-Instruction uses the prepared video catalog; it does not perform live video search, transcript segmentation, visual inspection, or frame analysis. Private incomplete supported prompts retain their image-only behavior. Administrators prepare assets using the [video catalog workflow](Admin-Reference#preparing-a-video-catalog).
+Instruction uses the prepared video catalog; it does not perform live video search, transcript segmentation, visual inspection, or frame analysis. Administrators prepare assets using the [video catalog workflow](Admin-Reference#preparing-a-video-catalog).
 
-The player presents the stored interval with native controls and captions. A playback failure appears inline. Administrative deletion prevents reuse and shows **Administrative removal** when saved content is reopened, while retaining the learner's records.
+The player presents the stored interval with native controls and captions. A playback failure appears inline. See [Saving answers and resuming a lesson](#saving-answers-and-resuming-a-lesson) for the effects of later catalog changes.
 
 ## Lesson access
 
-Both dynamic-instruction policies require server-verified lesson access through enrollment, released assignments, experiment membership, or authorized demo access. Course execution carries its durable assignment context. Authentication, a client policy label, or a retained history row alone does not authorize execution. Administrators can test authored lessons.
+Authorized learners can use either authored dynamic-instruction policy. Lesson access can come from ownership, explicit sharing, public visibility, a released assignment with its course context, a bound study, or a valid demo session. The server checks access for provider calls, retrieval, own-history writes, and component and media reads. It can resolve the lesson's credentials before any learner history exists.
 
-Runtime provider calls, own-history writes, retrieval, components, and media reads enforce that access. Editing, curation, deletion, server credentials, unrelated private assets, and other learners' records retain their separate ownership or administrative restrictions. The server resolves lesson credentials even for a fresh session without prior history.
-
-Automatic demos and directly provisioned participants in server-marked demo lessons expire after 24 hours and share a limit of 60 AI calls per hour per account and IP. Ordinary enrolled learners are not demo accounts.
+Editing, curation, deletion, server credentials, unrelated private assets, and other learners' records have their own ownership or administrative restrictions. The [public demo account contract](Public-Demos#launch-and-account-contract) covers demo expiry and provider request limits.

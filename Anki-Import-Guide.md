@@ -4,28 +4,23 @@ Convert an existing Anki deck, review its field and media mapping, and save it a
 
 ## What This Does
 
-The wizard converts an Anki `.apkg` deck into a MoFaCTS package (`.zip`) containing:
-
-1. TDF file(s)
-2. stimulus JSON file(s)
-3. referenced media files
-
-You can then download the package or upload it directly into MoFaCTS.
+The wizard reads an Anki `.apkg` in your browser and builds a MoFaCTS ZIP with a TDF and stimulus file for each mapped lesson, plus referenced media. You can download the new ZIP or send it to the standard upload workflow.
 
 ## Before You Start
 
-- use the **Content Manager** page
-- keep the deck file local
-- ensure the deck has stable prompt and response fields
-- prefer embedded media references over remote links
+- Sign in and open **Content**.
+- Have a complete local deck export and identify the note fields that will become prompts and answers.
+- Include referenced media in the export. Use the [package limits](Quick-Start-Content-Creation#import-formats-and-media) when preparing a large import.
 
 ## Default Workflow
 
-Open **Content Manager** -> **Import from Anki (.apkg)** -> **Configure Anki Import**.
+Open **Content**, choose **Import from Anki (.apkg)**, and select **Configure Anki Import**.
 
-### Step 1: Upload
+<a id="step-1-upload"></a>
 
-Select a `.apkg` file. The wizard reads legacy exports with `collection.anki21` or `collection.anki2`, and modern Anki exports with compressed `collection.anki21b` plus compressed media maps.
+### Step 1: Select and analyze the deck
+
+Select the `.apkg` file and analyze it in the wizard. Legacy exports use `collection.anki21` or `collection.anki2` and a JSON media map. For the modern format, keep `collection.anki21b` and the Zstandard-compressed media map together in the original archive.
 
 ### Step 2: Setup
 
@@ -36,13 +31,17 @@ Review:
 - detected field types
 - sample previews
 
+The importer selects the note type with the most notes and uses its raw fields. It creates one item per included note. Export each note type separately if you need all of them. Review cloze and other template-dependent notes carefully because the converter reads their underlying fields.
+
 For each generated TDF:
 
 1. set the TDF name
 2. select the prompt field
 3. select the response field
-4. optionally limit the source notes with zero-based ranges like `0-999` or `0-499 1000-1499`
+4. optionally limit the selected note type with zero-based ranges such as `0-999` or `0-499 1000-1499`. The importer orders notes by ID before applying the ranges.
 5. make sure prompt and response are different fields
+
+Choose a response field with the text you expect the learner to type. If the chosen field supplies only an image or audio file, the converter can use its filename as the response string. Review and replace it with an intended answer during draft editing.
 
 ### Step 3: Edit Draft
 
@@ -62,7 +61,7 @@ Generate the package, then either:
 - download the package for manual handling
 - upload it to MoFaCTS immediately
 
-MoFaCTS assigns new lesson IDs to new imports. Updating existing content requires the IDs in its downloaded package; matching a filename alone does not identify an update. For an update, review the confirmation and proposed changes. Cancelling leaves the stored lesson in place. Follow the shared [package identity and upload procedure](Quick-Start-Content-Creation#step-4-upload-the-package) to distinguish an update from a new lesson.
+Review any update confirmation before proceeding. See [Package identity, copies, and updates](Quick-Start-Content-Creation#package-identity-copies-and-updates) for how the upload identifies a new or existing lesson.
 
 ### Step 5: Test and use the lesson
 
@@ -70,16 +69,11 @@ Check the imported prompts, responses, and media using [Test the lesson](Quick-S
 
 ## Data Handling and Limits
 
-- wizard analysis and conversion run client-side in the browser
-- final upload goes through the standard package pipeline
-- the wizard reads `.apkg` locally; persistent package storage accepts only the generated MoFaCTS `.zip`
-- non-teacher/admin users can be constrained by quota and size policies
-- very large drafts are edited through a windowed cluster view instead of rendering every generated item at once
-- large decks can be split during setup by applying note-range filters per generated TDF
+The generated ZIP is the saved output. Keep the original deck while editing and download the ZIP before leaving if you want to retain the converted lesson independently. For upload quotas and sizes, use the [shared package limits](Quick-Start-Content-Creation#import-formats-and-media). Use note ranges to split large imports without changing the source export.
 
 ## Media Handling Rules
 
-Converter resolves media from:
+The converter follows these media references:
 
 - `<img src="...">`
 - `[sound:filename]`
@@ -109,7 +103,7 @@ Multi-config generation bundles multiple such pairs into one package zip.
 
 ## Review the conversion
 
-Spot-check prompt/response mapping across the deck, including different note types, empty fields, and media cards. Review skipped counts and split large decks with note ranges if necessary. Confirm media in actual practice before assigning the lesson. Package upload and a successful conversion do not by themselves verify that the chosen fields form good questions.
+Spot-check the imported prompts and responses, including empty fields and media cards. Compare the result with the selected note type and review the skipped counts. Confirm prompts, answer scoring, and media in practice before assigning the lesson.
 
 ## Troubleshooting
 

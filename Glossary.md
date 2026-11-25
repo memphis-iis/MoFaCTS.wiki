@@ -6,11 +6,11 @@ This page is the canonical source for wiki terminology.
 
 | Term | Canonical Definition |
 |---|---|
-| Lesson | The learner-facing content item shown on the dashboard. In authoring/upload terms, a lesson is the uploaded **TDF package** (TDF + stimulus file + optional assets such as images/audio/video). |
-| TutorScript | JSON authoring language for lesson packages, including SPARC documents and production rules. |
-| SPARC document | Declarative instructional page with stable nodes, learner-action mappings, working-memory facts, and executable rules. |
-| Production rule | Conditions and optional tests over working-memory facts, followed by effects such as feedback, model practice, document changes, or an instructional decision. |
-| Knowledge component (KC) | Author-defined concept or skill identity used to group learning evidence. |
+| Lesson | The content a learner opens from the dashboard or a launch link. A package can contain more than one lesson or provide the conditions for a single study. [Package identity](Quick-Start-Content-Creation#package-identity-copies-and-updates) |
+| TutorScript | JSON language for instructional documents and productions. [TutorScript language reference](Introduction-to-TutorScript#language-reference) |
+| SPARC document | Declarative instructional page with stable nodes, learner-action mappings, working-memory facts, and executable rules. [Documents and identity](Introduction-to-TutorScript#documents-and-identity) |
+| Production rule | A teaching directive with fact conditions, optional tests, and effects. [Learner actions and production rules](Introduction-to-TutorScript#learner-actions-and-production-rules) |
+| Knowledge component (KC) | A piece of knowledge or skill that a learner can acquire and use. An authored identity groups evidence for that knowledge. [SPARC concepts](SPARC#knowledge-evidence-and-instruction) |
 | TDF | Tutor Definition File. JSON configuration that defines lesson structure and behavior (`tutor.setspec`, `tutor.unit`, `deliverySettings`, session objects, etc.). |
 | TDF package | The ZIP upload bundle containing at minimum a TDF and its referenced stimulus file, plus optional assets. |
 | Root TDF | The primary TDF entry for a lesson that can include randomized condition variants (sub-TDFs). |
@@ -26,8 +26,8 @@ This page is the canonical source for wiki terminology.
 | Stim / stims | A single stimulus entry (`stim`) or the array of stimulus entries (`stims`) inside a cluster. A stim contains fields like `display` and `response`. |
 | Schedule | The generated per-student sequence of assessment trials produced from an `assessmentsession` template. |
 | Group template | In assessment sessions, the `conditiontemplatesbygroup` pattern that defines how clusters repeat and are positioned. |
-| AutoTutor dialogue | Current conversational instruction runs through `sparcsession` and the SPARC instructional adapter. The standalone `autotutorsession` selector is unsupported; retained records can still be interpreted through [Data Output](Data-Output). |
-| H5P historical records | Retained records from the removed H5P display runtime; new H5P authoring/upload/playback is unsupported. |
+| AutoTutor dialogue | Conversational instruction delivered through a SPARC lesson policy. [AutoTutor sessions](AutoTutor-Sessions) |
+| H5P historical records | Retained exports from an earlier trial display. [Interpreting retained H5P data](Data-Output#interpreting-retained-h5p-data) |
 | Condition-root export | A report/export scope that can include multiple related condition branches for a root lesson target. |
 | Unit template | A reusable unit definition stored in `setspec.unitTemplate`, commonly used by adaptive video logic. |
 
@@ -35,9 +35,8 @@ This page is the canonical source for wiki terminology.
 
 | Term | Canonical Definition |
 |---|---|
-| `deliverySettings` | Unified learner-runtime settings for timing, sequencing, feedback, answer controls, prompt presentation, and related lesson behavior. It can appear at `tutor.deliverySettings`, `tutor.unit[].deliverySettings`, and `tutor.setspec.unitTemplate[].deliverySettings`. |
+| `deliverySettings` | Settings for timing, sequencing, feedback, answer controls, and presentation. [Field scopes and defaults](Content-Creation-Reference-Tables#deliverysettings) |
 | Legacy delivery setting names | Older content and historical docs may use `deliveryparams` and `uiSettings`. New authoring should use `deliverySettings`. |
-| `d(x, y)` | Data-export helper notation meaning: use `x` if present; otherwise use explicit alternate value `y`. |
 
 ## Audio/API Flow Terms
 

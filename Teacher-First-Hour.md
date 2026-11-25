@@ -10,4 +10,4 @@ If you need your own material, follow the shared authoring procedure to create a
 
 Review practice totals, due dates, and each learner’s deadline exceptions in **Instructor Reporting**. [Instructor reporting](Class-Setup-and-Assignment-Workflow#instructor-reporting)
 
-For detailed trial records from a lesson you own, use **Data Download**. [Download trial data](Data-Output#overview)
+For detailed trial records from a lesson you own, open **Data**. [Choose what to download](Data-Output#choose-what-to-download)

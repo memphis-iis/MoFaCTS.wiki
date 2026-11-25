@@ -11,7 +11,7 @@ MoFaCTS uses the root `deploy/` Docker Compose workflow for image builds and dep
 | Build or qualify an application image | Root `Dockerfile`, `deploy/docker-compose.yml`, and CI |
 | Install a server or switch AWS traffic | [Remote Install](Remote-Install); image deployment, Apache/TLS, and explicit cutover |
 | Configure authentication, mail, and providers | [Settings Reference](Settings-json-Reference) and private env files |
-| Maintain backups and inspect security evidence | [Admin Reference](Admin-Reference), [Security Audit Operations](Security-Audit-Operations), and `deploy/README.md` |
+| Maintain backups and inspect security evidence | [Host backup and recovery](#host-backup-and-recovery), [Backup archives](Admin-Reference#backup-archives), and [Security Audit Operations](Security-Audit-Operations) |
 
 ## Runtime contract
 
@@ -31,7 +31,7 @@ The server validates the replica-set connection and strict Change Streams driver
 
 ## Prepare configuration
 
-Start from `deploy/.env.self-hosted.example` and `deploy/settings.self-hosted.example.json`. Replace placeholders, select the exact image tag/revision, configure an authenticated app-user `MONGO_URL` with the database and replica-set parameters, and set the private mount paths. Do not substitute the local env template for the production configuration.
+Create private files from `deploy/.env.self-hosted.example` and `deploy/settings.self-hosted.example.json`. Select the intended image and public `ROOT_URL`. Set the root and application MongoDB credentials and use the application's authenticated `MONGO_URL` with `authSource=MoFACT-meteor3&replicaSet=mofacts-rs`. URL-encode credentials in that URL. Configure the Redis password, private replica-set keyfile, backup path and settings/env mounts. Set the audit-ingest secret when using the [security report receiver](Security-Audit-Operations#acquire-store-and-recover-evidence). The env template identifies each mount. [Settings reference](Settings-json-Reference#where-settings-are-used)
 
 For an existing database, stop writers, verify a restorable backup, and use the documented standalone-to-replica-set maintenance procedure. Reusing a volume is not evidence that credentials, replica state, or indexes are correct. Review existing-data recovery separately from empty-install startup.
 
@@ -60,9 +60,13 @@ Use an immutable release reference and retain the prior reference for rollback. 
 
 The local watcher is local verification. It does not establish image compatibility, successful staging delivery, production deployment, or release acceptance. A recorded staging result applies only to its revision, environment, and checks; partial acceptance retains its stated limits.
 
+## Host backup and recovery
+
+Use the self-hosted backup procedure for database-scoped users and roles, private configuration, and the host's dynamic assets. From `deploy/` on the host, the backup script takes a destination directory. The restore script takes that directory and requires `CONFIRM_DESTRUCTIVE_RESTORE=restore-overwrite`. Stop writers, verify a recoverable source and target, and follow the maintained commands and post-restore checks. [Self-hosted backup and restore](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/deployment/backup-restore.md#shell-operator-runbook)
+
 ## Troubleshooting and operation
 
-Use [Troubleshooting](Troubleshooting) for settings, database, proxy, and startup symptoms. Read readiness errors at the owning boundary rather than changing database names or runtime modes to bypass validation. Use [Remote Install](Remote-Install) for the detailed Apache/TLS and Elastic IP sequence, and the repository's deployment scripts for backup/restore and runtime maintenance.
+Use [Troubleshooting](Troubleshooting) for settings, database, proxy, and startup symptoms. Resolve readiness errors at the owning configuration or service. Use [Remote Install](Remote-Install) for the Apache/TLS and Elastic IP sequence.
 
 ### Simulation asset response policy
 

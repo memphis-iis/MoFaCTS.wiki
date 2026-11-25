@@ -6,7 +6,7 @@ For researchers and other content authors configuring lesson audio. Learners can
 
 ## Overview
 
-The tables below summarize the JSON fields that control speech recognition (SR) and text-to-speech (TTS) behavior in TDF files. API keys, language, voice, and learner-audio defaults live in `tutor.setspec`; units can override whether SR is enabled and which TTS mode is used; card-delivery timing lives in `deliverySettings`.
+Use these TDF fields to configure speech recognition (SR) and text-to-speech (TTS). API keys, language, voice, and authored audio defaults live in `tutor.setspec`. Units can override microphone eligibility and prompt mode. Card timing uses `deliverySettings`.
 
 ![Audio Settings page](images/screenshots/10-audio-settings.png)
 
@@ -22,40 +22,39 @@ The lesson's headphones and microphone indicators reflect the effective audio se
 
 ## Speech Recognition (Microphone Input)
 
-| Setting | Location | Options | Default | Description |
-|---------|----------|---------|---------|-------------|
-| `speechAPIKey` | `setspec` | Google Cloud Speech API key | _unset_ | Optional lesson credential. Speech recognition requires an authorized lesson, personal, or administrator key; see [API key usage](#api-key-usage). |
-| `audioInputEnabled` | `setspec` | `"true"` \| `"false"` | `"false"` | Enables SR for the lesson. Must be `"true"`; untagged lessons also require the learner's voice-input switch. Experiment-tagged lessons use authored settings automatically. |
-| `audioInputEnabled` | `unit` | `"true"` \| `"false"` | inherited | Overrides the lesson SR setting for this unit. Omitting it inherits `setspec.audioInputEnabled`. |
-| `audioInputSensitivity` | `setspec` | `20`-`80` (integer) | `60` in profile defaults | Microphone energy threshold presented on the profile slider. Higher values ignore quieter audio. |
-| `speechIgnoreOutOfGrammarResponses` | `setspec` | `"true"` \| `"false"` | `"true"` | When `"true"`, SR ignores transcripts that are not in the current answer set. Missing or blank values use the enabled default. |
-| `srfilterclose` | `setspec` | `"true"` \| `"false"` | `"true"` | Filters phonetically close non-target answers from the recognition grammar when a correct answer is being requested. Missing or blank values use the enabled default; invalid values are rejected. |
-| `speechOutOfGrammarFeedback` | `setspec` | string | `"Response not in answer set"` | Message shown when an out-of-grammar transcript is discarded. |
-| `autostopTranscriptionAttemptLimit` | `deliverySettings` | integer (count) | `3` | Maximum number of SR attempts before the system stops retrying transcription for the card. |
+Use the following fields in `tutor.setspec`.
+
+- `speechAPIKey` is an optional Google Cloud Speech credential. Speech requires an authorized lesson, personal, or administrator key. [API key usage](#api-key-usage)
+- `audioInputEnabled` accepts a Boolean or `"true"` / `"false"` and defaults to `false`. A unit can set the same field to override its inherited value. Ordinary practice also requires the learner's voice-input switch.
+- `audioInputSensitivity` is the approximate microphone energy threshold in dB. Supply an integer from `20` to `80` as a number or numeric string. The default is `60`. Authored audio uses this value. Ordinary practice uses the profile threshold or an explicit learner lesson override. Higher values ignore quieter audio.
+- `speechIgnoreOutOfGrammarResponses` discards transcripts outside the active answer set. Use a Boolean or `"true"` / `"false"`. A missing, null, or blank runtime value uses `true`.
+- `srfilterclose` removes phonetically close non-target answers from the recognition grammar when a correct answer is being requested. Use a Boolean or `"true"` / `"false"`. A missing, null, or blank runtime value uses `true`. Unrecognized values produce an error.
+- `speechOutOfGrammarFeedback` supplies the message shown when the runtime discards an out-of-grammar transcript. Supply a text string or use the default localized message.
+
+An individual stimulus can set `speechHintExclusionList` to comma-separated phrases. If any normalized current answer matches an entry, the engine reports a transcription failure before calling the provider on that typed-answer path. Keep valid current answers out of the list. Use the lesson-level `srfilterclose` control when the goal is to remove close non-target responses from the grammar.
+
+[Audio-related delivery settings](Content-Creation-Reference-Tables#audio-related-delivery-settings) define the transcription attempt limit. Close-response matching checks the numbers in a transcript against the target before accepting a phonetic match. The spoken number-word normalization covers common English forms.
 
 ---
 
 ## Text-to-Speech & Audio Prompts
 
-The **Test Voice** control uses the free documentation samples for the ten offered
+The **Test Voice** control requests the public documentation samples for the ten offered
 `en-US-Standard-A` through `en-US-Standard-J` voices at
 `https://docs.cloud.google.com/text-to-speech/docs/audio/<voice>.wav`. It does not
 call paid synthesis or require a provider key. Starting another preview stops the
 previous one; leaving Audio Settings stops playback. Playback failures appear in
-the existing inline TTS status area in the interface language.
+the existing inline TTS status area in the interface language. [Google Cloud voice samples](https://docs.cloud.google.com/text-to-speech/docs/list-voices-and-types)
 
-| Setting | Location | Options | Default | Description |
-|---------|----------|---------|---------|-------------|
-| `textToSpeechAPIKey` | `setspec` | Google Cloud TTS key | _unset_ | Optional lesson credential. Google synthesis uses the configured authorized key; browser speech is available when no provider key is configured. |
-| `audioPromptMode` | `setspec` | `"silent"` \| `"question"` \| `"feedback"` \| `"all"` | `"silent"` | Default generated spoken-audio mode applied when a learner opens the lesson. Users can toggle modes in the Audio dialog. |
-| `audioPromptMode` | `unit` | `"silent"` \| `"question"` \| `"feedback"` \| `"all"` | inherited | Overrides the lesson TTS mode for this unit. Omitting it inherits `setspec.audioPromptMode`; `"silent"` explicitly disables unit TTS. |
-| `audioPromptVoice` | `setspec` | Google/SSML voice id | `"en-US-Standard-A"` | Voice used for question prompts (when TTS is available). |
-| `audioPromptFeedbackVoice` | `setspec` | Google/SSML voice id | `"en-US-Standard-A"` | Voice used for feedback prompts. |
-| `audioPromptQuestionSpeakingRate` | `setspec` | 0.25-4.0 (float) | `1` | Speed multiplier for question prompts. |
-| `audioPromptFeedbackSpeakingRate` | `setspec` | 0.25-4.0 (float) | `1` | Speed multiplier for feedback prompts. |
-| `audioPromptQuestionVolume` | `setspec` | -6 to 6 (dB) | `0` | Gain applied to question prompts. |
-| `audioPromptFeedbackVolume` | `setspec` | -6 to 6 (dB) | `0` | Gain applied to feedback prompts. |
-| `audioPromptSpeakingRate` | `setspec` | 0.25-4.0 (float) | `1` | Legacy overall speaking rate; used if voice-specific rates are omitted. |
+Use these fields in `tutor.setspec` for authored prompts.
+
+- `textToSpeechAPIKey` is an optional Google Cloud TTS credential. [API key usage](#api-key-usage)
+- `audioPromptMode` accepts `"silent"`, `"question"`, `"feedback"`, or `"all"`, with `"silent"` as the default. In ordinary practice, the inherited mode comes from personal settings or an explicit learner lesson override. Set the field on a unit to override the inherited mode where the audio policy permits it. Unit `"silent"` turns off generated speech.
+- `audioPromptVoice` and `audioPromptFeedbackVoice` select the question and feedback voice IDs, respectively. Both default to `"en-US-Standard-A"`.
+- `audioPromptQuestionSpeakingRate` and `audioPromptFeedbackSpeakingRate` set the speed multipliers for their channels. Each defaults to `1`. The authored range guidance is `0.25`–`4.0`.
+- `audioPromptQuestionVolume` and `audioPromptFeedbackVolume` set the gain for their channels. Each defaults to `0` dB. The authored range guidance is −6 to +6 dB.
+
+Use the separate question and feedback rates for new lessons. The old `audioPromptSpeakingRate` can still be read into session state, but current card speech reads the per-channel settings. The ordinary profile's speed choices range from 0.25× to 2× in 0.25× steps and apply to both channels. The authored rate and gain ranges are editor guidance. Check the chosen voice and provider with the actual lesson.
 
 ---
 
@@ -72,7 +71,9 @@ Use top-level unit fields to vary audio behavior within one lesson:
 }
 ```
 
-Unit values override the matching lesson values. For untagged lessons, personal microphone and spoken-audio choices remain gates. A lesson with `Experiment` in `tutor.setspec.tags` instead uses the condition and unit audio settings automatically, even when launched from the dashboard. Matching ignores case and surrounding whitespace. Participants do not need a profile setup visit; personal settings and saved personal audio overrides are not changed. Voices, rates, volume, and sensitivity use the condition values and existing audio defaults when omitted. Speaking units enable microphone input; typing units disable it; `audioPromptMode: "silent"` keeps post-tests silent. Browser microphone permission and a working speech API key are still required. A newly provisioned participant can use the configured shared keys before their first answer: audio status checks and provider calls use the same experiment lesson-execution authorization as content reads. Failed key authorization or a missing required speech key blocks the speaking unit instead of switching it to typed input. The tag changes audio policy only; it does not grant access or supply credentials.
+Unit values set microphone eligibility and prompt mode for that unit. During ordinary practice, speech recognition requires the learner's microphone switch as well as enabled lesson or unit input. A learner's silent prompt mode also blocks a unit's prompt-mode activation in ordinary practice. Experiment launches use the authored prompt audio configuration. To apply authored microphone settings automatically and use the same audio behavior on dashboard launches, include `Experiment` in `tutor.setspec.tags`. Matching ignores case and surrounding whitespace. In tagged lessons, voices, rates, volume and sensitivity come from the condition, with platform audio defaults for omitted settings. Saved personal preferences are separate.
+
+For a speaking unit, enable `audioInputEnabled` and verify browser microphone permission and a working Google speech key. Disable input for a typing unit. Use `audioPromptMode: "silent"` to turn off generated prompts in a post-test. A tagged lesson that requires speech and has no available key shows an error at content entry. Key availability and authorization follow [API key usage](#api-key-usage).
 
 ---
 
@@ -94,7 +95,7 @@ The browser records speech and plays generated audio, while MoFaCTS server metho
 
 This applies to ordinary and experiment launches. Experiment execution authorization allows eligible participants to use configured shared audio keys without exposing those keys or requiring a Profile visit. The experiment tag controls the authored audio settings described in [Unit overrides](#unit-overrides); it does not supply credentials or grant lesson access.
 
-When no Google TTS key is configured, enabled prompts use browser speech synthesis. A Google audio playback error can also trigger browser speech, but a failed server/provider request is reported as an error. Do not assume every Google request failure produces spoken output. Voice previews use the public samples described above and need no provider key.
+When no Google TTS key is configured, enabled prompts use browser speech synthesis. A Google audio playback error can also trigger browser speech, but a failed server/provider request is reported as an error. Do not assume every Google request failure produces spoken output.
 
 For credentials managed by a learner, see [Profile](Profile-and-Account-Menu). For deployment-wide credentials, see [Admin Reference](Admin-Reference).
 
@@ -102,13 +103,7 @@ For credentials managed by a learner, see [Profile](Profile-and-Account-Menu). F
 
 ## Configuration Notes
 
-### Important Reminders
-
-- **Field names are case-sensitive.** Many legacy TDF values are serialized as strings, but current delivery display settings also accept booleans/numbers where the schema defines them.
-- **Key availability and audio enablement are separate.** A configured shared key can support audio without a key in the TDF; the lesson and learner settings still determine whether it is enabled.
-- **Personal audio controls** apply to untagged lessons. Experiment-tagged lessons use the authored condition and unit settings instead.
-- **Runtime behavior depends on valid media references**; unresolved audio/media references can fail delivery instead of silently skipping.
-- **Speech matching preserves numeric distinctions.** Close-response matching checks the numbers in the recognized response against the target before accepting a phonetic match. The current number-word normalization handles common English forms; do not assume equivalent number-word handling in every language.
+Field names are case-sensitive. For recorded audio, use [stimulus media references](Stimulus-files-(content)#media-reference-rules) that resolve in the assigned package scope. An unresolved reference can stop delivery.
 
 ### Example configuration fragment
 
@@ -196,12 +191,7 @@ The following are configuration fragments to merge into `tutor`, not complete le
 
 ## Troubleshooting
 
-Use the canonical troubleshooting page: [Troubleshooting](Troubleshooting).
-
-Quick checks:
-1. Confirm lesson-level audio settings are present and valid.
-2. Confirm referenced media resolves in the assigned package scope.
-3. Confirm browser permissions and HTTPS requirements are met.
+Start with [microphone checks](Troubleshooting#symptom-speech-recognition-does-not-work) or [text-to-speech checks](Troubleshooting#symptom-text-to-speech-does-not-work) when a lesson's audio is unavailable.
 
 ---
 

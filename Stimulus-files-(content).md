@@ -4,11 +4,13 @@ A stimulus file supplies the questions, answers, media, and instructional docume
 
 ## setspec
 
-Ordinary item content lives in `setspec.clusters`. Each cluster contains one or more related `stims`, which may offer different prompts for the same answer. Learning and assessment units select cluster indices through their own configuration; for example, `0-5` selects the first six clusters. Learning sessions can use the items within those clusters, while assessment configuration specifies its fixed sequence.
+Ordinary item content lives in `setspec.clusters`. A cluster groups related `stims`, which may offer different prompts for the same answer. Give each cluster selected for practice at least one usable item. Display-only lessons can use `"clusters": []`. Learning and assessment units select cluster indices through their own configuration; for example, `0-5` selects the first six clusters. Learning sessions can use the items within those clusters, while assessment configuration specifies its fixed sequence.
+
+Place a shared concept identifier on the cluster as `clusterKC` when you intend two lessons in the same course to share model evidence. Cluster position still selects the authored items. See [Shared model evidence across course lessons](Learning-Algorithms-Reference#shared-model-evidence-across-course-lessons) for the applicable lesson and course boundaries.
 
 SPARC documents live in `setspec.sparcPages` and are selected by a unit's `sparcsession.pageId`. AutoTutor dialogue uses a SPARC document and its controller, as described under [SPARC pages](#sparc-pages). New H5P display configuration is rejected.
 
-The optional stimulus `parameter` field holds comma-separated item parameters. Its second value is reserved for the item's individualized optimal-difficulty threshold. A valid `deliverySettings.optimalThreshold` strictly between 0 and 1 takes precedence during selection.
+The optional stimulus `parameter` field holds comma-separated item parameters. Its second value can supply the item-specific threshold. Use [Selection policy](Learning-Algorithms-Reference#2-selection-policy) for the delivery setting, precedence, and limits of distance selection. The registry also declares `optimalProb` on the stimulus, but the current distance selector reads the delivery value and `parameter`.
 
 ### Display fields
 
@@ -22,20 +24,24 @@ The optional stimulus `parameter` field holds comma-separated item parameters. I
 | `videoSrc` | Prompt video reference |
 | `attribution` | Creator, source, and license metadata for prompt media |
 
+Place optional `alternateDisplays` beside `display` on an item. The runtime can sample those variants along with the primary display while keeping the same answer. Supply every display field the alternate needs. For variants with distinct answers, give each its own item instead.
+
 ### Media reference rules
 
 Include local media in the lesson package and use the references produced by upload or conversion. References must resolve within the assigned lesson and stimulus-set scope, including condition families. Unresolved media produces an explicit error; the runtime does not infer a replacement from a similar filename. `/dynamic-assets/<assetId>` is a bearer-link route only for assets explicitly marked public by the upload/export flow.
+
+For shared media, reference the same file in each item's `display`. The schema lists `imageStimulus`, `audioStimulus`, and `videoStimulus` at cluster level, but the current upload and card paths use item display references.
 
 When prompt media requires credit, provide `display.attribution` so the learner can see its linked source caption. Before assignment, test a representative image, audio file, and video if those media appear in the lesson.
 
 ### Prompt image attribution
 
-Use `display.attribution` for prompt media that requires creator/source/license credit.
+Use `display.attribution` for prompt media that requires creator/source/license credit. This fragment assumes the lesson package contains the map under the filename `india-region.svg`. [Original map and license](https://commons.wikimedia.org/wiki/File:India_in_its_region_(undisputed).svg)
 
 ```json
 {
   "display": {
-    "imgSrc": "https://upload.wikimedia.org/wikipedia/commons/2/2c/India_in_its_region_%28undisputed%29.svg",
+    "imgSrc": "india-region.svg",
     "attribution": {
       "creatorName": "TUBS",
       "sourceName": "Wikimedia Commons",
@@ -148,7 +154,7 @@ The following example contains three clusters. Each has an image prompt and a te
 
 ### Multiple Choice
 
-Set `buttontrial: "true"` in the unit, provide the correct answer, and list the other choices in `response.incorrectResponses`:
+Give the item one correct answer and list the other choices in `response.incorrectResponses`. A nonempty distractor list enables buttons for that item even in a unit that otherwise uses typed answers. Use `buttontrial: "true"` on the unit when you intend every trial to use buttons, and provide choices for each trial.
 
 ```json
 {
@@ -161,6 +167,8 @@ Set `buttontrial: "true"` in the unit, provide the correct answer, and list the 
   }
 }
 ```
+
+For stimulus-specific choices, MoFaCTS adds the displayed correct answer to the distractors. Unit-level `buttonOptions`, when populated, supplies the complete list and takes precedence. If `falseAnswerLimit` is also set, the current builder can drop a correct answer at the first position in that unit-level list. Use stimulus-specific distractors when capping choices and check the rendered answer options before assigning the lesson. [Delivery settings](Content-Creation-Reference-Tables#timing-scheduling-and-answer-controls)
 
 ## SPARC pages
 
@@ -205,16 +213,19 @@ AutoTutor pages use `unitType: "sparc-autotutor-dialogue"` and a selected `instr
 
 ## Creating stimulus content
 
-Use the guided manual creator for explicit prompts and answers, AI Content Creator for assisted text or image pairs, or the Anki/Canvas importers for existing materials. Review the generated stimulus file, answer mapping, and media before assignment. The administrative cloze-generation tool is a separate text-processing workflow.
-
-For the authoring steps and review controls, see [AI-assisted creation](Quick-Start-Content-Creation#ai-assisted-creation).
+Use the [shared creation options](Quick-Start-Content-Creation#other-ways-to-create-content) for manual or assisted authoring and [import workflows](Quick-Start-Content-Creation#import-formats-and-media) for existing materials. Review the generated stimulus file, answer mapping, and media before assignment.
 
 ## Images
-In button trials where `responseType == "image"` the responses are interpreted as image paths and feedback is presented as an image.
+
+Button options with recognized image filename extensions can render as images. The correct option's image can appear in incorrect-answer feedback when the feedback settings allow it. Package and test the image choices under the owning lesson's [media rules](#media-reference-rules).
 
 ## Answer alternatives and displayed feedback
 
-For ordinary practice answers that use pipe-separated alternatives, put the learner-facing answer first. The answer matcher can accept the alternatives, while the displayed correct answer uses the first form rather than exposing the complete alternative string. Speech grammar expands authored alternatives and normalizes punctuation for lookup. Keep numerical distinctions explicit when authoring speech answers.
+For an ordinary short answer, separate accepted alternatives with `|`, as in `carbon dioxide|CO2`. Put the answer you want feedback to show first. The matcher applies the lesson's case and accent settings. Speech grammar expands authored alternatives and normalizes punctuation for lookup. Keep numerical distinctions explicit when authoring speech answers.
+
+To accept near spellings, set a positive `tutor.setspec.lfparameter`. The match score is `1 − edit distance / longer normalized length`. A score at least as high as the threshold counts as correct and shows close-answer feedback. For example, `practic` has a score of `0.875` against `practice` and passes a threshold of `0.85`. [Delivery controls](Content-Creation-Reference-Tables#timing-scheduling-and-answer-controls) also let the author reject near matches that are exact answers to other items and enable phonetic matching.
+
+For response-specific feedback, set `deliverySettings.branchingEnabled` to `"true"`. An answer such as `Mars~Correct, it is Mars;Venus~Venus is closer to the Sun` defines ordered `pattern~feedback` branches. The first matching branch supplies its feedback. Only the first branch counts as correct. Branch patterns can use regular expressions. For regex matching, anchor a pattern such as `^mars$` to require a full response. Test branches with correct, incorrect, and near-match inputs before using them in a study.
 
 ## See Also
 

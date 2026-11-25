@@ -23,7 +23,7 @@ The configuration repository is passive storage. MoFaCTS owns upload-time valida
 
 ## Wiki Audits
 
-- The last completed whole-wiki chronological application audit reached `194448e56b992fd6f2515b72a78d012ec7890984`. The predecessor ledger is in wiki Git history as `ce260d3:Wiki-Documentation-Audit.md`. For subsequent audits, inspect application commits in chronological order and record the reviewed range and documentation decisions in the commit or pull request. Keep the wiki focused on current guidance.
+- Record the checked-out application, wiki and relevant configuration revisions and working-tree changes before each whole-wiki pass. Verify claims against the active source, inventory the implementation independently for omissions, and reconcile changes made during the pass. Keep evidence, findings and preservation records in the review workbook outside the wiki.
 - Keep draft, source-verified, rendered, and published status distinct. A later commit can supersede an earlier contract; document the current behavior and record that relationship.
 - After commit reconciliation, check every page for audience fit, redundant reading paths, internal links, examples, and navigation. Prefer one comprehensive page with an internal index over splitting a topic into many small pages.
 - Preserve useful authoring detail. Keep implementation ownership and operational commands in clearly identified technical sections and role-appropriate pages.

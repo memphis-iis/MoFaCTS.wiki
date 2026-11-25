@@ -23,6 +23,8 @@ The standard repository Security checks use the [operator Linux executor](https:
 
 Staging2 exposure acquisition uses the [operator V2 workflow](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/operator-exposure-v2.md). Use the producer revision paired with the active receiver and catalog. A paused or unavailable hosted workflow is not evidence of an operator run, and an operator result is not a hosted check or a release-qualification receipt.
 
+The integrated staging2 full-audit driver requires the matching active authentication catalog and an independently observed application revision and platform image. It binds authentication collected in the same report window to that report. The [staging2 rehearsal procedure](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/staging2-v2-operations.md) owns its prerequisites and release boundary.
+
 ## Read a report
 
 Open `/admin/security-audits` as an administrator. The page shows bounded summaries, latest exposure/full results, scanner and application/image identities, and freshness. Exposure reports become stale after 36 hours; full reports after eight days. Full findings are available through five-minute, single-use JSON or escaped HTML downloads. Stored reports expire after 90 days.
@@ -43,7 +45,11 @@ The V2 workflow encrypts and submits the report before its final completeness as
 
 The administrator-only `admin.securityAudits.surfaceInventory` method returns the observed startup registry, its profile and inventory digests, embedded build identity, and verification bundle. The registry seals after both startup owners finish and becomes unavailable if registrations change afterward. Registry and bundle observations are independently bounded; a source build can have a sealed registry while build metadata or the bundle is unavailable.
 
-This is an observation, not release acceptance. Qualification must compare the expected source identity, executed verification evidence and exact image. Follow [Runtime inventory observation](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/source-capture.md#runtime-inventory-observation) for the maintained contract.
+Qualification compares the observed registry with the retained expectation for the exact image. The staging2 observation helper uses the existing private administrator binding and retained verification bundle and writes a compact comparison result. After staged acceptance, the release-binding helper checks that result against the saved bundle, publication mapping, running image, host receipt, and accepted release record. The binding applies to that exact release. [Runtime inventory observation](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/source-capture.md#runtime-inventory-observation)
+
+For a coordinated V2 rehearsal, the release-binding helper's `--report-readback` mode also compares the writer's full report with the independently retrieved receiver copy. It checks the catalog, scanner and application revision, and running platform-image identity. The report must start at or after the accepted deployment time, including when the same image is redeployed. Read `executionComplete` separately from report identity: a matching report may still record missing or invalid evidence.
+
+The full V2 repository report uses accepted release evidence for runtime surface coverage. The producer revalidates the accepted release, registry observation, image identity, clean scanner revision, and static registration check before counting the required Meteor verification cases. Missing or mismatched evidence leaves that control in `ERROR` while independent repository checks proceed. [Evidence required for the repository report](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/source-capture.md#runtime-inventory-observation)
 
 ## Acquire, store, and recover evidence
 
@@ -64,7 +70,9 @@ Encryption must succeed before upload. If the upload outcome is uncertain, check
 
 For each recurring run, follow the [archive-verification policy](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/unattended-archive-verification-decision.md): verify the accepted public-key fingerprint, read back the checksum of the saved encrypted bytes, and independently match the ingested report's ID, catalog, and digest. Delete only that run's owned plaintext after the required checks succeed. Keep encrypted recovery evidence and content-free outcomes under the retention policy. Never retain raw scanner output, credentials, reset tokens, or learner payloads in ordinary logs.
 
-Actual decryption is required during complete release qualification, after key or encryption changes, and in recovery tests. A routine checksum receipt does not prove decryption. From `C:\dev\MoFaCTS\mofacts`, write the recovered report to a new path:
+Complete staging2 release qualification uses the release-binding helper's `--report-archive` mode on the approved key owner's workstation. It binds the saved encrypted archive and its receipt to the same independent report readback, verifies the approved key fingerprint, and compares the decrypted archive with the exact writer bytes in memory. The binding contains hashes and the decryption result. Keep the key in its approved location and record the binding before separately cleaning up plaintext. [Release archive qualification inputs and command](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/security-audit/source-capture.md#runtime-inventory-observation)
+
+For a separate recovery test after a key or encryption change, use the decryptor from `C:\dev\MoFaCTS\mofacts` and write the recovered report to a new protected path:
 
 ```powershell
 node scripts/security-audit/decrypt-report.mjs C:\path\report.encrypted.json C:\path\report.json C:\secure\mofacts-security-audit-private.pem

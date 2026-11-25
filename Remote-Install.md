@@ -15,9 +15,7 @@ After this guide:
 ## Deployment Model
 
 - App container: `mofacts` on `3000`.
-- DB container: authenticated `mongodb`, with replica set `mofacts-rs` and database `MoFACT-meteor3`, on the internal network.
-- Redis: authenticated internal service for coordination.
-- Runtime settings: private read-only host mount; no credentials baked into the image.
+- MongoDB, Redis, private settings and readiness follow the [Compose runtime contract](Deployment-Guide#runtime-contract).
 - Edge proxy: **Apache** on host (`80/443`) to `127.0.0.1:3000`.
 - TLS: Certbot (`python3-certbot-apache`).
 - Traffic switch: Elastic IP reassociation.
@@ -54,12 +52,12 @@ Do **not** move Elastic IP before step 2 is complete.
 
 ### 1) Install Docker + Compose
 
+Install Docker Engine and the Compose plugin from Docker's package repository for the host's Ubuntu release. Verify the daemon and plugin before preparing the runtime directory. [Docker Engine installation for Ubuntu](https://docs.docker.com/engine/install/ubuntu/#install-using-the-apt-repository)
+
 ```bash
-curl -fsSL https://get.docker.com | sudo sh
-sudo apt-get update
-sudo apt-get install -y docker-compose-plugin
 sudo systemctl enable --now docker
-sudo usermod -aG docker ubuntu
+sudo docker version
+sudo docker compose version
 ```
 
 ### 2) Prepare runtime directory
@@ -73,9 +71,7 @@ sudo chown ubuntu:ubuntu /var/www/mofacts
 
 Preserve the deployment directory layout under `/var/www/mofacts`, including `deploy/docker-compose.yml`, `deploy/mongodb/`, `deploy/mongo-init/`, and the deployment/backup scripts used by your operating procedure. The Compose file resolves its script mounts relative to its own directory; copying only the YAML is insufficient.
 
-Create private settings and env files from the self-hosted templates. Configure the image, public `ROOT_URL`, loopback `MOFACTS_HTTP_BIND=127.0.0.1:3000`, settings/env mounts, backup path, root and app database credentials, and private replica-set keyfile. Set the database name to `MoFACT-meteor3` and the replica-set name to `mofacts-rs`. Use the app user's authenticated `MONGO_URL`, including `authSource=MoFACT-meteor3&replicaSet=mofacts-rs`; URL-encode credentials. MongoDB and Redis remain internal. Configure the private Redis password and audit-ingest secret according to the templates.
-
-Set `METEOR_SETTINGS_HOST_PATH` to the private settings file. Compose mounts it at `/run/mofacts/settings.json` and sets `METEOR_SETTINGS_FILE`. Do not use the removed `METEOR_SETTINGS_PATH` or an image-embedded settings file. See [Settings Reference](Settings-json-Reference).
+Follow [Prepare configuration](Deployment-Guide#prepare-configuration). Set `MOFACTS_HTTP_BIND=127.0.0.1:3000` for the Apache proxy on this host. Keep MongoDB and Redis on the internal network.
 
 For a new replica set, the repository's `New-MongoReplicaSetKeyfile.ps1` generates a private keyfile without overwriting an existing one. Retain it securely. Converting an existing standalone database requires the maintenance/backup procedure in `deploy/README.md`; do not treat initialization of an empty database as verification of an existing-data conversion.
 
@@ -93,7 +89,7 @@ sudo docker compose --env-file .env.self-hosted -f docker-compose.yml up -d
 cd /var/www/mofacts/deploy
 sudo docker compose --env-file .env.self-hosted -f docker-compose.yml ps
 sudo docker logs --tail 120 mofacts
-curl -I http://localhost:3000
+curl --fail --silent --show-error http://127.0.0.1:3000/health
 ```
 
 ## Apache HTTPS edge
@@ -142,7 +138,7 @@ The Apache HTTP-01 command below applies only when public validation requests fo
 
 ```bash
 sudo certbot --apache -d mofacts.optimallearning.org \
-  --non-interactive --agree-tos --register-unsafely-without-email --redirect
+  --redirect
 ```
 
 Expected cert files:
@@ -152,7 +148,9 @@ Expected cert files:
 
 ### 4) Ensure Meteor proxy directives exist on HTTPS vhost
 
-Check `/etc/apache2/sites-enabled/000-default-le-ssl.conf` contains:
+If DNS-01 provided the certificate, create `/etc/apache2/sites-available/000-default-le-ssl.conf` with a `<VirtualHost *:443>` block. Set `ServerName` to the covered hostname, `SSLEngine on`, and `SSLCertificateFile` and `SSLCertificateKeyFile` to the issued full chain and private key. Enable it with `sudo a2ensite 000-default-le-ssl.conf`. When Certbot's Apache installer created the site, edit its existing HTTPS block. [Apache TLS configuration](https://httpd.apache.org/docs/2.4/ssl/ssl_howto.html#configexample)
+
+Put these directives inside the HTTPS virtual host.
 
 ```apache
 RequestHeader set X-Forwarded-Proto "https"
@@ -198,14 +196,21 @@ The `--resolve` request checks the new local Apache instance with the intended h
 
 ## Ongoing Deploy (No Source Build On Server)
 
-From server:
+For an existing self-hosted Compose stack, run as an account that can use Docker. Set `release_image` to the published digest-addressed image and `readiness_command` to the reviewed command for this installation. The script runs that command after starting the service, so prepare it before invoking the deploy validator. Use the [hosted production procedure](Deployment-Guide#build-and-image-verification) for the managed MoFaCTS site.
 
 ```bash
 cd /var/www/mofacts/deploy
 set -a
 source ./.env.self-hosted
 set +a
-bash ./server-deploy-validate.sh --compose-file docker-compose.yml --service mofacts --image <registry>/mofacts-mini:<tag>
+: "${release_image:?Set release_image to the accepted digest-addressed image}"
+: "${readiness_command:?Set readiness_command to the reviewed local check}"
+bash ./server-deploy-validate.sh \
+  --compose-file docker-compose.yml \
+  --service mofacts \
+  --image "$release_image" \
+  --require-readiness \
+  --readiness-command "$readiness_command"
 ```
 
 What this does:
@@ -214,28 +219,24 @@ What this does:
 2. Pull target image.
 3. Update app service via compose override.
 4. Verify container reaches `running`.
-5. Attempt rollback to the prior image if the container fails to reach `running`.
+5. Attempt rollback to the prior image if the replacement fails to reach `running` and a distinct prior image is known.
 
 The script defaults to a different Compose filename, so pass the canonical file explicitly. It does not load `.env.self-hosted` itself; the example exports the existing private environment first. `running` is a process state, not functional readiness. Use `--require-readiness --readiness-command` with a reviewed command for required functional checks. A readiness-command failure occurs after startup and does not automatically roll back; the operator owns that recovery decision.
 
 ## Cutover (Elastic IP)
 
-1. Confirm new host passes local + domain checks.
-2. Reassociate production Elastic IP to new instance.
+1. Verify the new host using the intended hostname and certificate, then record the previous host, image, and database recovery point. Confirm which database will receive learner writes during the switch.
+2. Reassociate the production Elastic IP to the new instance. [AWS Elastic IP association](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-eips-associating)
 3. Re-test:
    - `https://mofacts.optimallearning.org`
    - OAuth sign-in
    - admin pages and core learner path
 
-If reassociation fails with "already associated", enable **Allow reassociation** or disassociate first, then associate.
+If AWS reports an existing association, verify the source and destination instances and the account's reassociation permission. Use **Allow reassociation** for the intended switch while retaining the prior host for rollback.
 
 ## Fast Rollback
 
-If production fails:
-
-1. Reassociate Elastic IP back to old instance immediately.
-2. Keep old instance running until new host is stable.
-3. Fix and repeat cutover.
+Keep the previous host and its configuration available until acceptance. Reassociation switches the network destination. If the new host has already accepted writes to a different database or asset store, preserve that state and follow the deployment's data recovery plan before returning write traffic to the previous host. Verify HTTPS, sign-in, and the learner path after rollback.
 
 ## Post-Cutover Checklist
 

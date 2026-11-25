@@ -18,9 +18,9 @@ Slow motion moves the figure. Fast motion is ignored, and the next slower increm
 
 **Camera** and **Wireframe** independently hide the live video and the hand overlay. Both start On; the geometry and palette remain visible in all four combinations. Hiding a layer keeps capture and gesture tracking active. Use **Stop camera** to release the camera. Visibility choices survive camera restarts and switches within the mounted unit, and reset when entering another demo unit. The buttons support keyboard operation and announce their pressed state.
 
-**Start camera** opens the browser's preferred device, including a desktop webcam without front/rear metadata. **Switch camera** appears after capture starts when the browser exposes multiple cameras. It releases the current stream before opening the selected device. If switching fails, choose Start camera to reopen the default device. Front/webcam views are mirrored; a camera identified as rear-facing is not.
+**Start camera** requests a user-facing camera and can use a desktop webcam without front/rear metadata. **Switch camera** appears after capture starts when the browser exposes multiple cameras. It releases the current stream before opening the selected device. If switching fails, choose **Start camera** to reopen the ordinary camera choice. Front/webcam views are mirrored. The app leaves a camera identified as rear-facing unmirrored.
 
-Capture requests a native camera mode with `resizeMode: none`, preferring the device's reported maximum width and height. The preview and overlays preserve the delivered aspect ratio without cropping; hardware and drivers determine the available modes. The preview fits the remaining viewport in both dimensions. A compact toolbar, status and privacy note surround it, and the application header supplies the lesson title. Shared card styles and the active theme control surfaces, borders, rounding, buttons and annotation colors. Palette backgrounds are translucent, with opaque icons and labels; hand lines appear above them.
+Capture requires browser support for camera capabilities, track constraints, and the native `resizeMode: none` request. It prefers the device's reported maximum width and height. The preview fits the remaining viewport and preserves the delivered aspect ratio without cropping. Hardware and drivers determine the available modes. Check permissions or try another supported device if the app reports that the camera is unavailable. The toolbar displays the capture status and privacy note. The theme controls the display and its labels. Hand lines appear above the translucent palette.
 
 Leaving the unit, hiding the tab or leaving the page stops camera capture and inference. Return and choose Start camera to resume. Stop, switch and hide clear gesture acquisition while retaining the mounted unit's figure orientations and lengths. Leaving the unit discards those values. **Continue** releases the camera and advances the lesson.
 
@@ -73,7 +73,7 @@ Selection needs visible valid thumb and index tips; resizing also needs the midd
 
 ## Experimental 3D pose comparison
 
-At localhost, expand **3D pose matcher comparison** in the preview's lower corner and start the camera. Keep both shoulders, elbows and wrists visible, capture a template, then choose **Calibrate person** and move both arms through 45 well-tracked frames. Return to the reference pose to compare direct distances with a skeleton adjusted using fixed target-to-person segment-length ratios.
+Expand **3D pose matcher comparison** in the preview's lower corner and start the camera. Keep both shoulders, elbows and wrists visible, capture a template, then choose **Calibrate person** and move both arms through 45 well-tracked frames. Return to the reference pose to compare direct distances with a skeleton adjusted using fixed target-to-person segment-length ratios.
 
 Calibration uses segment medians independently of comparison scores. Lower normalized squared error indicates closer geometry; no recognition threshold is claimed. An optional global scale fit applies to both methods, and calibrated error without that fit is also shown. Labels remain left/right, reflected geometry is treated as equivalent, and fingers are outside this comparison.
 
@@ -81,11 +81,11 @@ The template, calibration samples and scores remain in memory until **Clear comp
 
 ## Implementation and camera ownership
 
-The normal demo loads only the hand model. Opening the comparison panel requests the body model; closing it releases that model and stops body inference. While requested, both use the same input frames and timestamps. Models and assets are hosted locally. Camera images and positions are not transmitted or saved, and the demo's labels are English.
+The normal demo loads only the hand model. Opening the comparison panel requests the body model on the next processed frame. Closing the panel releases that model when the next frame is processed. Stopping capture also terminates the worker. While both models are requested, they use the same input frames and timestamps. Models and assets are hosted locally. Camera images and positions are not transmitted or saved, and the demo's labels are English.
 
-The application's `cameraTrackingSession.ts` boundary owns a single camera lease shared with [gaze tracking](Gaze-Tracking-Prototype#camera-ownership-and-handoff). Starting the demo releases a paused gaze stream and invalidates its calibration; returning to a gaze-enabled unit prompts for recalibration. Ordinary gaze-disabled units retain their gaze calibration. Gaze and pose keep separate models and observations.
+Starting the demo's camera hands the shared camera lease from gaze to pose. If you return to a tracked practice unit afterward, calibrate gaze again. [Camera ownership and handoff](Gaze-Tracking-Prototype#camera-ownership-and-handoff)
 
-Route exit, logout/account change, lesson change, page hide, unit unmount, Stop camera and device switching cancel pending work and release owned resources. A browser permission request must settle before a successor opens its camera; any late stream is stopped before handoff proceeds.
+Leaving the lesson or signing out releases the camera. Stop camera, device switching, and unmounting the demo also cancel pending demo work and release its resources.
 
 `poseTracking.ts` schedules at most one inference frame at a time and at most 15 Hz, skipping duplicate decoded frames. It transfers one temporary `ImageBitmap` to `poseTrackingWorker.ts`, which runs the pinned local CPU models and closes each bitmap after inference. Stopping terminates the worker, including pending model/WASM loading. Observation timestamps mark monotonic inference input, not physical camera capture. The app receives landmarks and confidence; `FigureOverlay.svelte` applies the 0.7 identity threshold at the gesture-consumer boundary, while gesture interpretation belongs to `learning-components/`.
 
@@ -100,7 +100,7 @@ Try both hands with repeated slow/fast/slow strokes, lowering the hand, finger b
 Controlled lifecycle checks run from `mofacts/`:
 
 ```text
-node --test scripts/cameraTrackingSuite.test.cjs scripts/gazeTracking.test.cjs scripts/skeletonDemo.test.cjs
+node --test scripts/cameraTrackingSuite.test.cjs scripts/gazeTracking.test.cjs
 node --test scripts/skeletonDemoBrowser.test.cjs
 ```
 

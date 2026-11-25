@@ -1,19 +1,21 @@
 # Public demonstrations
 
-The public overview offers three anonymous product demonstrations. These are product demonstration sessions, not human-subject research, and their activity must not be used for effectiveness claims or presented as observed research results.
+The public overview can offer up to three product demonstrations. Visitors use temporary accounts. The researcher view uses illustrative results for exploring the interface. Use research data collected under the study's own protocol when evaluating learning outcomes.
 
 ## Launch and account contract
 
 The public client submits only `student`, `teacher`, or `researcher`. Server-owned configuration maps that kind to an allowlisted experiment target, creates a cryptographically random participant identity, issues the login token, and sets an expiry exactly 24 hours after creation. Client-supplied usernames, TDF IDs, targets, and expiry values are rejected.
 
-Only the active kind, resolved target, and expiry are kept in tab session storage. Refresh resumes the existing authenticated demonstration. The role action on the public overview starts the selected demo directly; the `/demo/student`, `/demo/teacher`, and `/demo/researcher` URLs select that role on the overview rather than showing a second launch page. Opening a public demo while signed in to an ordinary account returns to `/home`; the real account is never replaced silently. Completing, leaving, or expiring a tagged public demo logs out the demo account and returns to the public overview. For study-participant return routing, see [Experiment Routes](Experiment-Routes#ordinary-sign-in-and-experiment-continuation).
+SPARC checks expiry for temporary demo accounts and for accounts provisioned directly into a marked demo lesson. Directly provisioned accounts have a 24-hour SPARC window from account creation. Relevant OpenRouter requests from these accounts share a maximum of 60 per hour per account and 60 per hour per IP address. Ordinary enrolled learners and participants in unmarked lessons use the ordinary authenticated limits.
+
+The public demo descriptor stores the kind, target, and expiry in the current tab. Refreshing an active, authenticated lesson resumes the existing demonstration. For a signed-out visitor, `/demo/student`, `/demo/teacher`, or `/demo/researcher` opens the corresponding view on the public overview. Start the demonstration with the action on that view. MoFaCTS sends ordinary signed-in accounts to `/home`. An active demo account can continue in its existing lesson, while opening a separate demo URL signs it out. Completing or leaving via the lesson controls returns to the public overview. If the demo session ends while a lesson is open, the app returns to the overview and shows a session-ended message. For research-study entry and return, see [Experiment Routes](Experiment-Routes#ordinary-sign-in-and-experiment-continuation).
 
 ## Content ownership
 
 The configuration repository contains these canonical demonstration packages:
 
-- `Public Demo Student Maps`: a complete copy of the 200-country Wiki World Maps package, including its attributed WebP maps, typed recall, immediate feedback, and standard adaptive scheduling. The copy differs only by the experiment target required for public-demo routing.
-- `Public Demo Teacher AutoTutor`: a complete copy of the existing Natural Selection SPARC AutoTutor package. The copy differs only by the experiment target required for public-demo routing. It uses the administrator-configured OpenRouter credential and model and the package's authored 25-turn limit. Its shared demo request quota limits call frequency; it is not a dollar-denominated session budget. There is no scripted substitute.
+- `Public Demo Student Maps` contains the Wiki World Maps practice material, with attributed WebP maps, typed recall, immediate feedback, and adaptive scheduling. Its demo target and TDF identity distinguish it from the ordinary package.
+- `Public Demo Teacher AutoTutor` contains the Natural Selection SPARC dialogue, with its own demo target and TDF identity. It uses the administrator-configured OpenRouter credential and model for the demo account and the package's authored progressive scaffolding limit of 25 turns. The request quota limits call frequency. Provider or model failures make the dialogue unavailable.
 - `Public Demo Researcher 2x2`: a root TDF with adaptive/fixed scheduling crossed with typed/multiple-choice response. It uses `loadbalancing: "min"` and `countcompletion: "beginning"`; returning participants keep their assigned child TDF. The completion table is explicitly illustrative mock data.
 
 Upload all three public-demo packages through the normal package workflow. Each TDF carries its stable production identity, and the researcher root carries the ordered IDs of its four condition TDFs. The canonical Wiki World Maps and Natural Selection packages remain separate from their public-demo copies through different TDF IDs and package ownership, even though each copy intentionally reuses the canonical filenames and lesson content. Condition filenames and stimulus references are package-owned rather than globally unique.
@@ -22,7 +24,7 @@ Normal upload updates matching manageable IDs after confirmation. On a new insta
 
 ## Retention and cleanup
 
-Demo accounts are tagged with `profile.createdBy = "publicDemo"`, kind, target, creation time, and expiry. Startup and hourly cleanup select expired tagged accounts through the `public_demo_expiration` index and delete linked histories, experiment state, mappings, time logs, metrics, password-reset records, dashboard/analytics caches, upload quota, login tokens with the account, and identity-specific audit entries. Cleanup runs in bounded, restartable batches and records only aggregate counts and timing.
+Demo accounts are tagged with `profile.createdBy = "publicDemo"`, kind, target, creation time, and expiry. Startup and hourly cleanup select up to 100 expired tagged accounts per pass using the `public_demo_expiration` index. The job deletes their histories, experiment state, enrollment mappings, time logs, metrics, password-reset records, dashboard and history-commit state, upload quota, account tokens, and identity-specific audit entries. It logs aggregate counts and timing. Expiry and cleanup are separate events, so records can remain until a cleanup pass reaches them.
 
 Ordinary accounts, ordinary experiment participants, condition TDFs, and aggregate condition counters are outside this purge.
 
@@ -30,11 +32,10 @@ Ordinary accounts, ordinary experiment participants, condition TDFs, and aggrega
 
 - Install the Student, Teacher, and Researcher public-demo packages before exposing demo links in a deployed installation.
 - Before upload, inspect each ZIP for the expected top-level `tdfId`, root `conditionTdfIds`, unique demo target, package-local stimulus references, and media attribution. Same-named files in another package are valid and must remain isolated by TDF, asset, and stimulus-set IDs.
-- If an existing installation reports unresolved filename references, run the administrator repair as a dry run, review every ambiguous or missing filename, and apply only the unchanged fingerprinted batch. The migration is bounded and restartable and does not rewrite existing TDF IDs or learner-history `TDFId` values.
+- If old demo records have unresolved filename references, see the [bounded time-log repair](Developer-Reference-Guide#repairing-older-filename-references).
 - Configure a working administrator OpenRouter credential and model for the teacher demonstration. Provider or configured-model failure is shown as unavailable and logged without credentials or learner content.
-- Public-demo OpenRouter calls have a separate tagged-account quota; normal authenticated accounts and ordinary experiment participants are unaffected.
 - Public/auth/demo interface strings are required in the deployment Brand Profile for all ten target UI locales. Authored demonstration lessons remain English and are labeled as such.
-- Use **Theme → Branding and Landing Page** to enable, disable, and reorder audience demos and edit their public copy. These deployment-wide choices are independent of visual themes.
+- Use **Theme → Branding and Landing Page** to show, hide, and reorder audience demos on the public overview and edit their copy. These deployment-wide choices are independent of visual themes.
 - Verify the routes, mobile layout, keyboard focus, reduced motion, and Arabic/Urdu RTL after changing a visual theme or publishing a Brand Profile.
 
 ## Administrator-only demo content

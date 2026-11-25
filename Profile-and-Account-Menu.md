@@ -6,7 +6,11 @@ These settings are for ordinary accounts. Passwordless study participants are re
 
 ## Account Menu
 
-The Account menu shows your avatar, display name, and role. It also links to Profile, Audio settings, theme selection, teacher selection, Help, Tour, Documentation, and Log out.
+The Account menu shows your avatar, display name, and role. It also opens **Profile**, **Language**, **Audio Settings**, **Toggle theme**, **Help**, **Tour**, **Documentation**, and **Log out**. **Tour** takes you to Practice and starts its walkthrough. For class enrollment, use [Access your class](Enrolled-Students#access-your-class).
+
+## Visual preferences
+
+Choose **Toggle theme** and select an available theme. The choice applies immediately and is saved in this browser. A saved selection for your account takes precedence over the browser's last selection. If the selected theme is removed or disabled, the app clears the missing choice and uses the available site theme. See [Visual themes](Admin-Reference#visual-themes) for the administrator's controls.
 
 ## Interface language
 
@@ -32,14 +36,14 @@ Your avatar can be one of:
 - a selected icon
 - an uploaded profile picture
 
-Uploaded profile pictures are resized before saving. The saved avatar is used by the Account menu. If you remove or replace a picture, stale picture data is cleared when you save Profile.
+Enter up to 60 characters for your display name. Profile accepts JPEG, PNG, and WebP pictures. The browser crops the center to a square and prepares a 256 × 256 JPEG. The server accepts up to 160 KiB of decoded image data. Use initials or an icon if the image does not save. If you switch away from a picture and save, the old saved picture data is cleared.
 
 ## OpenRouter
 
-Profile includes personal OpenRouter settings for AutoTutor and AI-assisted content creation workflows:
+Profile includes the personal OpenRouter settings used by eligible AutoTutor lessons. [AI-assisted creation](Quick-Start-Content-Creation#ai-assisted-creation) uses deployment settings.
 
 - OpenRouter API key
-- OpenRouter model used when the content does not supply its own model
+- OpenRouter model paired with your saved key
 - reasoning controls supported by the selected model
 - configuration test
 
@@ -47,13 +51,11 @@ Reasoning controls follow the selected model's capabilities. Models with an on/o
 
 Save changes to the model and reasoning setting together. A default shown by an editor does not establish that it has been saved. Requests validate the configured model and reasoning level against the current model catalog; an unavailable model or unsupported setting produces an error that requires correction.
 
-Choose an explicit provider/model identifier for the workflow. A missing lesson model does not establish that a particular named model will be selected automatically; profile and administrator configuration participate in resolving the effective model.
-
-OpenRouter may use another compatible provider for the selected model when the first provider is unavailable. This keeps the selected model unchanged while improving request availability.
+Choose an explicit OpenRouter model identifier for the workflow. See where lesson requests get the key, model, and reasoning setting. [OpenRouter configuration](AutoTutor-Sessions#openrouter-configuration)
 
 The API key field hides typed characters. MoFaCTS stores the saved key encrypted on the server; Profile receives its configured status, model and reasoning setting rather than the saved key value. Enter a new key and save to replace it, or use Profile's delete control to remove it. Leaving the key field blank preserves a saved key.
 
-The configuration test validates the model/reasoning selection and checks whether a key is stored. If you enter a new key before testing, that action stores it. It does not call OpenRouter or establish that the provider accepts the key. A successful storage check and a successful AI request are separate outcomes.
+The configuration test validates the model and reasoning selection against the model catalog and checks for a stored key. The server can refresh its public catalog during that check. If you enter a new key before testing, the test stores it. The result describes storage status. A generation request is needed to establish that the provider accepts the key.
 
 ## Learning profile
 
@@ -64,7 +66,7 @@ Reported skills do not count as assessed mastery, and the descriptions do not ch
 how answers are assessed.
 
 Enter one description per line, up to eight per field and 240 characters per
-description. Select **Save learning profile** to save this section independently
+description. Use plain text without tabs or other control characters. Select **Save learning profile** to save this section independently
 of the account settings above. Clear a field and save to remove its descriptions.
 Inline messages report validation errors and successful saves.
 
@@ -85,7 +87,7 @@ Clearing a field removes it from your current learning profile; it does not eras
 descriptions retained with earlier instructional-library records.
 
 The teacher persona is configured by the lesson author in the lesson TDF. See
-[Configuring personas](Content-Creation-Reference-Tables#teacher-persona)
+[Teacher persona](AutoTutor-Sessions#teacher-persona)
 for the categories and authoring example.
 
 ## See Also

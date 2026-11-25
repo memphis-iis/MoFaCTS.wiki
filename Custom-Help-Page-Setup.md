@@ -1,12 +1,10 @@
 ﻿# Custom Help Page Setup
 
-The application can serve a site-specific in-app help page. The client checks for custom help first. When custom help is not set, the Help page uses the support destination from the published deployment Brand Profile; it does not silently substitute product-branded wiki content.
+Administrators can publish a Markdown help page for the active theme. Use it for support information that signed-in and signed-out visitors can read at `/help`.
 
 ## Where Custom Help Lives
 
-- Custom help markdown is stored in the active theme document (`theme.help`) in dynamic settings.
-- It is managed through admin controls in the Theme UI (custom help upload panel).
-- It is not a file on disk by default; it is stored in application data.
+The upload replaces `theme.help.markdown` in the active theme and enables it immediately. If the active theme is a read-only system theme, MoFaCTS makes an editable copy and activates the copy before saving the help text. Changing the active theme can change which help content appears.
 
 ## Who Can Edit It
 
@@ -15,26 +13,20 @@ The application can serve a site-specific in-app help page. The client checks fo
 
 ## How to Configure
 
-1. Sign in as an admin.
-2. Open the Theme/Admin controls page.
-3. Upload a `.md` file in the custom help section.
-4. Keep file size under 1 MB.
-5. Confirm the status banner shows custom help is active.
+1. Sign in as an administrator and open **Theme → Custom Help Page**.
+2. Choose a file ending in `.md`, at or below 1 MiB (1,048,576 bytes).
+3. Select **Upload Custom Help File**. Check the upload status before leaving the page.
+4. Open **Help** and check links and images from networks your readers use.
+
+To remove the text from the active theme, select **Remove Custom Help & Use Default Wiki** and confirm. The Help page then shows the published Brand Profile support link. Keep your Markdown file if you plan to restore it later.
 
 ## Runtime Behavior
 
-1. Help page calls `getCustomHelpPage`.
-2. If custom markdown exists and is enabled, it is rendered in-app at `/help`.
-3. If no custom help is configured, users see the configured Brand Profile support destination.
+The page renders sanitized Markdown. Use headings, lists, tables, links, and images. Link anchors stay on the page. Other links open in a new tab. Relative links and image paths resolve from the site root, independent of where you stored the Markdown file. Supply a URL for each image. This control uploads only the Markdown text. Embedded frames and form controls are removed.
 
-## Offline Implications
+## Availability
 
-- With custom help configured, in-app help remains available without an external support site.
-- Without custom help, the deployment operator owns the availability of the configured support destination.
-
-## Operational Recommendation
-
-Use a local custom help page for production deployments that may have restricted outbound internet access.
+Visitors need a connection to the MoFaCTS site. If the active theme's help is empty or disabled, the page uses the support destination in the published Brand Profile. Use [Deployment branding](Admin-Reference#deployment-branding) to change that destination. A load error appears in the Help page when the content or Brand Profile cannot be retrieved.
 
 ## See Also
 

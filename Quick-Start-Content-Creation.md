@@ -19,13 +19,13 @@ The easiest starting point is to download an existing example package and modify
 
 ### Step 1: Download an Example
 
-Sign in and open **Content**. Use the minimal files below, or download an available example package to study its layout.
+Sign in to an ordinary account and set a public display name in [Profile](Profile-and-Account-Menu#public-profile). Open **Content**. Use the minimal files below, or download an available example package to study its layout.
 
 ![Content Manager page](images/screenshots/07-content-upload.png)
 
 ### Step 2: Start with the Smallest Possible Lesson
 
-Save this TDF as `my-first-lesson.json`. The owner can practice it with `userselect: "false"`. Set the field to `"true"` to make it public to signed-in learners.
+Save this TDF as `my-first-lesson.json`. The owner can practice it with `userselect: "false"`. To publish it after testing, use the lesson's [visibility control](#lesson-access-and-ownership).
 
 ```json
 {
@@ -43,8 +43,8 @@ Save this TDF as `my-first-lesson.json`. The owner can practice it with `usersel
           "unitMode": "distance"
         },
         "deliverySettings": {
-          "drill": "30000",
-          "correctprompt": "1000"
+          "drill": 30000,
+          "correctprompt": 1000
         }
       }
     ]
@@ -83,40 +83,39 @@ The content editor preserves other stimulus metadata, including SPARC pages, whe
 
 ### Step 4: Upload the Package
 
-1. zip the TDF and stimulus file together
-2. go to **Content Upload**
-3. click **Upload Package**
-4. wait for processing to complete
+1. Put the TDF, stimulus file, and any referenced local media together in a ZIP.
+2. Open **Content**. Under **Upload MoFaCTS Package (.zip)**, drop the ZIP or click **Drop files here or click to browse**.
+3. Wait for processing and inspect the result before opening the lesson.
 
 For an existing lesson, use its downloaded package so the upload retains the assigned identity. Review the update confirmation before proceeding. [Package identity, copies, and updates](#package-identity-copies-and-updates) explains condition families, copies, and repair errors.
 
 ![Annotated upload workflow](images/workflows/upload-package-annotated.svg)
 
-Annotations:
-1. Upload Package button
-2. Selected zip package contents
-3. Successful upload confirmation
+The figure shows where to select the ZIP, sample contents, and a successful upload message.
 
 ### Step 5: Test the Lesson
 
-1. find the lesson on the dashboard
-2. click **Start**
-3. verify the prompt displays correctly
-4. verify any media resolves
-5. if you need trial data, confirm the attempt appears in [Data Download](Data-Output#overview)
+1. Find the lesson in **Practice**.
+2. Choose **Start** for a new attempt or **Continue** if the lesson already shows saved work.
+3. Verify the prompt and any media appear.
+4. Submit a known answer and check the result and feedback allowed by that unit. Leave through the learner’s save control and reopen the lesson to check resumption if your workflow uses it.
+5. If you need trial data, confirm the attempt appears in [Data Download](Data-Output#choose-what-to-download).
 
-![Annotated practice dashboard workflow](images/workflows/practice-dashboard-annotated.svg)
-
-Annotations:
-1. Lesson row
-2. Start or Continue action
-3. Practice statistics
+See [the Practice dashboard](Student-Overview#learning-dashboard) for lesson search, statistics and availability indicators.
 
 ## Other ways to create content
 
 ### Guided manual creation
 
-To open the guided manual content creator, choose **Content** in the sidebar, then **Advanced: build manually** below **Create New Content**. This opens the existing step-by-step creator. If your account needs a public creator name, MoFaCTS first directs you to Profile to supply it.
+Choose **Advanced: build manually** below **Create New Content**. Supply a public creator name in Profile if prompted.
+
+1. In **Lesson Basics**, give the lesson a name and choose learning or assessment, with optional instructions. Enter instruction text if you include that introduction. Choose visibility and enter the authored language information. Set an experiment link name only if you intend to launch the lesson through the [Experiment Portal](Experiment-Routes).
+2. In **Card Format**, choose the prompt media and typed or multiple-choice responses. Enter the desired card count. For multiple choice, choose fixed or random option order. For typed answers, decide whether case and accents must match.
+3. In **Audio and Display**, choose whether the lesson uses recognition or spoken prompts and feedback. Check the [speech configuration](Audio-and-Speech-Settings#api-key-usage) before relying on it. The same step sets time and score display, optional practice timing, and tags.
+4. In **Starter Content**, fill blank rows, duplicate and edit a sample row, or paste a table. Match the displayed column order. Pasted rows use tabs, pipes, or commas as plain separators. Use tabs to keep commas inside a prompt. A multiple-choice row needs the correct answer and three distractors. Use a working media reference for a media prompt.
+5. In **Edit Draft**, review the TDF and stimulus tabs, then choose **Save and Continue** to build the ZIP. Choose **Download Package** or **Upload To MoFaCTS**. If you used local media filenames, add those files to the downloaded ZIP and upload the complete package. Follow the [testing steps](#step-5-test-the-lesson) after processing.
+
+Use **Save Draft** or **Update Draft** to store work under your account before leaving. Keep the resulting draft URL for reopening. **Delete Draft** removes the saved work. **Save and Continue** builds the package in the current editor. A successful upload makes the lesson available according to its visibility and triggers removal of the saved draft.
 
 ![Manual content creator](images/screenshots/08-content-create.png)
 
@@ -139,37 +138,67 @@ Source-based runs require selection from real pages and regions supplied by the 
 
 For a relationship already expressed in a source table, request the two fields directly—for example, state as prompt and capital as response. The field-mapping strategy copies those supplied row values into pairs. Blank selected values or duplicate prompts need correction in review.
 
-Review every stimulus and correct response before saving. Image runs retain missing slots with a reason. Use file selection or drag/drop to replace an image during review; these uploads do not define the initial item list. Located and replacement images are converted in the browser to WebP. Save is blocked until every required item is complete.
+Review every stimulus and correct response before saving. Image runs retain missing slots with a reason. Use file selection or drag/drop to replace an image during review; these uploads do not define the initial item list. The browser converts located and replacement images of up to 50 MiB to WebP, with a width of at most 1280 pixels. The completed package still has to meet the account's upload limit. Save becomes available when every required item is complete.
 
-One working record and its images are kept in this browser's IndexedDB. Reloading this browser can resume it. A successful **Save** or explicit **Discard** clears it. The server processes authenticated AI calls and the final package save; it does not store working drafts or draft images. Administrators can inspect the pipeline through the AI Content Prompt Lab in Admin Tests.
+Resume a draft in the same browser and MoFaCTS account. The Creator keeps one working record and its images per account in that browser. It requires IndexedDB. A successful **Save** or explicit **Discard** clears the browser draft. Use a successful Save when you need to open the resulting lesson elsewhere.
 
-Current working records use contract version 5. An older or invalid record is rejected rather than silently converted into a different source workflow. Browser-local draft retention is separate from a lesson saved on the server.
+The Creator reopens records created by its current working-record contract (version 5). Earlier storage versions are separate, and an incompatible record at the current storage key produces an error. Administrators can inspect stages in the [AI Content Prompt Lab](Admin-Reference#ai-content-prompt-lab).
 
 ## Import formats and media
 
 Keep source formats and persisted uploads distinct:
 
-- **Upload Package** persists MoFaCTS `.zip` packages only.
+- [Upload a package](#step-4-upload-the-package) accepts MoFaCTS `.zip` packages.
 - **Import from Anki** analyzes `.apkg` in the browser and persists only the generated MoFaCTS `.zip`.
 - **Import from Canvas/Common Cartridge** analyzes `.imscc` in the browser and persists only the generated MoFaCTS `.zip`.
 - **Manage media** uploads image, audio, or video files directly into a specific lesson and stimulus set. If a filename is already present, the media list skips it. Use the lesson editor to replace the file in a specific field, or rename the new file to keep both. Delete Selected checks the entire selection before starting. If a selected file has disappeared, review the refreshed list and select again. The result shows how many deletions were confirmed.
 
 Regular accounts have a soft limit of three lesson packages per UTC day. New uploads can start while the recorded count is below three. Packages already in progress can finish, even if that takes the count above three. Media uploaded separately do not use that allowance. The regular-account size limit is 10 MiB per file.
 
-In the content editor, select an image thumbnail to inspect it at full size; click the preview or press Escape to close it. You can drop a replacement image on its thumbnail or upload target. Review the saved question and downloaded package after replacing media.
+In the content editor, select an image thumbnail to inspect it at full size. Click the preview or press Escape to close it. You can drop a replacement image on its thumbnail or upload target. Review the saved question and downloaded package after replacing media.
+
+### ZIP validation limits
+
+During extraction, a package can contain up to 10,000 entries and expand to at most 2 GiB. Each JSON entry can be up to 64 MiB. Authored TDF and stimulus JSON share a combined 64 MiB limit. Each non-JSON entry can be up to 512 MiB. These limits apply in addition to the account's upload limit and any [simulation-specific limits](PhET-Simulation-Pilot#builds-and-ordinary-zip-upload).
+
+### Import a Canvas quiz
+
+1. In **Content**, open **Import from Canvas/Common Cartridge** and select a Canvas `.imscc` export containing quiz assessment metadata and QTI questions. Analyze it locally in the browser.
+2. Select the quizzes to convert. Keep one lesson per quiz, or choose **Join into one system** and name the combined lesson. Review the supported and skipped question counts before continuing.
+3. Review the draft TDF and stimulus content. The converter accepts multiple-choice, true/false, multiple-answer, and short-answer items. It extracts the prompt text and at most the first prompt image. Check for skipped items with missing images, unsupported types, or unresolved answers. If the source gives several correct choices, the converter joins them with semicolons into one correct response. For example, it emits `One;Two` and may show that combined string on a single button. Several accepted short answers are also joined into one string. Reauthor these items before assigning. Use the [ordinary alternative-answer syntax](Stimulus-files-(content)#answer-alternatives-and-displayed-feedback) for equivalent typed answers, or a [TutorScript select-many exercise](Introduction-to-TutorScript#semantic-exercises) when learners must select several separate choices.
+4. Save the draft and review the package summary. Download the generated ZIP or upload it from the wizard. Test the resulting lesson before assigning it. [Test the lesson](#step-5-test-the-lesson)
+
+### Review converted OLI material
+
+The browser upload expects a MoFaCTS package. A project contributor can convert an extracted Open Learning Initiative export with the local `scripts/convert_oli_flat_module_to_sparc.ts` utility in the content repository. Its `--help` describes the source directory, module selection, and output directory. The converter writes lesson and stimulus files, with its conversion notes in a separate directory. Check the source files and notes for the modules you intend to use, then follow the normal ZIP upload and test the results as SPARC documents.
+
+A missing required page stops conversion. Missing activity references or modules with no convertible content can produce visible diagnostic blocks. Resolve these in the source or the generated lesson before assigning it.
 
 ## Lesson access and ownership
 
-Content lists lessons you own and lessons explicitly shared with you. Any authenticated account can open it. Upload assigns ownership to the uploader. Select a lesson or its condition before choosing **Edit Stimuli**.
+Open **Content** from an ordinary signed-in account. The list shows lessons you own and lessons explicitly shared with you. A new installation assigns ownership to the uploader. For an owned lesson, select the root or condition you intend to edit before choosing **Edit Stimuli** or **Edit TDF settings**.
 
-- **Public toggle**: Public learner visibility is controlled by `content.tdfs.tutor.setspec.userselect`. When this value is `"true"`, the lesson appears on learner dashboards for authenticated users.
-- **Accessor management**: Owners can explicitly share content without transferring ownership. Shared users can access that content in Content Upload, but ownership controls remain owner-only. Every newly exported lesson ZIP omits speech recognition, text-to-speech and OpenRouter keys, including when the owner downloads it. Transferring a lesson clears those keys from the entire family. Configure replacement keys in the lesson editor after transfer.
+- **Public toggle.** The owner can change a saved root lesson's **Private / Public** switch in **Content**. Public lessons appear in **Practice** for signed-in learners. A package uploaded by a general learner starts private. If the switch is disabled, check the reason on the control. A condition family has one public switch on its root.
+
+### Share a lesson
+
+As the owner, open **Manage Access & Ownership…**. Under **Share With Users**, enter the existing account emails separated by commas and choose **Add**. Check **Shared Users** for the confirmed list. Use the remove control beside a recipient to revoke that grant. Sharing a condition root also updates its same-owner conditions. A missing or ambiguous email stops the add request so you can correct the list.
+
+Shared users can practice the lesson and make a private copy from **Content**. Use the owner account for the browser's TDF and stimulus editors or to make a current package available to a collaborator. **Download Current Package** is restricted to the owner or an administrator. Lesson history has its own ownership checks. [Data Download permissions](Data-Output#overview)
+
+### Transfer ownership
+
+In **Manage Access & Ownership…**, enter the existing recipient's email under **Transfer Ownership**. Check the address before choosing **Transfer**, which takes effect immediately on success. The lesson and all of its conditions move together. The app stops if it finds mixed owners, missing conditions, or conflicting family membership. If the new owner should give you access afterward, arrange that with them before transferring.
+
+The transfer keeps the lesson's IDs, access grants, assets, study assignments, and histories. It clears the family's saved speech-recognition, text-to-speech, and OpenRouter keys and disconnects the previous package ZIP. The new owner can download a current package and add replacement keys before testing delivery. Each exported lesson ZIP omits those provider keys.
+
+MoFaCTS blocks transfer of a family linked to a Prolific study, including a completed study. To give someone ownership of the lesson content, choose **Copy** and transfer the copy. The original lesson keeps the study binding and participant records. [Existing study management](Researcher-Guide#existing-study-management)
 
 ## Package identity, copies, and updates
 
-**Make private copy** creates a separately owned lesson with fresh IDs. Copying a condition root copies the complete family and points the new root to the new conditions. Condition counts start at zero; configure a new `experimentTarget` before using a study link. The copy refers to the existing media and generates its own ZIP on download. Its trash action works before or after that download.
+**Make private copy** creates a separately owned lesson with fresh IDs. Copying a condition root copies the complete family and points the new root to the new conditions. Condition counts start at zero. The copy clears sharing, demo markers, the experiment target, and the original ZIP link. It keeps the existing media references and generates its own ZIP on download. Its trash action works before or after download. A source owner copying their own lesson keeps the lesson keys. Copying someone else's lesson omits them. Add credentials and a new `experimentTarget` where needed and test before opening a study.
 
-Top-level `tdfId` is the portable identity of a TDF. An ID-less first import or an incoming ID that is absent from the system receives a fresh identity. This includes re-uploading a previously deleted system. An existing ID that you can manage produces an update plan requiring confirmation; another owner's ID is rejected. Filenames do not determine identity. Use the package downloaded from MoFaCTS for later updates because it includes the assigned IDs and the root's `conditionTdfIds`.
+Top-level `tdfId` is the portable identity of a TDF. A first import without an ID or with an ID absent from the site receives a fresh identity, including an import after lesson deletion. An existing ID you own or have explicit access to manage can produce an update plan. Review the confirmation carefully since the update changes the same installed lesson. Use the package downloaded from MoFaCTS for later updates because it includes the assigned IDs and the root's `conditionTdfIds`.
 
 For separate media uploads, select the owning lesson before choosing or dropping the file. If an older browser reports `invalid-upload-target`, reload Content. Existing type-mismatched media links are repaired by a bounded startup process only when their recorded lesson and identifier match; unresolved records require review. Do not upload a duplicate to repair a missing preview. Operators can inspect the [media identity and repair guide](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/content-media-identity.md).
 
@@ -190,10 +219,13 @@ The Tutor Definition File (TDF) describes a lesson. Its `setspec` holds lesson-w
 - Look up fields, supported units, and settings examples. [TDF field reference](Content-Creation-Reference-Tables)
 - Look up prompt, response, and media syntax. [Stimulus files](Stimulus-files-(content)#prompt-examples)
 - Import an existing Anki deck. [Anki Import Guide](Anki-Import-Guide)
+- Convert supported Canvas quiz items. [Import a Canvas quiz](#import-a-canvas-quiz)
 
 ## Practical Rules
 
-Uploaded provider-key fields must contain nonblank strings matching the provider's key format. Placeholders, malformed keys, and empty key fields are rejected. Remove the field to use the configured administrator key, or supply your intended provider key. New values are trimmed and encrypted server-side; encryption must succeed before save. Do not paste an encrypted server value into a new key field or share a package containing credentials. An upload validation result does not establish provider acceptance or available credit.
+Uploaded provider-key fields must contain nonblank strings matching the provider's key format. Placeholders, malformed keys, and empty key fields are rejected. Omit a lesson credential when you want to use the applicable personal or administrator configuration. New values are trimmed and encrypted on the server before save. Keep packages containing provider credentials private. Check provider availability through the intended lesson workflow. [Speech credentials](Audio-and-Speech-Settings#api-key-usage) · [OpenRouter configuration](AutoTutor-Sessions#openrouter-configuration)
+
+For an existing lesson, the owner's **Edit TDF settings** editor shows key status without revealing the saved value. Leave an already configured field blank to retain its key. Enter a replacement to change it, or remove the configured field through **Edit Properties** and save to clear it.
 
 For classroom rollout, verify the assignment in the intended class and section. [Verify the student view](Class-Setup-and-Assignment-Workflow#4-verify-the-student-view)
 
@@ -227,7 +259,7 @@ Expressions use the language's `literal`, `variable`, and `function` objects. A 
 
 The [TutorScript language reference](Introduction-to-TutorScript#language-reference) defines the exact conditions, expressions, effects, model mappings, and progress-display options. Keep node IDs stable, check that every message points to the intended node, and ensure model-practice references resolve to actual clusters. Native controls already emit node actions; explicit SAI mappings are needed when a rule uses a custom selection name or path.
 
-Before assigning the document, test correct and incorrect answers, hints and document growth, then reopen the same attempt to check continuation. If converted OLI material contains an unsupported-activity diagnostic, resolve the missing instructional content before assigning it. Converted content runs through the same SPARC document system.
+Before assigning the document, test correct and incorrect answers, hints and document growth, then reopen the same attempt to check continuation. Use the [OLI conversion checks](#review-converted-oli-material) for converted Open Learning Initiative material.
 
 ## Updating Content That Has Existing Attempts
 

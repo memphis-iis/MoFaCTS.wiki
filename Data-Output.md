@@ -4,40 +4,38 @@ Use this reference when downloading or interpreting lesson trial records. For cl
 
 ## Overview
 
-The current data export is a tab-separated values download (`.tsv`), not a CSV workflow.
-
-Open **Data Download** from the main menu.
+Open **Data** in the main navigation, or **Detailed Data** from the practice menu, to download tab-separated values (`.tsv`).
 
 ![Data Download page](images/screenshots/09-data-download.png)
 
-Choose a personal-history download or a lesson you own. These scopes have different permissions and sorting rules:
+<a id="current-download-behavior"></a>
 
-- `Download your history across all TDFs` creates a one-time download URL and streams the current learner's history as TSV instead of returning the full file through a Meteor method.
-- Both personal-history and owned-lesson downloads use links that expire after five minutes and can be used once. Request a new download if the link expires or has already been used; do not share it.
-- Only TDFs you own are listed in the Data Download page.
-- `Download all data for TDFs you own` exports history for every TDF whose `ownerId` is your user id.
-- Owned-lesson exports stream through HTTP after bounded preparation and sorting. They do not return the complete TSV through a Meteor method. Current ownership and the exact lesson scope are checked again before the download starts.
-- Per-row downloads are also owner-only. Shared accessors and public visibility do not grant export permission in this flow.
-- Class-based export is not available in this flow.
-- Owned-TDF export rows are sorted by student, then by client `Time`, then by `recordedServerTime`, then by `eventId`.
-- The streamed current-learner own-history export is ordered by `recordedServerTime`, then client `time`, then `eventId`.
-- Cancelling a personal-history download stops pending response writes and closes its history cursor. A consumed download link remains single-use; request a new download to try again.
-- Export text is whitespace-normalized and trimmed to DataShop-style length limits before writing the TSV.
+### Choose what to download
 
-## Current Download Behavior
+| Action | Scope |
+| --- | --- |
+| **Download your history across all TDFs** | History for the signed-in learner. Use an ordinary account session for an account-wide download. The server blocks this action inside a study-bound session. |
+| **Download all data for TDFs you own** | History for lessons whose owner is the signed-in account. |
+| Download icon next to a lesson | History for the selected owned TDF. The row's canonical ID selects the lesson. |
+| Family icon next to a condition root | History for the owned root and its condition TDFs. Each child must still have the same owner and match the root's ordered filename and ID lists. An invalid family stops the download. |
 
-The page shows owned TDFs. Standard row downloads address the selected TDF by its canonical ID. For a condition root, the sitemap action requests its family by root ID and requires the canonical condition members to retain the same owner and filename/ID alignment. An invalid family fails explicitly rather than returning a partial family export. Filenames are display labels, not export identities. If the authorized scope changes during preparation, request a new download.
+Only owned lessons appear in the list. Teacher or administrator status, shared lesson access, and public visibility do not confer lesson export access. Use [Instructor Reporting](Class-Setup-and-Assignment-Workflow#instructor-reporting) for section progress. The Data Download page has no class export.
 
-A course can assign a root lesson that resolves to a condition-specific child lesson. History retains the lesson actually delivered and the course assignment context. These identities can differ without indicating a logging error. Authorization validates the assigned root and its resolved child relationship; it does not permit unrelated lessons to write under an assignment. When interpreting a condition study, retain both the assigned root and delivered condition identity.
+Both download types use a single-use link that expires after five minutes. Keep the link private. Request a new one after expiry, cancellation, or an ownership or scope change. The server rechecks scope before serving an owned download. It prepares and sorts owned rows in bounded batches before streaming the TSV. Personal-history downloads stream the learner's rows directly. Cancelling a personal download closes the cursor.
 
-**Download all data for TDFs you own** and **Download your history across all TDFs** retain their distinct owner and current-learner scopes. A shared lesson or public visibility does not grant permission to export other learners' data.
+### Row order
+
+Owned downloads group by internal student identity and sort by transaction time, then server recording time and numeric event ID where available. Personal downloads sort by stored `recordedServerTime`, `time`, and `eventId`. Use the exported time fields and event types to verify adjacency when reconstructing trials.
+
+The owned download sorts records in private temporary files. It closes the cursor and cleans up its sort files on completion, cancellation, or a handled error. Startup also checks for marked sort directories left by a stopped process. Allow disk space for large exports and include that temporary storage in the [data lifecycle plan](Data-Privacy-IRB-FERPA-Notes#what-data-mofacts-handles).
+
+A course can assign a root lesson that delivers a condition-specific child. History retains the delivered lesson and the assignment context. Keep the root-to-condition mapping with the study records. The ordinary TSV identifies the delivered TDF by name and has no separate columns for the root or assignment ID.
 
 ## Export Format
 
-- Files download as `.tsv`.
 - The header row is generated from `outputFields` in code.
 - The exported header repeats the generic labels `Condition Name` and `Condition Type` four times. Internally these map to A-D condition slots.
-- Researcher and self-downloads use the same trial columns and study-scoped participant key.
+- Both scopes use the same columns and UTF-16 little-endian encoding. The formatter collapses whitespace and limits text to 255 UTF-16 code units in ordinary fields, 65,535 in Feedback Text and KC fields, and 65,000 in other CF fields. Bounded JSON in `CF (Simulation Activity)` is preserved directly. A malformed row can be skipped with a server diagnostic.
 
 ## Exported columns
 
@@ -45,12 +43,12 @@ A course can assign a root lesson that resolves to a condition-specific child le
 
 | Header in TSV | Current behavior |
 | --- | --- |
-| `Anon Student Id` | Opaque Prolific participation ID, study-scoped key for other experiments, or learner username for ordinary practice. |
-| `Session Id` | Not a simple integer. Svelte trial/video rows use a string built from trial start time plus current TDF name; instruction rows use the Meteor connection session id. |
+| `Anon Student Id` | Opaque Prolific participation key, a study-scoped key when another experiment root can be resolved, or the stored identifier for ordinary practice. That identifier can be the learner's username. |
+| `Session Id` | For current Svelte card trials, a learning-attempt ID combines the attempt's ISO timestamp and TDF ID. Video controls use a UTC date label and TDF name. Instruction rows use the Meteor connection session ID when available. SPARC events may use their own attempt or dialogue ID. Verify boundaries using event type, unit and lesson context before grouping different row types. |
 | `Condition Name` (1st pair) | Fixed label `tdf file`. |
 | `Condition Type` (1st pair) | Current TDF name. |
 | `Condition Name` (2nd pair) | Fixed label `xcondition`. |
-| `Condition Type` (2nd pair) | `experimentXCond` or blank/null. |
+| `Condition Type` (2nd pair) | The stored delivery condition. The trial, instruction and video-control writers can leave it blank when the condition is numeric zero. A blank alone cannot distinguish index 0 from an absent label. |
 | `Condition Name` (3rd pair) | Fixed label `schedule condition`. |
 | `Condition Type` (3rd pair) | Parsed schedule condition for schedule units; `N/A` for video control rows; blank when unavailable. |
 | `Condition Name` (4th pair) | Fixed label `how answered`. |
@@ -60,9 +58,9 @@ A course can assign a root lesson that resolves to a condition-specific child le
 
 | Header in TSV | Current behavior |
 | --- | --- |
-| `Level (Unit)` | Current unit number. |
-| `Level (Unitname)` | Current unit `unitname`. |
-| `Level (Unittype)` | Current unit type such as `schedule`, `model`, `video`, `sparc`, `autotutor`, or `Instruction`. |
+| `Level (Unit)` | Zero-based unit number. Progressive source-card rows record unit `1`, the learning unit in the source lesson. |
+| `Level (Unitname)` | The unit's `unitname`. Progressive source-card rows use their source unit name. |
+| `Level (Unittype)` | Stored unit type such as `schedule`, `model`, `video`, `sparc`, or `Instruction`. Older standalone AutoTutor records can use `autotutor`. |
 | `Problem Name` | JSON-stringified value of the original display value used for the prompt. |
 | `Step Name` | Same value as `Problem Name` in the current Svelte history logger. |
 | `Time` | **Response-onset / transaction timestamp**, in client-clock Unix milliseconds. On card attempts, the first recorded input timestamp is used; when no input was recorded, submission/timeout time is substituted. A timeout after typing retains the earlier first-input timestamp. Study rows use exposure start; video rows use control-action time; instruction rows use continue time. This is not generally the trial-start timestamp. |
@@ -82,7 +80,7 @@ A course can assign a root lesson that resolves to a condition-specific child le
 | `KC (Cluster)` | Cluster KC from the current stimulus cluster, or `N/A` for video control rows. |
 | `KC Category(Cluster)` | Always blank. |
 | `History Schema Version` | Stored canonical history schema version; current canonical rows use `1`. Older records can be blank. |
-| `Event Type` | Stored `eventType`, including the event distinctions used by SPARC and worksheet lifecycle records. Interpret it with unit type and response fields rather than treating every exported row as an answer. |
+| `Event Type` | Stored `eventType`. For worksheets, use `Action` to distinguish lifecycle rows from responses that share the `sparc` event type. |
 
 Older stored trial rows did not have separate `Problem Start Time`, `Selection`, or `Action` fields. The export mapper derives those where possible: `Problem Start Time` falls back to the old stored `time`, `Time` is inferred as `Problem Start Time + CF (Start Latency)` when that latency is available, button rows infer `Selection = multiple choice` from `CF (Button Order)`, study rows infer `Action = study`, and instruction/video rows infer their row descriptors from their stored unit/video fields.
 
@@ -95,9 +93,9 @@ Older stored trial rows did not have separate `Problem Start Time`, `Selection`,
 | `CF (Display Order)` | Current displayed question order. |
 | `CF (Stim File Index)` | Original cluster index, or schedule item cluster index for schedule units. |
 | `CF (Set Shuffled Index)` | Shuffled schedule/item index currently in play. |
-| `CF (Alternate Display Index)` | Alternate display index when used; otherwise blank/null. |
+| `CF (Alternate Display Index)` | Alternate display index when recorded. The current card logger can produce a blank for a zero-valued alternate index. |
 | `CF (Stimulus Version)` | `whichStim` from the current card info. |
-| `CF (Probability Estimate)` | Stored model probability estimate at item selection, when available; blank for rows without an estimate. |
+| `CF (Probability Estimate)` | Stored selection-time estimate when available. The card logger truncates numeric values to five decimal places and can write blank if the resulting value is zero. Video control rows use `N/A`. |
 | `CF (Correct Answer)` | First answer token before any `~` split. |
 | `CF (Overlearning)` | Always `false` in the current export mapper. |
 | `CF (Response Duration)` | **Input-to-submission duration**, in milliseconds: submission/timeout timestamp minus first recorded input timestamp. For typed answers this measures the typing interval, including pauses. No-input attempts substitute submission/timeout for first input and therefore produce zero. It does not include feedback. |
@@ -109,15 +107,29 @@ Older stored trial rows did not have separate `Problem Start Time`, `Selection`,
 | `CF (Item Removed)` | `true` if the learner reported the item for removal. |
 | `CF (Note)` | Stored `CFNote` when present, including dedicated AutoTutor history payloads; blank when absent. Whitespace normalization and export length limits apply. SPARC dialogue state is retained separately in its canonical history payload, so this column is not a complete SPARC transcript export. |
 | `CF (Entry Point)` | Learner login entry point. |
-| `CF (Video TimeStamp)` | Current player time for video control rows. Blank for normal card rows. |
-| `CF (Video Seek Start)` | Prior seek start time for video seek rows. |
-| `CF (Video Seek End)` | Seek destination time for video seek rows. |
-| `CF (Video Current Speed)` | Current playback speed for video control rows. |
-| `CF (Video Current Volume)` | Current playback volume for video control rows. |
-| `CF (Video Previous Speed)` | Previous playback speed for video control rows. |
-| `CF (Video Previous Volume)` | Previous playback volume for video control rows. |
+| `CF (Video TimeStamp)` | Current player position in seconds for a video control row. Blank for normal card rows. |
+| `CF (Video Seek Start)` | Previous recorded player position in seconds. For a seek, the writer uses the position before the seek. |
+| `CF (Video Seek End)` | Current player position in seconds when the prior position is available. Use `Action` to identify an actual seek. |
+| `CF (Video Current Speed)` | Playback rate multiplier at the event. |
+| `CF (Video Current Volume)` | Player volume at the event, from 0 to 1. |
+| `CF (Video Previous Speed)` | Playback rate multiplier from the preceding recorded player state, initialized from the player. |
+| `CF (Video Previous Volume)` | Volume from the preceding recorded player state, initialized from the player. |
 | `CF (Video Is Playing)` | Player `playing` state for video control rows. |
 | `CF (Simulation Activity)` | Lossless JSON for authored simulation activity, including build/attempt identity, values and supporting sequence references; blank for other rows. See [Simulation activity](#simulation-activity-in-ordinary-history). |
+
+### Worksheet history
+
+Each saved selection or answer change creates an answer observation. Closing work records an unanswered question as an incorrect observation with an empty response. The dashboard counts answer observations, so its trial count can exceed the number of questions. The review uses the last saved answer for each question within the attempt.
+
+| Worksheet row | `Action` | `Selection` |
+| --- | --- | --- |
+| Selection or answer change | `sparc-response` | Page and selected choice node ID |
+| Question omitted at close | `sparc-response` | Page and question node ID |
+| Work starts, review starts, feedback appears, review completes | `worksheet-start`, `worksheet-review`, `worksheet-exposure`, `worksheet-complete` | Page key |
+
+An omitted answer has an empty `Input` and an `INCORRECT` outcome. The ordinary TSV omits the worksheet attempt ID, checkpoint index, saved question order, deadline, and write sequence. A `sparc-response` action also occurs in other TutorScript activities. Use the authored page and question tree to map choice IDs to questions. If the same page serves multiple checkpoints or a history scope is ambiguous, the TSV alone may be insufficient to recreate the review. Discuss access to additional history fields during [study planning](Data-Privacy-IRB-FERPA-Notes#data-lifecycle-checklist-for-irb-protocols).
+
+Lifecycle rows carry no answer observation and do not enter dashboard trials or accuracy. Worksheet answer records can supply model practice evidence. The worksheet itself uses a fixed question set and does not update the active adaptive model.
 
 ## Interpreting Trial Timing
 
@@ -221,20 +233,7 @@ Existing H5P records remain readable and exportable. H5P ran as a trial display 
 
 ## Simulation activity in ordinary history
 
-The shared event monitor feeds stimulus-defined bindings and production rules. A rule may emit one `history-event`: expression-valued `selection` and `action`, `input` as an expression or a template using the existing single-brace variable syntax, optional expression-valued `outcome` (default `unknown`), optional expression-valued `values`, and optional `endsAttempt: true`. For example:
-
-```json
-{
-  "type": "history-event",
-  "selection": { "type": "literal", "value": "Wood block" },
-  "action": { "type": "literal", "value": "Adjust volume" },
-  "input": "Volume {previous_volume} → {volume} m³"
-}
-```
-
-Bindings may include `label` and `unit` (up to 120 characters each). Both propagate with selected values into history; lesson authors must use the actual model units. Density's model volume is in m³ although its slider displays liters. Shared framework-declared property links associate the completed control interaction with the scientific property; no simulation-specific collector or guessed conversion is used.
-
-Shared facts include selected binding names, `previous_<name>`, `simulationEvent`, `interactionBinding`, and `changeCount`. Event names are `observation`, `interaction-completed`, `interaction-cancelled`, `reset`, `collection-added` and `collection-removed`. Collection events retain added/removed member identities and transition counts even between checkpoints. Reset produces one explicit activity and suppresses reset-induced removal rows. Detailed raw notifications are preserved separately. A property or topology change alone is an observation; only a completed interaction with trusted framework input provenance is labeled input. Historical Reset All callbacks without such provenance remain observations.
+Ordinary history records the meaningful actions selected by an authored rule. Detailed raw observations use a separate trace. Use the [simulation authoring reference](PhET-Simulation-Pilot#record-selected-activity) to configure event conditions, labels, units, and provenance.
 
 Use normal **Download** for meaningful Selection–Action–Input–Outcome history. The existing columns retain their positions and a bounded, lossless JSON `CF (Simulation Activity)` column carries version, build/attempt/source-event identities, origin, selected values, labels/units, and supporting sequence references. Authored simulation activity and lifecycle rows are exported. Internal simulation state-transition and rule-trace rows remain available for replay and are omitted from ordinary export; other units and existing rows retain their behavior. Raw catalogs and detailed notifications never become thousands of ordinary activity rows. New history effects do not classify answers, award task credit or update KCs; those require separate authored effects.
 
@@ -246,9 +245,9 @@ Use normal **Download** for meaningful Selection–Action–Input–Outcome hist
 | Start, meaningful changes, unsuccessful checks, hints, completion, interruption and failure | Ordinary canonical history |
 | Internal notifications, catalogs and reconstruction state | Separate indexed research collection |
 
-The catalog is a credential-free package asset whose filename and SHA-256 are declared in `simulation.asset.catalog`. Follow [PhET simulation preparation](PhET-Simulation-Pilot) to generate a catalog from a matching monitor probe. The host verifies its hash, build/artifact/protocol identity, and required addresses before enabling Start. It contains no attempt values or runtime object identities.
+The [packaged catalog](PhET-Simulation-Pilot#author-a-simulation-node) describes which bindings the build supports. Use attempt metadata and the research trace for actual values and runtime object identities.
 
-Lifecycle writes reuse authenticated canonical history ingestion and deterministic retry IDs. Interrupted attempts keep their original times and completed tasks; re-entry requires explicit Start. Host actions after reload may refer to last recorded evidence, marked `last-recorded-state-after-reload`, and do not claim restored physics. The pilot associates general host buttons only with an unambiguous single simulation node. Multiple simulations per page need explicit authored association before this convenience is extended.
+Lifecycle writes reuse authenticated canonical history ingestion and deterministic retry IDs. Interrupted attempts keep their original times and completed tasks. Treat `last-recorded-state-after-reload` as a reference to prior evidence.
 
 ## Trace integrity and research access
 
@@ -256,9 +255,11 @@ Protocol 3 separates reactive instruction from research persistence. Validated o
 
 The host retains accepted batches in a bounded 32 MiB queue until storage completes. Research failure or overflow stops further dependent instruction and marks the attempt incomplete. Decisions already made keep their attempt/sequence references and are not retroactively erased; their raw evidence can still be pending. Normal departure drains accepted writes before closing; abrupt browser loss can interrupt unsaved research. Restart preserves completed work and marks the previous attempt interrupted. This pilot does not provide a crash-proof offline outbox.
 
-Use `verify-host.mjs <activity-ids.json> --hold-research` to hold the first research write until actual instructional feedback appears, then release storage and verify normal persistence/reload. The failure and bounded-queue contracts are tested with synthetic streams.
+See [simulation package evaluation](PhET-Simulation-Pilot#evaluate-a-simulation-package) for how to check the independent instructional and research-storage paths with synthetic data.
 
-The iframe receives a random attempt identity, protocol/build metadata, and acknowledgments. Authentication and learner identity remain in MoFaCTS. Messages require the exact origin, iframe source window, protocol version, build, and attempt. Traces are split into ordered chunks of at most 4,000 records and 1 MiB of UTF-8 JSON; record notifications schedule a flush in the next event-loop task. Idle streams have no recurring timer; outstanding batches have a one-second retry and a ten-second deadline. Identical retries share the pending transaction. Conflicting retries, sequence gaps, timeouts, queue overflow, individually oversized records, and unsupported required bindings stop dependent instruction.
+The iframe receives a random attempt identity, protocol/build metadata, and acknowledgments. Authentication and learner identity remain in MoFaCTS. Messages require the exact origin, iframe source window, protocol version, build, and attempt. The child bridge drains up to 4,000 records and 1 MiB of serialized record payload per message. When grouping receipts for research storage, the browser adds another receipt only if the group remains at or below 4,000 records and 1 MiB of serialized input batches. Server validation has its own ceiling of 50,000 records and 8 MiB for a serialized batch. These limits apply at different stages of the trace.
+
+Record notifications schedule a flush in the next event-loop task. Idle streams have no recurring timer. The child retries outstanding delivery every second for up to ten seconds. Browser receipt acknowledges accepted data independently of server persistence. Identical retries reuse the pending work. Conflicting retries, sequence gaps, timeouts, queue overflow, individually oversized records, and unsupported required bindings stop dependent instruction.
 
 `simulation_telemetry` is a server-only collection separate from scored history. It stores authenticated attempts and deduplicated ordered batches. Mongo transactions preserve the attempt cursor and batch atomically. Indexes support exact user/scope interruption and bounded per-attempt export. Reload interrupts the old attempt before enabling the explicit Start button. Host failures mark the attempt `incomplete` and retain a bounded reason such as `host-queue-overflow` or `transport-timeout`; ordinary departure records `interrupted` with `left-node`. Existing histories retain instructional decisions and their `observationEvidence` references.
 
@@ -272,4 +273,4 @@ Operational exports retain saved answers and non-answer events. Historical rows 
 
 ## Prolific participation identity
 
-Researcher and self-downloads use `Anon Student Id` for the opaque Prolific participation ID. Other experiment participants receive a stable key derived from the canonical lesson root and internal account ID. The researcher panel retains the Prolific linkage needed for approvals, reminders, and bonuses.
+The [identity columns](#identity-and-condition-columns) describe the export keys. Non-Prolific study keys depend on the canonical root and deployment encryption key. Keep the study's identity mapping and key lifecycle in mind when joining exports from different deployments. The [Prolific researcher panel](Researcher-Guide#prolific-researcher-panel) retains the linkage used for operations.

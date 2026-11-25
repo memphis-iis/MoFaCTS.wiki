@@ -14,6 +14,8 @@ The learner places three fixed-orientation pieces on a 10 by 10 board. Full rows
 
 Drag a piece from the tray to an open position on the board. The preview follows the picked-up cell; an invalid placement returns the piece to its tray. Placement and row/column clearing use visual transitions that respect reduced-motion preferences.
 
+With a keyboard, focus a board cell where the first piece remaining in the tray fits, then press Enter or Space. The selected cell is the placement's top-left corner. The board score reflects placements, line clears and clear streaks. Lesson accuracy and progress come from the practice answers.
+
 On mobile, the board occupies the question area while pieces are available. Emptying the tray slides the board down to reveal the question; after a correct answer, the refreshed board slides back into place. This motion is suppressed when the learner requests reduced motion.
 
 - A correct answer writes normal learning evidence and awards a fresh tray of three pieces.

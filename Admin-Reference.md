@@ -2,7 +2,7 @@
 
 Use this guide to manage accounts, deployment settings, instructional assets, backups, and diagnostic tools. Start with [deployment](Remote-Install) and [runtime configuration](Settings-json-Reference) when establishing a site. For classroom and study work, use the [teacher workflow](Class-Setup-and-Assignment-Workflow) and [researcher guide](Researcher-Guide).
 
-[Roles](#user-roles-and-permissions) · [Accounts](#user-admin) · [Logging](#admin-controls) · [Branding](#deployment-branding) · [Library](#shared-instructional-content-library) · [Backups](#backup-archives) · [Diagnostic tools](#diagnostic-tools)
+[Roles](#user-roles-and-permissions) · [Accounts](#user-admin) · [Logging](#admin-controls) · [Themes](#visual-themes) · [Branding](#deployment-branding) · [Library](#shared-instructional-content-library) · [Backups](#backup-archives) · [Diagnostic tools](#diagnostic-tools)
 
 
 <a id="User-Roles"></a>
@@ -11,27 +11,21 @@ Use this guide to manage accounts, deployment settings, instructional assets, ba
 
 ### Overview
 
-MoFaCTS uses the `alanning:roles` package to implement role-based access control. See the [official documentation](https://github.com/alanning/meteor-roles/) for technical details.
+MoFaCTS uses Meteor's `alanning:roles` package for administrative and teaching privileges. Protected server methods and reads enforce their own authorization. [Roles package](https://github.com/alanning/meteor-roles/)
 
 ### Role Assignment
 
-On server startup, MoFaCTS reads configured role assignments through `mofacts/server/startup/serverStartup.ts`. The system adds any usernames (or email addresses) found in the configuration arrays to the corresponding roles.
-
-**Important notes:**
-- Role assignment logic will NOT remove users from roles on startup - only add them
-- Server-side methods handle actual security enforcement
-- Client-side role checks are for UI convenience only (not security)
-- See `mofacts/server/methods/` for server-side security implementation details
+Use the deployment's [role settings](Settings-json-Reference#initroles-object) to grant startup and login roles. Change existing account roles in [User Admin](#user-admin).
 
 ### Available Roles
 
-Common account roles are **admin**, **teacher** and **student**. Roles and content ownership serve different purposes:
+The account controls manage **admin** and **teacher** grants. Ordinary signed-in learners use their available lessons and personal progress tools.
 
-- **Administrators** manage accounts, deployment provider settings, branding and system controls. Administrator role does not bypass lesson ownership in Data Download.
-- **Teachers** create classes, assign uploaded lessons and use Instructor Reporting. Detailed trial exports require ownership of the lesson.
-- **Students** launch their available lessons and view personal progress. Ordinary authenticated accounts can also create or upload their own content, subject to the site's quota and authoring requirements.
+- Administrators manage accounts, provider settings, branding and system controls.
+- Teachers create classes, assign available lessons and use [Instructor Reporting](Class-Setup-and-Assignment-Workflow#instructor-reporting).
+- Ordinary accounts can create or upload material through the [authoring workflow](Quick-Start-Content-Creation#create-and-test-a-lesson).
 
-Owned, shared, public and valid class-assigned lessons contribute to learner visibility. Shared access allows the specified content workflow; it does not transfer ownership or grant another learner's history export.
+For access granted by a lesson owner, use [Share a lesson](Quick-Start-Content-Creation#share-a-lesson). For export authorization, use [Data Download](Data-Output#overview).
 
 Users who try to open a role-restricted page without the required role see an access-denied page instead of the protected tool:
 
@@ -44,11 +38,11 @@ Users who try to open a role-restricted page without the required role see an ac
 
 User Admin is an administrator-only page. It includes deployment provider settings, a paginated account list and batch account import.
 
-- **User list:** Filter accounts and use the page controls. Loading and error states distinguish an unfinished request from an empty result.
-- **Role controls:** Administrators can add or remove admin and teacher roles using the row controls. Another administrator must remove your own admin role. If site settings grant the selected role, update those settings first, then remove the role here.
-- **Delete:** Remove any deployment role settings for this account first. Review the account identifier in the inline confirmation. Deletion permanently erases its learner history and saved experiment progress.
-- **Import user file:** Import the roster CSV to create new accounts. The summary lists rows skipped because the account already exists. Those users keep their passwords and existing course enrollments. New users join their course separately.
-- **Compose News Email** opens a BCC draft with one current contact per account. Accounts sharing an address appear once. Review the draft in your mail app before sending.
+- **User list** shows up to 50 accounts per page. Filter accounts and use the page controls. Loading and error states distinguish an unfinished request from an empty result.
+- **Role controls** add or remove admin and teacher grants. Another administrator must remove your own admin role. If site settings grant the selected role, update those settings first, then remove the role here.
+- **Delete** removes the account and its learner history, experiment progress, and enrollment mappings. The server blocks self-deletion and accounts with deployment-granted roles, owned lessons, uploaded assets, courses they teach, or authored custom themes. Resolve those dependencies first. Check the account identifier in the inline confirmation and follow the site's data-retention procedure for existing exports and backups.
+- **Import user file** creates accounts from a comma-separated CSV. Put a header on the first row, email in column 1, and a password of at least eight characters in column 2. The importer skips existing ordinary accounts, preserving their credentials and enrollment. New accounts follow the site's verification settings and join courses separately. Keep the roster private since it contains passwords. Review the created, skipped, and failed rows. A row that fails after account creation can leave an account in place. Check that account before retrying or resending verification.
+- **Compose News Email** opens your mail app with a BCC draft. The server uses the account's canonical email or first recorded address, then validates and deduplicates addresses. Review the recipient list and draft before sending.
 - **Provider settings:** Set the deployment OpenRouter model/reasoning and provider keys through the controls described under [Administrator API keys](#administrator-api-keys).
 
 Teachers use the [class and assignment tools](Class-Setup-and-Assignment-Workflow) for their teaching workflow.
@@ -63,17 +57,27 @@ The administrator key controls report whether a stored OpenRouter, Google text-t
 
 The Admin Control Panel is available to users with the `admin` role. It provides server status information and persisted logging controls.
 
-1. **Server Status**: Shows server storage utilization.
-2. **Server Logging**: Controls MoFaCTS `serverConsole` output across server processes.
+1. **Server Status** shows filesystem utilization for `/` as seen by the app process.
+2. **Server Logging** controls MoFaCTS `serverConsole` output across server processes.
    - **Off**: Suppresses `serverConsole` output.
    - **Routine Server Logs**: Shows normal operational diagnostics. This is the default.
    - **Detailed Server Logs**: Includes routine diagnostics and level-2 trace messages.
-3. **Browser Console Logging**: Controls MoFaCTS `clientConsole` output in authenticated browsers.
-   - **Off**: Suppresses `clientConsole` output.
+3. **Browser Console Logging** controls MoFaCTS `clientConsole` output in authenticated browsers.
+   - **Off** suppresses `clientConsole` output and is the default.
    - **Important Diagnostics**: Shows level-1 diagnostics.
    - **Detailed Trace**: Shows level-1 and level-2 diagnostics.
 
 Logging selections are saved immediately. While a save is pending, that radio group is disabled and displays inline status. A successful save displays confirmation; a failed save restores the previous selection and displays the error.
+
+## Visual themes
+
+Open **Theme** as an administrator. The library identifies the current **Active Server Theme**. Select **Activate** on a row to change the site default. People with a [personal theme selection](Profile-and-Account-Menu#visual-preferences) can continue using their selected theme.
+
+Use **Export Active Theme** to keep the current JSON before making changes. Editing a field saves when the changed field is committed. The color picker also saves after a short pause. Check inline errors and the confirmed value before moving on. Editing a built-in theme creates and activates a custom copy. **Duplicate** and **Import** also activate the new theme. The theme importer accepts JSON files up to 10 MiB.
+
+Use **Rename** or **Delete** on custom themes. Deleting the active theme restores an available default. **Reset to Default Theme** activates the bundled Default and retains the custom library entries. To create a palette-based theme, open **Generate Theme**, choose a base and a palette, and preview it before creating and activating it. The preview applies deterministic color and contrast calculations. Check readability and keyboard focus in the real site after activating it.
+
+Use [Custom Help Page Setup](Custom-Help-Page-Setup) for the help text associated with the active theme.
 
 ## Deployment branding
 
@@ -87,48 +91,45 @@ Deployment does not automatically move shared library content between servers. T
 
 The library opens in **Topics**, with a representative thumbnail, semantic label, component count, and subgroup count per topic. Click a topic to see its subgroups, then click a subgroup to see its component thumbnails. Use the breadcrumb links to return to the parent subgroup, topic, or Topics overview. Inside a subgroup, thumbnails sort by type—**Explanation, Feedback, Image, Question, Support, Video passage**—then from closest to that subgroup's center outward within each type. This ordering stays consistent across **Show more components** pages. The label below each thumbnail identifies its component type; it does not show the KLI category. Video passages show YouTube poster thumbnails; opening a passage uses its saved start/end interval.
 
-Click a thumbnail to inspect it above the grid; the selected thumbnail is highlighted. Text inspection displays rendered Markdown and saved answer choices. **Revise** updates the current item in place. There are no parent links or retained older revisions. Question revisions include the question text, answer options, and correct-answer markers. **Delete** permanently removes the component. Deletion removes the catalog item from future retrieval. Learner history and student-model values remain unchanged; reloading deleted content shows **Administrative removal** in its original field without a lesson error. Deletion receipts retain IDs only, not a content archive.
+Click a thumbnail to inspect it above the grid. Text inspection displays rendered Markdown and saved answer choices. **Revise** updates the current item in place. The library has no revision history or parent links. Question revisions include the question text, answer options, and correct-answer markers. **Delete** removes the component from future retrieval and keeps a removal receipt without archiving the deleted content. See [Saving answers and resuming a lesson](SPARC-Instructional-Cycle-Specification#saving-answers-and-resuming-a-lesson) for what learners see after a revision or deletion.
 
-Image inspection retains the saved description, creation date and generator model. Click the inspected image to open its full-size view in a new browser tab, where normal browser zoom is available. Full-size viewing follows the existing authorization and security policy; see the [image-access contract](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/theme-presentation.md#library-image-access). **Delete** removes the image, its saved assets and support entries that depend on it. Video deletion likewise removes dependent support. **Revise image** accepts an administrator's PNG, JPEG, or WebP file of at most 8 MB; review its preview and description before **Save revision**. Use a replacement that serves the same instructional need. Replacement keeps one current catalog entry. No earlier image copies are retained.
+Image inspection shows the saved description, creation date, and generator model. Click the image to open a full-size view in a new tab, where browser zoom is available. Deleting an image or a video also removes dependent support. **Revise image** accepts PNG, JPEG, or WebP up to 8 MiB. Review the replacement and its plain-text description before **Save revision**. Use a replacement that preserves the instruction and question the image supports. [Full-size image access](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/theme-presentation.md#library-image-access)
 
-The library follows the selected theme's fonts, text size, spacing, card surfaces, corner radii, and controls. Images and text can belong to the same semantic group. Topic and subgroup counts are selected automatically using the same clustering method at both levels. The hierarchy stops after two levels. Singleton topics are allowed; a topic with no supported split has one subgroup. Additions and deletions invalidate grouping; deletion removes the content from future retrieval. Topic and subgroup labels use the model and key configured in the Admin Control Panel, so rebuilding labels makes provider requests while subsequent visits use the saved grouping.
+The library uses the selected theme for fonts, sizing, card surfaces, and controls. Images and text can belong to the same group. The same clustering method selects the number of topics and subgroups automatically. A topic with no supported split has one subgroup. Use **Show more components** for the next page of up to 24 components. Reopen **Topics** if the library changes. Building new topic and subgroup labels makes OpenRouter requests using the deployment credentials and model in [User Admin](#administrator-api-keys). Later visits use the saved grouping while it is current.
 
-Retrieval uses the same canonical instructional-need encoding for saving and lookup, with embedding similarity deciding meaning and component type plus question response format restricting candidates. Past presentations remain in learner history. The same question can be selected on a later turn. There is no exact-context or calibration gate. See [Finding reusable instruction](SPARC-Instructional-Cycle-Specification#finding-reusable-instruction) for matching and resume behavior.
+See [Finding reusable instruction](SPARC-Instructional-Cycle-Specification#finding-reusable-instruction) for which library entries can be selected during a lesson and how a learner's prior presentations are retained.
 
 ### Preparing a video catalog
 
-Catalog preparation is an explicit administrator action: choose a package in Content
-and click **Build video catalog**. The build action and KC-limit control appear only
-for a selected SPARC package or condition with an authored AutoTutor page; other lesson
-types are rejected by the server as well. **First KCs (blank = all)** can limit preparation
-to the first N authored targets; failed targets count toward this limit.
-It is never performed automatically on upload,
-package update, or lesson startup. Each authored expectation
-and misconception seeds one search using its complete authored KC text unchanged,
-yielding only the top captioned, embeddable video. Package titles and condition labels
-are omitted from the query; KCs are not summarized or screened.
-Repeated videos share a transcript. Supadata fetches existing captions only; unavailable
-captions, empty searches, and transcripts without useful passages are reported as
-failures for the current build without trying another video. They are not persistent
-exclusions and may be tried again by a later explicit build. Successful preparation
-checkpoints remain reusable.
+Configure the private [YouTube and Supadata settings](Settings-json-Reference#video-catalog-credentials) and the lesson's [OpenRouter configuration](AutoTutor-Sessions#openrouter-configuration). In **Content**, select an eligible SPARC package or condition with an authored AutoTutor page, then choose **Build video catalog**. Use **First KCs (blank = all)** to process the first 1–1,000 authored targets. Failed targets still count toward that selection. Run the builder explicitly before using the catalog.
 
-Before instruction, the configured dialogue model identifies coherent passages of at
-most 30 seconds through caption IDs. Code determines their timestamps and stores their
-embeddings in the shared instructional library, with originating package/KC provenance.
-Video passages are included in library listings and topic/subgroup browsing.
-Their thumbnails use YouTube poster images, and playback opens at the saved snippet
-interval. These browsing groups do not restrict instructional retrieval.
-Those origins do not permanently assign clips to KCs. Saved preparation checkpoints
-allow the explicit action to resume without repeating completed downloads or embeddings.
+Each expectation and misconception supplies its full text to one YouTube search for the top relevant, captioned, embeddable video. The query omits the package and condition names. Supadata requests existing captions in the authored language. Repeated videos share a saved transcript for that language. A missing match, unavailable captions, or a transcript without useful passages leaves the target incomplete. The builder evaluates one video per target. Use the error shown for that target and run **Build video catalog** again after resolving it. A still-pending transcript request can also resume on the next invocation using the saved job.
+
+The configured dialogue model selects caption ranges for self-contained passages of at most 30 seconds. MoFaCTS calculates the timestamps and stores the passages and embeddings in the shared library with the originating package and KC. Completed preparations can be reused on subsequent builds. The origin records provenance. Future instructional selection uses the [shared search](SPARC-Instructional-Cycle-Specification#finding-reusable-instruction).
 
 ## Backup archives
 
-Administrators use the backup tool to inspect archive jobs and their available actions. A failed job can still have an archive file. **Delete** is available for complete, verified, or failed backup jobs with an archive filename; type `DELETE` and choose **Confirm**. Deletion removes the archive while preserving its registry history. Failed status does not establish that an archive is restorable: restore is offered only for complete or verified backup jobs. Review the manifest and verification result before treating an archive as a recovery source.
+### Create and verify an archive
 
-Restore validates dashboard history positions before replacing database collections. It preserves learner history and personal lesson settings, reconciles committed history counters, and clears derived dashboard totals and processed positions so the next dashboard entry reconstructs them from the restored data. Normal later visits process only new activity. Invalid or duplicate committed history sequences fail restore preparation; they are not silently renumbered.
+Open **Admin → Backups** as an administrator. Check the local destination and component settings, then choose **Create Backup**. Review the **Manifest** for included files and warnings. The archive is a compressed copy of application data and can contain learner records, settings, credentials, and key files. Store approved copies in protected off-server storage. See [Backup settings](Settings-json-Reference#backup-settings) for the component defaults and paths.
+
+**Verify** checks the archive, manifest, and entry checksums. A restore rehearsal is a separate check. Use **Download** on a complete or verified archive. The download link can be used once within five minutes and requires the issuing account to still be an administrator. Request a new download if it expires or fails, and keep the link private.
+
+### Restore an archive
+
+Plan a maintenance window and stop learner and content writes. Backups, verification, deletion, and restore exclude one another inside the app process. Ordinary writes have no equivalent maintenance gate. Select the intended complete or verified archive, choose **Restore**, and type `RESTORE`. The app creates a pre-restore archive when configured and verifies the source before replacing collections.
+
+Restore replaces live application collections with archived contents and preserves the backup-job and audit-log collections. It validates saved history sequence positions before clearing collections, reconciles committed history counters, and clears derived dashboards for reconstruction. Learner history and personal lesson settings revert to the archive. With local storage, an included dynamic-asset directory is replaced in full. If the archive omitted that directory, existing files stay in place. Apply server settings, environment files, and key material separately when rebuilding the host.
+
+The database and asset replacement can fail after earlier writes have changed. On failure, keep writers stopped and check the saved recovery point before retrying. After a successful restore, verify expected accounts, learner records, and content assets before reopening the site. Use the [host backup and restore workflow](Deployment-Guide#host-backup-and-recovery) when recovering a full installation or database roles.
+
+### Remove an archive
+
+Use **Delete** on a complete, verified, or failed job with an archive filename. Type `DELETE` and confirm the selected archive. The action removes that local file and retains the job and audit records. The page lists up to 50 recent backups. Use your retention procedure for old archives and off-server copies.
 
 ## Diagnostic tools
+
+For a disposable lesson test, an administrator or teacher can press **Ctrl+Shift+S** on Windows or **Command+Shift+S** on macOS to end the current unit from instructions or the learner delivery surface. This invokes the unit transition, including progression state changes. Complete an ordinary learner run to validate timing, feedback, or completion rules.
 
 ### AI Content Prompt Lab
 
@@ -138,7 +139,7 @@ The nine editable AI stages cover request interpretation, table generation/forma
 
 Inspect a stage's input, exact non-secret request, parsed response, validation, and provider-supplied usage or cost before retrying it. Source traces show candidate IDs and rationales, the direct/detail/pattern route, canonical attribution, and unresolved reasons. Raw page HTML is omitted from routine traces; expand individual JSON records or request the complete run snapshot when needed. Final Lab review uses the Creator's review structure as a read-only preview.
 
-Runs checkpoint the browser draft. Named checkpoints retain author notes, stage prompts, reasoning, budgets, contract version, timestamp, and label. Loading one restores those settings without changing the administrator model. Cancelled or superseded runs cannot overwrite a newer revision. Provider calls and results are not stored as a server-side Lab draft.
+Runs checkpoint the browser draft. The Lab keeps up to 30 named checkpoints with author notes, stage prompts, reasoning, budgets, contract version, timestamp, and label. Loading one restores those settings for the administrator's current model. Cancelled or superseded runs cannot overwrite a newer revision. Lab draft state remains in the current browser.
 
 Lab edits affect the current browser's draft. Creator uses the defaults stored in code. **Reset to code defaults** retains author notes and first saves the current draft as a checkpoint. Editing a stage invalidates the displayed run, so rerun it before interpreting results under the changed settings.
 
@@ -160,9 +161,7 @@ Before deployment, run **Deployment Readiness** in Admin Tests and require `tdf.
 
 ### Recoverable system warnings
 
-Persisted citation warnings contain counts and a lesson reference. The admin-controlled browser logger at verbosity level 1 contains structural citation summaries, without quotations, learner answers or dialogue excerpts. Speech-recognition diagnostics also omit transcripts and answer grammar while retaining counts, timings and acceptance outcomes. Level 0 remains silent. Learner content needed for scoring and saved progress retains its existing storage and access rules.
-
-Open **Admin Tests → Recoverable system warnings** to inspect minor recoverable events reported by the application. The log shows the newest 50 records; use **Older warnings** for earlier pages and **Refresh** to return to the newest records. Only administrators can read it.
+Open **Admin Tests → Recoverable system warnings** as an administrator. The log shows the newest 50 records. Use **Older warnings** for earlier pages and **Refresh** to return to the newest records. It is a bounded client diagnostic log. Study-only accounts and private experiment sessions skip this telemetry. A missing entry means only that the log has no corresponding report.
 
 `sparc.staleQuestion` records rejected outdated choice submissions. Its structured
 details include submitted/current/displayed question IDs, the clicked node, cycle
@@ -174,7 +173,7 @@ original rejection.
 
 AutoTutor citation mismatches (wrong conversation references or quotation text) are recorded here while the learner continues with the AI's unchanged score. Each event includes its time, lesson reference when available, and mismatch count. Student answers and quotations are not copied into this log. Events are client-reported diagnostics, not independently verified scoring findings. Diagnostic delivery is best effort and cannot stop the learner's session.
 
-The log contains events reported to it; it does not reconstruct unreported past events.
+Output-limit warnings record the operation, field, measured size, limit, attempts, and outcome. Failed removal checks record the number of references and a bounded redacted error. For the separate error-report and browser logging data flows, use [What Data MoFaCTS Handles](Data-Privacy-IRB-FERPA-Notes#what-data-mofacts-handles).
 
 
 ## Related workflows

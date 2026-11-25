@@ -1,17 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
-  <rect width="1200" height="700" fill="#f5f7fa"/>
-  <rect x="80" y="120" width="1040" height="480" rx="12" fill="#ffffff" stroke="#c9d3e0"/>
-  <text x="100" y="80" font-family="Arial" font-size="32" fill="#1f2d3d">Upload Package Workflow (Annotated)</text>
-  <rect x="140" y="190" width="220" height="56" rx="8" fill="#2d7ff9"/>
-  <text x="165" y="225" font-family="Arial" font-size="20" fill="#fff">Upload Package</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">Upload a lesson ZIP</title>
+  <desc id="desc">The Content page has a ZIP drop area. A ZIP contains the lesson, stimulus file, and any media. The upload result appears on Content.</desc>
+  <rect width="1200" height="560" fill="#f5f7fa"/>
+  <rect x="80" y="120" width="1040" height="400" rx="12" fill="#ffffff" stroke="#c9d3e0"/>
+  <text x="100" y="80" font-family="Arial" font-size="32" fill="#1f2d3d">Upload a lesson ZIP</text>
+  <rect x="140" y="180" width="415" height="180" rx="8" fill="#eef3f8" stroke="#c9d3e0"/>
+  <text x="165" y="220" font-family="Arial" font-size="22" fill="#243447">Upload MoFaCTS Package (.zip)</text>
+  <rect x="165" y="247" width="365" height="75" rx="8" fill="#ffffff" stroke="#2d7ff9" stroke-dasharray="6 4"/>
+  <text x="184" y="292" font-family="Arial" font-size="20" fill="#1f2d3d">Drop files here or click to browse</text>
   <circle cx="120" cy="180" r="22" fill="#e84a5f"/><text x="113" y="188" font-family="Arial" font-size="20" fill="#fff">1</text>
-  <rect x="420" y="180" width="620" height="180" rx="8" fill="#eef3f8" stroke="#c9d3e0"/>
-  <text x="450" y="220" font-family="Arial" font-size="22" fill="#243447">Selected ZIP Contents</text>
-  <text x="450" y="255" font-family="Arial" font-size="18" fill="#243447">lesson.tdf</text>
-  <text x="450" y="285" font-family="Arial" font-size="18" fill="#243447">stimulus.json</text>
-  <text x="450" y="315" font-family="Arial" font-size="18" fill="#243447">assets/...</text>
-  <circle cx="400" cy="175" r="22" fill="#e84a5f"/><text x="393" y="183" font-family="Arial" font-size="20" fill="#fff">2</text>
+  <rect x="615" y="180" width="425" height="180" rx="8" fill="#eef3f8" stroke="#c9d3e0"/>
+  <text x="645" y="220" font-family="Arial" font-size="22" fill="#243447">Example ZIP contents</text>
+  <text x="645" y="255" font-family="Arial" font-size="20" fill="#243447">my-first-lesson.json</text>
+  <text x="645" y="285" font-family="Arial" font-size="20" fill="#243447">my-questions.json</text>
+  <text x="645" y="315" font-family="Arial" font-size="20" fill="#243447">Media files, if referenced</text>
+  <circle cx="595" cy="175" r="22" fill="#e84a5f"/><text x="588" y="183" font-family="Arial" font-size="20" fill="#fff">2</text>
   <rect x="140" y="410" width="900" height="72" rx="8" fill="#dff4df" stroke="#8ac48a"/>
-  <text x="170" y="455" font-family="Arial" font-size="24" fill="#215f21">Upload successful. Package parsed and ready.</text>
+  <text x="170" y="455" font-family="Arial" font-size="24" fill="#215f21">Uploaded my-first-lesson.zip. The lesson list is refreshing.</text>
   <circle cx="120" cy="402" r="22" fill="#e84a5f"/><text x="113" y="410" font-family="Arial" font-size="20" fill="#fff">3</text>
 </svg>

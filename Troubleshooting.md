@@ -1,7 +1,7 @@
 # Troubleshooting
 
 
-Canonical triage page using: **symptom -> likely cause -> fix**.
+Start with the error or the task that failed. Follow the linked procedure for the account, lesson, or deployment involved.
 
 ## Students and teachers
 
@@ -97,44 +97,23 @@ Branch-specific follow-up:
 
 ### Symptom: TDF package upload fails
 
-- Likely cause: bad package shape, invalid JSON, filename mismatches.
-- Fix:
-  - Ensure package contains required files.
-  - Ensure `stimulusfile` in TDF matches actual uploaded stimulus filename exactly.
-  - Validate JSON syntax and expected layout.
+Use the upload warning to locate the affected file or field. Follow [package upload and validation](Quick-Start-Content-Creation#step-4-upload-the-package) for the required files, JSON, and filename checks.
 
 ### Symptom: Lesson does not appear for students
 
-- Likely cause: assignment/config mismatch.
-- Fix:
-  - For a public dashboard lesson, confirm `setspec.userselect` is `"true"`. Private owned or class-assigned lessons do not require public visibility.
-  - Confirm package upload succeeded.
-  - Confirm class/section assignment context if the lesson is meant to be class-assigned.
-  - Confirm the lesson is owned by, public to, or explicitly shared with the affected user.
+Check where the learner expects to find the lesson. For assigned work, follow [assignment access checks](Class-Setup-and-Assignment-Workflow#when-an-assignment-is-missing). For an independent lesson, check that upload succeeded and follow [lesson visibility and sharing](Quick-Start-Content-Creation#package-identity-copies-and-updates).
 
 ### Symptom: Questions render incorrectly
 
-- Likely cause: malformed stimuli or missing media assets.
-- Fix:
-  - Validate stimulus JSON.
-  - Verify required response fields and canonical names.
-  - Verify media filenames match uploaded assets exactly.
+Use [Stimulus Files](Stimulus-files-(content)) for the prompt and response structure. If media is missing, start with the [media reference rules](Stimulus-files-(content)#media-reference-rules).
 
 ### Symptom: Speech recognition does not work
 
-- Likely cause: keys/permissions/protocol/browser mismatch.
-- Fix:
-  - Verify `audioInputEnabled`, the applicable personal audio control, and an authorized key using [Audio Settings](Audio-and-Speech-Settings#api-key-usage).
-  - Verify mic permission granted in browser.
-  - Verify HTTPS in production.
-  - Prefer Chrome/Edge.
+If the microphone control is unavailable, check whether the lesson permits speech input and the session has an authorized key. If the control is available but cannot listen, check the browser's microphone permission and use HTTPS on a hosted site. [Voice input setup](Audio-and-Speech-Settings#speech-recognition-microphone-input)
 
 ### Symptom: Text-to-speech does not work
 
-- Likely cause: TTS config disabled or invalid key/voice.
-- Fix:
-  - Verify `audioPromptMode` is `"question"`, `"feedback"`, or `"all"` for the speech you expect.
-  - Verify authorized key availability and voice/language configuration using [Audio Settings](Audio-and-Speech-Settings).
+Check whether you expected the question or the feedback to be read. Verify that the effective mode includes it and that the session has an authorized key and suitable voice. [Text-to-speech configuration](Audio-and-Speech-Settings#text-to-speech--audio-prompts)
 
 ### Symptom: Students cannot log in
 
@@ -152,15 +131,15 @@ Branch-specific follow-up:
   - Record the visible error and verify whether the latest response reached history before retrying. Investigate the failed connection or write; repeated refreshes do not repair a persistence problem.
   - Check server logs for write errors.
 
-### Retired Mechanical Turk integration
+### Old Mechanical Turk settings appear in a package
 
-Turk operations and scheduled reminders are no longer available. Old Turk unit fields and `mturkSandbox` settings are ignored; do not configure credentials or retry message delivery. Experiment login, lockout timing, and existing Prolific entry retain their ordinary behavior.
+Use the [experiment compatibility reference](Researcher-Guide#compatibility-with-older-experiment-packages) to identify retained fields and supported routes.
 
-## Environment-Specific Escalation
+## Diagnostic details for operators
 
-- **Production (prebuilt):** include deployed image tag, compose file version, and reverse proxy config snippet.
-- **Local dev:** include local branch, startup command, and browser/runtime details.
-- **Build from source:** include commit SHA, Dockerfile/build command, and build logs.
+- For a prebuilt deployment, identify the deployed image tag, Compose revision, and the relevant proxy setting.
+- For local development, include the branch, startup command, and browser and runtime versions.
+- For a source build, include the commit, build command, and relevant build error.
 
 ## Related Guides
 
@@ -173,11 +152,6 @@ Turk operations and scheduled reminders are no longer available. Old Turk unit f
 
 ## When to Open an Issue
 
-If unresolved, open a GitHub issue with:
-1. exact error text
-2. timestamp
-3. environment branch (production/local/build-from-source)
-4. relevant logs (`mofacts`, `mongodb`)
-5. reproducible steps
+For account, class, and participant problems, contact the site support listed under **Help**, your teacher, or the study researcher as appropriate. Keep your study link and learner records private.
 
-- [GitHub Issues](https://github.com/memphis-iis/mofacts/issues)
+For a reproducible software defect, open a public issue with the steps, timestamp and time zone, application version, and a redacted excerpt of the error. Remove account identifiers, participant links, credentials, connection strings, and learner records from diagnostic material before posting. [GitHub Issues](https://github.com/memphis-iis/mofacts/issues)

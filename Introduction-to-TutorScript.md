@@ -1,12 +1,8 @@
 # Introduction to TutorScript
 
-**TutorScript makes teaching decisions explicit:** production rules determine which instructional moves are eligible, learner models or student choice select the next move, and AI generates the instruction.
-
-TutorScript is the JSON representation of instructional productions and the documents they act on. A production states **when an instructional action is applicable** and **what happens when that production is selected**. The tutor matches those conditions against learner evidence and instructional state, selects an eligible production, and executes its actions.
+TutorScript represents instructional productions and the documents they act on in JSON. A production specifies which facts make an action eligible and what the tutor does when it selects that production. The tutor matches conditions against learner evidence and instructional state, selects an eligible production, and executes its effects.
 
 The language supports both authored exercises and runtime-controlled dialogue. In an authored exercise, rules can recognize an answer, supply feedback, and record practice. In categorized SPARC dialogue, the lesson supplies learning targets and selects a policy; that policy supplies the productions that choose and realize instruction. The same condition-and-effect language expresses both kinds of teaching.
-
-[The instructional-cycle figure](images/workflows/tutorscript-instructional-cycle.svg) illustrates a categorized lesson configured with a starting KC, including multiple-choice, cloze, and true/false examples. Its learner-answer panels reproduce the complete question for comparison. [PDF version](images/workflows/tutorscript-instructional-cycle.pdf).
 
 ## On this page
 
@@ -35,50 +31,21 @@ For ordinary authored exercises, `display.productionRules` contains the executab
 
 ## How the system selects a production
 
-The categorized dialogue cycle connects assessment, feedback, selection, and instruction:
+A matching rule plus its bound values is an *activation*. The engine selects an activation, executes its effects, updates the facts, and matches again. It tracks completed activations during that execution. Rules can bind the event identity so an assessment or decision applies to the submitted answer that produced it. This allows assessment, feedback, and instruction to run as dependent steps without one rule containing the entire sequence.
 
-```mermaid
-flowchart TD
-    A[Initial document load] --> F[Establish target and eligible moves]
-    B[Learner response] --> C[Save response and assess it]
-    C --> D[Prepare feedback]
-    C --> E[Update evidence and completion state]
-    E -->|More instruction needed| F
-    E -->|Learning criteria met| Z[Complete after pending feedback]
-    F --> G{Configured selection policy}
-    G -->|Agent| H[Sample an eligible move]
-    G -->|Student| I[Show choice menu after feedback]
-    I --> J[Match the learner's choice]
-    H --> K[Save selected decision and compose instruction]
-    J --> K
-    D --> L[Present saved feedback before new instruction]
-    K --> L
-    L --> B
-```
-
-An assessment belongs to a particular submitted answer. Conditions bind its event identity so a production cannot use an unrelated earlier assessment. On the agent path, move selection and generation can overlap feedback preparation after assessment is saved; the cycle still waits for saved feedback before displaying instruction. The student menu follows feedback. Initial document load starts instruction without requiring an earlier learner answer.
-
-**Target eligibility comes before competition among instructional moves.** The active target is retained while its cycle remains eligible. At a target boundary, candidate facts express which expectation is highest-ranked under the target policy. An eligible misconception can interrupt an expectation cycle under explicit production conditions. The competing move activations must all refer to one target; the selector rejects a competition spanning different targets.
-
-Target progression follows the lesson's configuration. With `sparcsession.startingKC`, upload saves a maximum-relationship path beginning at that KC, and later target selection scans the path for the first KC below the coverage criterion. Incidental credit can therefore skip an already covered KC. Without that setting, graph centrality and the relationship to the preceding KC contribute to target ranking. Active-cycle and misconception conditions still govern whether a target changes. The [target-progression reference](SPARC-Instructional-Cycle-Specification#target-progression) gives the complete rules.
-
-A matching rule plus its bound values is an *activation*. The engine selects an activation, executes its effects, updates the facts, and matches again. Completed activations are not repeated within that execution. This is how evaluation, feedback, and instruction form a sequence without being one large procedural rule.
+In categorized dialogue, the target policy first determines eligible targets and supplies facts that the move productions can match. The [SPARC instructional cycle](SPARC-Instructional-Cycle-Specification#target-progression) explains how the tutor starts, continues, or changes a target.
 
 ## Agent selection and student selection
 
 ### Agent selection
 
-The categorized agent compares the assistance of each eligible move with the learner's estimated knowledge of the selected target. A move is more useful when that combination puts expected success close to the policy's instructional target. Boltzmann selection converts those utilities into probabilities, allowing the tutor to sample among eligible alternatives.
-
-The [move-selection reference](SPARC-Instructional-Cycle-Specification#instructional-moves-and-assistance) gives the equation, assistance values, learner-estimate floor, and policy parameters. Selection temperature controls randomness in the teaching decision; it is separate from the language model's wording temperature. Strict deterministic execution is a separate mechanism described below.
+The categorized agent uses a competitive selector to choose an eligible activation for the selected target. See [Instructional moves and assistance](SPARC-Instructional-Cycle-Specification#instructional-moves-and-assistance) for the calculation and [Salience and deterministic execution](#salience-and-deterministic-execution) for ordinary rule ordering.
 
 ### Student selection
 
 The student version uses the same evaluated evidence, target facts, and instructional primitives, but it does not sample the offered move using Boltzmann probabilities. A menu production invokes `instruction.offer-menu` with predefined options in its `then`. The selected option generates a `choice-selected` event. A corresponding production matches that option and target and invokes the instruction.
 
-The menu does not ask the learner to answer another subject-matter question. It asks which instructional move to take. Choosing an option reuses the accepted assessment; it is not scored as another answer. The runtime checks that the choice belongs to the outstanding menu.
-
-The current dynamic menu offers Same KC or Next KC navigation, four instructional compositions (question; explanation and question; explanation with written comparison and question; explanation with visual support and question), and four response formats (text, fill-in-the-blank, multiple choice, and true/false). The four compositions and four formats yield 16 alternatives. KC navigation is separate from instructional composition. The two policies are separately configured; the runtime does not infer when the learner should take over authority.
+The runtime validates that the choice belongs to the outstanding menu and reuses the accepted assessment. See [the student controls](Student-Overview#learning-with-a-sparc-tutor) for what the learner can choose and [the worked production](AutoTutor-Prompt-Production-Rule#the-student-selected-counterpart) for the matching rule.
 
 ## A production written in TutorScript
 
@@ -90,9 +57,7 @@ The [worked production reference](AutoTutor-Prompt-Production-Rule) walks throug
 
 ## What the selected production can create or change
 
-A categorized move requests a question alone, an explanation with a question, or an explanation and written or visual support followed by a question. Explanation and requested support are composed together. For a visual move, the saved brief guides media retrieval or generation; the subsequent question uses the completed explanation and actual support. The visible order is explanation, support, question. Only the question asks the learner to respond.
-
-The instruction is one teaching move with separately addressed document nodes. Written examples, comparisons, tables, and visual support use the application's support framing, while explanation and question prose remain outside it. See [Questions and instructional support](SPARC-Instructional-Cycle-Specification#questions-and-instructional-support) for presentation and question requirements.
+An instructional production can generate a move with separately addressed document nodes. See [Questions and instructional support](SPARC-Instructional-Cycle-Specification#questions-and-instructional-support) for how a categorized move composes and displays its elements.
 
 Productions can also classify a response, assert a fact, change addressed node state, write a message, record model practice, or grow the document. Atomic nodes represent individual objects; groups organize them; semantic exercise nodes compile into concrete controls, response mappings, and correctness rules. The [language reference](#language-reference) lists these constructs.
 
@@ -104,11 +69,7 @@ Working-memory facts are the evidence available to productions. Some are authore
 
 `initialState` supplies the document's authored baseline. Replay applies saved state transitions and document operations to that baseline. Stable page and node identities keep references meaningful across responses and reopening. `assert-fact` with persistence records durable facts; `identitySlots` controls replacement of facts with the same declared identity.
 
-Categorized instruction saves the submitted answer, accepted assessment, decision, feedback, and completed instruction through durable checkpoints. Retry resumes from saved work and keeps the accepted choice. The [saving and resuming contract](SPARC-Instructional-Cycle-Specification#saving-answers-and-resuming-a-lesson) explains these boundaries.
-
-The expectancy model draws on saved logit observations rather than a separately persisted accumulator. Expectations and triggered misconceptions supply evidence with opposite meanings: expectation coverage represents knowledge, while misconception support represents the incorrect belief. The competitive model uses the complement of misconception support. An untriggered misconception does not become an instructional target simply because it exists in the authored list.
-
-The evaluator preserves prior target evidence when an update omits that target. It assesses the learner's contributions, with tutor messages as context; generated teaching is not automatically credited as learner knowledge. The particular scoring, floors, completion thresholds, and observation calculations remain policy contracts documented in the [instructional-cycle specification](SPARC-Instructional-Cycle-Specification).
+For categorized dialogue, see [assessment and feedback](SPARC-Instructional-Cycle-Specification#assessment-and-feedback) for how the tutor carries evidence forward and [saving and resuming a lesson](SPARC-Instructional-Cycle-Specification#saving-answers-and-resuming-a-lesson) for the persistence checkpoints.
 
 For ordinary model-linked exercises, `model-practice` resolves a model target and records practice evidence. This is distinct from merely recording `credit` for a KC. The two mechanisms are not interchangeable. The syntax for model references is below; database ownership, history authorization, and general resume loading belong in the [Developer Reference Guide](Developer-Reference-Guide#history-first-resume-architecture).
 
@@ -174,6 +135,7 @@ Atomic nodes are single visible or interactive objects:
 | Atom type | Purpose |
 |-----------|---------|
 | `html-block` | Sanitized rich HTML, including headings, emphasis, code, tables, images, iframes, OLI callouts, and diagnostics |
+| `simulation` | Packaged simulation with explicit observation bindings. [Author a simulation node](PhET-Simulation-Pilot#author-a-simulation-node) |
 | `text-block` | Plain text output |
 | `dialogue-utterance` | Learner or tutor message, with speaker, text, and optional turn/action/target metadata |
 | `message-box` | Rule-addressed feedback, hint, success, or buggy-message target |
@@ -355,6 +317,8 @@ Allowed slot pattern forms:
 | `bound` | Require a slot to match an already-bound variable |
 | `range` | Require a numeric value within optional inclusive/exclusive bounds; bounds may be expressions |
 
+Bind a variable before using `bound` or an expression that reads it. A `range` needs at least one bound. Bound slots and literal comparisons use exact equality. A range uses numeric conversion of the matched value.
+
 Common generated OLI learner events use `factType: "interface-event"` with slots such as `pageKey`, `selection`, `action`, and `input`.
 
 Tests run after fact patterns bind variables.
@@ -376,6 +340,8 @@ Allowed expression forms:
 Allowed functions:
 
 `add`, `subtract`, `multiply`, `divide`, `mod`, `gcd`, and `lcm`.
+
+Function arguments must be finite numbers. Subtract, divide, remainder, GCD, and LCM require two arguments. Divide and remainder reject zero as their second argument.
 
 ### Effects and document growth
 
@@ -484,23 +450,7 @@ An inline `learning-progress` node requests document placement even without `pro
 
 ### AutoTutor instructional control
 
-The current dynamic policies select the same registered adapter with different rule families:
-
-```json
-{
-  "instructionalController": {
-    "adapterId": "sparc-autotutor-v1",
-    "policyId": "dynamic-instruction-agent-v2",
-    "policyVersion": 1
-  }
-}
-```
-
-Use `dynamic-instruction-student-v2` for student selection, or `progressive-scaffolding-v1` for deterministic scaffolding. These are the three supported policies, all with `policyVersion: 1`. The lesson keeps its selected policy for authorized learners; account role does not substitute a different teaching strategy. [Lesson access](SPARC-Instructional-Cycle-Specification#lesson-access) is checked separately.
-
-For a `unitType: "sparc-autotutor-dialogue"` document, the dialogue thread contains a nonblank `opening-tutor-message`. That authored problem remains context for evaluation and instruction generation. Expectation targets use `clusterKC`; their clean target text comes from `autoTutorTargets.expectations` when supplied or from the selected cluster cases. Misconceptions use `id` and text from `misconceptionTable.misconceptions` or the normalized `autoTutorTargets.misconceptions` view. `clusterTargets` connects numeric cluster references to shared model identities.
-
-Do not duplicate those targets as `learningTarget.source`, `diagnostic.misconceptionSource`, or `dialogue.moveContent` facts. The runtime rejects the obsolete target-source structures. Top-level authored `productionRules` are also rejected on these AutoTutor pages: the selected controller owns the productions. New policy development changes the runtime rule family, not a private copied array in every package.
+The runtime builds the production family from the lesson's `instructionalController`. Configure the [AutoTutor policy and its required context](AutoTutor-Sessions#controller-and-policy), then supply the [dialogue targets](AutoTutor-Sessions#dialogue-targets). The target-source facts `learningTarget.source`, `diagnostic.misconceptionSource`, and `dialogue.moveContent` are rejected for AutoTutor documents.
 
 ### Authoring and implementation guides
 
@@ -514,31 +464,77 @@ TutorScript also supports deterministic rule ordering, progressive scaffolding, 
 
 Without a custom selector, the evaluator orders rules by descending `salience` (default zero), then by rule ID using `localeCompare`, and selects the first eligible activation. The optional numeric `salience` field therefore establishes priority for ordinary deterministic rules. Competitive selection uses its explicit selector and does not use salience as a probability weight.
 
+The evaluator skips an activation it has already executed in the same run. A rule can end the current phase with `terminate-production-phase`. The ordinary evaluator defaults to a 25-cycle limit and reports a non-quiescent rule set if it reaches that bound without ending the phase.
+
 ### Deterministic scaffolding
 
-`progressive-scaffolding-v1` uses Pump, Prompt, Hint, and Assertion moves under explicit target and progress conditions. Its Pump-to-Prompt transition belongs to that policy. The categorized policies instead offer the combinations described above.
-
-The deterministic dialogue path commits a completed turn after successful evaluation and generation. Its graduation calculation can apply a maximum-turn limit. Categorized instruction uses the checkpointed persistence and completion rules in the [instructional-cycle reference](SPARC-Instructional-Cycle-Specification); authors should use the contract for their chosen policy.
+The [progressive scaffolding policy](AutoTutor-Sessions#progressive-scaffolding) supplies the deterministic dialogue rules, including the Pump-to-Prompt transition.
 
 ### Timed worksheets
 
-A specialized page can declare `worksheet` with positive `workDurationSeconds`, positive `reviewDurationSeconds`, and Boolean `randomizeQuestions`; all three are required. It contains 1–500 top-level semantic multiple-choice questions with valid model references. The semantic compiler supplies controls and scoring definitions.
+A worksheet defines fixed questions and separate work and review phases. Place `worksheet` inside the SPARC page's `display` and include 1 to 500 top-level semantic multiple-choice questions. Each question needs a distinct ID and a `clusterIndex` that resolves to a stimulus in the lesson. Both durations must be finite positive numbers in seconds. Set `randomizeQuestions` explicitly.
+
+This complete stimulus file defines one question and its stimulus. In the TDF, set `stimulusfile` to the saved filename and select `video-review` with `sparcsession.pageId` or the [video worksheet unit](videosession-(video-units-and-adaptive-logic)#worksheet-checkpoints). The example gives learners 60 seconds to answer and 30 seconds to review.
 
 ```json
 {
-  "worksheet": {
-    "workDurationSeconds": 600,
-    "reviewDurationSeconds": 300,
-    "randomizeQuestions": true
+  "setspec": {
+    "clusters": [{
+      "stims": [{
+        "display": {
+          "text": "Which planet is closest to the Sun?"
+        },
+        "response": {
+          "correctResponse": "Mercury"
+        }
+      }]
+    }],
+    "sparcPages": [{
+      "pageId": "video-review",
+      "display": {
+        "schema": "tutorscript-sparc/2.0",
+        "worksheet": {
+          "workDurationSeconds": 60,
+          "reviewDurationSeconds": 30,
+          "randomizeQuestions": false
+        },
+        "nodes": [{
+          "id": "nearest-planet",
+          "nodeType": "semantic",
+          "semanticType": "multiple-choice",
+          "clusterIndex": 0,
+          "prompt": {
+            "value": "Which planet is closest to the Sun?"
+          },
+          "choices": [
+            {
+              "id": "mercury",
+              "label": "Mercury",
+              "value": "Mercury",
+              "correct": true
+            },
+            {
+              "id": "venus",
+              "label": "Venus",
+              "value": "Venus"
+            }
+          ]
+        }]
+      }
+    }]
   }
 }
 ```
 
-The work phase accepts answers without displaying correctness. Submission or the work deadline waits for pending answer writes, then opens read-only review. Review uses the latest saved answer for each question and overlays correct answers. An unanswered question remains blank in review and writes an incorrect outcome with an empty response before review opens. Pending selections are saved first; an interrupted close records only the missing omissions on resume. Dashboard trials and accuracy count answer observations, including omissions, and exclude worksheet lifecycle events. Historical omissions without outcome records are not rewritten. Continue or the review deadline finishes the worksheet. Both durations are maximums; early continuation is available.
+**Work.** Learners can select and change answers before the work deadline. Correctness appears during review. **Submit and Continue** closes work early. When work closes, the worksheet finishes pending answer writes and records each unanswered question as incorrect with an empty response. A reload after an interrupted close records only the omissions that still need saving.
 
-Question randomization happens once and preserves answer-choice order. Saved attempt state retains that realized order, phase, and deadlines. Answer changes write ordinary model-eligible practice history without applying a live adaptive-model update; reopening does not create a new completed attempt. Feedback exposure is recorded on actual appearances, including reopening, rather than on ordinary redraws. These are worksheet semantics, not the ordinary production-driven move-selection cycle.
+**Review.** The review deadline is set after the work records have saved. The read-only view displays the latest saved answer, the correct answer, and correctness for each question. Unanswered questions display a blank for the learner's answer. **Continue** becomes available after the review view records its feedback appearance. Continuing or reaching the review deadline finishes the worksheet.
 
-For video delivery, follow [Worksheet checkpoints](videosession-(video-units-and-adaptive-logic)#worksheet-checkpoints); video unit configuration is maintained there. Worksheet controls follow interface language while authored content retains its authored language.
+**Resume.** The attempt saves the original question order, phase, and deadline. Randomization changes question order once and preserves answer-choice order. Reopening uses the saved deadline for the current phase. If work expired while the page was closed, reopening finishes the work records and starts review. Reopening an existing review can record a new feedback appearance. A completed worksheet stays completed.
+
+Keep question IDs stable for active learners. The server reads worksheet history by learner, lesson, unit, page, checkpoint, and course assignment when applicable. If more than 10,000 records match that scope, or the saved question order no longer matches the page, the worksheet reports a load error. [Worksheet history and counts](Data-Output#worksheet-history) explains how answer changes, omissions, and lifecycle rows affect analysis.
+
+For video delivery, follow [Worksheet checkpoints](videosession-(video-units-and-adaptive-logic)#worksheet-checkpoints). Worksheet controls use the interface language. Authored content keeps its own language.
 
 ### Static displays and response timers
 

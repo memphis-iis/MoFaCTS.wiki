@@ -22,7 +22,7 @@ On this page: [codebase](#codebase-map) · [launch and runtime](#runtime-archite
 
 ### Central theme authority
 
-The admin application theme controls learner presentation, including authored and LLM-generated instructional markup. Content supplies semantic headings, emphasis, lists, tables, figures, and choices underneath that theme. SPARC owns instruction and rendering semantics; it does not own an independent visual design.
+The selected application theme controls learner presentation, including authored and LLM-generated instructional markup. [Learner theme preference](Profile-and-Account-Menu#visual-preferences) Content supplies semantic headings, emphasis, lists, tables, figures, and choices underneath that theme. SPARC owns instruction and rendering semantics; it does not own an independent visual design.
 
 Shared application rules live in `mofacts/public/styles/classic.css`; instructional presentation lives in the centrally loaded `mofacts/public/styles/instructional-content.css`. Reuse existing application properties for spacing, colors, typography, borders, rounding, shadows, focus, feedback, and motion. Semantic tables share one application rule whether or not they have Bootstrap's `.table` class. Figure rounding and table cell padding must track the theme. Do not restore local learner-renderer styles or add a parallel SPARC token system.
 
@@ -46,7 +46,7 @@ MoFaCTS/
 
 ## Runtime Architecture
 
-The browser combines a Blaze application shell and management tools with a Svelte learner runtime. Meteor DDP and HTTP connect it to the application server, MongoDB and asset storage. The app supplies identity, persistence, transport and presentation services; learning components own pedagogical calculations and unit behavior.
+Meteor starts the browser through `mofacts/client/index.ts` and the server through `mofacts/server/main.ts`. `client/lib/router.ts` registers the routes. `server/serverComposition.ts` and `server/publications.ts` wire methods and reactive reads to their authorization and storage owners. The browser combines a Blaze application shell and management tools with a Svelte learner runtime. Meteor DDP and HTTP connect it to the application server, MongoDB and asset storage. The app supplies identity, persistence, transport and presentation services. Learning components own pedagogical calculations and unit behavior.
 
 ### Lesson launch preparation
 
@@ -72,19 +72,43 @@ The app's `runtimeStimuli.ts` shares one interpreted deck snapshot and one permu
 
 Progressive launch rechecks the current course, owner/admin status or live section enrollment, course dates and assignment release before returning member content. Cached snapshots support browsing and cannot authorize former enrollment. Removing a section removes its enrollment references and invalidates assigned/public snapshots that reference the course.
 
+Course creation and editing use `courseMethods.ts` and `courseSectionEdit.ts`. Section edits preserve IDs and validate the complete set in a replica-set transaction. The server-side edit method supports administrator reassignment of the owner, while the current Course Management form submits the existing owner. Instructor and section directories use `curSemester` in `mofacts/common/Definitions.ts`. The current value is the fixed key `SU_2022`. Course display dates are separate from that key. [Course workflow](Class-Setup-and-Assignment-Workflow)
+
 Course snapshot version 5 includes a server-owned `expiresAt` deadline for the next course start/end, assignment release or overdue-label change; hidden future courses contribute their start boundary. Each response supplies a fresh, unpersisted `serverNow`. The browser uses that server-relative interval and a monotonic clock. The cache rebuilds on expiry without requiring practice history, and an open Courses page schedules one deadline refresh plus focus/visibility expiry checks. Old derived caches rebuild lazily. Teacher discovery uses current Roles assignments.
 
 ### Application and component responsibilities
 
 Meteor methods own database access, authorization, secrets and external calls that require a server. Publications supply reactive reads, and shared collections are defined in `mofacts/common/Collections.ts`. `meteorIntegration.ts` mounts the Svelte runtime from the Blaze route. `ContentSurface.svelte` composes flashcard, video and SPARC surfaces while their pedagogical algorithms remain in learning components.
 
-Dialogue policy belongs to `learning-components/units/sparcsession/sparcDialogueOpenRouterAdapter.ts`, with explicit transport, embedding, checkpoint, persistence, media and diagnostic dependencies. Its app factory owns Meteor integration and browser caches. Blocks placement, scoring, question gates and replenishment belong to `learning-components/runtime/blocksGameEngine.ts`; app machine/session state and Svelte presentation remain in `mofacts/`.
+The SPARC production rules and instructional controller own dialogue decisions. The OpenRouter adapter in `learning-components/units/sparcsession/sparcDialogueOpenRouterAdapter.ts` realizes assessment and generation requests using explicit transport, embedding, checkpoint, persistence, media and diagnostic dependencies. Its app factory owns Meteor integration and browser caches. Blocks placement, scoring, question gates and replenishment belong to `learning-components/runtime/blocksGameEngine.ts`; app machine/session state and Svelte presentation remain in `mofacts/`.
 
 Learner analytics follows the same division. `server/methods/learnerAnalyticsMethods.ts` supplies authorized, field-limited history pages with a bounded snapshot cursor. `client/views/home/learningAnalytics/learnerAnalyticsCalculation.ts` computes aggregates and model progress in the browser; the server does not maintain a learner-model computation cache. Both paths are under `mofacts/`.
 
 Practice totals may be unknown (`null`). The shared `practiceMetrics.ts` formatter shows the practiced count alone in that case and adds a denominator only for a numeric total. Do not coerce unknown totals to zero or load full stimulus sets solely for that display.
 
-`npm run lint` checks `mofacts/security-surface-contract.json`. When a method, publication, HTTP handler, export or management route changes, review authorization and update that contract in the same change. Its labels document intended policy; they neither enforce authorization nor establish complete runtime coverage. Newly discovered surfaces need explicit classification. The startup registry separately records registered surfaces and verification identities; administrators can inspect its sealed observation through the [surface-inventory method](Security-Audit-Operations#inspect-the-application-surface-inventory).
+`npm run lint` and `npm run security:surfaces` check that direct registrations use reviewed source owners. When a method, publication, HTTP handler or export changes, update the owner's registration descriptor and corresponding verification catalog. Management route metadata names the registered server surfaces used by that page. Keep the presentation policy and server authorization independently correct. The sealed startup registry records installed surfaces and verification identities. See [Inspect the application surface inventory](Security-Audit-Operations#inspect-the-application-surface-inventory) to verify the running artifact.
+
+### Learning component registration
+
+Production extensions are loaded through `learning-components/defaultLearningComponentCatalog.ts`. The default unit list is in `learning-components/units/defaultUnitComponents.ts`. `createUnitEngine.ts` validates and registers its manifests with the context supplied by `mofacts/client/views/experiment/unitEngine.ts` and `unitEngineRuntimeContext.ts`. The catalog is an explicit list compiled with the application. A lesson package supplies configuration for those components.
+
+`engineConstructors.ts` maps a TDF unit to an engine at launch and resume. The engine names below are internal keys. Authors select a unit using the TDF shape. [Unit fields](Content-Creation-Reference-Tables#unit)
+
+| TDF unit shape | Engine key |
+| --- | --- |
+| `learningsession` | `model` |
+| `assessmentsession` | `schedule` |
+| `videosession` | `video` |
+| `sparcsession` | `sparc` |
+| `gazecalibrationsession` | `gaze-calibration` |
+| `skeletondemosession` | `skeleton-demo` |
+| Instruction text or picture without a runnable session selector | `instruction-only` |
+
+For a new unit, define the engine and its manifest in `learning-components/units/`, declare the host capabilities and named server methods it needs, and add the manifest to the default unit list when it should ship. Missing capabilities, missing named methods, and conflicting registered keys fail registration. To make the engine selectable in a lesson, wire its authored shape through the TDF field registry and schema, launch and resume resolution, and the learner surface it requires. Gaze calibration and skeleton demo implement a complete display-only lifecycle. Practice engines use the shared practice base. Add verification for the full entry path and changed history behavior. [Learning component contracts](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/learning-component-contracts.md)
+
+Use `learning-components/units/UnitEngine.ts` for the active lifecycle and `examples/minimal-unit-type/MinimalFlashcardUnit.ts` for a typed illustration. That example is outside the runtime catalog. Its load method resets an in-memory cursor and leaves scoring to its caller, so implementing history and resume remains part of a production extension.
+
+A trial display has its own registration boundary. The default catalog supplies the `sparc` display adapter. The app registers it through `registerDefaultTrialDisplayComponents()` and the SPARC controller consumes it. An adapter supplies display and result handling for its display type. It does not make a new TDF unit selectable or replace the engine's scheduling and completion responsibilities.
 
 ### History-first resume architecture
 
@@ -95,7 +119,7 @@ The current experiment runtime uses a history-first persistence model:
 - `Histories` is the canonical committed interaction log for learning, assessment, hidden-item actions, and video checkpoint question progress.
 - Learning resume reconstructs model state from history, then recomputes the next best card at resume time instead of restoring a persisted per-card cache.
 - Assessment resume derives question position from completed history count plus the persisted schedule artifact.
-- Video resume derives checkpoint position from completed history count plus checkpoint metadata in the TDF.
+- Ordinary video question resume combines committed checkpoint history with the current checkpoint schedule. Timed worksheets restore their own saved phase, order, and deadlines. [Worksheet checkpoints](videosession-(video-units-and-adaptive-logic)#worksheet-checkpoints)
 - `GlobalExperimentStates` holds sparse control-plane state: unit bootstrap, mapping/signature setup, schedule artifact storage, and other non-trial resume metadata. The browser saves changes through authorized server methods. Direct collection inserts and updates are denied. Progress-backed participant return uses the saved state.
 - Ordinary per-trial or per-question experiment-state writes are intentionally avoided.
 
@@ -210,17 +234,18 @@ search or second image search. Existing saved decisions still restore the conten
 already presented to that learner. Administrative curation and browsing locks are
 separate maintenance operations.
 
-A local cache miss returns its query and vector directly to generation without a
-server lookup or pending-request write. Publication validates this request under
-the authenticated account and saves its accepted decision. A hit still fetches
-and accepts the exact selected ID. Publication returns the already-held content
-when its decision wins; a concurrently accepted decision remains authoritative.
-Persisted history restores presented components. If publication succeeded but
-history did not, a repeated generation may produce a draft; publication returns
-the existing accepted content before that content is journaled.
+A local miss calls the same lesson-authorized lookup with no selected catalog
+entry. The server checks the exact event for an accepted decision, then issues
+generation input when none exists. A miss creates no pending request record.
+An accepted hit fetches the exact selected ID. The server marks removed or
+unavailable candidates so the browser can try the next qualifying result.
+Other lookup errors stop the turn.
 
-Canonical history records each presentation. Assessment batches retain atomic, idempotent persistence.
-Component persistence is awaited and failures propagate. Excluding provider calls, a generated component uses two operations: publication and history persistence. A retrieved component uses selected-ID lookup and history persistence.
+Publication validates newly generated content under the authenticated account
+and retains the decision that wins. If publication succeeds before history
+saves, the next exact-event lookup can recover that accepted content. Canonical
+history records each presentation. Component writes are awaited and assessment
+batches retain atomic, idempotent persistence.
 
 Visual primitives skip both primitive search and query embedding before their
 brief is generated. The later combined image/video search remains the only visual
@@ -230,7 +255,7 @@ Authored assessment target vectors, when more than four misconceptions require
 selection, are prepared alongside library caches during initialization. Scoring
 uses the same completed-vector cache. Generation, provider retry and cache retention remain governed by their respective owners.
 
-A previously displayed question remains eligible for reuse on a later turn. Feedback search includes the answered question and learner answer. See [Shared instructional content library](Admin-Reference#shared-instructional-content-library) for inspection and curation.
+See the [instructional retrieval reference](SPARC-Instructional-Cycle-Specification#finding-reusable-instruction) for reuse behavior and [Shared instructional content library](Admin-Reference#shared-instructional-content-library) for inspection and curation.
 
 ### Assessment requests and provider concurrency
 
@@ -326,12 +351,13 @@ Course assignment authority comes from `Assignments` and `SectionUserMap`, not a
 Practice history saves do not rebuild dashboard or course summaries. Dashboard
 entry refreshes its history cache before reading dashboard or course snapshots;
 last-used unit and resume state still save during practice. Dashboard cache
-version 8 counts one assessed SPARC response, excluding intermediate checkpoints
-and per-KC evidence copies. Older cache totals rebuild on dashboard access.
+version 10 counts a completed SPARC response and worksheet answer observations. Intermediate
+checkpoints, per-KC evidence copies, and worksheet lifecycle rows are excluded.
+Older cache totals rebuild on dashboard access.
 
 Dashboard entry normally applies only newly committed history to lessons with new activity. Each accepted history row receives a per-user `historySequence` atomically with the server-only `HistoryCommitState` counter; duplicates receive no new position. The dashboard reads the range after `lastHistorySequence` and commits totals plus the processed position in one snapshot transaction. It retains unchanged lesson statistics and preserves the existing distinct-item/day and SPARC counting rules. The cached `historyTdfTargets` records which root each source lesson contributed to; a changed grouping encountered with new activity triggers an explicit repair. Full reconstruction is reserved for initialization, old/incomplete caches and repair, including reset, archival and restore. Existing histories require no backfill. See the public repository's `docs/architecture.md` for ownership, indexes and verification.
 
-- course -> section -> assignment
+- courses own sections and assignment rows. Sections own learner membership.
 - TDF -> items -> histories
 - user <-> section through `SectionUserMap`
 - per-user runtime control state lives separately from lesson definition data, but committed trial/question behavior should be recoverable from `Histories`
@@ -342,13 +368,19 @@ Notes:
 - JS variable names and Mongo collection names do not always match.
 - `DynamicSettings` still uses the historical collection name `dynaminc_settings`. Admin screens change settings through their server methods. Direct collection updates from the browser are denied, including for administrators.
 
+### Repairing older filename references
+
+The registered administrator maintenance method `migrateFilenameTdfReferences` is a separate repair for older `UserTimesLog` entries with a filename and no canonical ID. It defaults to dry run and pages by log document ID. An apply request requires explicit write confirmation and the reviewed batch fingerprint. Missing or ambiguous names stop that batch. It writes matched documents sequentially, so an apply stopped by a conflict can leave earlier documents changed. Review and reconcile each batch in a maintenance window with a restorable backup. The repair has no administration screen and changes only eligible time-log entries. TDF documents and historical trial IDs stay intact.
+
 ## API Surface
 
 ### Content and ownership
 
-Content ownership transfer uses `tdfOwnershipTransfer.ts` and the existing lesson-family resolver, with `tdfOwnershipTransferMongo.ts` owning one snapshot/majority transaction. Selecting a root or condition moves the complete family only when the caller owns every member, the recipient exists, condition filenames match their canonical IDs, and no other root shares those conditions. Incomplete or previously split families fail before ownership changes. IDs, experiment targets, allocation/progress, media references, access grants, and histories remain intact; TDF revisions increment. On a change of owner, the transaction clears all three lesson provider keys and drops links to the previous package ZIP from every member. The new owner can enter their own keys in the lesson editor. Deleted content is not restored. Run `node --test scripts/tdfOwnershipTransfer.test.cjs` from `mofacts/` for focused regressions.
+Content ownership transfer enters through `transferDataOwnership` and uses the lesson-family resolver in `tdfOwnershipTransfer.ts`. `tdfOwnershipTransferMongo.ts` validates and updates the complete family in one snapshot/majority transaction. The transaction checks canonical child IDs, condition filenames, owner matches, and outside parent references before updating ownership and incrementing each member's TDF revision. Run `node --test scripts/tdfOwnershipTransfer.test.cjs` from `mofacts/` for focused regressions. [Author workflow and effects of transfer](Quick-Start-Content-Creation#transfer-ownership)
 
-Package upload clients share `mofacts/client/lib/packageUploadClient.ts`. `fileUploadPolicy.ts` distinguishes ZIP packages from lesson media and checks filenames, approved extension/MIME pairs, and required lesson/stimulus-set metadata. Upload intent and metadata do not replace server ownership checks. AI working drafts belong to browser IndexedDB; the server owns authenticated provider calls and final package persistence.
+Package upload clients share `mofacts/client/lib/packageUploadClient.ts`. `fileUploadPolicy.ts` distinguishes ZIP packages from lesson media and checks filenames, approved extension/MIME pairs, and required lesson/stimulus-set metadata. Upload intent and metadata do not replace server ownership checks.
+
+`bootstrapPrivateRepoContentIfNeeded` is a separate development startup path. It checks for an empty lesson collection in nonproduction and needs a configured owner account already present. It reads bundled `stims/` and `tdf/` assets when available. The `private-repo` source key identifies those lessons independently of their displayed filenames. Use normal package upload for authored lessons on a deployment. [First administrator and content setup](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/deployment/first-admin-content.md)
 
 Uploads use explicit DDP transport through the maintained local `mofacts/packages/ostrio-files` package. The authenticated invocation owns upload identity; continuation, finish and abort require the persisted pending owner, including after reconnect/restart. HTTP upload returns 410, missing owners require a fresh upload, and completed-file deletion stays in guarded asset methods. See [upload ownership and transport](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/uploads.md) and the package's maintenance record before upgrading it.
 
@@ -390,16 +422,14 @@ The principal method families are:
 High-value methods to know:
 
 - `processPackageUpload`
-- `analyzeApkgFile`
-- `generateTdfsFromApkg`
 - `saveTdfStimuli`
 - `saveTdfContent`
-- `copyTdf` creates fresh lesson identities in one snapshot/majority transaction, including new child IDs and zero condition counts for a copied condition root. It clears sharing, public-demo status, experiment targets and original package links; media references remain shared. The source owner may retain the three lesson provider keys, while copies by a shared user or another administrator omit them. The new owner can configure keys in the lesson editor.
-- `tdfUpdateConfirmed`
+- `copyTdf` validates family identities and inserts its complete copy in one snapshot/majority transaction. [Copy effects and author workflow](Quick-Start-Content-Creation#package-identity-copies-and-updates)
 - `downloadDataByTeacher`
-- `downloadDataByFile`
 - `downloadDataById`
 - `insertHistory`
+
+Anki and Canvas extraction and conversion run in the browser before packaging. The importers hand off the resulting ZIP to the shared package upload client. [Authoring and import workflows](Quick-Start-Content-Creation#import-formats-and-media)
 
 ### Course access and reporting
 
@@ -411,7 +441,7 @@ Instructor reporting obtains each lesson name and effective due date from the in
 
 ### Data export and bounded reads
 
-Owned-lesson exports issue five-minute single-use URLs through `downloadDataByTeacher` and `downloadDataById`; `/data-download/owned-history` revalidates the exact owned scope before source reads and again before headers. Projected history queries group up to 500 lesson IDs with 500-row cursor batches. `boundedExternalSort.ts` preserves the existing student/time ordering with bounded memory and private temporary files; normal completion, cancellation and failure remove the run. Canonical startup removes abandoned marked runs only after verifying the owning process is gone. Treat scratch files as sensitive learner data. The personal-history endpoint retains its separate authenticated-self scope.
+The owned-history HTTP handler revalidates the requested scope before preparing rows and again before writing headers. Projected reads group up to 500 lesson IDs with 500-row cursor batches. `boundedExternalSort.ts` owns scratch storage and merge limits; `serverStartup.ts` calls its abandonment cleanup. The personal-history handler has its own authenticated-account scope. [Download permissions, ordering, and scratch file handling](Data-Output#choose-what-to-download)
 
 `filteredUsers` retains bounded page membership and publishes live role assignments only for those page users, projected to the fields consumed by the role UI. The obsolete `userHistory` publication and `getOutcomesForAdaptiveLearning` method are removed. Use the incremental dashboard cache and `getAdaptiveOutcomeRows`, respectively. The SPARC management browser uses `listSparcInstructionalComponents` for instructional content and images.
 
@@ -419,8 +449,8 @@ Owned-lesson exports issue five-minute single-use URLs through `downloadDataByTe
 
 Important publication groups:
 
-- content editing: `tdfForEdit` (owner only). Saved speech, text-to-speech and OpenRouter key values stay on the server during editing. Leave a configured field blank to keep its key, enter a replacement to change it, or remove the configured field through Edit Properties and save to clear it. Shared lesson edits preserve the keys.
-- runtime/session: `userExperimentState`, `currentTdf` (one lesson ID per subscription)
+- `tdfForEdit` is the owner-only full editor publication. `tdfForContentUploadDetails` supplies projected details to owners and explicit recipients. `saveTdfContent` and `saveTdfStimuli` use the separate `userCanManageTdf` owner-or-shared mutation policy. Only the owner may change a saved lesson credential through the editor. [Lesson access and ownership](Quick-Start-Content-Creation#lesson-access-and-ownership)
+- Runtime and session: `userExperimentState` applies participant scope. `currentTdf` resolves one lesson ID per subscription and excludes course-assigned roots and conditions from that generic publication. Course launch uses its authorized assignment path.
 - assets/settings/theme: `assets`, `settings`, `theme`, `themeLibrary`
 
 When documenting or changing a method, capture:
@@ -433,11 +463,11 @@ When documenting or changing a method, capture:
 
 ## Card Runtime and State Machine
 
-Every registered engine implements `learning-components/units/UnitEngine.ts`: prepare and commit the next trial, advance after an answer, report completion, project the display question index, and clear prepared state. The app dispatches through this contract. Put unit-specific selection and progression in the owning engine; do not add another unit-type switch to the Meteor-facing service. Manifests declare required runtime capabilities, and registration fails when those capabilities are missing. The minimal example is `examples/minimal-unit-type/MinimalFlashcardUnit.ts`.
+The app dispatches through the engine lifecycle to prepare and commit the next trial, advance after an answer, report completion, project the display question index, and clear prepared state. Keep selection and progression in the owning engine. [Learning component registration](#learning-component-registration)
 
 The experiment card flow is a high-risk area. Treat changes here as architectural work, not routine UI polish.
 
-Runtime unit resolution recognizes learning, assessment, video, SPARC, gaze calibration, skeleton demo and instruction-only units. Use the unit registry and lifecycle interfaces when extending delivery. SPARC document interaction and the standard response timer have separate ownership: production-rule documents suppress the standard timeout, while nodes alone do not. Worksheets have explicit work/review clocks. H5P authoring, upload, and delivery are unsupported in current source.
+SPARC document interaction and the standard response timer have separate ownership. Production-rule documents suppress the standard timeout. Static nodes alone leave it active. Timed worksheets use their own work and review clocks. See [Interpreting retained H5P data](Data-Output#interpreting-retained-h5p-data) if an older export contains H5P events.
 
 Core flow:
 
@@ -508,6 +538,8 @@ If you need a new state value, prefer:
 
 Creator and the administrator's Prompt Lab share `runAiContentPipeline`, the request builder, stage contracts, and server executor. Creator owns author inputs, editable review, browser drafts, and save. The Lab exposes prompts, schemas, retries, and traces. They use separate scoped request adapters for their respective permissions. [Creator workflow](Quick-Start-Content-Creation#ai-assisted-creation) · [Prompt Lab](Admin-Reference#ai-content-prompt-lab)
 
+`createOpenRouterRegistration` in `mofacts/server/methods/openRouterMethods.ts` owns the provider method handlers and their registered authorization policies. `serverComposition.ts` consumes the same bindings for the startup registry. The Creator requires an authenticated account and uses deployment provider settings. Lesson execution additionally uses its own lesson access, policy and quota checks.
+
 ### Strategy and source authority
 
 One run has a universal prompt type, text or image, and text responses. The interpretation stage supplies the subject and selects a strategy before retrieval. Generated and supplied tables use one bounded structured call; source definitions, field mappings, and images use Wikipedia. An unsuccessful strategy does not silently switch sources or prompt modality.
@@ -567,7 +599,7 @@ Meteor's pinned release owns the official DDP and Rspack packages. Install appli
 
 The Docker builder selects the application's `.meteor/release` before installation and checks Meteor, Node, npm, and Undici versions. Source-capture and manifest checks compare inputs before and after compilation and bundling. A dependency update must change reviewed source and locks; synchronization errors cannot be suppressed by excluding those inputs.
 
-The acquisition boundary excludes only the regenerated Ostrio npm metadata and
+The acquisition boundary excludes generated Ostrio npm metadata and
 WebGazer public assets (`mofacts/packages/ostrio-files/.npm/` and
 `mofacts/public/webgazer/`). Their source declarations, asset-preparation script,
 licenses and dependency pins remain captured. CI verifies this with the actual
@@ -591,7 +623,7 @@ output trees also stay outside source acquisition, including standard local-dire
 suffix variants. Compiler source, configuration and locks remain included, and
 the acquisition regression covers these generated output families.
 
-For authorized local MoFaCTS browser diagnostics, use the MCP sidecar workflow in `mofacts-mcp-sidecar/README.md`. `scripts/check-localhost-sidecar.ps1` inspects status without starting services; `-Start` or `-Restart` are separate service operations. A needed start provisions its dedicated local read-only MongoDB account and retains credentials in ignored local state. It must not receive production or app-user credentials.
+For authorized local MoFaCTS browser diagnostics, use the MCP sidecar workflow in `mofacts-mcp-sidecar/README.md`. From the repository root, `mofacts-mcp-sidecar/scripts/check-localhost-sidecar.ps1` inspects status without starting services. `-Start` or `-Restart` are separate service operations. A needed start provisions its dedicated local read-only MongoDB account and retains credentials in ignored local state. It must not receive production or app-user credentials.
 
 
 ## Dependency and Change Policy

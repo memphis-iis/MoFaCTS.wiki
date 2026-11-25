@@ -16,7 +16,9 @@ These images illustrate the main workflows; screen labels can differ between app
 
 ![Learning dashboard](images/screenshots/05-learning-dashboard.png)
 
-![Teacher and class selection](images/screenshots/06-class-selection.png)
+![Instructor and course selectors on the Course Enrollment page](images/screenshots/06-class-selection.png)
+
+Start enrollment in **Courses** or use your section invitation. The application can show **Course Enrollment** after an invitation error. [Check whether you joined](Enrolled-Students#if-a-class-or-assignment-is-missing)
 
 ![Content manager](images/screenshots/07-content-upload.png)
 

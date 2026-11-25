@@ -16,24 +16,15 @@ See [Home](Home) for a summary and [General Students](Student-Overview) for deta
 
 ### Who can use MoFaCTS?
 
-- Students
-- Teachers and content creators
-- Administrators
-- Researchers
+Start with the guide for the task you need to complete. [Choose a reader guide](Home)
 
 ### Is MoFaCTS free?
 
-The software is open source. Hosting and operations still have infrastructure costs.
+The software is open source. Use the project license and infrastructure planning guidance for your installation. [License guidance](License-Guidance) · [Planning implementation costs](MoFaCTS-Implementation-Cost-analysis)
 
 ### What browsers are supported?
 
-Best experience:
-
-- Chrome
-- Edge
-- Firefox
-
-Safari and iPhone WebKit browsers are supported for lesson audio features when the lesson enables audio, a valid speech API key is available, the site is loaded in a secure context (`https`), and microphone permission is granted.
+Use a browser with the permissions and media features your lesson needs. For microphone and audio support, check your browser's permissions and the lesson configuration. [Student speech setup](Student-Overview#speech-recognition) · [Audio diagnostics](Troubleshooting#symptom-speech-recognition-does-not-work)
 
 ## For Students
 
@@ -87,7 +78,7 @@ Safari and iPhone WebKit browsers are supported for lesson audio features when t
 
 ### Is there a health endpoint for uptime checks?
 
-[Deployment Guide](Deployment-Guide)
+[Deployment health and readiness checks](Deployment-Guide#build-and-image-verification)
 
 ### How should backups be handled?
 
@@ -95,10 +86,4 @@ Safari and iPhone WebKit browsers are supported for lesson audio features when t
 
 ## Troubleshooting and Support
 
-For all operational and technical issue triage, use:
-
-- [Troubleshooting](Troubleshooting)
-
-Then escalate to:
-
-- [GitHub Issues](https://github.com/memphis-iis/mofacts/issues)
+Find the entry for your symptom and the appropriate support contact. [Troubleshooting](Troubleshooting) · [Contact support or report a software defect](Troubleshooting#when-to-open-an-issue)

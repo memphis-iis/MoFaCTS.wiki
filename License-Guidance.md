@@ -24,7 +24,7 @@ Preserve notices for local third-party files, including:
 - Matt Diamond Recorder.js-derived files in `mofacts/client/lib/audioRecorder.ts` and `mofacts/public/lib/audioRecorderWorker.js`.
 - `hark@1.2.3`-derived code in `mofacts/client/lib/hark.ts`.
 - same-origin assets under `mofacts/public/vendor/`, whose per-library README files record source, version, license, and update guidance.
-- WebGazer 3.5.3 and its packaged MediaPipe assets, including their GPL-3.0-or-later license and upstream notices.
+- WebGazer 3.5.3 under GPL-3.0-or-later and its bundled MediaPipe Face Mesh assets under Apache-2.0. The asset preparation script copies the MediaPipe license and writes a notice describing the MoFaCTS modification. [WebGazer asset preparation](https://github.com/memphis-iis/MoFaCTS/blob/main/mofacts/scripts/prepareWebGazerAssets.cjs#L104-L126)
 - the maintained `ostrio-files` package and its retained upstream provenance.
 
 Keep dependency package license metadata in `package-lock.json`. If `node_modules` or other dependency bundles are distributed, include the dependency package license files and notices.
@@ -50,7 +50,7 @@ npm run license:audit:all
 
 Section 13 of the [project's AGPL license](https://github.com/memphis-iis/MoFaCTS/blob/main/LICENSE) requires a modified version that supports remote network interaction to prominently offer its users the Corresponding Source at no charge. Preserve that offer when deploying MoFaCTS and review the license's distribution requirements when providing copies.
 
-The deployed app should include a visible "License / Source" link that points to the exact public repository tag or source archive corresponding to the deployed version. Docker images, source tarballs, and bundled frontend artifacts should include the AGPL license text, third-party notices, build scripts, and lockfiles so recipients can rebuild and trace bundled JavaScript back to Corresponding Source.
+Open **Legal** in the site footer and follow **License / Source** to the release's public source tag or archive. Set that destination in **Theme → Branding and Landing Page → Software license and source URL** and publish the Brand Profile. `public.sourceUrl` can seed a new site's profile. Existing sites read the published destination. Docker images, source tarballs, and bundled frontend artifacts should include the AGPL license text, third-party notices, build scripts, and lockfiles so recipients can rebuild and trace bundled JavaScript back to Corresponding Source. [Publish deployment branding](Admin-Reference#deployment-branding)
 
 ## Content Attribution
 

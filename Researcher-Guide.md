@@ -12,6 +12,7 @@ Start by building a small lesson, uploading it, and testing the learner experien
 - [Stimulus files and prompt examples](Stimulus-files-(content))
 - [Trial types](Trial-Types-Reference)
 - [Anki import](Anki-Import-Guide)
+- [Canvas quiz import](Quick-Start-Content-Creation#import-a-canvas-quiz)
 - [Audio and speech](Audio-and-Speech-Settings)
 - [TutorScript authoring](Introduction-to-TutorScript)
 
@@ -19,7 +20,7 @@ Start by building a small lesson, uploading it, and testing the learner experien
 
 ## Design a study
 
-- Trace assignment, sign-in, and launch context. [Experiment routes](Experiment-Routes)
+- Choose [manual participant entry](Experiment-Routes#manual-participant-entry) or [Prolific entry](Experiment-Routes#prolific-entry-and-return-visits). Test the study link, initial enrollment, return, and completion with a disposable study identity before distributing it. For spaced sessions, test a return during and after the [waiting period](Experiment-Routes#waiting-periods-and-return-visits).
 - Choose a learning or assessment schedule. [Learning sessions](learningsession-(learning-units)) · [Assessment sessions](assessmentsession-(assessment-units))
 - Configure video checkpoints or dialogue. [Video units and adaptive logic](videosession-(video-units-and-adaptive-logic)) · [AutoTutor sessions](AutoTutor-Sessions)
 - Interpret adaptive practice and SPARC instructional decisions. [Learning algorithms](Learning-Algorithms-Reference) · [SPARC](SPARC)
@@ -31,7 +32,7 @@ Start by building a small lesson, uploading it, and testing the learner experien
 
 ### Test setup
 
-Use **Add test participant** to create a Prolific test account with an unused email address. The tester sets a password through Prolific's password-reset flow. Prolific must enable testing for the workspace; MoFaCTS cannot enable it. Test account receipts do not create learner answers or participation records.
+Use **Add test participant** to create a Prolific test account with an unused email address. The tester sets a password through Prolific's password-reset flow. Prolific must enable testing for the workspace; MoFaCTS cannot enable it. Test account receipts do not create learner answers or participation records. Create at least one active test participant before starting a test study. [Prolific test study prerequisites](https://docs.prolific.com/api-reference/studies/create-test-study)
 
 Select an existing Prolific draft and a separately uploaded unused MoFaCTS experiment, then choose **Prepare test-study setup**. Review the workspace, experiment, launch URL and completion code; select the code if several are available. **Create test study from draft** configures the external URL, creates the Prolific test study and binds its returned identity and completion URL automatically. An unconfigured experiment can be selected without first editing its TDF. Existing study use, history, progress or assignments prevent automatic configuration.
 
@@ -39,13 +40,15 @@ Select an existing Prolific draft and a separately uploaded unused MoFaCTS exper
 
 ### Existing study management
 
-Administrators open **Prolific** under **Admin** in the sidebar or compact menu. Teachers can open `/prolific` directly. Each researcher connects their own API token, selects a workspace/project and existing study, and links it to their own MoFaCTS experiment with reminder text. Tokens are encrypted server-side using the deployment's existing encryption key and are never published. The study ID and root `prolificCompletionUrl` must already be configured in the experiment. Linked identities cannot be reassigned to another account or lesson.
+Administrators open **Prolific** under **Admin** in the sidebar or compact menu. Teachers can open `/prolific` directly. Connect your API token, then select the workspace, project and study. Link the study to a MoFaCTS experiment you own and supply reminder text. The workspace must use USD or GBP. The study ID and root `prolificCompletionUrl` must already be configured in the experiment. MoFaCTS encrypts the token on the server. A study binding retains the account, workspace, project and lesson identities under which it was created.
+
+If a collaborator needs access, see [Share a lesson](Quick-Start-Content-Creation#share-a-lesson). To give a collaborator ownership of a copy, see [Transfer ownership](Quick-Start-Content-Creation#transfer-ownership).
 
 The panel provides study/participant progress, individual or selected-group approvals, manually entered bonuses with currency and fee/tax previews, individual or selected-group messages, and lockout-expiry reminders. Live-study creation/publishing, rejection, local participant removal, and longitudinal wave management stay outside MoFaCTS. Prolific participation records are separate from retained records of other recruitment systems.
 
-The initial Prolific submission is completed after the first saved session, not after all return visits. A session ends at a positive lockout after completed work, or at the end of the entire assigned lesson. An initial lockout before any work does not count; saved adaptive units and the participant's selected condition determine completion. MoFaCTS saves local completion before requesting the redirect. Prolific owns completion-code actions, approval, and payment. Later visits use the private return links included in Prolific reminder messages and researcher-entered bonuses. Return links do not bypass lockouts. Ordinary experiment participants retain their existing entry and navigation.
+MoFaCTS requests the initial Prolific completion after the first saved session. A session ends at a positive lockout after completed work, or at the end of the entire assigned lesson. An initial lockout before any work does not count. Saved adaptive units and the participant's selected condition determine completion. MoFaCTS saves the local checkpoint before redirecting to Prolific. Prolific owns completion-code actions, approval, and payment. For later sessions, MoFaCTS adds a private return link to the lockout reminder. A bonus payment is a separate operation. See [Return visits](Experiment-Routes#prolific-entry-and-return-visits) for access and lockout behavior.
 
-Confirm each approval, message batch, or bonus preview explicitly. Bonus `accepted` means Prolific accepted the request, not that payment settled. Prolific's bonus payment endpoint is not idempotent; MoFaCTS durably claims each operation before sending and never repeats a claimed request. `review-required` indicates an uncertain result and blocks conflicting operations. Verify the result on Prolific and record an external review before deciding whether to prepare another operation. A recorded review is the researcher's assertion, not a provider receipt. Submitted operations retain their per-recipient outcomes for partial batches.
+Prepare and review up to 50 submissions per approval, message or bonus operation. Only submissions **Awaiting review** can be approved. For bonuses, enter a positive amount in the workspace's currency, with up to seven digits before the decimal point and two after it. Review the provider's fees, taxes and total before confirming payment. `accepted` means Prolific accepted the request. Check settlement in Prolific. MoFaCTS claims each operation before sending and preserves per-recipient outcomes for partially completed approvals and messages. A `review-required` result prevents new sends for that study. Verify the outcome in Prolific and record your review to unblock further operations. Recording the review updates the local record without repeating the original operation.
 
 Reminders are queued once per saved lockout and processed in batches of up to 20 each minute. Completed/superseded sessions cancel pending reminders. Only definitively failed reminders offer an explicit retry. An uncertain send stays visible for review and is never automatically resent. Prolific controls email notifications for its messages. The experiment's configured lockout and Continue controls also govern returning participants.
 
@@ -57,7 +60,7 @@ Use the [experiment fields](Content-Creation-Reference-Tables#prolific-participa
 
 Mechanical Turk operations and their management page have been removed. MoFaCTS no longer creates Turk credential profiles, sends Turk messages, schedules reminders, or issues bonuses. Existing stored profiles and message records are not migrated or deleted. The old `mturkSandbox` setting is unused.
 
-Old `turkemail`, `turkemailsubject`, and `turkbonus` unit and unit-template fields are accepted silently with any JSON value, hidden from authoring controls, and preserved during saves. They have no effect. Ordinary experiment login, lockout timing, Continue navigation, and existing Prolific entry remain available. The default login label is the localized Participant ID text; authored overrides still apply.
+Old `turkemail`, `turkemailsubject`, and `turkbonus` unit and unit-template fields are accepted silently with any JSON value, hidden from authoring controls, and preserved during saves. They have no effect. Use [Experiment Routes](Experiment-Routes#manual-participant-entry) for the current entry options and login prompt.
 
 
 ## Data Export
@@ -68,21 +71,7 @@ Download and interpret per-trial records. Record both the collection and export 
 
 MoFaCTS is an application platform. Institution-specific consent language, IRB protocol, and legal review remain local responsibilities.
 
-### What MoFaCTS provides
-
-| Concern | MoFaCTS touchpoint | Documentation |
-|---------|-------------------|---------------|
-| What data is collected | Per-trial logs, responses, timing, correctness, scheduling state | [Data Output](Data-Output) |
-| Where data is stored | MongoDB in the deployment environment | [Remote Install](Remote-Install) |
-| Access controls | Login authentication and role-based access | [Settings-json Reference](Settings-json-Reference) |
-| Retention/backup operations | Admin-managed environment practices | [Admin Reference](Admin-Reference) |
-
-### What you must handle locally
-
-- IRB application and approval
-- informed consent language and procedures
-- data sharing agreements
-- participant de-identification beyond what the system itself provides
+Use the data lifecycle checklist to document the fields your study collects, provider requests, export access, retention, and who will handle incident reports. [Privacy and institutional review](Data-Privacy-IRB-FERPA-Notes#data-lifecycle-checklist-for-irb-protocols)
 
 ## Citation and Attribution
 

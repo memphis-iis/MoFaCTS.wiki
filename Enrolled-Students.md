@@ -5,14 +5,16 @@ Use your teacher’s MoFaCTS site and open **Courses** for class assignments. If
 ## Access your class
 
 1. Sign in using your teacher’s instructions.
-2. For a public course, find it under **Courses**, choose **Join**, and select the section your teacher specified. For a private course, use your section invitation or ask your teacher to enroll you.
-3. Open **My Courses** and expand the course to see your assignments.
+2. For a public course, find it under **Unenrolled courses**, choose **Join**, and select the section your teacher specified when prompted. For a private course, open your section invitation while signed in. Ask your teacher for the correct link if you need one.
+3. Open **My courses** and expand the course to see your assignments.
 
-When choosing an instructor during enrollment, look for the display label your teacher uses. It may be an email address. The list shows instructors who have a public section or a section you already belong to in the current semester. Once section membership saves, you can continue even if the confirmation email fails.
+On the Courses page, use the instructor label to distinguish similarly named courses. Once section membership saves, you can continue even if the confirmation email fails.
+
+Each invitation adds membership in its own section. If you joined the wrong section, open the correct invitation and tell your teacher which section you joined by mistake.
 
 ## Find and complete assignments
 
-Search within **Courses** or expand your course to see its lessons, dates, and progress. Use **Start** or **Continue** when the assignment is available. The page refreshes when courses start or end, assignments become available, or due dates pass. It also checks for updates when you return to the tab. A passed due date marks an assignment overdue, and practice can continue.
+Search within **Courses** or expand your course to see its lessons, dates, and progress. Course dates control when the course appears. An assignment can have a later opening date and a due date, both shown in the course time zone. Use **Start** or **Continue** once the assignment is open. Passing the due date marks the assignment overdue while you can still practice within the open course. **Required** and **Optional** describe what your teacher expects. The page checks for date changes and refreshes when you return to the tab.
 
 Use the same practice controls for answering, saving, and resuming a class lesson. [Start, save, and resume a lesson](Student-Overview#start-save-and-resume-a-lesson)
 
@@ -28,4 +30,4 @@ Progressive practice does not have a separate completion state or fixed ending; 
 
 ## If a class or assignment is missing
 
-Check the account, course, and section. Confirm with your teacher that you are enrolled and the assignment is available. Course joins and lesson launches show their status beside the affected row. If it still fails, send your teacher the course, lesson name, and displayed error.
+Check the account, course, and section. If an invitation opens **Course Enrollment** with an error, open **Courses** and check **My courses** before retrying. Enrollment saves before the page finishes setting your course context, so the course can appear even after an error. If it is missing, get the current section link from your teacher. For an assignment problem, check its availability and send your teacher the course, lesson name, and displayed error.

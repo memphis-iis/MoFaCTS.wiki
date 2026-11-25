@@ -10,11 +10,15 @@ MoFaCTS helps you practice and review lessons and track your progress. Start her
 
 Open the sign-in page for your MoFaCTS site. If your teacher gave you a class or section link, follow the class guide after signing in. [Access your class](Enrolled-Students#access-your-class)
 
+On sites that have configured them, use **Sign in with Google**, **Sign in with Microsoft**, or the institution's sign-in button. On each visit, use the method associated with your account. If MoFaCTS says your email is already registered with another method, use that method or ask site support for help. Your existing account keeps its original sign-in method.
+
 ### How do I create an account?
 
 Use the sign-up link on the sign-in page when your MoFaCTS site allows public account creation. Some deployments create accounts through instructors, administrators, or experiment links instead.
 
 Submit the sign-up form by choosing **Create account** or pressing **Enter** in a form field.
+
+If your site requires email verification, open the verification link sent to the address you registered before signing in. Use your teacher's site and the account they expect when joining a section.
 
 ![MoFaCTS sign-up screen](images/screenshots/02-sign-up.png)
 
@@ -22,13 +26,15 @@ Submit the sign-up form by choosing **Create account** or pressing **Enter** in 
 
 Use **Forgot password?** from the sign-in page. Enter the email address for your account and follow the reset link sent by the system.
 
+On the reset form, enter your new password twice. Use the same email address you entered when requesting the link if the form asks for it. After the password changes, sign in with the new one. If the link is invalid or expired, request a fresh link from the same site.
+
 ![MoFaCTS password reset screen](images/screenshots/03-password-reset.png)
 
 ## Learning Dashboard
 
 ![Learning dashboard](images/screenshots/05-learning-dashboard.png)
 
-The Learning Dashboard is your home base for all practice activities. When you open it, you'll see a search bar at the top where you can find lessons quickly by name or tag, and below that, a table listing all your available lessons. Your search is remembered for your account in the current browser. Use the clear-search button to show the full list again if lessons seem to be missing.
+Open **Practice** to find a lesson. Search by lesson name, creator display name, or tag. The search is remembered for your account in the current browser. Use the clear-search button to show the available list again if lessons seem to be missing.
 
 Your dashboard can include lessons from several sources at the same time:
 - lessons you own
@@ -36,7 +42,7 @@ Your dashboard can include lessons from several sources at the same time:
 - lessons made public by their owner
 - lessons assigned to you through a valid class/course assignment
 
-For each lesson, the dashboard shows how many questions you've answered (Total Trials), your correctness percentage across all attempts (Overall Accuracy), and your performance on the most recent 10 trials (Last 10 Accuracy). You can also see how many minutes you've spent practicing, how many different concepts you've encountered (Items Practiced), how many separate days you've practiced, and when you last worked on the lesson. Small icons indicate whether text-to-speech (headphones icon) or speech recognition (microphone icon) features are available for that lesson.
+Choose **Show statistics** to see **Total trials**, **Overall accuracy**, **Items practiced**, practice days, minutes, and the last practice date for lessons you’ve practiced. Total trials counts recorded practice events, including study exposures. Overall accuracy divides correct answers by the scored correct and incorrect answers. Items practiced counts distinct identifiable model-practice stimuli when that measure applies. Use [My Learning](#my-learning) for a date-range view. The headphones and microphone icons summarize audio availability.
 
 Recently practiced lessons appear first.
 
@@ -54,6 +60,8 @@ For course assignments and progressive practice, see [Enrolled Students](Enrolle
 
 Choose **Start** to open a lesson and **Continue** to resume saved work. Practice usually shows feedback after an answer. Assessments and timed worksheets can delay or omit it. Submitted work saves automatically. If a lesson changed and your saved progress cannot be resumed, ask the lesson owner or site support.
 
+In a timed worksheet, choose your answers, then select **Submit and Continue** to finish work. The work deadline also ends the answer phase. Review opens after the worksheet saves your answers and records any omissions. Select **Continue** to leave review early. If the worksheet reports a save or load error, reload to reopen its saved work. Contact site support if the error persists.
+
 Use **Save and return to practice menu** to leave a lesson. If your answer is still being checked or feedback is showing, the button displays **Saving...** while the answered trial finishes saving. Wait for the practice menu before closing the page. Leaving during a correction prompt saves the original attempt without requiring you to enter the correction first. If saving fails, an inline message keeps you on the lesson page; returning to the menu has not been confirmed.
 
 ## Reset practice progress
@@ -62,7 +70,7 @@ Every lesson in **Practice** has a **Settings** panel, including video, assessme
 
 Before confirming a reset, check the lesson name shown in its Settings panel.
 
-After a successful reset, the Settings panel closes and the lesson's dashboard progress clears. A failed reset keeps its error available in the panel.
+After a successful reset, the Settings panel closes and the lesson's dashboard progress clears. If an error appears during reset, check the lesson's saved progress before trying again. The server removes history and saved attempt state before it refreshes the dashboard, so an error can appear after removal.
 
 ## My Learning
 
@@ -97,7 +105,7 @@ Use practice to retrieve an answer before checking the feedback. Read the explan
 
 ## Learning with a SPARC tutor
 
-A SPARC tutor teaches and asks questions in a conversation. An instructional turn can contain an explanation, written or visual support, and a question. Read them in that order and respond to the question. A figure must finish loading before its question becomes available. If a figure or content check fails, use the displayed recovery control; the tutor cannot continue that question until its supporting content is available.
+In a categorized SPARC conversation, a turn can contain an explanation, written or visual support, and a question. Read them in that order and respond to the question. A figure must finish loading before its question becomes available. If a figure or content check fails, use the displayed recovery control. Authors can check which lesson policy is configured. [AutoTutor policies](AutoTutor-Sessions#controller-and-policy)
 
 Text and fill-in responses appear as your messages. Multiple-choice and true/false selections stay marked on the original question, including after you reopen the lesson. An empty text submission leaves the question and your draft in place. On a touch device, tap the text field to open the keyboard.
 
@@ -126,29 +134,33 @@ Scroll upward to reread earlier content without being pulled back to the newest 
 
 ### Returning after an interruption
 
-Once the server accepts your submitted answer, reopening the lesson restores it and completes any missing assessment or instruction. This protection does not cover unsubmitted typing or a request that never reached the server. Saved instruction and completed assessments are reused. A loading state may remain while the saved conversation and figures are checked; a failure appears beside the affected content.
+In categorized dialogue, reopening the lesson after the server saves your submitted answer restores that answer and resumes missing assessment or instruction. Wait for acceptance before leaving. Text you are still typing remains a draft. Saved instruction and completed assessments are reused. The lesson may show a loading state while it checks the saved conversation and figures. A failure appears beside the affected content.
 
 Use **Try again** when offered after initialization or generation fails. If the problem persists, send the lesson owner the lesson name and displayed error. See [Troubleshooting](Troubleshooting#students-and-teachers).
 
 ## Profile and Account Menu
 
-Use your profile to manage your public display name and avatar, private account information, language, and learning preferences. [Profile and Account Menu](Profile-and-Account-Menu)
+Use your profile to manage your public display name and avatar, private account information, language, and learning preferences. To change the appearance in your browser, use **Toggle theme**. [Profile and Account Menu](Profile-and-Account-Menu)
 
 ## Speech Recognition
 
 ![Audio settings](images/screenshots/10-audio-settings.png)
 
-Supported lessons let you speak answers instead of typing them. To get started, open **Audio settings** from the Account menu and enable voice input.
+Supported lessons let you speak answers instead of typing them. Open **Audio settings** from the Account menu and turn on **Enable voice input**.
 
 Allow microphone access when your browser asks. Some classes and studies provide speech access through the lesson; others require a personal Google Speech key. If Audio settings asks for a key you do not have, ask your teacher or site support how speech is configured for your lesson.
 
-When voice input is enabled for the lesson and current unit, speak your answer clearly at the question prompt. The lesson's response and feedback rules determine what happens next; a test may withhold correctness feedback. For best results, speak clearly at a normal pace in a quiet environment, and make sure your microphone is working and allowed in your browser.
+When input is enabled for the current question, speak at a normal pace. If background sound activates the microphone, try a higher **Speech Detection Threshold**. Lower it if normal speech is missed. The lesson's response and feedback rules still apply.
+
+### Spoken questions and feedback
+
+In **Audio settings**, turn on **Read questions** or **Read feedback** for ordinary practice. When either switch is on, you can adjust the voice, volume, and speed. **Test Voice** plays a sample of the selected voice. Personal audio settings save as you change them. If a save reports an error, check the restored setting and retry. A study can use its own lesson audio configuration.
 
 ## Help Page
 
 ![Student help page](images/screenshots/11-help.png)
 
-Open **Help** for the instructions or support destination provided by your MoFaCTS site. Your teacher or site administrator chooses this content.
+Open **Help** for the instructions or support destination provided by your MoFaCTS site. The site administrator configures this content.
 
 ---
 

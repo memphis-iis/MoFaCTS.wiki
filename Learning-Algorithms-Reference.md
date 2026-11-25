@@ -6,7 +6,7 @@ This reference explains adaptive learning-session scheduling and the model ident
 
 MoFaCTS currently uses:
 
-- a logistic probability model (LKT-style in spirit, not full Bayesian KT), and
+- a configurable logistic probability model, and
 - a selection policy (`unitMode`) that decides which item to show next using those probabilities.
 
 In learning sessions, the most important selection mode is `distance`, which picks the item closest to an optimal target probability in logit space.
@@ -38,28 +38,52 @@ Unit registration and application integration follow the [developer runtime cont
 
 If a unit does not provide its own `calculateProbability`, MoFaCTS uses a default logistic model (`defaultProbFunction`):
 
-```text
-y = -0.77
-  + 0.665 * logitdec(recent outcomes, decay=0.966)
-  + 0.51  * stimSuccessCount
-  + 11.1  * recency(stimSecsSinceLastShown, d=0.443)
-
-probability = 1 / (1 + exp(-y))
+```javascript
+p.y = -0.77
+  + 0.665 * pFunc.logitdec(
+    p.overallOutcomeHistory.slice(Math.max(p.overallOutcomeHistory.length - 60, 0), p.overallOutcomeHistory.length),
+    0.966
+  )
+  + 0.51 * p.stimSuccessCount
+  + 11.1 * pFunc.recency(p.stimSecsSinceLastShown, 0.443);
+p.probability = 1 / (1 + Math.exp(-p.y));
+return p;
 ```
 
 ### Inputs used
 
-The model composes multiple signals from practice history:
+The default logit uses the latest 60 recorded outcomes at most, the stimulus's previous success count, and seconds since the stimulus was last shown. For `logitdec`, give the newest outcome weight 1 and multiply by the decay for each step back. Add one success and one failure before the oldest retained outcome with the weight for that earlier position. Take the natural log of weighted successes divided by weighted failures. With no recorded outcomes, the two starting counts yield a logit of zero.
 
-- recent correctness history (decayed),
-- per-stimulus prior successes/failures,
-- recency (time since last shown),
-- additional contextual history available in `p.*` when a custom probability expression is provided.
+The `recency(age, d)` helper returns `(1 + age)^(-d)` for a nonzero age in seconds. It returns zero when age is zero, including when the stimulus has no prior exposure timestamp. Custom probability expressions can use additional history in `p`. The probability estimate feeds scheduling and progress displays. It measures predicted correctness under the model.
 
-### Why this is "stripped-down LKT"
+### Custom probability expressions
 
-- It predicts correctness probability using logistic skill/performance signals (similar to KT-family and PFA-family models),
-- but it is not a full hidden-state Bayesian Knowledge Tracing model with explicit learn/slip/guess transitions per skill.
+Set `learningsession.calculateProbability` to a formula that assigns a finite `p.probability` from 0 through 1 and ends with `return p`. Set `p.available = false` to exclude the current candidate. Omitting `p.available` leaves the candidate eligible under the other selection rules. Use a Boolean when supplying it. Diagnostic outputs can be finite numbers, Booleans, or strings of up to 256 characters.
+
+The interpreter accepts arithmetic, comparisons, Boolean logic, ternaries, bounded `if/else` statements, and `let` or `const` locals. Numeric array inputs support indexing, `.length`, and `.slice()`. It accepts deterministic ECMAScript 2022 `Math` operations. Loops, functions, callbacks, raw application objects, browser and server globals, dynamic property access outside numeric array indexing, and `Math.random` are unavailable. Errors identify the field and, when available, the formula location.
+
+Approved `pFunc` helpers are `testFunction`, `mul`, `logitdec`, `recency`, `quaddiffcor`, `quaddiffincor`, `linediffcor`, `linediffincor`, `arrSum`, `errlist`, `componentSpacing`, `spacingLagged`, `ppew`, `ppet`, `ppetw`, `slideppetw`, `ppes`, and `ppesFromTimes`. For helper arguments and computation, see [probabilityFunctions.ts](https://github.com/memphis-iis/MoFaCTS/blob/main/learning-components/models/adaptive-logistic/probabilityFunctions.ts).
+
+#### Model input fields
+
+Fields below are properties of `p`. The interpreter exposes finite scalar numbers and numeric arrays as read-only inputs. Time histories contain client event timestamps in milliseconds. Lagged spacing is computed from differences between these timestamps and stays in milliseconds. The `Secs` fields are in seconds. Elapsed time is zero until the relevant identity has a first or last exposure.
+
+- **Candidate.** `i` is the zero-based position in the current probability pass. `clusterIndex` identifies the cluster and `stimIndex` identifies the stimulus within it.
+- **Learner model.** `userTotalResponses` counts answered trials and `userCorrectResponses` counts correct ones. Study exposures are separate.
+- **Cluster counts.** `questionSuccessCount`, `questionFailureCount`, `questionTotalTests`, and `questionStudyTrialCount` count correct, incorrect, combined answered, and study trials for the cluster.
+- **Cluster timing.** `questionSecsSinceLastShown`, `questionSecsSinceFirstShown`, `questionSecsPracticingOthers`, `questionTimeHistory`, and `questionSpacingLagged` track exposure recency, time on other clusters, and event and spacing series.
+- **Cluster history.** `clusterPreviousCalculatedProbabilities` stores estimates collected at selection. `clusterOutcomeHistory` stores binary scored outcomes.
+- **Stimulus counts.** `stimSuccessCount`, `stimFailureCount`, `stimTotalTests`, and `stimStudyTrialCount` count correct, incorrect, combined answered, and study trials for the current stimulus version.
+- **Stimulus timing.** `stimSecsSinceLastShown`, `stimSecsSinceFirstShown`, `stimSecsPracticingOthers`, `stimTimeHistory`, and `stimSpacingLagged` track exposure and timing for the current stimulus version.
+- **Stimulus history and parameters.** `stimPreviousCalculatedProbabilities` holds earlier selected estimates, `stimOutcomeHistory` holds binary scored outcomes, and `stimParameters` holds numeric stimulus parameters. A nonzero effective delivery threshold substitutes for the second parameter in the expression's inputs.
+- **Response counts.** `responseSuccessCount`, `responseFailureCount`, `responseTotalTests`, and `responseStudyTrialCount` track trials associated with the normalized target answer.
+- **Response timing and history.** `responseSecsSinceLastShown`, `responseOutcomeHistory`, `responseTimeHistory`, and `responseSpacingLagged` track recency and event series for that response identity.
+- **Across practice.** `overallOutcomeHistory` records 1 for correct and 0 for incorrect. `overallStudyHistory` records 1 for study and 0 for either scored outcome.
+- **Item aggregates.** `crowdStimSuccessCount`, `crowdStimFailureCount`, and `crowdStimTotalTests` initially count aggregate correct, incorrect, and total scored outcomes for the stimulus set and item identity.
+
+The initial item aggregates include eligible scored practice and omit study exposures and timeout responses. The running learner model can increment its in-memory counts as the learner answers. These inputs can change across runs with different aggregate data. The default formula above uses the learner's own model inputs.
+
+Each formula is limited to 32 KiB, 2,000 syntax-tree nodes, nesting depth 64, 50,000 evaluation steps, and 10,000 elements per input array. Long histories can exceed an input limit even when the formula uses only a short slice.
 
 ## 2) Selection Policy
 
@@ -73,16 +97,17 @@ Once each candidate item has a probability estimate, `unitMode` determines selec
 dist = | logit(p_item) - logit(p_optimal) |
 ```
 
-and picks the item with minimum distance, subject to eligibility constraints (`canUse`, spacing rules, hidden-item filters).
+and picks the item with minimum distance from the eligible candidates. Hidden and model-practice-only stimuli are excluded. Formulas can mark candidates unavailable. When `forceSpacing` is enabled, an introduced cluster becomes eligible again after two intervening model-practice trials. Ties retain the first qualifying candidate in traversal order.
 
 Interpretation:
 
-- `p_optimal` is the desired challenge level (from delivery params or item parameters),
-- choosing minimum distance aims to keep practice near an instructional sweet spot.
+- A configured `deliverySettings.optimalThreshold` strictly between 0 and 1 supplies the target. If the setting does not provide an interior value, selection can read the second stimulus parameter. [Delivery settings](Content-Creation-Reference-Tables#timing-scheduling-and-answer-controls) · [Stimulus parameters](Stimulus-files-(content)#setspec)
+- The current distance implementation treats a target logit of zero as missing. A target of 0.5 can therefore fail at selection, including when a ceiling search reaches distance selection. Use a supported target when authoring a distance lesson and verify the chosen configuration in practice.
+- The current distance search also skips candidates whose logit gap is 50 or larger. Exact item probabilities of 0 and 1 lead to infinite or undefined gaps. Avoid those endpoints in a custom model when the item should remain selectable.
 
 ### `thresholdCeiling` mode
 
-Use the exact case-sensitive value `thresholdCeiling`. It selects the highest-probability eligible item below the ceiling. If that search finds no eligible item, the implementation uses the distance selector. Unknown or omitted mode values also reach distance selection, so a misspelled mode does not establish that the ceiling policy ran.
+Use the exact case-sensitive value `thresholdCeiling`. It selects the highest eligible probability strictly above zero and below the ceiling. If the search finds no qualifying item, the unit tries distance selection. Omitted and unrecognized modes use distance selection. If selection produces no card and the completion rule has not been met, the unit reports an error.
 
 ## 3) Worked Interpretation of Distance
 
@@ -102,7 +127,7 @@ The current implementation aligns most directly with this lineage:
 - Logistic performance-factor modeling: correctness predicted from prior successes/failures and related factors.
 - Spacing/recency effects: timing between practices matters for retention and scheduling.
 
-MoFaCTS supports configurable `calculateProbability` expressions evaluated by a bounded authored-expression interpreter. These expressions are not unrestricted JavaScript execution. The default and custom model must be distinguished in study reporting.
+Record the model expression and selection policy used when reporting study results.
 
 ## References
 

@@ -15,7 +15,7 @@
 ## Prerequisites
 
 - Git, PowerShell and the existing MoFaCTS checkout
-- Docker Desktop using Linux containers, with Compose 2.24.4 or newer
+- Docker Desktop using Linux containers, with Docker Compose 2.24.4 or later. The local service definition uses `!override`. [Docker Compose file merge](https://docs.docker.com/reference/compose-file/merge/#replace-value)
 
 The container provides Meteor `3.5.4`, Node `24.22.1` and npm `11.19.1`.
 No host Meteor installation is required. Locked dependencies and generated
@@ -73,7 +73,7 @@ Do not start a second native or containerized localhost application, patch gener
 
 ## Local HTTPS
 
-The HTTPS helper puts Caddy in front of the same watcher. Set `MOFACTS_CADDY_EXE` to an existing executable:
+The HTTPS helper puts Caddy in front of the same watcher. Both the start and stop scripts terminate every running `caddy` process on the host. Use them only on a development machine without another Caddy service. Set `MOFACTS_CADDY_EXE` to the full path of the executable.
 
 ```powershell
 $env:MOFACTS_CADDY_EXE = 'C:\Path\To\caddy.exe'
@@ -82,9 +82,11 @@ $env:MOFACTS_CADDY_EXE = 'C:\Path\To\caddy.exe'
 
 The tracked `Caddyfile.local` serves `https://localhost:3000` and proxies to `127.0.0.1:3200`. Its configured hostname is localhost. Access from another device requires a deliberately configured hostname or address, suitable certificate trust, and network access; the helper's name does not make localhost a phone-accessible endpoint.
 
-For a configuration using Caddy's internal certificate authority, clients must trust that authority. On Windows its usual root-certificate location is `C:\Users\<user>\AppData\Roaming\Caddy\pki\authorities\local\root.crt`. On iPhone, install the profile, then enable full trust under **Settings → General → About → Certificate Trust Settings**. Verify the actual host and certificate when diagnosing microphone access.
+Clients must trust the internal certificate authority that issued the site's certificate. Caddy stores the root certificate under `pki/authorities/local/root.crt` in its data directory, normally `%AppData%\Caddy` on Windows. [Caddy data directories](https://caddyserver.com/docs/conventions#data-directory)
 
-Use the paired stop helper when finished:
+On an iPhone with a manually installed certificate profile, enable TLS trust under **Settings → General → About → Certificate Trust Settings**. Verify the actual host and certificate when diagnosing microphone access. [Apple certificate instructions](https://support.apple.com/en-us/102390)
+
+Use the paired stop helper when finished. It stops both Caddy and the localhost watcher.
 
 ```powershell
 .\stop-lan-https.ps1
@@ -103,9 +105,7 @@ docker compose --env-file .env.local -f docker-compose.yml -f docker-compose.loc
 
 Run the full app typecheck for TypeScript changes and lint for lintable TypeScript, JavaScript, or Svelte changes. Schema changes also require `npm run generate:schemas` and inspection of generated diffs. Required failures must be resolved or explicitly accepted before staging, committing, or pushing.
 
-Meteor integration tests need CI or another supported Meteor environment. Each `npm run test:ci` invocation requires fresh, explicit authorization for agent work; it is not a routine local Windows check. The watcher establishes local verification. Release confidence uses the canonical Docker Compose image workflow with separate authorization for builds, pushes, and deployments.
-
-Stay on the current branch unless a branch change is requested. Review intentional files before staging; commits and pushes require explicit instructions. Pre-commit hooks check staged lint and secrets.
+Run Meteor integration tests in CI or another supported Linux Meteor environment. The watcher establishes local verification. Use the [Compose release workflow](Deployment-Guide#build-and-image-verification) for image verification. Contributor verification and authorization rules are in the [application repository guide](https://github.com/memphis-iis/MoFaCTS/blob/main/AGENTS.md#verification-matrix).
 
 ## Troubleshooting
 

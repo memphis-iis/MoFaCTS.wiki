@@ -8,30 +8,28 @@ A learning session uses a cognitive memory model to select the next practice que
 
 A learning unit can include `unitinstructions` before practice. Use an instruction-only unit, with no `learningsession` object, for a transition, explanation, consent, or completion screen that should not generate practice trials.
 
-##  Learning Session Configuration
+## Configure a learning unit
 
 > Prerequisites: understand [Stimulus Files](Stimulus-files-(content)), [Trial Types Reference](Trial-Types-Reference), and [Learning Algorithms Reference](Learning-Algorithms-Reference) before customizing adaptive behavior.
 
+Set these fields inside `tutor.unit[].learningsession`.
+
+| Field | Default | Use |
+| --- | --- | --- |
+| `clusterlist` | Unset | Choose eligible clusters using space-separated inclusive zero-based ranges such as `"0-6 12-17"`. Each range runs from lower to higher index. Selection supplies presentation order. |
+| `unitMode` | Distance selection | Choose `thresholdCeiling` or `distance`. [Selection policy](Learning-Algorithms-Reference#2-selection-policy) |
+| `calculateProbability` | Default logistic model | Supply a custom expression when your study needs a different computation. [Probability expression syntax and fields](Learning-Algorithms-Reference#custom-probability-expressions) |
+| `maxTrials` | `0` | Set a positive integer to end the unit after that many scored responses in the current learning-unit attempt. Study-only trials are excluded. Zero leaves the count unrestricted. |
+
+Use the [delivery settings reference](Content-Creation-Reference-Tables#deliverysettings) for first-study probability, timed advancement, response windows, and feedback.
+
 ## Resume and Persistence Behavior
 
-Learning sessions reconstruct practice state from committed history when resumed.
+Completed trials are recorded in history. On resume, the learning unit rebuilds the model from applicable saved history and recalculates probabilities using the current clock. A card that was visible without a submitted answer may be replaced by a different choice. The counted scored trials in the current attempt can contribute to `maxTrials` across resumption.
 
-- After each completed trial, the canonical saved record is the history row for that trial.
-- On resume, MoFaCTS reconstructs learning state from history and recomputes probabilities fresh.
-- The next card shown after resume may differ from the card that was on screen before reload if forgetting or other time-sensitive model inputs have changed.
-- A displayed but unanswered card adds no committed practice. Resume reconstructs the engine from its unit-start state and current history, preserving earlier completed work.
+## Ending the unit
 
-Learning sessions are configured in a unit using the `learningsession` tag:
-
-| Fields              | Default        | Explanation                                                                                                                                                                                                                                                                                                                             |
-|---------------------|----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| clusterlist         | not specified | Space-separated inclusive ranges of zero-based clusters, such as `0-6 12-17`. These make clusters available to adaptive selection; they do not prescribe presentation order. Each range must run from its lower index to its higher index.                              |
-| unitMode            | unspecified    | This is the selection algorithm that specifies a method to select the next item to display for the learning session. `thresholdCeiling` and `distance` are the selection options; exact spelling and behavior are defined in [Selection Policy](Learning-Algorithms-Reference#2-selection-policy).                                                                                                 |
-| calculateProbability| not specified | A JavaScript-like mathematical body executed by MoFaCTS's bounded interpreter. It must set `p.probability` to a finite value from 0 through 1 and end with `return p`. It may compose approved numeric/history inputs, `Math` primitives, and `pFunc` helpers, but it cannot use arbitrary JavaScript. Invalid formulas fail validation and are never executed as JavaScript. |
-| `displayMinSeconds` | 0 | Set this in `deliverySettings`; minimum time before the learner may continue from a timed learning unit. |
-| `displayMaxSeconds` | 0 | Set this in `deliverySettings`; maximum time before a timed learning unit advances automatically. |
-
-Learning-session `deliverySettings` are documented in [Content Creation Reference Tables](Content-Creation-Reference-Tables#deliverysettings).
+Use `maxTrials` for a response-count limit. That limit can end the unit even if a display minimum or practice-time limit is also configured. If either `displayMinSeconds` or `displayMaxSeconds` is positive, the learner-facing display timers govern time-based advancement. Otherwise a positive `practiceseconds` can complete the unit at a completion check, once its selected clock exceeds the limit. Without an automatic end condition, the learner advances manually when Continue is available. [Timing settings](Content-Creation-Reference-Tables#timing-scheduling-and-answer-controls)
 
 ## Progressive course practice
 
@@ -41,85 +39,34 @@ Combined practice merges clusters with the same normalized `clusterKC` while pre
 
 ## Probability expressions and first introductions
 
-For first-introduction behavior, `deliverySettings.studyFirst` can be set to a probability from `0` to `1` to control how often newly introduced items begin with a study trial instead of a normal drill trial. `0` means never, `1` means always, and values such as `0.1`, `0.5`, or `0.9` give that proportion of first introductions a study trial.
+Set a positive `studyFirst` to show some first introductions as study trials. The stimuli in a cluster share the cluster's introduction state. Configure a positive `purestudy` if readers need time to study the answer. [Delivery settings](Content-Creation-Reference-Tables#timing-scheduling-and-answer-controls)
 
-- A `calculateProbability` formula receives a data-only snapshot. Raw stimulus/response objects, browser/server globals, DOM, Meteor, network APIs, and credentials are never exposed.
-- Formulas may use numeric literals, comments, parentheses, semicolons, `let`/`const` numeric locals, arithmetic, comparisons, Boolean logic, ternaries, and bounded `if/else` statements.
-- Approved array inputs support numeric indexing, `.length`, and `.slice()`. Every helper exposed by the MoFaCTS probability runtime is supported: `testFunction`, `mul`, `logitdec`, `recency`, `quaddiffcor`, `quaddiffincor`, `linediffcor`, `linediffincor`, `arrSum`, `errlist`, `componentSpacing`, `spacingLagged`, `ppew`, `ppet`, `ppetw`, `slideppetw`, `ppes`, and `ppesFromTimes`. All deterministic ECMAScript 2022 `Math` constants and functions may be freely composed; `Math.random` remains prohibited.
-- A formula may assign `p.probability`, optional Boolean `p.available`, and author-named numeric/Boolean/short literal-string diagnostics. Model inputs are read-only.
-- Loops, functions, callbacks, recursion, objects/classes, `new`, imports, async work, computed-property escapes, prototypes/constructors, randomness, and `eval`/`Function` are rejected with a field-path and line/column error.
+Use the [probability expression reference](Learning-Algorithms-Reference#custom-probability-expressions) for the input fields, available helpers, and requirements for returning a probability.
 
-| Description | Variable | Assignment | Explanation |
-| --- | --- | --- | --- |
-| Current Indices | p.clusterIndex | cardIndex | The current index of the cluster. |
-| | p.stimIndex | stimIndex | The current index of the stimulus. |
-| Top-level metrics | p.userTotalResponses | cardProbabilities. numQuestionsAnswered | The total number of questions answered by the user. |
-| | p.userCorrectResponses | cardProbabilities.numCorrectAnswers | The total number of correct answers given by the user. |
-| Card/cluster metrics | p.questionSuccessCount | card.priorCorrect | The count of successful questions. |
-| | p.questionFailureCount | card.priorIncorrect | The count of failed questions. |
-| | p.questionTotalTests | p.questionSuccessCount + p.questionFailureCount | The total number of question tests. |
-| | p.questionStudyTrialCount | card.priorStudy | The count of study trials for the question. |
-| | p.questionSecsSinceLastShown | elapsed (card.lastSeen) | Seconds since the question was last shown. |
-| | p.questionSecsSinceFirstShown | elapsed (card.firstSeen) | Seconds since the question was first shown. |
-| | p.questionSecsPracticingOthers | secs (card.otherPracticeTime) | Seconds spent practicing other questions. |
-| Stimulus/cluster-version metrics | p.stimSecsSinceLastShown | elapsed (stim.lastSeen) | Seconds since the stimulus was last shown. |
-| | p.stimSecsSinceFirstShown | elapsed (stim.firstSeen) | Seconds since the stimulus was first shown. |
-| | p.stimSecsPracticingOthers | secs (stim.otherPracticeTime) | Seconds spent practicing other stimuli. |
-| | p.stimSuccessCount | stim.priorCorrect | The count of successful stimuli. |
-| | p.stimFailureCount | stim.priorIncorrect | The count of failed stimuli. |
-| | p.stimStudyTrialCount | stim.priorStudy | The count of study trials for the stimulus. |
-| | p.responseSuccessCount | p.resp.priorCorrect | The count of successful responses. |
-| | p.responseFailureCount | p.resp.priorIncorrect | The count of failed responses. |
-| | p.responseOutcomeHistory | JSON.parse(JSON.stringify (p.resp.outcomeStack)) | The outcome history of the response, deep-copied. |
-| | p.responseSecsSinceLastShown | elapsed (p.resp.lastSeen) | Seconds since the response was last shown. |
-| | p.responseStudyTrialCount | p.resp.priorStudy | The count of study trials for the response. |
-| Cluster metrics | p.clusterPreviousCalculatedProbabilities | JSON.parse(JSON.stringify(card.previousCalculatedProbabilities)) | Previously calculated probabilities for this cluster. |
-| Cluster metrics | p.clusterOutcomeHistory | JSON.parse(JSON.stringify(card.outcomeStack)) | Outcome history for this cluster. |
-| Cluster metrics | p.stimParameters | stimCluster.stims[stimIndex].params.split(',').map((x) => _.floatval(x)) | Parsed numeric params for the current stim. |
-| Cluster metrics | p.stimOutcomeHistory | JSON.parse(JSON.stringify(stim.outcomeStack)) | Outcome history for the current stim version. |
-| Cluster metrics | p.overallOutcomeHistory | Session-derived from committed history | Outcome history available to the probability model at runtime. |
-| Cluster metrics | p.overallStudyHistory | Session-derived from committed history | Practice order array with 1 for studies and 0 for drills. |
+### Example learning unit
 
-Set `p.available = false` to make the current stimulus unavailable to the selection algorithm.
+This unit uses the [default probability model](Learning-Algorithms-Reference#default-model) and sets its own practice timing. Its cluster range requires at least 78 stimulus clusters. To try it with the [starter lesson](Quick-Start-Content-Creation#create-and-test-a-lesson), set the range to `"0-0"` and keep that package's stimulus filename.
 
-### Starter `calculateProbability` model
-
-For authors who want a practical starting point, this model is a reasonable default for many standard practice lessons:
-
-```javascript
-p.y = -0.77 + .665 * pFunc.logitdec( p.overallOutcomeHistory.slice( Math.max(p.overallOutcomeHistory.length-60,  0),   p.overallOutcomeHistory.length),  .966)+ .51* (p.stimSuccessCount) + 11.1 * pFunc.recency(p.stimSecsSinceLastShown,  .443) ; p.probability = 1.0 / (1.0 + Math.exp(-p.y));  return p
-```
-
-This is the implemented default expression. Choose and report a different model when the study calls for one; the [algorithm reference](Learning-Algorithms-Reference#1-probability-model) explains its terms.
-
-
-Example of Learning session unit:
 ```json
 {
   "unitinstructions": "<p>Practice the questions and review the feedback. The lesson selects items using your saved practice history.</p>",
   "unitname": "Learning unit",
   "learningsession": {
     "clusterlist": "0-77",
-    "unitMode": "distance",
-    "calculateProbability": "p.y = -0.77 + .665 * pFunc.logitdec(p.overallOutcomeHistory.slice(Math.max(p.overallOutcomeHistory.length - 60, 0), p.overallOutcomeHistory.length), .966) + .51 * p.stimSuccessCount + 11.1 * pFunc.recency(p.stimSecsSinceLastShown, .443); p.probability = 1 / (1 + Math.exp(-p.y)); return p"
+    "unitMode": "distance"
   },
   "deliverySettings": {
-    "allowPhoneticMatching": "true",
-    "studyFirst": "0.5",
-    "drill": "30000",
-    "purestudy": "16000",
+    "studyFirst": 0.5,
+    "drill": 30000,
+    "purestudy": 16000,
     "skipstudy": "false",
-    "reviewstudy": "6000",
-    "correctprompt": "750",
-    "fontsize": "24"
+    "reviewstudy": 6000,
+    "correctprompt": 750,
+    "fontsize": 24
   }
 }
 ```
 
-
-## Selection modes
-
-Use the [selection policy reference](Learning-Algorithms-Reference#2-selection-policy) for `distance`, `thresholdCeiling`, eligibility constraints, and the target probability.
 
 ## See Also
 
@@ -131,6 +78,6 @@ Use the [selection policy reference](Learning-Algorithms-Reference#2-selection-p
 
 ## Operational Validation
 
-1. Validate at least one real student launch for this unit.
+1. Launch the unit with a test learner account.
 2. Verify intended response/timing behavior in Data Output rows.
 3. If media is used, verify canonical media references resolve during runtime.
