@@ -4,15 +4,15 @@ TutorScript represents both an instructional document and the productions that a
 
 **AutoTutor dialogue.** SPARC recreates the original AutoTutor approach to developing an explanation through conversation. The author poses an opening problem and describes the ideas a good answer should contain, along with plausible misconceptions. The learner answers in their own words. AutoTutor assesses the answer against the full authored rubric and selects a dialogue move. A pump invites the learner to elaborate. A prompt asks for a particular missing contribution. A hint supplies information that helps the learner infer it. An assertion supplies the idea directly. When the learner expresses a misconception, the tutor can address it. Each contribution gives the tutor new evidence about how the explanation is developing.
 
-![Natural Selection AutoTutor acknowledges a partial answer and asks for elaboration](images/workflows/natural-selection-autotutor.jpg)
+![Three AutoTutor turns on natural selection, with a learner response and a tutor follow-up in each turn](images/workflows/natural-selection-autotutor.jpg)
 
-*Natural Selection.* The learner identifies differential reproduction. AutoTutor acknowledges that contribution and asks the learner to say more about reproductive success.
+*Natural Selection.* Across three turns, AutoTutor asks the learner to connect differential reproduction to changes in trait frequency, then to explain how offspring survival affects reproductive success.
 
 **Regular SPARC instruction.** SPARC's newer system follows a similar loop with more conventional instruction. For a selected target, it can present a question alone, precede it with an explanation, or supplement the explanation with a written example or comparison, or with visual support. Each composition can end in a written response, cloze item, multiple-choice question, or true/false judgment. The agent-selected policy favors combinations whose assistance brings expected success near the lesson's instructional threshold. The student-selected policy lets the learner choose from a menu. Either way, the system interprets the answer in light of the question and the support already given, gives feedback, and determines whether to continue the target, repair a misconception, or advance. A language model can assess a response and realize the selected move in words. The instructional policy governs which moves are eligible and how the choice is made.
 
-![Species and Speciation pairs visual support with a fill-in-the-blank question](images/workflows/species-and-speciation.jpg)
+![Two agent-selected SPARC turns on cryptic species and polymorphism, each showing instruction, a fill-in-the-blank answer, and feedback](images/workflows/species-and-speciation.jpg)
 
-*Species and Speciation.* The agent-selected move presents illustrated examples of usable evidence. The learner then applies the distinction to deep-sea worms for which DNA sequences are available but mating cannot be observed.
+*Species and Speciation.* The agent first illustrates cryptic species with two similar-looking frogs, then uses a written example to introduce polymorphism. The learner answers a fill-in-the-blank question and receives feedback in each turn.
 
 ![TutorScript instructional cycle and three worked confidence-interval examples](images/workflows/tutorscript-instructional-cycle.svg)
 
