@@ -1,5 +1,16 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" aria-labelledby="title desc" width="1600" height="4700" viewBox="0 0 1600 4700" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" aria-labelledby="title desc" width="1600" height="5015" viewBox="0 0 1600 5015" role="img"><rect width="1600" height="315" fill="#f1f6f6"/><text x="64" y="50" fill="#182b3b" font-family="Arial, sans-serif" font-size="36" font-weight="600">Two teaching systems in SPARC</text>
+<text x="64" y="89" fill="#182b3b" font-family="Arial, sans-serif" font-size="22" font-weight="400">The stimulus file defines expectations and misconceptions. The lesson selects the teaching policy.</text>
+<text x="64" y="145" fill="#182b3b" font-family="Arial, sans-serif" font-size="27" font-weight="600">AutoTutor dialogue</text>
+<text x="820" y="145" fill="#182b3b" font-family="Arial, sans-serif" font-size="27" font-weight="600">Regular SPARC instruction</text>
+<text x="64" y="184" fill="#182b3b" font-family="Arial, sans-serif" font-size="21" font-weight="400">An opening problem elicits an explanation in the learner’s own words.</text>
+<text x="64" y="219" fill="#182b3b" font-family="Arial, sans-serif" font-size="21" font-weight="400">Assess the explanation against the full authored rubric.</text>
+<text x="64" y="254" fill="#182b3b" font-family="Arial, sans-serif" font-size="21" font-weight="400">Pump, prompt, hint, assert a missing idea, or repair a misconception.</text>
+<text x="64" y="289" fill="#182b3b" font-family="Arial, sans-serif" font-size="21" font-weight="400">Use the next contribution to develop the explanation.</text>
+<text x="820" y="184" fill="#182b3b" font-family="Arial, sans-serif" font-size="21" font-weight="400">Choose a knowledge target for instruction.</text>
+<text x="820" y="219" fill="#182b3b" font-family="Arial, sans-serif" font-size="21" font-weight="400">The agent or learner selects support and response format.</text>
+<text x="820" y="254" fill="#182b3b" font-family="Arial, sans-serif" font-size="21" font-weight="400">Assess the answer in context and retain the evidence.</text>
+<text x="820" y="289" fill="#182b3b" font-family="Arial, sans-serif" font-size="21" font-weight="400">Give feedback, then continue, repair a misconception, or advance.</text><g transform="translate(0 315)">
   <title id="title">TutorScript: the instructional cycle</title>
   <desc id="desc">Categorized v2 instruction with an authored-start maximum-relationship Hamiltonian KC path. Three cycles show unanswered instruction, a figure-specific learner panel repeating the full question with the submitted correct answer highlighted, and actual feedback. Formats: multiple choice, fill-in-the-blank, and true/false.</desc>
   <defs>
@@ -109,7 +120,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</metadata>
   <g id="title-block" transform="translate(200 0)">
     <text x="64" y="42" font-family="IBM Plex Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#0a786e">SPARC / MoFaCTS</text>
     <text x="64" y="88" font-family="IBM Plex Sans, Arial, sans-serif" font-size="38" font-weight="600" fill="#182b3b">TutorScript: the instructional cycle</text>
-    <text x="64" y="123" font-family="IBM Plex Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#506273">Categorized instruction with an authored starting knowledge component</text>
+    <text x="64" y="123" font-family="IBM Plex Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#506273">Regular SPARC instruction with an authored starting knowledge component</text>
   </g>
   <g id="lesson-context" transform="translate(200 0)">
     <rect x="64" y="147" width="1080" height="605" rx="14" fill="#ffffff" stroke="#d7dfdf" stroke-width="1" />
@@ -472,4 +483,4 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</metadata>
     <text x="64" y="4544.165558994452" font-family="IBM Plex Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#506273">v2 policies with startingKC configured.</text>
     <text x="64" y="4595.165558994452" font-family="IBM Plex Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#506273">Logit(p) = ln[p/(1−p)]; probabilities are bounded to 0.0001–0.9999 for conversion.</text>
   </g>
-</svg>
+</g></svg>

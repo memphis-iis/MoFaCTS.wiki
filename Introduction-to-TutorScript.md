@@ -1,8 +1,88 @@
 # Introduction to TutorScript
 
-TutorScript represents instructional productions and the documents they act on in JSON. A production specifies which facts make an action eligible and what the tutor does when it selects that production. The tutor matches conditions against learner evidence and instructional state, selects an eligible production, and executes its effects.
+TutorScript represents both an instructional document and the productions that act on it. A production matches facts about an event, the learner, or the current instruction. Its effects can change the document, record evidence, or call an instructional action. In an authored exercise, for example, selecting a particular distractor can trigger feedback explaining that error and record practice on the relevant knowledge component (KC). For instruction that unfolds across turns, the author supplies learning targets and selects a policy that provides the productions. SPARC has two teaching systems built on this approach.
 
-The language supports both authored exercises and runtime-controlled dialogue. In an authored exercise, rules can recognize an answer, supply feedback, and record practice. In categorized SPARC dialogue, the lesson supplies learning targets and selects a policy; that policy supplies the productions that choose and realize instruction. The same condition-and-effect language expresses both kinds of teaching.
+**AutoTutor dialogue.** SPARC recreates the original AutoTutor approach to developing an explanation through conversation. The author poses an opening problem and describes the ideas a good answer should contain, along with plausible misconceptions. The learner answers in their own words. AutoTutor assesses the answer against the full authored rubric and selects a dialogue move. A pump invites the learner to elaborate. A prompt asks for a particular missing contribution. A hint supplies information that helps the learner infer it. An assertion supplies the idea directly. When the learner expresses a misconception, the tutor can address it. Each contribution gives the tutor new evidence about how the explanation is developing.
+
+![Natural Selection AutoTutor acknowledges a partial answer and asks for elaboration](images/workflows/natural-selection-autotutor.jpg)
+
+*Natural Selection.* The learner identifies differential reproduction. AutoTutor acknowledges that contribution and asks the learner to say more about reproductive success.
+
+**Regular SPARC instruction.** SPARC's newer system follows a similar loop with more conventional instruction. For a selected target, it can present a question alone, precede it with an explanation, or supplement the explanation with a written example or comparison, or with visual support. Each composition can end in a written response, cloze item, multiple-choice question, or true/false judgment. The agent-selected policy favors combinations whose assistance brings expected success near the lesson's instructional threshold. The student-selected policy lets the learner choose from a menu. Either way, the system interprets the answer in light of the question and the support already given, gives feedback, and determines whether to continue the target, repair a misconception, or advance. A language model can assess a response and realize the selected move in words. The instructional policy governs which moves are eligible and how the choice is made.
+
+![Species and Speciation pairs visual support with a fill-in-the-blank question](images/workflows/species-and-speciation.jpg)
+
+*Species and Speciation.* The agent-selected move presents illustrated examples of usable evidence. The learner then applies the distinction to deep-sea worms for which DNA sequences are available but mating cannot be observed.
+
+![TutorScript instructional cycle and three worked confidence-interval examples](images/workflows/tutorscript-instructional-cycle.svg)
+
+*Reading the figure.* Start with the two teaching systems at the top. Then follow regular SPARC through a confidence-interval lesson, from the authored targets to a particular question, the learner's answer, and the resulting feedback. The three worked turns illustrate how different response formats elicit different evidence.
+
+## Authoring knowledge components in the stimulus file
+
+A KC identifies knowledge or skill the lesson tracks. An expectation states what the learner should demonstrate. A misconception describes a specific incorrect belief. For example, saying that 95% of individual observations fall inside a confidence interval gives evidence of a misconception. An answer that never mentions individual observations leaves that belief untested.
+
+1. In `setspec.clusters`, assign the stimulus cluster a stable `clusterKC` and supply its stimulus in `stims`. In the confidence-interval lesson the stimulus repeats the KC identity and carries its text.
+2. In `setspec.sparcPages[].display.clusterTargets`, map the zero-based cluster position to that same identity. Under `display.autoTutorTargets.expectations`, reuse the identity and write an assessable statement in `text`.
+3. Under `display.autoTutorTargets.misconceptions`, give each misconception a stable `id` and its own `text`. For regular SPARC instruction, give every expectation and misconception a `category`. Classify a misconception according to the knowledge required to correct it.
+4. Set `display.instructionalController` to adapter `sparc-autotutor-v1`, policy version 1, and the appropriate `policyId`. Use `progressive-scaffolding-v1` for AutoTutor. Its authored problem goes in the node `opening-tutor-message`, and its target categories are optional. Use `dynamic-instruction-agent-v2` or `dynamic-instruction-student-v2` for regular SPARC. These policies require a `dialogue.source` working-memory fact with a topic. Each policy supplies its runtime productions. [Lesson configuration](AutoTutor-Sessions#prepare-a-dialogue-lesson)
+
+These are corresponding excerpts from the confidence-interval stimulus file. The first shows the stimulus cluster at index zero. The second shows fields inside the SPARC page's `display`.
+
+~~~json
+{
+  "clusterKC": "dynamic.stats-confidence-interval-001.kc.e1",
+  "stims": [
+    {
+      "clusterKC": "dynamic.stats-confidence-interval-001.kc.e1",
+      "text": "Repeated-sampling interpretation assumes random samples and the same interval-construction method across repetitions."
+    }
+  ]
+}
+~~~
+
+~~~json
+{
+  "clusterTargets": [
+    {
+      "clusterIndex": 0,
+      "clusterKC": "dynamic.stats-confidence-interval-001.kc.e1"
+    }
+  ],
+  "autoTutorTargets": {
+    "expectations": [
+      {
+        "clusterKC": "dynamic.stats-confidence-interval-001.kc.e1",
+        "text": "Repeated-sampling interpretation assumes random samples and the same interval-construction method across repetitions.",
+        "category": "model-rule"
+      }
+    ],
+    "misconceptions": [
+      {
+        "id": "M1",
+        "text": "There is a 95% probability that the true mean lies inside this specific interval.",
+        "category": "model"
+      }
+    ]
+  }
+}
+~~~
+
+### Choosing a KLI-based category
+
+Table 4 of Koedinger, Corbett, and Perfetti's Knowledge–Learning–Instruction framework relates facts, rules, and principles to three families of learning processes. SPARC uses those processes to distinguish three instructional demands, represented by fact, rule, and model. Their combinations give authors seven category values. The paper proposes relationships between learning processes and kinds of knowledge. The seven identifiers below are SPARC's adaptation. [Koedinger, Corbett, and Perfetti (2012), Table 4](https://pact.cs.cmu.edu/pubs/KLI-KoedingerCorbettPerfetti2012-pre.pdf#page=23)
+
+| Authored value | Learning demand | What to elicit |
+| --- | --- | --- |
+| `fact` | Memory and fluency | Retrieve an association or definition. |
+| `rule` | Induction and refinement | Apply a procedure across varying cases and discriminate when it applies. |
+| `model` | Understanding and sense-making | Explain a relationship or use it to predict an outcome. |
+| `fact-rule` | Recall and conditional application | Recall a formula and decide whether a case meets its conditions. |
+| `fact-model` | Recall and relational understanding | State a property and explain its significance in context. |
+| `model-rule` | Application with an explanatory rationale (a principle) | Apply a rule and explain why it works. |
+| `fact-model-rule` | Recall, explanation, and conditional application | Retrieve the relevant knowledge, apply it in an unfamiliar case, and justify the application. |
+
+Choose a category from the intended demonstration. Constructing an interval from an estimate, critical value, and standard error is a rule target in the lesson. Interpreting long-run coverage is a model target. Either can use multiple choice. A correct choice demonstrates the distinction that the alternatives test. To assess whether the learner can independently produce a rationale, ask for that rationale without supplying it in the question.
 
 ## On this page
 
@@ -27,19 +107,19 @@ Three objects have different jobs:
 
 A production is not itself a primitive. Its `then` can update facts and invoke a registered action. An instructional action can compose several primitives into one move. A language model realizes the selected instruction; it does not replace the production's eligibility conditions or the selection mechanism.
 
-For ordinary authored exercises, `display.productionRules` contains the executable rules. For the current SPARC AutoTutor policies, the runtime builds those same TutorScript rule objects from the selected policy. Authors select the controller and supply target content; they must not copy the runtime-owned rules into the lesson's `productionRules`. The [worked production examples](AutoTutor-Prompt-Production-Rule) show these generated objects.
+For ordinary authored exercises, `display.productionRules` contains the executable rules. For AutoTutor and regular SPARC instruction, the runtime builds those same TutorScript rule objects from the selected policy. Authors select the controller and supply target content; they must not copy the runtime-owned rules into the lesson's `productionRules`. The [worked production examples](AutoTutor-Prompt-Production-Rule) show these generated objects.
 
 ## How the system selects a production
 
 A matching rule plus its bound values is an *activation*. The engine selects an activation, executes its effects, updates the facts, and matches again. It tracks completed activations during that execution. Rules can bind the event identity so an assessment or decision applies to the submitted answer that produced it. This allows assessment, feedback, and instruction to run as dependent steps without one rule containing the entire sequence.
 
-In categorized dialogue, the target policy first determines eligible targets and supplies facts that the move productions can match. The [SPARC instructional cycle](SPARC-Instructional-Cycle-Specification#target-progression) explains how the tutor starts, continues, or changes a target.
+In regular SPARC instruction, the target policy first determines eligible targets and supplies facts that the move productions can match. The [SPARC instructional cycle](SPARC-Instructional-Cycle-Specification#target-progression) explains how the tutor starts, continues, or changes a target.
 
 ## Agent selection and student selection
 
 ### Agent selection
 
-The categorized agent uses a competitive selector to choose an eligible activation for the selected target. See [Instructional moves and assistance](SPARC-Instructional-Cycle-Specification#instructional-moves-and-assistance) for the calculation and [Salience and deterministic execution](#salience-and-deterministic-execution) for ordinary rule ordering.
+The SPARC agent uses a competitive selector to choose an eligible activation for the selected target. See [Instructional moves and assistance](SPARC-Instructional-Cycle-Specification#instructional-moves-and-assistance) for the calculation and [Salience and deterministic execution](#salience-and-deterministic-execution) for ordinary rule ordering.
 
 ### Student selection
 
@@ -57,7 +137,7 @@ The [worked production reference](AutoTutor-Prompt-Production-Rule) walks throug
 
 ## What the selected production can create or change
 
-An instructional production can generate a move with separately addressed document nodes. See [Questions and instructional support](SPARC-Instructional-Cycle-Specification#questions-and-instructional-support) for how a categorized move composes and displays its elements.
+An instructional production can generate a move with separately addressed document nodes. See [Questions and instructional support](SPARC-Instructional-Cycle-Specification#questions-and-instructional-support) for how a SPARC move composes and displays its elements.
 
 Productions can also classify a response, assert a fact, change addressed node state, write a message, record model practice, or grow the document. Atomic nodes represent individual objects; groups organize them; semantic exercise nodes compile into concrete controls, response mappings, and correctness rules. The [language reference](#language-reference) lists these constructs.
 
@@ -69,7 +149,7 @@ Working-memory facts are the evidence available to productions. Some are authore
 
 `initialState` supplies the document's authored baseline. Replay applies saved state transitions and document operations to that baseline. Stable page and node identities keep references meaningful across responses and reopening. `assert-fact` with persistence records durable facts; `identitySlots` controls replacement of facts with the same declared identity.
 
-For categorized dialogue, see [assessment and feedback](SPARC-Instructional-Cycle-Specification#assessment-and-feedback) for how the tutor carries evidence forward and [saving and resuming a lesson](SPARC-Instructional-Cycle-Specification#saving-answers-and-resuming-a-lesson) for the persistence checkpoints.
+For regular SPARC instruction, see [assessment and feedback](SPARC-Instructional-Cycle-Specification#assessment-and-feedback) for how the tutor carries evidence forward and [saving and resuming a lesson](SPARC-Instructional-Cycle-Specification#saving-answers-and-resuming-a-lesson) for the persistence checkpoints.
 
 For ordinary model-linked exercises, `model-practice` resolves a model target and records practice evidence. This is distinct from merely recording `credit` for a KC. The two mechanisms are not interchangeable. The syntax for model references is below; database ownership, history authorization, and general resume loading belong in the [Developer Reference Guide](Developer-Reference-Guide#history-first-resume-architecture).
 
