@@ -165,7 +165,7 @@ During extraction, a package can contain up to 10,000 entries and expand to at m
 
 1. In **Content**, open **Import from Canvas/Common Cartridge** and select a Canvas `.imscc` export containing quiz assessment metadata and QTI questions. Analyze it locally in the browser.
 2. Select the quizzes to convert. Keep one lesson per quiz, or choose **Join into one system** and name the combined lesson. Review the supported and skipped question counts before continuing.
-3. Review the draft TDF and stimulus content. The converter accepts multiple-choice, true/false, multiple-answer, and short-answer items. It extracts the prompt text and at most the first prompt image. Check for skipped items with missing images, unsupported types, or unresolved answers. If the source gives several correct choices, the converter joins them with semicolons into one correct response. For example, it emits `One;Two` and may show that combined string on a single button. Several accepted short answers are also joined into one string. Reauthor these items before assigning. Use the [ordinary alternative-answer syntax](Stimulus-files-(content)#answer-alternatives-and-displayed-feedback) for equivalent typed answers, or a [TutorScript select-many exercise](Introduction-to-TutorScript#semantic-exercises) when learners must select several separate choices.
+3. Review the draft TDF and stimulus content. The converter accepts multiple-choice, true/false, multiple-answer, and short-answer items. It extracts the prompt text and at most the first prompt image. Check for skipped items with missing images, unsupported types, or unresolved answers. If the source gives several correct choices, the converter joins them with semicolons into one correct response. For example, it emits `One;Two` and may show that combined string on a single button. Several accepted short answers are also joined into one string. Reauthor these items before assigning. Use the [ordinary alternative-answer syntax](Stimulus-files-(content)#answer-alternatives-and-displayed-feedback) for equivalent typed answers, or a [TutorScript select-many exercise](TutorScript-Syntax-Reference#semantic-exercises) when learners must select several separate choices.
 4. Save the draft and review the package summary. Download the generated ZIP or upload it from the wizard. Test the resulting lesson before assigning it. [Test the lesson](#step-5-test-the-lesson)
 
 ### Review converted OLI material
@@ -241,25 +241,9 @@ Rich HTML is sanitized. Use supported theme classes and attributes; inline event
 
 The selected-node **Production Rules** panel lists rules referring to that node. Choose a rule template from the catalog, then **Add Rule for Selection**. The editor creates a rule scoped to the node's interface event. Complete its conditions, tests, and effects before saving. **Add Catalog Part** adds a fact condition, comparison test, or effect, while the rule JSON field permits direct editing. The document-wide Production Rules tab provides access to the complete rule collection.
 
-These controls write the executable top-level `productionRules` array. They are for authored-rule SPARC documents. For an AutoTutor document, choose its instructional controller and author the targets; the runtime supplies its rules.
+For a lesson with an existing instructional policy, configure the targets and select the controller. For custom rules, use the developer guide for response matching, feedback, state changes, and rule JSON. [Set up a SPARC lesson](Introduction-to-TutorScript#how-the-tdf-and-stimulus-file-fit-together) · [Production rule construction](TutorScript-Syntax-Reference#editing-production-rules-in-the-visual-editor)
 
-Build a response rule around the evidence you want to recognize and the feedback you want to provide:
-
-| Intended response | Rule construction |
-| --- | --- |
-| Correct answer | Test the input, classify it as correct, set node correctness, and send feedback. Add KC credit or model practice when appropriate. |
-| Specific wrong answer | Match the known answer and explain the particular error. |
-| Other wrong answer | Exclude all configured correct and specific-error matches before giving general feedback. |
-| Misconception | Match evidence for the misconception, classify it as `buggy`, and supply corrective feedback. |
-| Hint request | Match the hint action, send the hint, and record the relevant state. |
-| Procedural step | Check the step, assert any fact needed by the next step, update the display, and record practice. |
-| Reveal or update | Write state to the selected node or another explicitly addressed node. |
-
-Expressions use the language's `literal`, `variable`, and `function` objects. A formula must bind every referenced variable through its conditions. For example, a least-common-denominator test using `lcm(d1, d2)` first binds `d1` and `d2` from a problem fact. Fraction-addition rules can also use `multiply(d1, d2)` for a common-denominator product, `add(d1, d2)` to recognize the added-denominators error, `multiply(n, divide(D, d))` for a converted numerator, addition for the converted numerator sum, and `gcd` in reduction. These expressions are represented as structured JSON, rather than executable formula text.
-
-The [TutorScript language reference](Introduction-to-TutorScript#language-reference) defines the exact conditions, expressions, effects, model mappings, and progress-display options. Keep node IDs stable, check that every message points to the intended node, and ensure model-practice references resolve to actual clusters. Native controls already emit node actions; explicit SAI mappings are needed when a rule uses a custom selection name or path.
-
-Before assigning the document, test correct and incorrect answers, hints and document growth, then reopen the same attempt to check continuation. Use the [OLI conversion checks](#review-converted-oli-material) for converted Open Learning Initiative material.
+Before assigning the document, test correct and incorrect answers, any available hints, and reopening the same attempt. Use the [OLI conversion checks](#review-converted-oli-material) for converted Open Learning Initiative material.
 
 ## Updating Content That Has Existing Attempts
 

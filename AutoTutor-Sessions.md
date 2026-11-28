@@ -4,7 +4,7 @@ AutoTutor dialogue in MoFaCTS uses SPARC documents and runtime-owned instruction
 
 ## Prepare a dialogue lesson
 
-Start with the shared [lesson creation workflow](Quick-Start-Content-Creation#create-and-test-a-lesson). Set `sparcsession.pageId` on the TDF unit to select the page in the stimulus file. Set the selected page's `display.schema` to `tutorscript-sparc/2.0` and its `display.unitType` to `sparc-autotutor-dialogue`. Include the dialogue nodes and choose a controller. [SPARC page placement](Stimulus-files-(content)#sparc-pages)
+Start with the shared [lesson creation workflow](Quick-Start-Content-Creation#create-and-test-a-lesson). Set `sparcsession.pageId` on the TDF unit to select the page in the stimulus file. Set the selected page's `display.schema` to `tutorscript-sparc/2.0` and its `display.unitType` to `sparc-autotutor-dialogue`. Include the dialogue nodes and choose a controller. [Complete TDF and stimulus examples](Introduction-to-TutorScript#how-the-tdf-and-stimulus-file-fit-together) · [SPARC page placement](Stimulus-files-(content)#sparc-pages)
 
 ## Controller and policy
 
@@ -43,6 +43,8 @@ The category is optional for progressive scaffolding. [Knowledge component categ
 The [SPARC instructional cycle](SPARC-Instructional-Cycle-Specification) explains target progression, the assistance values of different moves, assessment evidence, and reusable instruction. Use it to understand the experimental contrast between automatic and student choice. The learner's actual menu and response controls are documented in [Learning with a SPARC tutor](Student-Overview#learning-with-a-sparc-tutor).
 
 ## Progressive scaffolding
+
+The stimulus file supplies the opening problem. During the lesson, the selected move determines the language-model request. [AutoTutor runtime prompts](TutorScript-Syntax-Reference#autotutor-dialogue-prompts)
 
 The deterministic policy commits a completed turn after successful evaluation and realization. Its graduation check uses `dialogue.graduation` in working memory. By default it requires every expectation to reach the coverage criterion, allows zero active misconceptions, and ends after at most 50 assessed turns. An authored `maxTurns` must be a positive integer. Interpret a turn-limit ending separately from completion by demonstrated coverage. Check saved work and end states with the policy you intend to use.
 

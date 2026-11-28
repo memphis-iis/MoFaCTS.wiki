@@ -127,6 +127,8 @@ SPARC continuation replays canonical document events for the authenticated learn
 
 ### SPARC documents and productions
 
+Use the [TutorScript syntax reference](TutorScript-Syntax-Reference#language-reference) for the document and rule language and the [SPARC prompt index](TutorScript-Syntax-Reference#sparc-runtime-prompts) for the prompts that realize instruction, assess responses, and give feedback.
+
 The machine-readable authoring catalog is maintained in `learning-components/units/sparcsession/sparcAuthoringCatalog.ts`. Editor integrations should use it directly rather than copying tables from this page.
 
 For implementation work, document replay belongs to `learning-components/units/sparcsession/sparcDocumentReplay.ts` and `sparcStateReplay.ts`. The app's `sparcRuntimeState.ts` and `unitEngineService.ts` load and hydrate durable history through `getSparcHistoryForUnit`.

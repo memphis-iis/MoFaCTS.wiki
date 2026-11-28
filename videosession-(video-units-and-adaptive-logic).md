@@ -103,7 +103,7 @@ To show a video without checkpoint questions:
 
 ## Worksheet checkpoints
 
-Set `videosession.checkpointBehavior` to `"worksheet"`. Supply at least one page ID in `videosession.worksheet.pageIds`, one per timestamp in `questiontimes`. Timestamps must be nonnegative and strictly increasing. For example, this unit opens `video-review` at 30 seconds. Package `lecture.mp4` and define the `video-review` page in the linked stimulus file using the [worksheet display contract](Introduction-to-TutorScript#timed-worksheets).
+Set `videosession.checkpointBehavior` to `"worksheet"`. Supply at least one page ID in `videosession.worksheet.pageIds`, one per timestamp in `questiontimes`. Timestamps must be nonnegative and strictly increasing. For example, this unit opens `video-review` at 30 seconds. Package `lecture.mp4` and define the `video-review` page in the linked stimulus file using the [worksheet display contract](TutorScript-Syntax-Reference#timed-worksheets).
 
 ```json
 {
@@ -117,7 +117,7 @@ Set `videosession.checkpointBehavior` to `"worksheet"`. Supply at least one page
 }
 ```
 
-The video pauses for worksheet work and continues after the read-only review ends. The worksheet's time and answer handling follow the [shared worksheet lifecycle](Introduction-to-TutorScript#timed-worksheets). At a final-timestamp checkpoint, review completes before the normal video-end state. Participant pause and seek restrictions still apply. Worksheet pauses are system actions, and completing the review adds no automatic rewind.
+The video pauses for worksheet work and continues after the read-only review ends. The worksheet's time and answer handling follow the [shared worksheet lifecycle](TutorScript-Syntax-Reference#timed-worksheets). At a final-timestamp checkpoint, review completes before the normal video-end state. Participant pause and seek restrictions still apply. Worksheet pauses are system actions, and completing the review adds no automatic rewind.
 
 The saved worksheet completion event advances the video checkpoint. On return, a started worksheet opens at its checkpoint with its saved phase and deadline. Completed worksheets advance the saved checkpoint position. Worksheet history and resume use the launch-root lesson ID. Player activity uses the active condition ID. The player waits for metadata and can apply a resume anchor after the player is ready. Test worksheet timing, playback, and saved-history behavior together before assigning the lesson.
 

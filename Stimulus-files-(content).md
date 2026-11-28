@@ -203,11 +203,11 @@ The selected page appears once in the stimulus file:
 }
 ```
 
-This is a structural example. Empty nodes and rules do not make a runnable exercise. Fill the document using the [TutorScript language](Introduction-to-TutorScript#language-reference) or [visual editor](Quick-Start-Content-Creation#editing-a-sparc-document).
+This is a structural example. Empty nodes and rules do not make a runnable exercise. Fill the document using the [TutorScript language](TutorScript-Syntax-Reference#language-reference) or [visual editor](Quick-Start-Content-Creation#editing-a-sparc-document).
 
 `sparcsession.pageId` is required when the stimulus file contains multiple pages. The enclosing page's `pageId` is its authored identity; runtime derives the state `pageKey`. Keep page and node identities stable for saved attempts.
 
-Standalone SPARC derives model references from the selected page's `clusterIndex`/`clusterIndices` attachments and model-practice effects. A separate SPARC `clusterlist` does not define those references. Shared model history informs practice estimates, while SPARC document events reconstruct interface state. See [Model references and progress display](Introduction-to-TutorScript#model-references-and-progress-display) for the exact mapping.
+Standalone SPARC derives model references from the selected page's `clusterIndex`/`clusterIndices` attachments and model-practice effects. A separate SPARC `clusterlist` does not define those references. Shared model history informs practice estimates, while SPARC document events reconstruct interface state. See [Model references and progress display](TutorScript-Syntax-Reference#model-references-and-progress-display) for the exact mapping.
 
 AutoTutor pages use `unitType: "sparc-autotutor-dialogue"` and a selected `instructionalController`. The runtime supplies their productions; do not include an authored `productionRules` array. [AutoTutor Sessions](AutoTutor-Sessions) explains the learning targets and dialogue setup.
 

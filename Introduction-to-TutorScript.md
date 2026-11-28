@@ -1,6 +1,8 @@
 # Introduction to TutorScript
 
-TutorScript represents both an instructional document and the productions that act on it. A production matches facts about an event, the learner, or the current instruction. Its effects can change the document, record evidence, or call an instructional action. In an authored exercise, for example, selecting a particular distractor can trigger feedback explaining that error and record practice on the relevant knowledge component (KC). For instruction that unfolds across turns, the author supplies learning targets and selects a policy that provides the productions. SPARC has two teaching systems built on this approach.
+A SPARC lesson pairs a Tutor Definition File (TDF) with a stimulus file. The TDF selects the lesson page and its study settings. The stimulus file defines what learners are expected to demonstrate, which misconceptions the tutor should recognize, and which teaching policy to use. Both teaching systems use TutorScript to present instruction and record learner responses.
+
+[Plan the KCs](#plan-the-knowledge-components) · [TDF and stimulus file setup](#how-the-tdf-and-stimulus-file-fit-together) · [Regular SPARC example](#complete-example-for-regular-sparc) · [AutoTutor example](#complete-example-for-autotutor-dialogue)
 
 **AutoTutor dialogue.** SPARC recreates the original AutoTutor approach to developing an explanation through conversation. The author poses an opening problem and describes the ideas a good answer should contain, along with plausible misconceptions. The learner answers in their own words. AutoTutor assesses the answer against the full authored rubric and selects a dialogue move. A pump invites the learner to elaborate. A prompt asks for a particular missing contribution. A hint supplies information that helps the learner infer it. An assertion supplies the idea directly. When the learner expresses a misconception, the tutor can address it. Each contribution gives the tutor new evidence about how the explanation is developing.
 
@@ -22,608 +24,335 @@ TutorScript represents both an instructional document and the productions that a
 
 *Species and Speciation.* The agent first illustrates cryptic species with two similar-looking frogs, then uses a written example to introduce polymorphism. The learner answers a fill-in-the-blank question and receives feedback in each turn.
 
-![TutorScript instructional cycle and three worked confidence-interval examples](images/workflows/tutorscript-instructional-cycle.svg)
+## Plan the knowledge components
 
-*Reading the figure.* Start with the two teaching systems at the top. Then follow regular SPARC through a confidence-interval lesson, from the authored targets to a particular question, the learner's answer, and the resulting feedback. The three worked turns illustrate how different response formats elicit different evidence.
+Start with the lesson source, the intended learners, and what they should be able to do after instruction. Write each expectation as a teachable claim or skill with observable success evidence. A worked example can show where a KC is used. Give the example its own KC only when learning that particular case is an objective.
 
-## Authoring knowledge components in the stimulus file
+For confidence intervals, “Explain what a 95% confidence level means across repeated samples” tests the relation between repeated intervals and a fixed population mean. “Select which claims about repeated sampling are justified and explain the assumptions” adds a demand to discriminate across cases. The first can be a `model` target. The second can be `model-rule` when both discrimination and rationale are intended.
 
-A KC identifies knowledge or skill the lesson tracks. An expectation states what the learner should demonstrate. A misconception describes a specific incorrect belief. For example, saying that 95% of individual observations fall inside a confidence interval gives evidence of a misconception. An answer that never mentions individual observations leaves that belief untested.
+For categorized instruction, assign each expectation and misconception one of the seven KLI categories. Classify a misconception by the knowledge needed to correct it. In the example below, a learner who assigns 95% probability to a fixed mean lying inside one computed interval needs to understand repeated-sampling coverage. A learner who never expresses that idea supplies no direct evidence for the misconception. Choose the response format by the evidence you need. Selecting an explanation demonstrates recognition. Asking for the explanation in the learner’s own words tests whether they can produce it.
 
-1. In `setspec.clusters`, assign the stimulus cluster a stable `clusterKC` and supply its stimulus in `stims`. In the confidence-interval lesson the stimulus repeats the KC identity and carries its text.
-2. In `setspec.sparcPages[].display.clusterTargets`, map the zero-based cluster position to that same identity. Under `display.autoTutorTargets.expectations`, reuse the identity and write an assessable statement in `text`.
-3. Under `display.autoTutorTargets.misconceptions`, give each misconception a stable `id` and its own `text`. For regular SPARC instruction, give every expectation and misconception a `category`. Classify a misconception according to the knowledge required to correct it.
-4. Set `display.instructionalController` to adapter `sparc-autotutor-v1`, policy version 1, and the appropriate `policyId`. Use `progressive-scaffolding-v1` for AutoTutor. Its authored problem goes in the node `opening-tutor-message`, and its target categories are optional. Use `dynamic-instruction-agent-v2` or `dynamic-instruction-student-v2` for regular SPARC. These policies require a `dialogue.source` working-memory fact with a topic. Each policy supplies its runtime productions. [Lesson configuration](AutoTutor-Sessions#prepare-a-dialogue-lesson)
+[KLI category table](SPARC#knowledge-component-categories) · [KLI runtime prompt blocks](TutorScript-Syntax-Reference#kli-category-prompts)
 
-These are corresponding excerpts from the confidence-interval stimulus file. The first shows the stimulus cluster at index zero. The second shows fields inside the SPARC page's `display`.
+## How the TDF and stimulus file fit together
+
+1. **Link the files.** Set the TDF’s `tutor.setspec.stimulusfile` to the name of the stimulus file in the ZIP.
+2. **Select the page.** Put the same ID in the TDF’s `tutor.unit[].sparcsession.pageId` and the stimulus file’s `setspec.sparcPages[].pageId`.
+3. **Map the KCs.** Add one entry to `setspec.clusters` for each KC. Use the same `clusterKC` in the cluster, its stimulus, the page’s `display.clusterTargets` entry, and the expectation. The `clusterIndex` in the mapping is the cluster’s position counting from zero. Update the mappings if the cluster order changes.
+4. **Write the rubric.** Under `display.autoTutorTargets`, give each expectation its KC identity and assessable content. Give each misconception its own stable ID and a specific incorrect claim.
+5. **Set the policy.** Use `display.instructionalController` to select agent-chosen instruction, student-chosen instruction, or AutoTutor dialogue. For regular SPARC, set the lesson topic in `dialogue.source`. For AutoTutor, write the opening problem.
+6. **Choose a starting KC if needed.** For regular SPARC, set the TDF’s `sparcsession.startingKC` to an expectation’s exact `clusterKC`. With the field omitted, SPARC starts at the most central expectation.
+
+The TDF selects KCs through the chosen page and can name the starting KC. Write the KC definitions in the stimulus file. For example, `wiki.confidence.kc.coverage` is both the starting KC in the TDF and the second cluster in the confidence-interval stimulus file below. The page maps that cluster at index `1` and uses the same identity in the coverage expectation.
+
+Use the dialogue layout and input controls in the examples as a template. Keep their IDs when adapting the content. SPARC supplies the productions for the selected policy. [Dialogue settings](AutoTutor-Sessions#dialogue-settings)
+
+## Complete example for regular SPARC
+
+This two-KC version of the confidence-interval lesson starts with long-run coverage. The second KC concerns the assumptions of repeated sampling. The rubric distinguishes coverage from the mistaken claim about a single realized interval. With the agent-selected policy, SPARC selects the instruction and response format. To let the learner choose, set the policy ID to `dynamic-instruction-student-v2`. If you need both versions for a study, give each lesson a distinct name and upload it separately. [Categorized instruction, question formats, and support](TutorScript-Syntax-Reference#categorized-sparc-prompts)
+
+<details>
+<summary><code>wiki-confidence_TDF.json</code></summary>
 
 ~~~json
 {
-  "clusterKC": "dynamic.stats-confidence-interval-001.kc.e1",
-  "stims": [
-    {
-      "clusterKC": "dynamic.stats-confidence-interval-001.kc.e1",
-      "text": "Repeated-sampling interpretation assumes random samples and the same interval-construction method across repetitions."
-    }
-  ]
-}
-~~~
-
-~~~json
-{
-  "clusterTargets": [
-    {
-      "clusterIndex": 0,
-      "clusterKC": "dynamic.stats-confidence-interval-001.kc.e1"
-    }
-  ],
-  "autoTutorTargets": {
-    "expectations": [
+  "tutor": {
+    "setspec": {
+      "lessonname": "Complete example for regular SPARC",
+      "name": "wiki-confidence",
+      "stimulusfile": "wiki-confidence_stims.json",
+      "userselect": "false"
+    },
+    "unit": [
       {
-        "clusterKC": "dynamic.stats-confidence-interval-001.kc.e1",
-        "text": "Repeated-sampling interpretation assumes random samples and the same interval-construction method across repetitions.",
-        "category": "model-rule"
-      }
-    ],
-    "misconceptions": [
-      {
-        "id": "M1",
-        "text": "There is a 95% probability that the true mean lies inside this specific interval.",
-        "category": "model"
+        "unitname": "Confidence Interval (agent-selected)",
+        "sparcsession": {
+          "pageId": "wiki-confidence",
+          "startingKC": "wiki.confidence.kc.coverage"
+        }
       }
     ]
   }
 }
 ~~~
 
-### Choosing a KLI-based category
+</details>
 
-Table 4 of Koedinger, Corbett, and Perfetti's Knowledge–Learning–Instruction framework relates facts, rules, and principles to three families of learning processes. SPARC uses those processes to distinguish three instructional demands, represented by fact, rule, and model. Their combinations give authors seven category values. The paper proposes relationships between learning processes and kinds of knowledge. The seven identifiers below are SPARC's adaptation. [Koedinger, Corbett, and Perfetti (2012), Table 4](https://pact.cs.cmu.edu/pubs/KLI-KoedingerCorbettPerfetti2012-pre.pdf#page=23)
+<details>
+<summary><code>wiki-confidence_stims.json</code></summary>
 
-| Authored value | Learning demand | What to elicit |
-| --- | --- | --- |
-| `fact` | Memory and fluency | Retrieve an association or definition. |
-| `rule` | Induction and refinement | Apply a procedure across varying cases and discriminate when it applies. |
-| `model` | Understanding and sense-making | Explain a relationship or use it to predict an outcome. |
-| `fact-rule` | Recall and conditional application | Recall a formula and decide whether a case meets its conditions. |
-| `fact-model` | Recall and relational understanding | State a property and explain its significance in context. |
-| `model-rule` | Application with an explanatory rationale (a principle) | Apply a rule and explain why it works. |
-| `fact-model-rule` | Recall, explanation, and conditional application | Retrieve the relevant knowledge, apply it in an unfamiliar case, and justify the application. |
-
-Choose a category from the intended demonstration. Constructing an interval from an estimate, critical value, and standard error is a rule target in the lesson. Interpreting long-run coverage is a model target. Either can use multiple choice. A correct choice demonstrates the distinction that the alternatives test. To assess whether the learner can independently produce a rationale, ask for that rationale without supplying it in the question.
-
-## On this page
-
-- [What TutorScript does](#what-tutorscript-does)
-- [How the system selects a production](#how-the-system-selects-a-production)
-- [Agent selection and student selection](#agent-selection-and-student-selection)
-- [A production written in TutorScript](#a-production-written-in-tutorscript)
-- [What the selected production can create or change](#what-the-selected-production-can-create-or-change)
-- [State, evidence, and continuity](#state-evidence-and-continuity)
-- [Language reference](#language-reference)
-- [Special conditions and retained mechanisms](#special-conditions-and-retained-mechanisms)
-
-## What TutorScript does
-
-Three objects have different jobs:
-
-| Object | Job |
-| --- | --- |
-| Production | Defines eligibility in `when`, optional additional checks in `tests`, and effects in `then`. |
-| Primitive action | Performs an operation requested by a selected production, such as evaluation, feedback, instruction generation, or navigation. |
-| Document node | Represents something the learner can see or interact with, such as text, a figure-bearing tutor message, a question, or a button. |
-
-A production is not itself a primitive. Its `then` can update facts and invoke a registered action. An instructional action can compose several primitives into one move. A language model realizes the selected instruction; it does not replace the production's eligibility conditions or the selection mechanism.
-
-For ordinary authored exercises, `display.productionRules` contains the executable rules. For AutoTutor and regular SPARC instruction, the runtime builds those same TutorScript rule objects from the selected policy. Authors select the controller and supply target content; they must not copy the runtime-owned rules into the lesson's `productionRules`. The [worked production examples](AutoTutor-Prompt-Production-Rule) show these generated objects.
-
-## How the system selects a production
-
-A matching rule plus its bound values is an *activation*. The engine selects an activation, executes its effects, updates the facts, and matches again. It tracks completed activations during that execution. Rules can bind the event identity so an assessment or decision applies to the submitted answer that produced it. This allows assessment, feedback, and instruction to run as dependent steps without one rule containing the entire sequence.
-
-In regular SPARC instruction, the target policy first determines eligible targets and supplies facts that the move productions can match. The [SPARC instructional cycle](SPARC-Instructional-Cycle-Specification#target-progression) explains how the tutor starts, continues, or changes a target.
-
-## Agent selection and student selection
-
-### Agent selection
-
-The SPARC agent uses a competitive selector to choose an eligible activation for the selected target. See [Instructional moves and assistance](SPARC-Instructional-Cycle-Specification#instructional-moves-and-assistance) for the calculation and [Salience and deterministic execution](#salience-and-deterministic-execution) for ordinary rule ordering.
-
-### Student selection
-
-The student version uses the same evaluated evidence, target facts, and instructional primitives, but it does not sample the offered move using Boltzmann probabilities. A menu production invokes `instruction.offer-menu` with predefined options in its `then`. The selected option generates a `choice-selected` event. A corresponding production matches that option and target and invokes the instruction.
-
-The runtime validates that the choice belongs to the outstanding menu and reuses the accepted assessment. See [the student controls](Student-Overview#learning-with-a-sparc-tutor) for what the learner can choose and [the worked production](AutoTutor-Prompt-Production-Rule#the-student-selected-counterpart) for the matching rule.
-
-## A production written in TutorScript
-
-Consider a `model-rule` target: the learner needs to apply a principle and understand the relationship that explains it. One eligible production requests an explanation, written support, and a text-response question. Its conditions require the correct point in the instructional cycle, an eligible target with that category, and no accepted decision for the same event. If the agent selects it, its effects save the decision, record the selected action, start the target cycle, and invoke generation.
-
-The corresponding student-choice production matches an offered option rather than entering a probability competition. Both use the same move contract. A visual-support move has a different action identity; a written-support move does not choose an image merely because its name contains `rich`.
-
-The [worked production reference](AutoTutor-Prompt-Production-Rule) walks through the complete agent and student objects, including the conditions that bind the event and target together. The [language reference](#language-reference) below explains the reusable syntax.
-
-## What the selected production can create or change
-
-An instructional production can generate a move with separately addressed document nodes. See [Questions and instructional support](SPARC-Instructional-Cycle-Specification#questions-and-instructional-support) for how a SPARC move composes and displays its elements.
-
-Productions can also classify a response, assert a fact, change addressed node state, write a message, record model practice, or grow the document. Atomic nodes represent individual objects; groups organize them; semantic exercise nodes compile into concrete controls, response mappings, and correctness rules. The [language reference](#language-reference) lists these constructs.
-
-Figures are represented by the generated instruction and its saved asset reference and accessible description. TutorScript does not require a production to contain drawing code or image bytes. See [Images and video passages](SPARC-Instructional-Cycle-Specification#images-and-video-passages) for instructional use and [Shared instructional content library](Admin-Reference#shared-instructional-content-library) for curation.
-
-## State, evidence, and continuity
-
-Working-memory facts are the evidence available to productions. Some are authored givens; others describe an interface event, an assessment, the active target cycle, a saved decision, or the result of an action. `derivedFacts` names intermediate inferences that later productions can reuse. Facts and document nodes have different roles: a retained decision does not have to become a visible widget.
-
-`initialState` supplies the document's authored baseline. Replay applies saved state transitions and document operations to that baseline. Stable page and node identities keep references meaningful across responses and reopening. `assert-fact` with persistence records durable facts; `identitySlots` controls replacement of facts with the same declared identity.
-
-For regular SPARC instruction, see [assessment and feedback](SPARC-Instructional-Cycle-Specification#assessment-and-feedback) for how the tutor carries evidence forward and [saving and resuming a lesson](SPARC-Instructional-Cycle-Specification#saving-answers-and-resuming-a-lesson) for the persistence checkpoints.
-
-For ordinary model-linked exercises, `model-practice` resolves a model target and records practice evidence. This is distinct from merely recording `credit` for a KC. The two mechanisms are not interchangeable. The syntax for model references is below; database ownership, history authorization, and general resume loading belong in the [Developer Reference Guide](Developer-Reference-Guide#history-first-resume-architecture).
-
-## Language reference
-
-The following is a reference to the current JSON language, not a package-upload tutorial. Node, page, and effect examples are fragments unless identified as complete production objects. The machine-readable [authoring catalog](https://github.com/memphis-iis/MoFaCTS/blob/main/learning-components/units/sparcsession/sparcAuthoringCatalog.ts) and [contract types](https://github.com/memphis-iis/MoFaCTS/blob/main/learning-components/units/sparcsession/sparcSessionContracts.ts) are the implementation sources; runtime actions have a broader contract than the visual author's palette.
-
-### Documents and identity
-
-SPARC TutorScript is a declarative document tree. Authors describe nodes, groups, layout intent, learner actions, and rules. The runtime renders and executes that document.
-
-The enclosing `setspec.sparcPages[].pageId` is the single authored page identity. Runtime
-derives the neutral `pageKey` used in state addresses from that `pageId`; authors
-must not add a separate `display.pageKey`.
-
-Top-level SPARC display fields commonly include:
-
-| Field | Meaning |
-|-------|---------|
-| `schema` | Schema name: `tutorscript-sparc/2.0`; standalone delivery supplies it when omitted and rejects a different authored value |
-| `unitType` | Author-facing kind of SPARC activity |
-| `layout` | Document layout, zones, and frontiers |
-| `nodes` | Authored document nodes |
-| `behavior` | SAI response mapping and step structure |
-| `initialState` | Authored baseline writes to addressed state cells before history replay |
-| `workingMemoryFacts` | Initial facts available to rules |
-| `productionRules` | Executable rule objects for authored-rule SPARC pages; omit for SPARC AutoTutor pages, whose selected controller policy supplies runtime-owned rules |
-| `clusterTargets` | Cluster-index mappings to shared model-practice identities |
-| `derivedFacts` | Fact-producing rules evaluated from working-memory conditions |
-| `instructionalController` | Explicit adapter and policy selection for runtime-owned instructional control |
-| `worksheet` | Fixed-question work and review durations and question-order randomization |
-| `progressReporter` | Optional request for document or sidebar model-progress display |
-| `response` | Scoring/evaluation metadata |
-
-Package-level page selection is documented under [Stimulus Files](Stimulus-files-(content)). Nodes have stable ids:
-
-```json
+~~~json
 {
-  "id": "node-intro-paragraph",
-  "nodeType": "group",
-  "groupType": "text-panel",
-  "placement": {
-    "region": "chapterFlowBox",
-    "order": 1
-  },
-  "children": [
-    {
-      "id": "node-intro-text",
-      "nodeType": "atomic",
-      "atomType": "text-block",
-      "value": "In April 1775, tensions between British troops and colonial militia turned into open fighting."
-    }
-  ]
-}
-```
-
-Nodes come in three forms: **atomic** nodes are individual visible or interactive objects; **group** nodes contain children; **semantic** nodes express a complete exercise that the compiler expands into concrete controls, response intents, and rules. Stable IDs connect nodes to state, feedback, and history.
-
-### Atomic nodes
-
-Atomic nodes are single visible or interactive objects:
-
-| Atom type | Purpose |
-|-----------|---------|
-| `html-block` | Sanitized rich HTML, including headings, emphasis, code, tables, images, iframes, OLI callouts, and diagnostics |
-| `simulation` | Packaged simulation with explicit observation bindings. [Author a simulation node](PhET-Simulation-Pilot#author-a-simulation-node) |
-| `text-block` | Plain text output |
-| `dialogue-utterance` | Learner or tutor message, with speaker, text, and optional turn/action/target metadata |
-| `message-box` | Rule-addressed feedback, hint, success, or buggy-message target |
-| `button` | Learner action button |
-| `text-input` | Single-line learner text or numeric input |
-| `dropdown` | Renderer-backed select-one input |
-| `select` | Additional select-one form recognized by the SPARC trial-display bridge |
-| `checkbox` | Boolean/select-many input |
-| `panel-selector` | Compact tab row that shows one panel at a time |
-| `skill-bar` | Static authored progress-style visual; it does not read adaptive model probabilities |
-| `learning-progress` | Model-backed adaptive progress reporter, rendered inline when placed as a SPARC node |
-| `operator` | Math/operator cell |
-| `header-cell` | Table-like header cell |
-| `text` | Inline plain text atom |
-
-Use `html-block` for rich content and `dropdown` for new select-one content. The renderer also recognizes the `select` form.
-
-The renderer also recognizes `fraction-box` and `fraction-input` atoms. Adjacent numerator/denominator fraction atoms are normalized into a `groupType: "fraction"` pair before rendering. The source catalog exposes the fraction authoring pattern as a group entry; editor UI can still show numerator and denominator cells inside that group.
-
-### Groups
-
-Groups are containers with child nodes. The current catalog includes renderer-supported groups and OLI-generated group patterns:
-
-| Group type | Purpose |
-|------------|---------|
-| `section` | Page or document section |
-| `dialogue-thread` | Ordered learner/tutor utterances |
-| `multiple-choice` | Prompt, answer-list, choices, and feedback |
-| `answer-list` | Vertical answer controls |
-| `targeted-cata` | Select-many exercise |
-| `checkbox-choice` | Checkbox plus label row |
-| `dropdown-exercise` | Dropdown-list exercise |
-| `dropdown-row` | Rich label plus dropdown |
-| `text-input-exercise` | Text-input-list exercise |
-| `text-input-row` | Single text-input answer row |
-| `short-answer` | Stem, text input, submit button, and feedback |
-| `choice-tabs` | Tabbed group showing one child panel |
-| `fraction` | Numerator-over-denominator fraction group |
-| `alternative-panel` | Panel content for tabbed or selector layouts |
-| `oli-group` | Generic converted OLI group |
-
-OLI-specific names such as `oli-example`, `oli-learnbydoing`, and `oli-didigetthis` identify purpose-labeled group variants. Converted OLI content uses the same SPARC document runtime.
-
-### Semantic exercises
-
-Semantic nodes expand before rendering. Current forms are:
-
-| Semantic type | Expansion |
-| --- | --- |
-| `multiple-choice` | Prompt, answer list, button choices, and feedback |
-| `select-many` | Select-many group with checkbox choices and submission feedback |
-| `dropdown` | Dropdown exercise and answer rows |
-| `text-input` | Text-input exercise and answer rows |
-| `numeric-input` | Text-input exercise with numeric input mode |
-| `short-answer` | Stem, text input, submit button, and feedback |
-
-When an exercise supplies scoring/model metadata, its `clusterIndex` must resolve to the page's `clusterTargets`. The semantic compiler generates the matching response intents and executable correctness/model-practice rules. Do not maintain a second answer table.
-
-Semantic multiple choice is the clean authoring form for multiple-choice questions:
-
-```json
-{
-  "id": "node-mc-problem",
-  "nodeType": "semantic",
-  "semanticType": "multiple-choice",
-  "clusterIndex": 0,
-  "label": "Multiple choice",
-  "feedbackNodeId": "node-mc-feedback-message",
-  "prompt": {
-    "id": "node-mc-question",
-    "value": "Which event marked the beginning of open fighting in the American Revolution?"
-  },
-  "answerGroupId": "node-mc-answers",
-  "choices": [
-    {
-      "id": "node-choice-lexington-concord",
-      "label": "Lexington and Concord",
-      "value": "Lexington and Concord",
-      "correct": true
-    },
-    {
-      "id": "node-choice-bunker-hill",
-      "label": "Bunker Hill",
-      "value": "Bunker Hill"
-    }
-  ]
-}
-```
-
-At runtime, that semantic node is expanded into a group with a prompt, an answer-list group, button children, and an optional header feedback message box. The semantic object is the authored content; the expanded group is the execution/rendering detail.
-
-Converter-generated groups use the same node language; conversion and import procedures belong in [Quick Start: Content Creation](Quick-Start-Content-Creation).
-
-### Layout and glue
-
-The catalog exposes layout fields that document validation and the renderer already understand:
-
-| Field | Allowed values |
-|-------|----------------|
-| `scrollAxis` | `none`, `vertical` |
-| `layoutMode` | `document`, `stack`, `columns`, `sidebar`, `tabs` |
-| `visualPreset` | `assignment`, `chapter`, `section`, `practice-panel`, `feedback-panel`, `callout`, `control-panel` |
-| `density` | `compact`, `comfortable`, `spacious` |
-| `wideContent` | `constrain`, `reflow`, `shrink`, `stack` |
-| `overflowX` | `clip`, `hidden`, `visible` |
-
-Renderer glue is stored under `layout.glue.mode`. Current modes include:
-
-`multiple-choice`, `answer-list`, `checkbox-list`, `dropdown-list`, `text-input-list`, `short-answer`, `inline-control`, `choice-tabs`, `intro-feedback`, `fill-in`, `term-column`, and `footer-actions`.
-
-Layout glue selects concrete rendering behavior; use one of the supported modes rather than an arbitrary label.
-
-Allowed values do not imply every combination is valid. Width constraints require a `wideContent` policy; `columns` and `sidebar` require `reflow` or `stack`. Document validation checks layout and node references before execution.
-
-### Learner actions and production rules
-
-SPARC behavior currently uses SAI-style response mapping:
-
-```json
-{
-  "behavior": {
-    "schema": "sparc-behavior/1.0",
-    "orderPolicy": "progressive",
-    "responseFormalism": "SAI",
-    "steps": [
+  "setspec": {
+    "clusters": [
       {
-        "id": "answer-opening-multiple-choice",
-        "responses": [
+        "clusterKC": "wiki.confidence.kc.assumptions",
+        "stims": [
           {
-            "selection": "choiceLexingtonConcord",
-            "action": "ButtonPressed",
-            "input": "Lexington and Concord",
-            "nodeRef": "node-choice-lexington-concord"
+            "clusterKC": "wiki.confidence.kc.assumptions",
+            "text": "Repeated-sampling interpretation assumes random samples and the same interval-construction method across repetitions."
+          }
+        ]
+      },
+      {
+        "clusterKC": "wiki.confidence.kc.coverage",
+        "stims": [
+          {
+            "clusterKC": "wiki.confidence.kc.coverage",
+            "text": "The confidence level describes the long-run proportion of constructed intervals that contain the true population mean."
           }
         ]
       }
+    ],
+    "sparcPages": [
+      {
+        "pageId": "wiki-confidence",
+        "display": {
+          "type": "sparc",
+          "schema": "tutorscript-sparc/2.0",
+          "unitType": "sparc-autotutor-dialogue",
+          "layout": {
+            "layoutMode": "document",
+            "scrollAxis": "vertical",
+            "visualPreset": "practice-panel",
+            "density": "comfortable"
+          },
+          "instructionalController": {
+            "adapterId": "sparc-autotutor-v1",
+            "policyId": "dynamic-instruction-agent-v2",
+            "policyVersion": 1
+          },
+          "nodes": [
+            {
+              "id": "dialogue-thread",
+              "nodeType": "group",
+              "groupType": "dialogue-thread",
+              "children": []
+            },
+            {
+              "id": "learner-response-input",
+              "nodeType": "atomic",
+              "atomType": "text-input",
+              "label": "Response",
+              "readOnly": true
+            },
+            {
+              "id": "learner-response-submit",
+              "nodeType": "atomic",
+              "atomType": "button",
+              "label": "Submit",
+              "value": "submit",
+              "readOnly": true
+            }
+          ],
+          "clusterTargets": [
+            {
+              "clusterIndex": 0,
+              "clusterKC": "wiki.confidence.kc.assumptions"
+            },
+            {
+              "clusterIndex": 1,
+              "clusterKC": "wiki.confidence.kc.coverage"
+            }
+          ],
+          "workingMemoryFacts": [
+            {
+              "factType": "dialogue.source",
+              "slots": {
+                "topic": "Confidence intervals"
+              }
+            }
+          ],
+          "autoTutorTargets": {
+            "expectations": [
+              {
+                "clusterKC": "wiki.confidence.kc.assumptions",
+                "text": "Repeated-sampling interpretation assumes random samples and the same interval-construction method across repetitions.",
+                "category": "model-rule"
+              },
+              {
+                "clusterKC": "wiki.confidence.kc.coverage",
+                "text": "The confidence level describes the long-run proportion of constructed intervals that contain the true population mean.",
+                "category": "model"
+              }
+            ],
+            "misconceptions": [
+              {
+                "id": "M1",
+                "text": "There is a 95% probability that the true mean lies inside this specific interval.",
+                "category": "model"
+              }
+            ]
+          }
+        }
+      }
     ]
   }
 }
-```
+~~~
 
-`behavior.steps.responses` maps learner actions on nodes into rule facts. Native SPARC controls can also emit direct node-id actions such as `ButtonPressed`, `UpdateTextField`, `UpdateComboBox`, and `UpdateCheckbox`; use explicit behavior mappings when authored rules need custom SAI names or path-specific selections.
+</details>
 
-For authored-rule SPARC pages, executable rules live in top-level `productionRules`, not in descriptive `behavior.authoredProductionRules`. Current runtime validation fails clearly when `behavior.authoredProductionRules` is present because that field is not executable. SPARC AutoTutor is the explicit exception: its generic controller productions are runtime-owned, and an AutoTutor display that supplies top-level `productionRules` is rejected instead of overriding the selected controller policy.
+## Complete example for AutoTutor dialogue
 
-A production rule matches facts about learner actions, document state, or instructional state, binds variables, checks optional tests, and applies effects. Rules can classify an answer, give feedback, update model practice, grow the document, or select a tutoring move. `reactiveRules` and node-level `visibleWhen`/`enabledWhen` authoring have been removed; they are not current authoring mechanisms.
+This two-KC version of the Natural Selection lesson asks learners to explain a change in trait frequency. The authored problem introduces the case. The expectations describe the evidence AutoTutor should look for across a learner’s explanation. Progressive scaffolding can use these targets without a KLI category. The opening problem belongs in the stimulus file’s `opening-tutor-message`; subsequent dialogue moves use the selected policy’s prompts. [AutoTutor runtime prompts](TutorScript-Syntax-Reference#autotutor-dialogue-prompts)
 
-`derivedFacts` declares supporting facts computed from working-memory conditions. Each entry needs a stable `id`, `when` conditions, optional `tests`, and a `fact` template with a `factType`. The runtime validates these through the same production-rule machinery. They let authors name an intermediate inference once and use it in subsequent rules, instead of repeating the same conditions in every action rule.
+<details>
+<summary><code>wiki-natural-selection_TDF.json</code></summary>
 
-A production rule has:
-
-| Field | Meaning |
-|-------|---------|
-| `id` | Stable rule id |
-| `module` | Optional rule grouping; the competitive runtime identifies instructional alternatives by its designated module |
-| `when` | Working-memory fact patterns |
-| `tests` | Optional comparisons after variables bind |
-| `then` | Effects to apply when the rule fires |
-
-#### Conditions and tests
-
-Production rules match working-memory facts. A rule has `when`, optional `tests`, and `then`.
-
-Allowed production-rule condition forms:
-
-| Condition | Purpose |
-|-----------|---------|
-| Fact pattern | Match a fact by `factType` and optional slot patterns |
-| Negated fact pattern (`not`) | Match only when a fact pattern is absent |
-| `any` | Require at least one child condition to match |
-| `all` | Require every child condition to match |
-
-Allowed slot pattern forms:
-
-| Slot pattern | Purpose |
-|--------------|---------|
-| `literal` | Require an exact value |
-| `bind` | Bind a slot value to a variable |
-| `bound` | Require a slot to match an already-bound variable |
-| `range` | Require a numeric value within optional inclusive/exclusive bounds; bounds may be expressions |
-
-Bind a variable before using `bound` or an expression that reads it. A `range` needs at least one bound. Bound slots and literal comparisons use exact equality. A range uses numeric conversion of the matched value.
-
-Common generated OLI learner events use `factType: "interface-event"` with slots such as `pageKey`, `selection`, `action`, and `input`.
-
-Tests run after fact patterns bind variables.
-
-Allowed operators:
-
-`eq`, `neq`, `in`, `not-in`, `gt`, `gte`, `lt`, `lte`, `truthy`, `falsy`, `regex`, and `not-regex`. `truthy` and `falsy` need only the left expression; comparisons and regular-expression tests use the right expression. `in` and `not-in` require an array on the right and compare values without type coercion. `not-regex` is the complement of `regex`.
-
-For semantic-node scoring, an authored `regex` is the response matcher rather than an additional exact-answer requirement. Without a regex, `acceptedValues` supplies alternatives, followed by `value`, `expected`, or the input's expected answer. Generated default feedback excludes all authored response matchers, including regular expressions and accepted-value lists.
-
-Allowed expression forms:
-
-| Expression | Purpose |
-|------------|---------|
-| `literal` | Fixed value |
-| `variable` | Bound variable reference |
-| `function` | Nested arithmetic function |
-
-Allowed functions:
-
-`add`, `subtract`, `multiply`, `divide`, `mod`, `gcd`, and `lcm`.
-
-Function arguments must be finite numbers. Subtract, divide, remainder, GCD, and LCM require two arguments. Divide and remainder reject zero as their second argument.
-
-### Effects and document growth
-
-Supported production-rule effect types include:
-
-| Effect | Purpose |
-|--------|---------|
-| `invoke-action` | Call an explicitly registered runtime capability with an `actionId` and optional expression-valued `args`; exposed by runtime-owned rules, not the current visual palette |
-| `classify` | Mark the learner action as `correct`, `incorrect`, `partial`, `study`, `skipped`, `unknown`, or `buggy` |
-| `message` | Send `hint`, `buggy`, `success`, or `feedback` text to a target message node |
-| `write-state` | Write addressed node state |
-| `assert-fact` | Add a working-memory fact; `persist` and `identitySlots` control durable state and replacement identity |
-| `terminate-production-phase` | Stop the current production execution after this rule fires |
-| `history-event` | Record a rule-produced activity event with selection, action, input, optional outcome and values; at most one per rule |
-| `credit` | Credit a KC |
-| `model-practice` | Write adaptive model-practice history for a resolved model target |
-| `append-node` | Add or replace a node at a frontier/box |
-| `append-node-if-missing` | Add a node only if that id is not already present |
-| `append-text` | Append text to an existing text node |
-| `insert-node` | Insert a node before or after another top-level node |
-
-For ordinary correctness feedback, pair these effects:
-
-- `classify` records the outcome.
-- `write-state` with key `correctness` targets the learner-facing node and drives correct/incorrect highlighting.
-- `message` targets a `message-box` node and supplies the learner-facing feedback text.
-- `credit` records KC credit.
-
-For progressive feedback, use `append-node-if-missing` once and then `append-text`:
-
-```json
-[
-  {
-    "type": "append-node-if-missing",
-    "frontier": "main",
-    "boxId": "chapterFlowBox",
-    "node": {
-      "id": "node-remediation-feedback",
-      "nodeType": "atomic",
-      "atomType": "text-block",
-      "placement": {
-        "region": "chapterFlowBox"
-      },
-      "value": ""
-    }
-  },
-  {
-    "type": "append-text",
-    "nodeId": "node-remediation-feedback",
-    "separator": " ",
-    "text": "Bunker Hill was an early major battle, but the war had already begun at Lexington and Concord."
+~~~json
+{
+  "tutor": {
+    "setspec": {
+      "lessonname": "Complete example for AutoTutor dialogue",
+      "name": "wiki-natural-selection",
+      "stimulusfile": "wiki-natural-selection_stims.json",
+      "userselect": "false"
+    },
+    "unit": [
+      {
+        "unitname": "Natural Selection SPARC Autotutor (working demo)",
+        "sparcsession": {
+          "pageId": "wiki-natural-selection"
+        }
+      }
+    ]
   }
-]
-```
-
-This creates one growing remediation paragraph instead of a new paragraph for every wrong answer.
-
-Action arguments use the expression forms above. Actions run only after selection, and execution awaits their results before continuing. An unknown action is not an instruction to invent an implementation. The synchronous evaluator rejects action invocations; runtime capabilities require the action-aware execution path. Message effects can become replayed node-state writes; they are not inherently transient.
-
-### Model references and progress display
-
-`credit` records knowledge-component (KC) credit. `model-practice` connects learner response evidence to the shared adaptive model and writes ordinary practice history. A KC is the concept or skill identified by the author for model tracking.
-
-A model-practice effect resolves an explicit `clusterIndex`, or a node attached to exactly one cluster through `clusterIndex`/`clusterIndices`, against display-level `clusterTargets`. Missing mappings, duplicate indices, and ambiguous node attachments fail clearly. A node-only `modelTarget` does not replace the cluster attachment for a production-rule effect.
-
-```json
-{
-  "type": "model-practice",
-  "outcome": "correct",
-  "clusterIndex": 0,
-  "nodeId": { "type": "variable", "name": "node" },
-  "responseValue": { "type": "variable", "name": "input" },
-  "input": { "type": "variable", "name": "input" }
 }
-```
+~~~
 
-The resolved display supplies the corresponding shared model identity. In standalone SPARC delivery, the unit engine constructs these mappings from the actual referenced lesson clusters. This fragment illustrates the resulting mapping:
+</details>
 
-```json
-{
-  "clusterTargets": [
-    {
-      "clusterIndex": 0,
-      "label": "Determine least common denominator",
-      "stimuliSetId": "sparc-fractions-addition",
-      "stimulusKC": "fractions.lcd",
-      "clusterKC": "fractions.addition",
-      "KCId": "fractions.lcd",
-      "KCDefault": "fractions.lcd",
-      "KCCluster": "fractions.addition"
-    }
-  ]
-}
-```
+<details>
+<summary><code>wiki-natural-selection_stims.json</code></summary>
 
-Keep these identities consistent with the lesson's actual clusters and model targets. They allow SPARC practice and ordinary card practice to use the shared model without treating screen nodes as separate model stimuli.
-
-Model-backed progress has two authoring surfaces:
-
-| Surface | Behavior |
-| --- | --- |
-| `atomType: "learning-progress"` | Inline document progress chart; document placement is requested by the node itself |
-| `display.progressReporter` | Optional object with `placement: "document"` or `"sidebar"`, plus optional `nodeId`, `label`, `showReferenceLines`, and `compact` |
-
-An inline `learning-progress` node requests document placement even without `progressReporter`. A sidebar request keeps the shared progress panel enabled. `skill-bar` is a static visual and does not read model probabilities.
-
-### AutoTutor instructional control
-
-The runtime builds the production family from the lesson's `instructionalController`. Configure the [AutoTutor policy and its required context](AutoTutor-Sessions#controller-and-policy), then supply the [dialogue targets](AutoTutor-Sessions#dialogue-targets). The target-source facts `learningTarget.source`, `diagnostic.misconceptionSource`, and `dialogue.moveContent` are rejected for AutoTutor documents.
-
-### Authoring and implementation guides
-
-Use [Create and test a lesson](Quick-Start-Content-Creation) to package and upload content, including the [SPARC visual-editing workflow](Quick-Start-Content-Creation#editing-a-sparc-document). [TDF fields](Content-Creation-Reference-Tables) define lesson and unit settings; [Stimulus files](Stimulus-files-(content)) define page placement and media references. The [Developer Reference Guide](Developer-Reference-Guide#sparc-documents-and-productions) identifies the modules that implement document rendering, rule execution, and replay.
-
-## Special conditions and retained mechanisms
-
-TutorScript also supports deterministic rule ordering, progressive scaffolding, and timed worksheets. Their behavior depends on the selected document or policy.
-
-### Salience and deterministic execution
-
-Without a custom selector, the evaluator orders rules by descending `salience` (default zero), then by rule ID using `localeCompare`, and selects the first eligible activation. The optional numeric `salience` field therefore establishes priority for ordinary deterministic rules. Competitive selection uses its explicit selector and does not use salience as a probability weight.
-
-The evaluator skips an activation it has already executed in the same run. A rule can end the current phase with `terminate-production-phase`. The ordinary evaluator defaults to a 25-cycle limit and reports a non-quiescent rule set if it reaches that bound without ending the phase.
-
-### Deterministic scaffolding
-
-The [progressive scaffolding policy](AutoTutor-Sessions#progressive-scaffolding) supplies the deterministic dialogue rules, including the Pump-to-Prompt transition.
-
-### Timed worksheets
-
-A worksheet defines fixed questions and separate work and review phases. Place `worksheet` inside the SPARC page's `display` and include 1 to 500 top-level semantic multiple-choice questions. Each question needs a distinct ID and a `clusterIndex` that resolves to a stimulus in the lesson. Both durations must be finite positive numbers in seconds. Set `randomizeQuestions` explicitly.
-
-This complete stimulus file defines one question and its stimulus. In the TDF, set `stimulusfile` to the saved filename and select `video-review` with `sparcsession.pageId` or the [video worksheet unit](videosession-(video-units-and-adaptive-logic)#worksheet-checkpoints). The example gives learners 60 seconds to answer and 30 seconds to review.
-
-```json
+~~~json
 {
   "setspec": {
-    "clusters": [{
-      "stims": [{
+    "clusters": [
+      {
+        "clusterKC": "wiki.selection.kc.offspring",
+        "stims": [
+          {
+            "clusterKC": "wiki.selection.kc.offspring",
+            "text": "Individuals with traits better suited to the environment leave more surviving offspring."
+          }
+        ]
+      },
+      {
+        "clusterKC": "wiki.selection.kc.frequency",
+        "stims": [
+          {
+            "clusterKC": "wiki.selection.kc.frequency",
+            "text": "Over generations, the advantageous heritable trait or allele becomes more common in the population."
+          }
+        ]
+      }
+    ],
+    "sparcPages": [
+      {
+        "pageId": "wiki-natural-selection",
         "display": {
-          "text": "Which planet is closest to the Sun?"
-        },
-        "response": {
-          "correctResponse": "Mercury"
-        }
-      }]
-    }],
-    "sparcPages": [{
-      "pageId": "video-review",
-      "display": {
-        "schema": "tutorscript-sparc/2.0",
-        "worksheet": {
-          "workDurationSeconds": 60,
-          "reviewDurationSeconds": 30,
-          "randomizeQuestions": false
-        },
-        "nodes": [{
-          "id": "nearest-planet",
-          "nodeType": "semantic",
-          "semanticType": "multiple-choice",
-          "clusterIndex": 0,
-          "prompt": {
-            "value": "Which planet is closest to the Sun?"
+          "type": "sparc",
+          "schema": "tutorscript-sparc/2.0",
+          "unitType": "sparc-autotutor-dialogue",
+          "layout": {
+            "layoutMode": "document",
+            "scrollAxis": "vertical",
+            "visualPreset": "practice-panel",
+            "density": "comfortable"
           },
-          "choices": [
+          "instructionalController": {
+            "adapterId": "sparc-autotutor-v1",
+            "policyId": "progressive-scaffolding-v1",
+            "policyVersion": 1
+          },
+          "nodes": [
             {
-              "id": "mercury",
-              "label": "Mercury",
-              "value": "Mercury",
-              "correct": true
+              "id": "dialogue-thread",
+              "nodeType": "group",
+              "groupType": "dialogue-thread",
+              "children": [
+                {
+                  "id": "opening-tutor-message",
+                  "nodeType": "atomic",
+                  "atomType": "dialogue-utterance",
+                  "speaker": "tutor",
+                  "value": "A population varies in a trait before selection begins. Individuals with that trait are more likely to survive and leave offspring under current conditions. How would natural selection explain how that trait's frequency changes across generations?",
+                  "clusterIndices": [
+                    0,
+                    1
+                  ]
+                }
+              ]
             },
             {
-              "id": "venus",
-              "label": "Venus",
-              "value": "Venus"
+              "id": "learner-response-input",
+              "nodeType": "atomic",
+              "atomType": "text-input",
+              "label": "Response"
+            },
+            {
+              "id": "learner-response-submit",
+              "nodeType": "atomic",
+              "atomType": "button",
+              "label": "Submit",
+              "value": "submit"
             }
-          ]
-        }]
+          ],
+          "clusterTargets": [
+            {
+              "clusterIndex": 0,
+              "clusterKC": "wiki.selection.kc.offspring"
+            },
+            {
+              "clusterIndex": 1,
+              "clusterKC": "wiki.selection.kc.frequency"
+            }
+          ],
+          "autoTutorTargets": {
+            "expectations": [
+              {
+                "clusterKC": "wiki.selection.kc.offspring",
+                "text": "Individuals with traits better suited to the environment leave more surviving offspring."
+              },
+              {
+                "clusterKC": "wiki.selection.kc.frequency",
+                "text": "Over generations, the advantageous heritable trait or allele becomes more common in the population."
+              }
+            ],
+            "misconceptions": [
+              {
+                "id": "M2",
+                "text": "Natural selection is only about which individuals survive, not whether they reproduce."
+              }
+            ]
+          }
+        }
       }
-    }]
+    ]
   }
 }
-```
+~~~
 
-**Work.** Learners can select and change answers before the work deadline. Correctness appears during review. **Submit and Continue** closes work early. When work closes, the worksheet finishes pending answer writes and records each unanswered question as incorrect with an empty response. A reload after an interrupted close records only the omissions that still need saving.
+</details>
 
-**Review.** The review deadline is set after the work records have saved. The read-only view displays the latest saved answer, the correct answer, and correctness for each question. Unanswered questions display a blank for the learner's answer. **Continue** becomes available after the review view records its feedback appearance. Continuing or reaching the review deadline finishes the worksheet.
+## Upload and pilot the lesson
 
-**Resume.** The attempt saves the original question order, phase, and deadline. Randomization changes question order once and preserves answer-choice order. Reopening uses the saved deadline for the current phase. If work expired while the page was closed, reopening finishes the work records and starts review. Reopening an existing review can record a new feedback appearance. A completed worksheet stays completed.
+1. Save the TDF and stimulus JSON using the filenames shown above and put both in one ZIP. Upload each example as a separate lesson under **Content**. [Upload and test a lesson](Quick-Start-Content-Creation#create-and-test-a-lesson)
+2. Configure the OpenRouter key and model for the environment where the lesson will run. A package with multiple distinct expectation KCs also needs an applicable uploader key to compute KC relationships during upload. [OpenRouter setup and key selection](AutoTutor-Sessions#openrouter-configuration)
+3. Launch the lesson and verify the opening. For regular SPARC, check that the first target matches `startingKC` and that the expected agent or learner controls appear. For AutoTutor, check the authored opening problem and that follow-up moves pursue the intended expectations.
+4. Pilot a complete answer, an incomplete answer, and an answer that actually expresses a listed misconception. Review how the tutor uses each as evidence, which support it gives, and what the learner sees after resuming. If the study needs an independent outcome, plan it separately from the tutor’s progress measure. [Assessment and feedback](SPARC-Instructional-Cycle-Specification#assessment-and-feedback)
 
-Keep question IDs stable for active learners. The server reads worksheet history by learner, lesson, unit, page, checkpoint, and course assignment when applicable. If more than 10,000 records match that scope, or the saved question order no longer matches the page, the worksheet reports a load error. [Worksheet history and counts](Data-Output#worksheet-history) explains how answer changes, omissions, and lifecycle rows affect analysis.
+## See how the lesson runs
 
-For video delivery, follow [Worksheet checkpoints](videosession-(video-units-and-adaptive-logic)#worksheet-checkpoints). Worksheet controls use the interface language. Authored content keeps its own language.
+The full confidence-interval lesson contains seven KCs and three misconceptions. The worked turns in the figure show how SPARC chooses a target, presents different response formats, and uses the answer to give feedback.
 
-### Static displays and response timers
+<details>
+<summary>View the instructional cycle and three confidence-interval turns</summary>
 
-Production-rule SPARC documents own their interaction sequence and suppress the ordinary card response timeout. A static display does not acquire that behavior merely by containing nodes. Timed worksheets use their explicit work/review durations. General card timing belongs in [Content Creation Reference Tables](Content-Creation-Reference-Tables#runtime-timer-contract).
+![TutorScript instructional cycle and three worked confidence-interval examples](images/workflows/tutorscript-instructional-cycle.svg)
+
+</details>
+
+[SPARC instructional cycle](SPARC-Instructional-Cycle-Specification) · [TutorScript syntax and prompt reference](TutorScript-Syntax-Reference)

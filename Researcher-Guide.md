@@ -14,7 +14,7 @@ Start by building a small lesson, uploading it, and testing the learner experien
 - [Anki import](Anki-Import-Guide)
 - [Canvas quiz import](Quick-Start-Content-Creation#import-a-canvas-quiz)
 - [Audio and speech](Audio-and-Speech-Settings)
-- [TutorScript authoring](Introduction-to-TutorScript)
+- [Set up a SPARC or AutoTutor lesson](Introduction-to-TutorScript)
 
 <a id="researcher-map"></a>
 

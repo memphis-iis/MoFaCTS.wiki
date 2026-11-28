@@ -7,9 +7,9 @@ This page is the canonical source for wiki terminology.
 | Term | Canonical Definition |
 |---|---|
 | Lesson | The content a learner opens from the dashboard or a launch link. A package can contain more than one lesson or provide the conditions for a single study. [Package identity](Quick-Start-Content-Creation#package-identity-copies-and-updates) |
-| TutorScript | JSON language for instructional documents and productions. [TutorScript language reference](Introduction-to-TutorScript#language-reference) |
-| SPARC document | Declarative instructional page with stable nodes, learner-action mappings, working-memory facts, and executable rules. [Documents and identity](Introduction-to-TutorScript#documents-and-identity) |
-| Production rule | A teaching directive with fact conditions, optional tests, and effects. [Learner actions and production rules](Introduction-to-TutorScript#learner-actions-and-production-rules) |
+| TutorScript | JSON language for instructional documents and productions. [TutorScript language reference](TutorScript-Syntax-Reference#language-reference) |
+| SPARC document | Declarative instructional page with stable nodes, learner-action mappings, working-memory facts, and executable rules. [Documents and identity](TutorScript-Syntax-Reference#documents-and-identity) |
+| Production rule | A teaching directive with fact conditions, optional tests, and effects. [Learner actions and production rules](TutorScript-Syntax-Reference#learner-actions-and-production-rules) |
 | Knowledge component (KC) | A piece of knowledge or skill that a learner can acquire and use. An authored identity groups evidence for that knowledge. [SPARC concepts](SPARC#knowledge-evidence-and-instruction) |
 | TDF | Tutor Definition File. JSON configuration that defines lesson structure and behavior (`tutor.setspec`, `tutor.unit`, `deliverySettings`, session objects, etc.). |
 | TDF package | The ZIP upload bundle containing at minimum a TDF and its referenced stimulus file, plus optional assets. |

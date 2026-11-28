@@ -61,7 +61,7 @@ Use JSON `true` and `false` for the Boolean lesson controls below. Use the deliv
 | `loadbalancing` | `"min"` \| `"max"` \| `"not-max"` | n/a | Assigns a new participant to an experiment condition from the root TDF's condition counts. See [Condition load balancing](#condition-load-balancing). |
 | `countcompletion` | `"beginning"` \| `"end"` \| integer | unset | The [condition-count milestone](#condition-load-balancing). Use these values for new packages. |
 
-The schema still declares `hintsEnabled`, `progressReporterParams`, `simTimeout`, and `simCorrectProb`. The current learner and upload paths have no consumer for those fields. For SPARC hints or model progress, use the [TutorScript effects and progress references](Introduction-to-TutorScript#effects-and-document-growth). For simulation behavior use the [PhET authoring contract](PhET-Simulation-Pilot#author-a-simulation-node).
+The schema still declares `hintsEnabled`, `progressReporterParams`, `simTimeout`, and `simCorrectProb`. The current learner and upload paths have no consumer for those fields. For SPARC hints or model progress, use the [TutorScript effects and progress references](TutorScript-Syntax-Reference#effects-and-document-growth). For simulation behavior use the [PhET authoring contract](PhET-Simulation-Pilot#author-a-simulation-node).
 
 ### Cluster order and saved work
 

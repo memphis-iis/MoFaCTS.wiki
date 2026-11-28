@@ -22,12 +22,14 @@
 - [Create and test a lesson](Quick-Start-Content-Creation#create-and-test-a-lesson)
 - [TDF fields](Content-Creation-Reference-Tables)
 - [Stimulus files](Stimulus-files-(content))
+- [SPARC and AutoTutor setup](Introduction-to-TutorScript)
 - [Experiment routes](Experiment-Routes)
 - [Data output](Data-Output)
 
 ### [Developers](Developer-Reference-Guide)
 
 - [Local setup](Local-Install)
+- [TutorScript syntax and prompts](TutorScript-Syntax-Reference)
 - [Deployment](Deployment-Guide)
 - [Site administration](Admin-Reference)
 - [Operational troubleshooting](Troubleshooting#administrator-and-developer-diagnostics)

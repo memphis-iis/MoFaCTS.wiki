@@ -24,6 +24,8 @@ SPARC classifies KCs by the learning processes they require. Fact, model, and ru
 
 The seven categories are SPARC's adaptation. Table 4 of the Knowledge–Learning–Instruction framework relates three kinds of KCs (facts, rules, and principles) to three learning processes (memory and fluency, induction and refinement, and understanding and sense-making). SPARC uses combinations of those processes to classify the instructional goal. [Koedinger, Corbett, and Perfetti, 2012, Table 4](https://pact.cs.cmu.edu/pubs/KLI-KoedingerCorbettPerfetti2012-pre.pdf#page=23)
 
+For implementation details, see the [exact runtime prompt blocks for each of the seven categories](TutorScript-Syntax-Reference#kli-category-prompts).
+
 Choose the category based on what learners must demonstrate. Use **fact–rule** when learners must recall a formula and decide when it applies. Use **model–rule** when learners must apply a rule and explain why it works. Classify a misconception by the corrective knowledge the learner needs.
 
 For generation, combine the learning processes within one coherent move. A rule calls for varying cases so the learner can discriminate when it applies. A model calls for reasoning about relationships, such as predicting how changing one quantity affects another. A fact calls for retrieval of the association. A fact–model–rule target can bring all three together in an unfamiliar case. Match the novelty and the support to the learner’s needs.
@@ -31,5 +33,5 @@ For generation, combine the learning processes within one coherent move. A rule 
 ## Instructional design and authoring
 
 - [SPARC instructional cycle](SPARC-Instructional-Cycle-Specification) explains how categorized instruction selects a target and move and uses the learner’s response to guide the next turn.
-- [Introduction to TutorScript](Introduction-to-TutorScript) explains how documents and production rules represent instructional decisions in MoFaCTS.
+- [Introduction to TutorScript](Introduction-to-TutorScript) shows how to configure the TDF, stimulus file, and KC rubric for a SPARC or AutoTutor lesson.
 - [AutoTutor sessions](AutoTutor-Sessions) describes one dialogue application, including how lesson packages record the category of an expectation or misconception.
