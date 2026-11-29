@@ -113,7 +113,7 @@ The [learner profile](Profile-and-Account-Menu#learning-profile) and [teacher pe
 
 ## Finding reusable instruction
 
-A new turn may reuse previously saved instruction, a question, feedback, or a visual. Prior presentations remain in history and do not narrow the search. Each new presentation has its own decision and event identity; a retry restores the accepted content.
+Each new turn skips library candidates with instruction, questions, feedback, or visuals already accepted or shown in the current run. A new explanation paired with a previously used figure is skipped too. Resuming a lesson keeps these exclusions, and retrying a saved turn restores its accepted content. Starting the lesson from the beginning opens a fresh run in which previously used content is eligible again.
 
 Library context records requested reading level, language, support kind, components, and personas for inspection. These describe the generation request rather than measuring the output. Persona descriptions contribute to the instructional-need embedding for text and visuals. Optional persona context leaves older serialized inputs and vectors compatible; it does not invent attributes for existing records.
 
@@ -126,9 +126,9 @@ Reading level, language, support/composition labels, and personas do not indepen
 | Feedback | 0.975 |
 | Images and video passages in their combined search | 0.95 |
 
-The browser ranks compatible text candidates by similarity, breaking ties by entry ID. The server checks content and the required medium in score order. Removed, incomplete, or incompatible candidates yield to the next qualifying candidate. Generation begins after eligible matches are exhausted. A service failure interrupts the turn.
+The browser ranks compatible candidates by similarity, breaking ties by entry ID. The server checks content and the required medium in score order. Candidates already used in the run, removed, incomplete, or incompatible yield to the next qualifying candidate. Generation begins after eligible matches are exhausted. A service failure interrupts the turn.
 
-Visual search takes one local maximum across compatible images and videos after the brief is available. Requested image and cataloged video languages remain descriptive. Feedback retrieval includes the answered question and learner answer.
+Visual search ranks compatible images and videos together after the brief is available. Requested image and cataloged video languages remain descriptive. Feedback retrieval includes the answered question and learner answer.
 
 See [Shared instructional content library](Admin-Reference#shared-instructional-content-library) for inspection and curation, and [search and publication](Developer-Reference-Guide#instruction-library-search-and-publication) for browser indexes, publication, and decision persistence.
 
