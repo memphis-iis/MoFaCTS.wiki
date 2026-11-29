@@ -113,7 +113,7 @@ Text and fill-in responses appear as your messages. Multiple-choice and true/fal
 
 Some SPARC lessons choose the next instructional activity for you. Others present three columns: knowledge component (KC), move, and question type. A KC is the knowledge or skill you are practicing.
 
-**Same KC** is selected initially; choose **Next KC** first if you want another target. Then select one move and one question type. There is no default for either of those columns. As soon as both are selected, the activity starts without a second confirmation.
+**Same KC** is selected initially and keeps the last goal you chose. Choose **Next KC** first to advance through the same goal sequence used by the agent condition, skipping goals already met. The activity waits for your choice; opening the menu does not advance it. Next KC is unavailable when there is no other unfinished goal. Then select one move and one question type. There is no default for either of those columns. As soon as both are selected, the activity starts without a second confirmation.
 
 | Move | What you receive |
 | --- | --- |
