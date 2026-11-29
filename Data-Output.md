@@ -84,6 +84,20 @@ A course can assign a root lesson that delivers a condition-specific child. Hist
 
 Older stored trial rows did not have separate `Problem Start Time`, `Selection`, or `Action` fields. The export mapper derives those where possible: `Problem Start Time` falls back to the old stored `time`, `Time` is inferred as `Problem Start Time + CF (Start Latency)` when that latency is available, button rows infer `Selection = multiple choice` from `CF (Button Order)`, study rows infer `Action = study`, and instruction/video rows infer their row descriptors from their stored unit/video fields.
 
+### SPARC dialogue and learner progress
+
+SPARC writes the authored unit name on new dialogue history records. Downloads include the recorded tutor text from a bundled dialogue turn or a separate feedback transition in `Feedback Text`. Existing explicit feedback and evaluation fields are preserved. Unknown dialogue outcomes remain unknown: the exporter does not turn target coverage, instructional moves or tutor wording into a binary grade. `Input` retains its 255-character limit; the appended `CF (SPARC Answer)` column preserves the recorded SPARC answer up to 65,000 characters with the normal TSV whitespace normalization, including existing histories. These limits follow the [DataShop import specification](https://datashop.dev.datashop.org/help?page=importFormatTd).
+
+Practice and My Learning count the same answer events. Instructions and video playback actions are excluded; scored video checkpoint answers are included. New SPARC attempts count at the saved submission, before provider work. Supporting assessment, feedback and timing events do not add attempts. Older bundled dialogue turns and assessments containing the learner utterance retain their original answer identity.
+
+New SPARC reporting records use an additive `sparc.reportingVersion: 1` extension. `CF (SPARC Assessment)` exports JSON containing the event ID and each authored target's kind, ID, before/after coverage or misconception support, signed change, and practiced target IDs evidenced by citations to the current learner answer. Cumulative citations to older answers do not add practice in a new reporting period. Deduplicate those expectation/KC IDs per lesson for items practiced. Repeated answers add attempts, not items; displaying support or scoring an untouched target does not establish practice.
+
+`CF (SPARC Attempt)` is 0/1 and `CF (SPARC Active Learning Ms)` contains only saved interval duration (blank on other rows). Sum those columns to reconcile attempts and time. The browser records focused, visible learning time while material is readable, excluding background time, retention waits and provider-only loading. It checkpoints at one-second resolution, seals intervals every 15 seconds and on departure, and retries immutable interval IDs through the existing authenticated history interface. Reports round summed milliseconds to one decimal minute. Older missing timing/item evidence appears as a dash, not zero; old histories are not rewritten.
+
+Covered expectations and active misconceptions are integer threshold counts. Raw coverage credit and misconception strength remain separate continuous scores. Binary accuracy uses only explicit correct/incorrect evaluations, including saved choice evaluations; it is not inferred from rubric coverage. See the [measurement and persistence contract](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/history.md#sparc-measurement-contract).
+
+For a single-click multiple-choice answer, first input and submission can occur together, so `CF (Response Duration)` is legitimately zero. Reading time is in `CF (Start Latency)`; the existing End Latency trial-type adjustments still apply. Do not reinterpret this duration as total trial time.
+
 ### Custom-field columns
 
 | Header in TSV | Current behavior |
