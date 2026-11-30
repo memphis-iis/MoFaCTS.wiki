@@ -291,7 +291,7 @@ Orientation is excluded from assessment evidence. The authoring field is optiona
 it does not change targets, scoring, or advancement criteria.
 
 Orientation mode controls how new text is composed. All modes share the same library
-of saved instructions, questions, feedback and visual assets. Earlier text may include
+of saved instructions, questions and visual assets. Feedback and evaluation run fresh for each new answer and never enter library lookup or publication. Earlier text may include
 its own introduction. Accepted decisions and saved conversations retain their original output.
 An older selected instruction that is only partly generated also finishes under
 its saved realization contract, without injecting a new bridge during retry.

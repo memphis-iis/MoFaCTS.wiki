@@ -85,7 +85,7 @@ Use **Theme → Branding and Landing Page** to edit the deployment Brand Profile
 
 ## Shared instructional content library
 
-At the top of **Content**, select **Inspect instructional content library** to browse the single shared repository at `/sparcImageLibrary`. It contains images, explanations, feedback, support, and questions from across lessons. These controls are administrator-only.
+At the top of **Content**, select **Inspect instructional content library** to browse the single shared repository at `/sparcImageLibrary`. It contains images, explanations, support, questions, and historical feedback from across lessons. New feedback and evaluation are answer-specific and never retrieved from or published to this library. These controls are administrator-only.
 
 Deployment does not automatically move shared library content between servers. The separate [fresh-library seed tool and operator guide](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/instructional-library-transfer.md) prepare a checksummed content/media bundle and seed an empty destination library only when explicitly applied. Learner records and credentials are excluded.
 

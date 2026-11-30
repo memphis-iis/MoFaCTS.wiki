@@ -134,7 +134,7 @@ The [learner profile](Profile-and-Account-Menu#learning-profile) and [teacher pe
 
 ## Finding reusable instruction
 
-Each new turn skips library candidates with instruction, questions, feedback, or visuals already accepted or shown in the current run. A new explanation paired with a previously used figure is skipped too. Resuming a lesson keeps these exclusions, and retrying a saved turn restores its accepted content. Starting the lesson from the beginning opens a fresh run in which previously used content is eligible again.
+Each new turn skips library candidates with instruction, questions, or visuals already accepted or shown in the current run. A new explanation paired with a previously used figure is skipped too. Resuming a lesson keeps these exclusions, and retrying a saved turn restores its accepted content. Starting the lesson from the beginning opens a fresh run in which previously used content is eligible again.
 
 Library context records requested reading level, language, support kind, components, and personas for inspection. These describe the generation request rather than measuring the output. Persona descriptions contribute to the instructional-need embedding for text and visuals. Optional persona context leaves older serialized inputs and vectors compatible; it does not invent attributes for existing records.
 
@@ -144,12 +144,11 @@ Reading level, language, support/composition labels, and personas do not indepen
 | --- | ---: |
 | Matched instruction | 0.95 |
 | Question of the required response format | 0.95 |
-| Feedback | 0.975 |
 | Images and video passages in their combined search | 0.95 |
 
 The browser ranks compatible candidates by similarity, breaking ties by entry ID. The server checks content and the required medium in score order. Candidates already used in the run, removed, incomplete, or incompatible yield to the next qualifying candidate. Generation begins after eligible matches are exhausted. A service failure interrupts the turn.
 
-Visual search ranks compatible images and videos together after the brief is available. Requested image and cataloged video languages remain descriptive. Feedback retrieval includes the answered question and learner answer.
+Visual search ranks compatible images and videos together after the brief is available. Requested image and cataloged video languages remain descriptive. Feedback and evaluation are never retrieved or published as reusable content. Each new learner answer is evaluated fresh; feedback is generated for that answer using its saved assessment and actual question. Client and server library operations reject both kinds. Resuming the same answered trial restores its accepted assessment and feedback from learner history without rescoring or regenerating them. Historical feedback library entries remain available for inspection, but cannot be selected for a new answer.
 
 See [Shared instructional content library](Admin-Reference#shared-instructional-content-library) for inspection and curation, and [search and publication](Developer-Reference-Guide#instruction-library-search-and-publication) for browser indexes, publication, and decision persistence.
 
