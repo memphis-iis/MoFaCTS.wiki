@@ -69,6 +69,27 @@ A move appears in explanation, support, question order, with only the question a
 
 An isomorphic question varies the givens while preserving the relationship the learner must use. Review generated figures for meaningful labels, quantities, and geometry before accepting them for reuse.
 
+## Mathematical notation
+
+Explanations, written support, question stems and tutor feedback support LaTeX
+through KaTeX. Write inline expressions as \(x^2\) and displayed equations as
+\[\hat\theta \pm z\times SE\]. These delimiters must be escaped in a JSON
+string, for example "\\(x^2\\)". In a Markdown table, use \vert for a
+mathematical vertical bar so it is not mistaken for a column separator.
+
+Math is typeset when the lesson or a saved library preview is displayed. The
+stored text and downloaded history retain the original notation. Existing saved
+formulas with intact delimiters therefore render on reload without rewriting
+learner records. Ordinary Markdown code blocks remain literal; dollar signs in
+prices do not begin a formula. Learner responses and answer-option labels remain
+plain text; use readable Unicode notation in those labels.
+
+The renderer supplies accessible MathML as well as visual notation and bundles
+its fonts locally. Model-supplied HTML retains its existing restrictions; math
+commands cannot embed remote media or arbitrary HTML attributes. Unsupported or
+invalid expressions display a localized error with their escaped source while
+the rest of the conversation remains usable.
+
 ## Assessment and feedback
 
 The categorized assessor considers up to four expectations, including the current KC and its strongest graph neighbors, plus up to four misconceptions ranked by embedding similarity. An active misconception remains within that budget. Progressive scaffolding evaluates the full authored rubric in one request.
