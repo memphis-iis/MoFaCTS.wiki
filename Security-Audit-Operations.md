@@ -4,6 +4,8 @@ The security audit collects evidence about account isolation, authentication, ne
 
 Use this guide to select a compatible audit configuration, interpret a report, and handle its evidence. Installation and release changes follow the [Deployment Guide](Deployment-Guide) and the linked procedures for the particular environment.
 
+Staging2 is the agent testing and release-qualification server. An authorized production release promotes the identical qualified image directly from staging2 to production. Regular staging is the user's preview server: update it or run agent tests there only when explicitly requested. Its state is not a prerequisite for production promotion.
+
 ## Choose the audit and verify its prerequisites
 
 An **exposure** report covers external network and internal host controls. A **full** report adds authentication and repository/image controls. A successful subset cannot establish that the full profile passed.
