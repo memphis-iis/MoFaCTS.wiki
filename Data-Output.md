@@ -43,7 +43,7 @@ A course can assign a root lesson that delivers a condition-specific child. Hist
 
 | Header in TSV | Current behavior |
 | --- | --- |
-| `Anon Student Id` | Opaque Prolific participation key, a study-scoped key when another experiment root can be resolved, or the stored identifier for ordinary practice. That identifier can be the learner's username. |
+| `Anon Student Id` | Opaque Prolific participation key, a study-scoped key when another experiment root can be resolved, or the recorded identifier for ordinary practice. Ordinary records with only an internal user ID resolve the account username in a bounded export batch. Recorded labels remain unchanged, and study-only account usernames are never exposed by this resolution. Stored histories are not rewritten. |
 | `Session Id` | For current Svelte card trials, a learning-attempt ID combines the attempt's ISO timestamp and TDF ID. Video controls use a UTC date label and TDF name. Instruction rows use the Meteor connection session ID when available. SPARC events may use their own attempt or dialogue ID. Verify boundaries using event type, unit and lesson context before grouping different row types. |
 | `Condition Name` (1st pair) | Fixed label `tdf file`. |
 | `Condition Type` (1st pair) | Current TDF name. |
