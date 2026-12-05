@@ -6,6 +6,8 @@ Use this guide to select a compatible audit configuration, interpret a report, a
 
 Staging2 is the agent testing and release-qualification server. An authorized production release promotes the identical qualified image directly from staging2 to production. Regular staging is the user's preview server: update it or run agent tests there only when explicitly requested. Its state is not a prerequisite for production promotion.
 
+Select the finite required checks from the actual change before execution. Reuse unchanged evidence where its owning verifier permits it; rerun for changed inputs, a failed result or required deployment-window freshness. AWS browser sign-in is only an acquisition step when current cloud-rule evidence is required and an authorized API or session cannot supply it. It is not itself a deployment gate. The [canonical release procedure](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/deployment/complete-system-release.md) owns these decisions.
+
 ## Choose the audit and verify its prerequisites
 
 An **exposure** report covers external network and internal host controls. A **full** report adds authentication and repository/image controls. A successful subset cannot establish that the full profile passed.
