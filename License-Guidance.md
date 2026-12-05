@@ -31,7 +31,7 @@ Keep dependency package license metadata in `package-lock.json`. If `node_module
 
 ## Dependency Inventory
 
-Runtime npm dependency licenses are generated with `license-checker` and committed as:
+Runtime npm dependency licenses are generated with the pinned `license-checker-rseidelsohn` tool through the npm scripts below and committed as:
 
 - `dependency-licenses.csv`
 
