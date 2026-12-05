@@ -26,7 +26,7 @@ The commands below are for operators with access to the deployment. Source devel
 
 ## Step 0: Pick Your Deployment Branch
 
-- **Production (prebuilt image):** you pull published image tags and run containers.
+- **Production (prebuilt image):** you deploy the qualified immutable image digest through the release procedure.
 - **Local dev:** you run locally for development/debugging.
 - **Build from source:** you build your own image artifacts.
 
@@ -56,7 +56,7 @@ Reachability:
   - Ensure minimum memory for your deployment size.
 
 Branch-specific follow-up:
-- Production (prebuilt): verify expected image tag, pull result, and mounted config paths.
+- Production (prebuilt): verify the qualified digest, observed running image, pull result and mounted config paths.
 - Build from source: verify Dockerfile/build context and dependency cache.
 
 ### Symptom: `502 Bad Gateway` in production
@@ -72,7 +72,7 @@ Branch-specific follow-up:
 
 - Likely cause: image/dependency mismatch.
 - Fix:
-  - Production (prebuilt): repull the expected tag and redeploy from runbook.
+  - Production (prebuilt): compare the running image and embedded source with the qualified digest, then follow the authorized recovery/release procedure. Do not patch the container or substitute a newer unqualified image.
   - Build from source: rebuild using your documented build flow and verify lockfile/dependency integrity.
   - Recheck branch/tag/image alignment.
 
@@ -137,7 +137,7 @@ Use the [experiment compatibility reference](Researcher-Guide#compatibility-with
 
 ## Diagnostic details for operators
 
-- For a prebuilt deployment, identify the deployed image tag, Compose revision, and the relevant proxy setting.
+- For a prebuilt deployment, identify the immutable image and source identities, Compose revision and relevant proxy setting.
 - For local development, include the branch, startup command, and browser and runtime versions.
 - For a source build, include the commit, build command, and relevant build error.
 

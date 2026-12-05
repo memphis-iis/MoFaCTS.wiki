@@ -1,7 +1,15 @@
 # Deployment Guide
 
 
-MoFaCTS uses the root `deploy/` Docker Compose workflow for image builds and deployment. The application is pinned to Meteor 3.5.4, Node 24.22.1, and npm 11.19.1. This Node release includes Undici 7.30.1 for server HTTP requests. The pinned Meteor release supplies the official DDP and Rspack packages. Runtime configuration is private and mounted separately from the image.
+MoFaCTS uses the root `deploy/` Docker Compose workflow. The authoritative runtime pins are in `mofacts/.meteor/release`, `mofacts/package.json`, the root Dockerfile and the selected executor. Keep them aligned rather than selecting versions from an old deployment note. Use official Meteor DDP/Rspack packages. Runtime configuration is private and mounted separately from the image.
+
+Staging2 is the agent testing and qualification server. Production promotion goes directly from staging2 to production. Regular staging is the user's preview server; deploy or test there only when explicitly requested.
+
+The [complete-system release procedure](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/deployment/complete-system-release.md) is the authoritative sequence, check/reuse matrix and recovery contract. This page explains how to select it. Dated results belong in the execution ledger rather than in operating instructions.
+
+Use the [maintained release commands](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/release/README.md) for preflight, deployment, interruption status, complete-unit recovery and acceptance. The commands select application, supporting-service or settings work explicitly, verify prerequisites before mutation, and retain the existing service manifest and release-record authority. Check the [implementation and end-to-end completion reports](https://github.com/memphis-iis/MoFaCTS/blob/main/docs-developer/release-automation-status.md) before treating a new automation revision as production-qualified.
+
+Acceptance is one guided session with separate readiness, learner, save/reload/resume, saved-math, media and personal-export outcomes. The designated functional test student's own-history export may be downloaded for verification, including future repetitions; retain it privately and report only content-free results. A download starting does not establish that its contents passed. Recovery must preserve configuration, receipts and images together, and must never restore an old persistent snapshot over possible newer learner writes.
 
 ## Choose a workflow
 
@@ -37,28 +45,30 @@ For an existing database, stop writers, verify a restorable backup, and use the 
 
 ## Build and image verification
 
-Hosted staging has its own `C:\dev\mofacts_config\deploy staging.txt` and
-`deploy staging.ps1` entry points. They use the canonical app Compose definition
-with a staging identity/storage overlay, fixed staging host checks, an immutable
-image digest, and the same authenticated readiness/participant acceptance
-boundary. Staging uses separate identities, private configuration and storage volumes. Routine deployments preserve those volumes; site replacement and recovery require their own explicit procedure. See the public repository's
-`docs/deployment/hosted-staging.md` for deployment, deferred acceptance, and
-recovery contracts. Production and MCP sidecar operations remain separate.
+Choose the path before preparing a candidate:
 
-For the hosted production system, use the existing official `C:\dev\mofacts_config\deploy production.txt` procedure. Define its video-key preparation function and execute the complete production block in PowerShell 7.4 or newer. Native-command and PowerShell failures stop that block. Deployment pulls the published digest, starts Compose without resolving the tag again, and compares the running image ID to the digest-addressed image before recording success.
+| Requested work | Procedure |
+| --- | --- |
+| Application release | Freeze one clean source candidate; complete applicable source checks, authorized Meteor CI and the four operator Security jobs; build once, scan and qualify that immutable image on staging2; promote it unchanged to production with production authorization. |
+| MongoDB, Redis or deployment-only release | Freeze service/deployment source separately. Retain the qualified app image and its source/CI evidence. Qualify changed services, data compatibility, persistence and the complete service image set on staging2 before production. |
+| Security-sensitive release | Include the complete 70-control audit, applicable host/network measurements and independent receiver readback. An app scan alone does not qualify the database, Redis, initialization job or host. |
+| Documentation change | Review documentation, links and examples. Do not rebuild or rerun Meteor solely for a documentation edit. |
+| User-requested regular-staging preview | Use `C:\dev\mofacts_config\deploy staging.txt` and `deploy staging.ps1` with the identical qualified image. Verify health and identity; leave it available for the user's testing. [Preview deployment contract](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/deployment/hosted-staging.md) |
+| New host or traffic migration | Follow [Remote Install](Remote-Install) after candidate qualification and explicit host/cutover authorization. |
 
-The release record also requires an operator to run authenticated Deployment Readiness at `/admin/tests` and verify login, content listing, practice/response/resume, export, and media. Check SPARC and speech providers when affected; localhost administrator keys are not transferred to production. This acceptance is explicitly recorded as operator-confirmed, not an automated readiness result. Failed command, identity, or acceptance checks stop before writing the release record; they do not automatically roll back services already changed. The separate settings-only block reuses the same video-key preparation function.
+For the hosted production application, the operator entry point is `C:\dev\mofacts_config\deploy production.txt`. Use PowerShell 7.4 or newer and the repository-pinned Node runtime. Define its preparation function and execute only the complete block for the requested operation. Before it mutates settings or the server, confirm the selected candidate, permissions, evidence, free disk space and complete recovery unit. Its existing backup block captures only part of the files it overwrites: separately preserve mounted settings, keys/certificates and proxy configuration as required by the canonical procedure. Supporting-service replacements follow that procedure's MongoDB/Redis sections; ignored one-off scripts are not maintained entry points.
 
-The following commands are for an explicitly authorized build/release operation. Run from root `deploy/` after preparing private configuration:
+The maintained classifier derives the required gates from the actual changes. Security-boundary and unknown changes require the full audit; eligible presentation-only changes retain normal source, image and deployed acceptance checks. Documentation-only changes have no deployment. Use [Security Audit Operations](Security-Audit-Operations) for evidence ownership, and the automation completion reports above for the current rollout boundary.
 
-```bash
-docker compose --env-file .env.self-hosted -f docker-compose.yml build mofacts
-docker compose --env-file .env.self-hosted -f docker-compose.yml push mofacts
-```
+Before promotion, compare the independently selected candidate with the live staging2 image, embedded source, protected receipt and published manifest. Keep registry index, platform manifest and image configuration digests distinct. Recheck identity before mutation to detect intervening changes. Deploy the identical qualified image without a production rebuild.
 
-Use an immutable release reference and retain the prior reference for rollback. Build completion, container health, and functional readiness are separate checks. Inspect `/health`, the deployed revision, reverse-proxy HTTP and WebSocket behavior, configured authentication/mail, content upload/launch, and deployment readiness before traffic cutover. The server deployment validator supports an explicit required readiness command; see `deploy/server-deploy-validate.sh`.
+Production acceptance includes health, HTTPS, authenticated **Deployment Readiness** at `/admin/tests`, ordinary learner login, lesson discovery, response, save/reload/resume, affected features and protected receipt readback. Saved SPARC math, media and personal-history export must be covered where applicable. Use the designated functional test student's normal personal export; keep downloads private and retain only content-free outcomes. Check speech/provider behavior when affected.
 
-The local watcher is local verification. It does not establish image compatibility, successful staging delivery, production deployment, or release acceptance. A recorded staging result applies only to its revision, environment, and checks; partial acceptance retains its stated limits.
+Observe the entire production container inventory, including completed initialization jobs. Production comprises the app, MongoDB, `mongodb-replica-init` and Redis; both optional production MCP services are retired. Match every image to its qualified manifest and all-severity scan. Check host security and the absence of retired listeners. Keep repository tooling findings visible with their actual scope; a nondeployed tool is not a running production service.
+
+Record acceptance only after all required checks pass. Preserve startup, browser, service and full-audit evidence separately. Failures stop acceptance; the operator restores the complete previous unit or repairs and requalifies the candidate. The production app block does not supply automatic rollback for every failure. Unchanged app CI can be reused for a service-only release; new target acceptance and changed-service checks cannot.
+
+No release gate waits for the one-hour reset-token lifetime. Use the [bounded reset qualification](Security-Audit-Operations#use-synthetic-accounts-and-connected-reset-mail). The local watcher establishes local behavior only, not image or production acceptance.
 
 ## Host backup and recovery
 

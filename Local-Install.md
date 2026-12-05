@@ -17,7 +17,9 @@
 - Git, PowerShell and the existing MoFaCTS checkout
 - Docker Desktop using Linux containers, with Docker Compose 2.24.4 or later. The local service definition uses `!override`. [Docker Compose file merge](https://docs.docker.com/reference/compose-file/merge/#replace-value)
 
-The container provides Meteor `3.5.4`, Node `24.22.1` and npm `11.19.1`.
+The container launcher validates the pins in `mofacts/.meteor/release` and
+`mofacts/package.json` against the configured Linux image. Use those source
+files and `deploy/docker-compose.local.yml` for current versions.
 No host Meteor installation is required. Locked dependencies and generated
 caches live in Linux Docker volumes. Application integration belongs in
 `mofacts/`; pedagogical engines and models belong in `learning-components/`.

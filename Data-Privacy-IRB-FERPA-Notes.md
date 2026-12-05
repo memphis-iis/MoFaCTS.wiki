@@ -62,7 +62,7 @@ Confirm applicability and the correct roles and legal basis with institutional p
 
 ## Recommended Operational Baseline for MoFaCTS Teams
 
-1. Use separate environments for production, staging, and local testing.
+1. Keep production, staging2 qualification, the user's regular-staging preview and local testing separate. Follow the [server roles and release procedure](Deployment-Guide); production authorization does not authorize preview-server testing.
 2. Limit lesson ownership and exported files to the people authorized by the study/course data plan; application export permission is ownership-based.
 3. Store exports in institution-approved storage (not personal cloud drives).
 4. Keep secrets out of repos and rotate credentials on staff turnover.

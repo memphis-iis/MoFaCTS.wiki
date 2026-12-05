@@ -175,7 +175,7 @@ For password reset mail, configure application mail and test delivery to a dispo
 
 MoFaCTS uses Meteor `accounts-password`. Set `auth.argon2Enabled` to `false` for bcrypt or to `true` for Argon2id on newly created and refreshed password hashes. The runtime still verifies compatible existing hashes. Native password signup and reset require at least eight characters.
 
-Before changing the hash setting, check login and reset latency and memory use on a nonproduction deployment. Under Argon2id, successful password logins and password resets can upgrade existing passwords using Meteor's runtime. [Meteor's password verification and rehash code](https://github.com/meteor/meteor/blob/release/METEOR%403.5.4/packages/accounts-password/password_server.js#L195-L245)
+Before changing the hash setting, check login and reset latency and memory use on a nonproduction deployment. Under Argon2id, successful password logins and password resets can upgrade existing passwords using Meteor's runtime. Verify this against `packages/accounts-password/password_server.js` in the official Meteor release selected by `mofacts/.meteor/release`; an older release's line numbers are not the current runtime contract.
 
 ### Abuse Protection
 

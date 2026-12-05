@@ -1,7 +1,7 @@
-# Remote Install (Production Server)
+# Remote Install (New Host and Traffic Cutover)
 
 
-This runbook describes image deployment with an Apache edge and AWS Elastic IP cutover. Use the actual host, domain, image revision, and private configuration for your deployment; the named site below is an example of this topology. [Deployment Guide](Deployment-Guide) explains the supported runtime and verification boundary.
+This runbook covers an explicitly authorized new host or traffic migration with an Apache edge and AWS Elastic IP cutover. Routine releases use the existing host and the [production release procedure](Deployment-Guide#build-and-image-verification); they do not repeat host bootstrap or move an IP. Use the actual host, domain, image revision, and private configuration for your deployment; the named site below is an example of this topology. [Deployment Guide](Deployment-Guide) explains the supported runtime and verification boundary.
 
 ## Outcome
 
@@ -30,9 +30,9 @@ Core assets from the canonical deployment workflow:
 
 Do this in order:
 
-1. Build/push image.
+1. Select the immutable image set already qualified on staging2 through the [complete-system release procedure](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/deployment/complete-system-release.md). Do not rebuild a separate production image.
 2. Bootstrap new host completely (Docker + Apache + TLS + app running).
-3. Validate host.
+3. Validate host security, exact images, authenticated readiness and learner behavior; preserve the complete recovery unit and reconcile data ownership before cutover.
 4. Reassociate Elastic IP last.
 
 Do **not** move Elastic IP before step 2 is complete.
@@ -41,12 +41,12 @@ Do **not** move Elastic IP before step 2 is complete.
 
 - A host sized for your workload, database, and configured password hashing; a historical staging instance size does not establish production capacity.
 - Security group inbound:
-  - `22` from admin IPs
+  - SSH only through the approved management path; the managed MoFaCTS hosts use restricted private management access. Do not open public SSH merely to follow this example.
   - `80` from anywhere
   - `443` from anywhere
 - SSH key for instance login.
 - Domain in DNS (`mofacts.optimallearning.org`).
-- Docker image pushed to the deployment registry, for example `<registry>/mofacts-mini:<tag>`.
+- Qualified immutable image references and matching source, scan, receipt and applicable audit evidence; a mutable tag alone is insufficient.
 
 ## Host Bootstrap (One-Time Per New Server)
 
@@ -77,10 +77,15 @@ For a new replica set, the repository's `New-MongoReplicaSetKeyfile.ps1` generat
 
 ### 4) Start containers
 
+Check free space and verify that the private environment/Compose selection
+resolves every service to its qualified immutable digest before pulling. These
+commands initialize an approved new host; they are not an existing-database
+migration or a substitute for the managed production release checks.
+
 ```bash
 cd /var/www/mofacts/deploy
 sudo docker compose --env-file .env.self-hosted -f docker-compose.yml pull
-sudo docker compose --env-file .env.self-hosted -f docker-compose.yml up -d
+sudo docker compose --env-file .env.self-hosted -f docker-compose.yml up -d --no-build --pull never
 ```
 
 ### 5) Validate app locally
@@ -240,9 +245,9 @@ Keep the previous host and its configuration available until acceptance. Reassoc
 
 ## Post-Cutover Checklist
 
-1. Monitor logs and restart count for 24 hours.
-2. Stop old instance first (do not terminate immediately).
-3. Terminate old instance only after stability window and resource cleanup review.
+1. Complete immediate production acceptance and record it. Ongoing log/restart monitoring is separate; no fixed multi-hour wait is a release gate.
+2. Retain the previous host and recovery unit until the authorized recovery/retention decision permits cleanup.
+3. Stop or terminate the old instance only with the applicable authorization and after verifying data ownership, retained backups and resource dependencies. Termination is irreversible.
 
 ## AWS Cleanup Notes
 
