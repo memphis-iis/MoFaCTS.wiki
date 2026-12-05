@@ -116,7 +116,7 @@ Follow the [complete-system procedure](https://github.com/memphis-iis/MoFaCTS/bl
 
 Retain every finding and its supported disposition: repaired on the deployed image, superseded candidate, not deployed, or explicitly adjudicated. Tooling and development findings stay visible without being misrepresented as production runtime findings. Unsupported scanners, missing package coverage and incomplete evidence cannot establish clearance.
 
-Routine staging2 releases use applicable source checks, authorized Meteor CI, four repository Security jobs and changed-behavior checks. Full audits apply to explicitly requested audits, security-sensitive production qualification and periodic qualification. Documentation-only and presentation-only changes do not inherently require all 70 controls; the current production app block's unconditional verifier remains an automation limitation, not permission to bypass it.
+Routine staging2 releases use applicable source checks, authorized Meteor CI, four repository Security jobs and changed-behavior checks. Full audits apply to explicitly requested audits, security-sensitive production qualification and periodic qualification. Documentation-only and eligible presentation-only changes use the maintained controller's policy-selected checks. The initial end-to-end release authorization covers required checks and routine corrective retries; record each invocation without inserting approval prompts between stages.
 
 ## Coordinate a release or investigate a finding
 
