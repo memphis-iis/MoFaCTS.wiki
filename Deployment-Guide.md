@@ -13,6 +13,8 @@ Acceptance is one guided session with separate core readiness, learner, save/rel
 
 Finish procedure and fixture setup before measuring a release. The [timed-run instructions](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/release/README.md#timed-end-to-end-run) provide a prepared but unstarted timer, live elapsed status, stage checkpoints and a finish check bound to actual production acceptance. Start before release preflight, retain waits and retries in the total, and identify reused CI/build evidence explicitly. Timing is descriptive and cannot waive qualification.
 
+Release SSH connections use explicit operation settings (`-F none`), the selected private key, strict host checking and the selected trust file. Both preflight and final image recording follow this contract; do not change personal SSH configuration permissions or broaden host trust to make recording succeed. For an isolated Windows verification checkout, explicitly retain the checkout's Git line-ending setting locally so hermetic checks do not depend on system or global Git configuration.
+
 ## Choose a workflow
 
 | Purpose | Guide and owner |
@@ -58,7 +60,7 @@ Choose the path before preparing a candidate:
 | User-requested regular-staging preview | Use `C:\dev\mofacts_config\deploy staging.txt` and `deploy staging.ps1` with the identical qualified image. Verify health and identity; leave it available for the user's testing. [Preview deployment contract](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/deployment/hosted-staging.md) |
 | New host or traffic migration | Follow [Remote Install](Remote-Install) after candidate qualification and explicit host/cutover authorization. |
 
-For the hosted production application, the operator entry point is `C:\dev\mofacts_config\deploy production.txt`. Use PowerShell 7.4 or newer and the repository-pinned Node runtime. Define its preparation function and execute only the complete block for the requested operation. Before it mutates settings or the server, confirm the selected candidate, permissions, evidence, free disk space and complete recovery unit. Its existing backup block captures only part of the files it overwrites: separately preserve mounted settings, keys/certificates and proxy configuration as required by the canonical procedure. Supporting-service replacements follow that procedure's MongoDB/Redis sections; ignored one-off scripts are not maintained entry points.
+For hosted releases, use the maintained controller above with PowerShell 7.4 or newer and the repository-pinned Node runtime. The existing `C:\dev\mofacts_config\deploy production.txt` supplies operator-specific input preparation; do not run its standalone application deployment block in addition to the controller. The controller selects the declared operation, checks the candidate and evidence, captures the complete recovery unit, and performs deployment and acceptance. Supporting-service replacements follow the canonical procedure's MongoDB/Redis sections. Ignored one-off scripts are not maintained entry points.
 
 The maintained classifier derives the required gates from the actual changes. Security-boundary and unknown changes require the full audit; eligible presentation-only changes retain normal source, image and deployed acceptance checks. Documentation-only changes have no deployment. Use [Security Audit Operations](Security-Audit-Operations) for evidence ownership, and the automation completion reports above for the current rollout boundary.
 
@@ -68,7 +70,7 @@ Production acceptance includes health, HTTPS, authenticated **Deployment Readine
 
 Observe the entire production container inventory, including completed initialization jobs. Production comprises the app, MongoDB, `mongodb-replica-init` and Redis; both optional production MCP services are retired. Match every image to its qualified manifest and all-severity scan. Check host security and the absence of retired listeners. Keep repository tooling findings visible with their actual scope; a nondeployed tool is not a running production service.
 
-Record acceptance only after all required checks pass. Preserve startup, browser, service and full-audit evidence separately. Failures stop acceptance; the operator restores the complete previous unit or repairs and requalifies the candidate. The production app block does not supply automatic rollback for every failure. Unchanged app CI can be reused for a service-only release; new target acceptance and changed-service checks cannot.
+Record acceptance only after all required checks pass. Preserve startup, browser, service and full-audit evidence separately. Failures stop acceptance; the operator restores the complete previous unit or repairs and requalifies the candidate. A failed acceptance requires the explicit controller rollback or a diagnosed source correction; it is not permission to replay deployment blindly. Unchanged app CI can be reused for a service-only release; new target acceptance and changed-service checks cannot.
 
 No release gate waits for the one-hour reset-token lifetime. Use the [bounded reset qualification](Security-Audit-Operations#use-synthetic-accounts-and-connected-reset-mail). The local watcher establishes local behavior only, not image or production acceptance.
 
