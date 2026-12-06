@@ -8,6 +8,8 @@ Staging2 is the agent testing and release-qualification server. An authorized pr
 
 Select the finite required checks from the actual change before execution. Reuse unchanged evidence where its owning verifier permits it; rerun for changed inputs, a failed result or required deployment-window freshness. AWS browser sign-in is only an acquisition step when current cloud-rule evidence is required and an authorized API or session cannot supply it. It is not itself a deployment gate. The [canonical release procedure](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/deployment/complete-system-release.md) owns these decisions.
 
+Final production learner acceptance uses the [dedicated ordinary test student](https://github.com/memphis-iis/MoFaCTS/blob/main/deploy/functional-tests/production.md), authorized with its synthetic setup and own-history downloads. The isolated browser performs normal login and real learner actions; it neither grants administrator access nor replaces the security audit. Keep credentials, account identifiers and raw exports private. Submit its checked observations to the existing release receipt owner; browser success alone is not release acceptance.
+
 ## Choose the audit and verify its prerequisites
 
 An **exposure** report covers external network and internal host controls. A **full** report adds authentication and repository/image controls. A successful subset cannot establish that the full profile passed.
