@@ -4,6 +4,12 @@ A categorized SPARC lesson starts with an expectation, presents instruction, ass
 
 [Target progression](#target-progression) · [Moves and assistance](#instructional-moves-and-assistance) · [Question design](#questions-and-instructional-support) · [Assessment](#assessment-and-feedback) · [Reusable instruction](#finding-reusable-instruction) · [Media](#images-and-video-passages) · [Access](#lesson-access)
 
+## Student-assisted mastery preview
+
+Student-selected units may enable `sparcsession.learningPreview: true`. Choices remain provisional until Confirm; false or omitted preserves immediate selection. The compact bar labels assessed ability plus the selected move's assistance (in logits, converted to probability) as Mastery. Best Case and Worst Case add the format's respective fixed correct/incorrect logit increment to this assisted baseline. The baseline, probability gain/loss and projected percentage are on the bar, with a crown at the unchanged 80% criterion. Gains extend the fill with hatching; losses overlay alert-colored hatching backward. Gain/Loss displays the absolute probability difference as a percentage (percentage points, not relative percent change); logit increments stay internal. The sign determines Gain versus Loss, independently of the selected case. Only one case is displayed at a time, and changing cases never submits a response.
+
+The actual award remains format/outcome dependent: text 2.8/1.4, cloze 2.1/1.05, multiple choice 1.4/0.7 and true/false 0.7/0.35 (correct/incorrect logits). The eight parameters are independent. AI evaluation supplies correctness. Accumulated knowledge starts at logit(0.2) and still owns progress/completion; assistance does not alter the stored award. Appearance uses the central theme, with localized labels and accessible case/criterion descriptions.
+
 ## Target progression
 
 During upload, the server builds a relationship graph for the authored expectations. When they cover two or more distinct `clusterKC` identities, it embeds their text with `google/gemini-embedding-001` to compute the relationships. See [controller and policy](AutoTutor-Sessions#controller-and-policy) for lesson context and [OpenRouter configuration](AutoTutor-Sessions#openrouter-configuration) for credentials. The first instruction or choice menu appears before any assessed learner turn.
