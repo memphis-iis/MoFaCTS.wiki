@@ -35,3 +35,13 @@ For generation, combine the learning processes within one coherent move. A rule 
 - [SPARC instructional cycle](SPARC-Instructional-Cycle-Specification) explains how categorized instruction selects a target and move and uses the learner’s response to guide the next turn.
 - [Introduction to TutorScript](Introduction-to-TutorScript) shows how to configure the TDF, stimulus file, and KC rubric for a SPARC or AutoTutor lesson.
 - [AutoTutor sessions](AutoTutor-Sessions) describes one dialogue application, including how lesson packages record the category of an expectation or misconception.
+
+## Learner tools
+
+The local Tools implementation provides a calculator and an English dictionary when the TDF unit sets `"sparcTools": true` (beside `sparcsession`). Omitted or false disables Tools without hiding Progress. This documentation describes the implementation; deployment must be verified separately. Open Tools beneath the upper-right Progress widget, or in that position alone on authored SPARC and worksheets.
+
+The calculator uses MathLive and the full Cortex engine. It shows exact and approximate results, allows complex numbers, and starts in Degrees with a Radians option. The English dictionary uses Open English WordNet 2025, including inflected-form lookup, and displays the matched headword and separate senses. Dictionary definitions remain English regardless of interface language.
+
+Each tool loads when first used. Closing Tools or switching tabs preserves the calculator and current values within the lesson visit. Leaving or reloading clears those values; public files can remain cached across browser/computer restarts, subject to browser eviction or clearing. Tools does not submit lesson answers, and lesson deadlines continue normally. All controls follow the active MoFaCTS theme.
+
+Developer setup, asset preparation, licensing and verification are documented in [SPARC learner tools](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/sparc-tools.md).
