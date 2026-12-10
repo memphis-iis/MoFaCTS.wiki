@@ -28,14 +28,16 @@ The [instructional-cycle figure](images/workflows/tutorscript-instructional-cycl
 
 A production's conditions include the target's exact category. Five transitions can start or continue an expectation, start or continue a misconception, or interrupt an expectation to repair a misconception. Four compositions, four response formats, and seven categories produce 112 instructional combinations and 560 automatic productions.
 
-Each table entry gives the assistance, in logits, of the complete move.
+Complete-move assistance is the sum of the instructional composition effect and the question response format effect, both in logits. Text is the reference format with an effect of zero.
 
-| Instructional composition | Text response | Cloze | Multiple choice | True/false |
-| --- | ---: | ---: | ---: | ---: |
-| Question | 0.5 | 0.75 | 1.0 | 1.25 |
-| Explanation + question | 1.5 | 1.75 | 2.0 | 2.25 |
-| Explanation + written example/comparison + question | 2.5 | 2.75 | 3.0 | 3.25 |
-| Explanation + visual support + question | 2.5 | 2.75 | 3.0 | 3.25 |
+| Instructional composition | Effect | Question response format | Effect |
+| --- | ---: | --- | ---: |
+| Question only | 0 | Text | 0 |
+| Explanation + question | 1 | Cloze | 0.25 |
+| Explanation + written example/comparison + question | 2 | Multiple choice | 0.5 |
+| Explanation + visual support + question | 2 | True/false | 0.75 |
+
+For example, an explanation followed by a cloze question contributes 1.25 logits of assistance.
 
 Initial estimated knowledge and its floor are 0.2. The optimal efficiency threshold (OET) is fixed at 0.8, and selection temperature is 0.2. On the selected target, an eligible move has
 
@@ -45,7 +47,7 @@ and Boltzmann selection probability
 
 `exp(utility / T) / sum(exp(eligibleUtility / T))`.
 
-The implementation subtracts the highest utility before exponentiation for numerical stability; this does not change the probabilities. `expectancyLogit` is the history-derived, floored learner estimate; assistance comes from the table. The inverse logit of their sum is the corresponding expected success probability. Selection temperature `T` is separate from LLM generation temperature. A lower positive temperature concentrates probability on the highest utility, while a higher temperature spreads it across alternatives. Exact utility ties receive equal probability, and zero temperature is rejected. The policy has no OET ramp or salience term.
+The implementation subtracts the highest utility before exponentiation for numerical stability; this does not change the probabilities. `expectancyLogit` is the history-derived, floored learner estimate. Adding assistance to that estimate and taking the inverse logit gives the expected success probability. Selection temperature `T` is separate from LLM generation temperature. A lower positive temperature concentrates probability on the highest utility, while a higher temperature spreads it across alternatives. Exact utility ties receive equal probability, and zero temperature is rejected. The policy has no OET ramp or salience term.
 
 The agent compares activations for one target. The student menu offers the four compositions and four response formats as separate choices, for 16 combinations. KC navigation is a separate choice. The authored policy determines who chooses the move for the session. The [worked production](AutoTutor-Prompt-Production-Rule) shows the exact conditions and effects for both policies.
 
