@@ -19,6 +19,8 @@ Open **Data** in the main navigation, or **Detailed Data** from the practice men
 | Download icon next to a lesson | History for the selected owned TDF. The row's canonical ID selects the lesson. |
 | Family icon next to a condition root | History for the owned root and its condition TDFs. Each child must still have the same owner and match the root's ordered filename and ID lists. An invalid family stops the download. |
 
+Owned lesson downloads include both real and simulated histories. Filter `CF (Mock User)` to **0** for human learners or **1** for simulated learners. Personal history downloads and learner dashboards exclude simulated activity. For simulation accuracy, keep `CF (SPARC Attempt) = 1` and count `CORRECT` and `INCORRECT` in `Outcome`. A blank simulated typed answer can be an incorrect attempt. Use `Anon Student Id` to group participants and `KC (Cluster)` for the saved learning target of the answered question.
+
 Only owned lessons appear in the list. Teacher or administrator status, shared lesson access, and public visibility do not confer lesson export access. Use [Instructor Reporting](Class-Setup-and-Assignment-Workflow#instructor-reporting) for section progress. The Data Download page has no class export.
 
 Both download types use a single-use link that expires after five minutes. Keep the link private. Request a new one after expiry, cancellation, or an ownership or scope change. The server rechecks scope before serving an owned download. It prepares and sorts owned rows in bounded batches before streaming the TSV. Personal-history downloads stream the learner's rows directly. Cancelling a personal download closes the cursor.
@@ -56,6 +58,8 @@ A course can assign a root lesson that delivers a condition-specific child. Hist
 
 ### Unit, response, and feedback columns
 
+This table describes ordinary trial rows. See [SPARC dialogue and learner progress](#sparc-dialogue-and-learner-progress) for SPARC questions.
+
 | Header in TSV | Current behavior |
 | --- | --- |
 | `Level (Unit)` | Zero-based unit number. Progressive source-card rows record unit `1`, the learning unit in the source lesson. |
@@ -76,27 +80,65 @@ A course can assign a root lesson that delivers a condition-specific child. Hist
 | `Feedback Classification` | Stored `feedbackType` history metadata for standard rows when present; blank for video and instruction rows. |
 | `Feedback Text` | Built from the Svelte feedback-text builder for normal trials; for video rows it is the current `#UserInteraction` text content. |
 | `KC (Default)` | Stored default KC for the current stimulus when present. |
-| `KC Category(Default)` | Always blank. |
+| `KC Category (Default)` | Blank when no category was recorded. |
 | `KC (Cluster)` | Cluster KC from the current stimulus cluster, or `N/A` for video control rows. |
-| `KC Category(Cluster)` | Always blank. |
-| `History Schema Version` | Stored canonical history schema version; current canonical rows use `1`. Older records can be blank. |
-| `Event Type` | Stored `eventType`. For worksheets, use `Action` to distinguish lifecycle rows from responses that share the `sparc` event type. |
+| `KC Category (Cluster)` | Blank when no category was recorded. |
+| `CF (History Schema Version)` | Stored history schema version. Older records can be blank. |
+| `Event Type` | See the SPARC mapping below. Other units retain their existing event field. |
 
 Older stored trial rows did not have separate `Problem Start Time`, `Selection`, or `Action` fields. The export mapper derives those where possible: `Problem Start Time` falls back to the old stored `time`, `Time` is inferred as `Problem Start Time + CF (Start Latency)` when that latency is available, button rows infer `Selection = multiple choice` from `CF (Button Order)`, study rows infer `Action = study`, and instruction/video rows infer their row descriptors from their stored unit/video fields.
 
 ### SPARC dialogue and learner progress
 
-SPARC writes the authored unit name on new dialogue history records. Downloads include the recorded tutor text from a bundled dialogue turn or a separate feedback transition in `Feedback Text`. Existing explicit feedback and evaluation fields are preserved. Unknown dialogue outcomes remain unknown: the exporter does not turn target coverage, instructional moves or tutor wording into a binary grade. `Input` retains its 255-character limit; the appended `CF (SPARC Answer)` column preserves the recorded SPARC answer up to 65,000 characters with the normal TSV whitespace normalization, including existing histories. These limits follow the [DataShop import specification](https://datashop.dev.datashop.org/help?page=importFormatTd).
+The regular DataShop file contains one row per question attempt. It brings the prompt, instruction, result and feedback together. Decisions, menus, timing intervals and feedback events add no rows. Count scored attempts with `Outcome` equal to `CORRECT` or `INCORRECT`. An unanswered item scored at worksheet close and a simulated blank miss both have an empty `Input` and an `INCORRECT` outcome. An ungraded submission stays in the file with a blank outcome.
 
-Practice and My Learning count the same answer events. Instructions and video playback actions are excluded; scored video checkpoint answers are included. New SPARC attempts count at the saved submission, before provider work. Supporting assessment, feedback and timing events do not add attempts. Older bundled dialogue turns and assessments containing the learner utterance retain their original answer identity.
+| Field | Meaning for SPARC questions |
+| --- | --- |
+| `Level (Lesson)`, `Level (Unit)` | Lesson and unit. The shared unit name and type columns remain available for other activities. |
+| `Problem Name`, `Problem View`, `Step Name` | Library question ID or authored problem identity, encounter number for this participant and problem, and the answer step. Repeated responses to a single display share the view. |
+| `CF (Turn Start Time)` | First appearance of the turn heading, including a move menu when offered. |
+| `Problem Start Time`, `Time` | Question display and answer submission, respectively. For a worksheet omission, submission is recorded at close. |
+| `CF (Start Latency)`, `CF (Response Duration)` | Question display to first edit, then first edit to submission. Single clicks and automatic submissions have zero response duration. |
+| `CF (End Latency)` | Question display to submission. Equals Start Latency plus Response Duration when both are observed. |
+| `CF (Feedback Start Time)` | Feedback appears. Subtract `Time` to measure the wait for feedback. |
+| `CF (Feedback Latency)` | Elapsed time from feedback display to the next turn, menu or completion. Add this duration to `CF (Feedback Start Time)` to recover review end. |
+| `Selection`, `Action`, `Input` | Response control, interaction and answer. `Input` holds up to 255 characters. `CF (SPARC Answer)` preserves up to 65,000 with TSV whitespace normalization. |
+| `Student Response Type`, `Student Response Subtype`, `Tutor Response Type` | `ATTEMPT`, the response format, and `RESULT` for graded answers. |
+| `Event Type` | `assess_instruct` for instructional questions and `assess` for worksheet assessments. |
+| `CF (SPARC Policy)`, `CF (SPARC Move)` | Instructional policy and selected move. |
+| `CF (SPARC Student Persona)`, `CF (SPARC Teacher Persona)` | Stable profile codes. An explicitly blank profile is `none`. Missing evidence stays empty. |
+| `CF (SPARC Instruction Text)`, `CF (SPARC Support Text)`, `CF (SPARC Question Text)` | Text saved for the answered question. `Feedback Text` belongs to that response. |
+| `CF (Button Order)`, `CF (Correct Answer)` | Displayed choice labels in order and the saved key. Only the lesson owner's SPARC download includes the key. |
+| `CF (SPARC Assistance Logits)`, `CF (SPARC Move Probability)` | Assistance in logits and the agent's recorded probability of selecting this move. |
+| `CF (SPARC Estimated KC Before)`, `CF (SPARC Estimated KC After)` | Tutor estimates of unassisted proficiency on a 0 to 1 scale. `CF (Probability Estimate)` includes assistance. |
+| `CF (SPARC Gain Logits)` | Change in SPARC’s estimate for the target KC, in logits. A simulated student’s actual gain can differ. |
+| `CF (SPARC Mock KC Before)`, `CF (SPARC Mock KC After)`, `CF (SPARC Mock Probability)` | Simulated proficiency before and after the gain and the assisted probability used to draw the answer. These remain blank for humans. |
+| `CF (SPARC Assessment)` | Saved assessment JSON with its event ID, target changes and practiced target IDs. Deduplicate practiced target IDs per lesson for items practiced. |
+| `CF (SPARC Active Learning Ms)` | Only time attributable to an individual answer belongs here. Page-level intervals remain in history for dashboards. Summing answer rows cannot reproduce total active time. |
 
-New SPARC reporting records use an additive `sparc.reportingVersion: 1` extension. `CF (SPARC Assessment)` exports JSON containing the event ID and each authored target's kind, ID, before/after coverage or misconception support, signed change, and practiced target IDs evidenced by citations to the current learner answer. Cumulative citations to older answers do not add practice in a new reporting period. Deduplicate those expectation/KC IDs per lesson for items practiced. Repeated answers add attempts, not items; displaying support or scoring an untouched target does not establish practice.
+SPARC timestamps use the browser clock in Unix milliseconds. Durations are in milliseconds. The chat review interval can include time spent preparing the next turn, so it cannot tell you how long the learner read the feedback. All questions on a worksheet share the worksheet start, first feedback exposure and review completion. Missing measurements stay blank, including in older sessions and unfinished reviews.
 
-`CF (SPARC Attempt)` is 0/1 and `CF (SPARC Active Learning Ms)` contains only saved interval duration (blank on other rows). Sum those columns to reconcile attempts and time. The browser records focused, visible learning time while material is readable, excluding background time, retention waits and provider-only loading. It checkpoints at one-second resolution, seals intervals every 15 seconds and on departure, and retries immutable interval IDs through the existing authenticated history interface. Reports round summed milliseconds to one decimal minute. Older missing timing/item evidence appears as a dash, not zero; old histories are not rewritten.
+For SPARC answers the participant key is pseudonymous. Mock users retain their mock IDs. The [DataShop import specification](https://datashop.dev.datashop.org/help?page=importFormatTd) defines the standard fields.
 
 Covered expectations and active misconceptions are integer threshold counts. Raw coverage credit and misconception strength remain separate continuous scores. Binary accuracy uses only explicit correct/incorrect evaluations, including saved choice evaluations; it is not inferred from rubric coverage. See the [measurement and persistence contract](https://github.com/memphis-iis/MoFaCTS/blob/main/docs/history.md#sparc-measurement-contract).
 
 For a single-click multiple-choice answer, first input and submission can occur together, so `CF (Response Duration)` is legitimately zero. Reading time is in `CF (Start Latency)`; the existing End Latency trial-type adjustments still apply. Do not reinterpret this duration as total trial time.
+
+### SPARC library sources
+
+Filter to `CF (SPARC Attempt) = 1` to analyze the content the learner answered. The nine source columns describe the instruction, question and figure for that answer. The instruction includes its accompanying support. A question can appear without an instruction.
+
+| Component | Source | Library identifier | Cosine similarity |
+| --- | --- | --- | --- |
+| Instruction | `CF (SPARC Instruction Source)` | `CF (SPARC Instruction Entry ID)` | `CF (SPARC Instruction Similarity)` |
+| Question | `CF (SPARC Question Source)` | `CF (SPARC Question Entry ID)` | `CF (SPARC Question Similarity)` |
+| Figure | `CF (SPARC Figure Source)` | `CF (SPARC Figure Entry ID)` | `CF (SPARC Figure Similarity)` |
+
+`generated` means SPARC created the component for this turn. `retrieved` means it reused library content. Each ID identifies the item actually used. A newly generated explanation can include a retrieved image. When a saved instruction already includes the figure, its figure source is `retrieved` and only the instruction has a match score. The figure ID is the image asset ID. Video passages leave the figure columns blank.
+
+Similarity is numeric when a separate match was recorded. Generated content, absent components and unavailable evidence leave the corresponding fields blank. A blank score differs from a measured zero. Older records can supply these fields when the saved links are available.
+
+For the full replay of one simulated session, the simulator also offers **Download JSON**. Match trials by `questionId`. Each trial’s `sources` object contains the available `instruction`, `question` and `figure` entries. Each entry gives the `entryId`, the recorded `source` when known and the `similarity` or `null` when no separate score was recorded.
 
 ### Custom-field columns
 
@@ -111,7 +153,7 @@ For a single-click multiple-choice answer, first input and submission can occur 
 | `CF (Stimulus Version)` | `whichStim` from the current card info. |
 | `CF (Probability Estimate)` | Stored selection-time estimate when available. The card logger truncates numeric values to five decimal places and can write blank if the resulting value is zero. Video control rows use `N/A`. |
 | `CF (Correct Answer)` | First answer token before any `~` split. |
-| `CF (Overlearning)` | Always `false` in the current export mapper. |
+| `CF (Overlearning)` | Recorded overlearning flag when available. Unknown values are blank. |
 | `CF (Response Duration)` | **Input-to-submission duration**, in milliseconds: submission/timeout timestamp minus first recorded input timestamp. For typed answers this measures the typing interval, including pauses. No-input attempts substitute submission/timeout for first input and therefore produce zero. It does not include feedback. |
 | `CF (Start Latency)` | **Reveal-to-first-input latency**, in milliseconds. For no-input attempts, submission/timeout time is substituted, so this becomes reveal-to-submission/timeout latency. Study rows use `-1`; video control rows leave it blank/null. |
 | `CF (End Latency)` | **Reveal-to-submission/timeout latency**, in milliseconds, before trial-type adjustments. Includes the start latency and typing interval; excludes feedback. The current logger exports `0` for internal `t`/`h` trials and `-1` for study trials; these are special values, not measured zero/negative durations. Video control rows leave it blank/null. |
@@ -135,13 +177,7 @@ For a single-click multiple-choice answer, first input and submission can occur 
 
 Each saved selection or answer change creates an answer observation. Closing work records an unanswered question as an incorrect observation with an empty response. The dashboard counts answer observations, so its trial count can exceed the number of questions. The review uses the last saved answer for each question within the attempt.
 
-| Worksheet row | `Action` | `Selection` |
-| --- | --- | --- |
-| Selection or answer change | `sparc-response` | Page and selected choice node ID |
-| Question omitted at close | `sparc-response` | Page and question node ID |
-| Work starts, review starts, feedback appears, review completes | `worksheet-start`, `worksheet-review`, `worksheet-exposure`, `worksheet-complete` | Page key |
-
-An omitted answer has an empty `Input` and an `INCORRECT` outcome. The ordinary TSV omits the worksheet attempt ID, checkpoint index, saved question order, deadline, and write sequence. A `sparc-response` action also occurs in other TutorScript activities. Use the authored page and question tree to map choice IDs to questions. If the same page serves multiple checkpoints or a history scope is ambiguous, the TSV alone may be insufficient to recreate the review. Discuss access to additional history fields during [study planning](Data-Privacy-IRB-FERPA-Notes#data-lifecycle-checklist-for-irb-protocols).
+The TSV includes answer observations only. An unanswered item has an empty `Input` and an `INCORRECT` outcome. New worksheet records preserve the displayed question ID, text and order. A changed answer adds another row with the same `Problem View`. The worksheet's start, review, exposure and completion records remain in the database.
 
 Lifecycle rows carry no answer observation and do not enter dashboard trials or accuracy. Worksheet answer records can supply model practice evidence. The worksheet itself uses a fixed question set and does not update the active adaptive model.
 

@@ -4,11 +4,63 @@ A categorized SPARC lesson starts with an expectation, presents instruction, ass
 
 [Target progression](#target-progression) · [Moves and assistance](#instructional-moves-and-assistance) · [Question design](#questions-and-instructional-support) · [Assessment](#assessment-and-feedback) · [Reusable instruction](#finding-reusable-instruction) · [Media](#images-and-video-passages) · [Access](#lesson-access)
 
-## Student-assisted mastery preview
+## Learning preview
 
-Student-selected units may enable `sparcsession.learningPreview: true`. Choices remain provisional until Confirm; false or omitted preserves immediate selection. The compact bar labels assessed ability plus the selected move's assistance (in logits, converted to probability) as Mastery. Best Case and Worst Case add the format's respective fixed correct/incorrect logit increment to this assisted baseline. The baseline, probability gain/loss and projected percentage are on the bar, with a crown at the unchanged 80% criterion. Gains extend the fill with hatching; losses overlay alert-colored hatching backward. Gain/Loss displays the absolute probability difference as a percentage (percentage points, not relative percent change); logit increments stay internal. The sign determines Gain versus Loss, independently of the selected case. Only one case is displayed at a time, and changing cases never submits a response.
+Enable `sparcsession.learningPreview: true` on either categorized policy. Leaving preview off preserves the usual evidence-based learner model and immediate student selection.
 
-The actual award remains format/outcome dependent: text 2.8/1.4, cloze 2.1/1.05, multiple choice 1.4/0.7 and true/false 0.7/0.35 (correct/incorrect logits). The eight parameters are independent. AI evaluation supplies correctness. Accumulated knowledge starts at logit(0.2) and still owns progress/completion; assistance does not alter the stored award. Appearance uses the central theme, with localized labels and accessible case/criterion descriptions.
+In agent-controlled Learning Preview, the active turn shows **Best Case** and **Worst Case** together below its heading and progress line. The crown and 80% label share one line above the criterion marks on both bars. Each row shows the projected probability and signed change in percentage points. The bars appear when the question is ready, scroll with the conversation and disappear on submission. Human and simulated learners see the same projection.
+
+In student-controlled preview, the menu shows one projection at a time. Switching cases does not submit a response. Choices remain provisional until **Confirm**.
+
+Both policies calculate mastery from assessed ability plus the selected move's assistance in logits. Best Case and Worst Case add the format's respective correct and incorrect increments to that baseline before converting to percentages. Hatching extends forward for gains and backward for losses. Changes are percentage-point differences from the assisted baseline.
+
+The actual award remains format/outcome dependent: text 2.8/1.4, cloze 2.1/1.05, multiple choice 1.4/0.7 and true/false 0.7/0.35 (correct/incorrect logits). The eight parameters are independent. AI evaluation supplies correctness for human answers. Accumulated knowledge starts at logit(0.2) and still owns progress/completion; assistance does not alter the stored award. Appearance uses the central theme, with localized labels and accessible case/criterion descriptions.
+
+For both human and simulated learners, Learning Preview uses earlier tutor questions and the current target’s earlier explanations and support to vary new teaching material. Generation and library searches omit learner answers, answer-specific feedback, assessment summaries and scores. The controller still uses progress to decide what to teach next. Human assessment and feedback still use the actual response. Outside Learning Preview, the selected target’s assessment summary continues to guide teaching and library matching.
+
+### Student simulator
+
+1. Open a categorized learning preview unit as an administrator and select **Student simulator**.
+2. Choose **New mock user**. Leave both personas blank or open **Student and teacher personas (optional)** to describe either or both. Set the student model and one base probability per KC, then select **Start simulation**. Each new run creates a separate user in the database and starts at the beginning of the lesson. Mock users have no sign-in credentials.
+3. The setup window closes. Watch the simulated student’s questions, responses and feedback in the lesson. The run advances automatically until mastery. Select **Pause** to stop after the current step, then **Run automatically** to continue or **Choose move** and **Answer question** to advance one step at a time.
+4. The panel below the conversation shows the answer count, assistance, probability of a correct response, latest gain and proficiency. Expand **Run details and history** to compare actual proficiency with SPARC’s estimate for every KC, review individual trials or select **Download JSON** to save the initial probabilities, results, current proficiency values and SPARC history. Each trial includes the question ID and [library sources](Data-Output#sparc-library-sources) for the instruction, question and figure when available.
+5. **Exit simulation** returns to the learner’s own conversation and stops automatic playback. To resume, open **Student simulator** under the same administrator account in the same preview lesson and select the saved mock user. The run opens paused.
+
+For a batch, set **Number of simulated students** before starting. The default is one. Each student begins with the same probabilities and personas and a new mock account. The browser waits for mastery and the final saved turn before starting the next student. Later students can reuse content created by earlier students. Keep the tab open and the computer awake. Embedding and generation charges can accumulate across students.
+
+The panel shows the current student number and batch size. **Pause** suspends playback after the current step. **Stop batch** returns to the learner conversation and preserves saved progress. After an interruption, select the highest numbered student for that batch in the mock user list and choose **Resume batch**. Earlier students remain available for review and individual JSON downloads. The panel shows **Batch complete** after the last student finishes.
+
+The browser runs the simulator. The server records each transition under the mock user in the same history collection as learner data. Mock users and their history rows carry `isMockUser: true`. Standard operational queries exclude these rows. Use [Data Download](Data-Output#choose-what-to-download) for owned lesson histories. Filter `CF (Mock User)` to 1 for simulations or 0 for human learners. In a raw MongoDB analysis, use `{ isMockUser: { $ne: true } }` to retain real users including older records without the field. Use `{ isMockUser: true }` for simulations alone. Join `history.userId` to `users._id` for the initial KC probabilities in `sparcMock.initial`, stored as pairs of KC ID and probability.
+
+Each simulation starts with blank personas, independent of your learning profile and the lesson’s teacher. Both roles accept traits, abilities and experiences. Students also have personal interests, and teachers have a teaching style. Enter one fictional description per line, up to eight per field and 240 characters per description. The AI tutor receives these descriptions, and the shared library can retain them.
+
+The database stores the requested personas in `sparcMock.personas`. **Download JSON** includes the same settings in `personas`. An empty object means both roles were blank. Earlier runs where settings were never recorded export `null` and use blank personas on continuation. Start a new mock user to change settings.
+
+Personas guide wording, examples and embedding searches. The shared library can reuse an item originally generated with another persona. For comparisons, check the generated or retrieved source in each saved component’s `primitiveReference`. Persona descriptions do not change move selection, proficiency, correctness probabilities or learning gains.
+
+#### Student model and modeled time
+
+The three settings apply to every KC and every student in the batch. They are saved in `sparcMock.model`. Leave the defaults in place to reproduce the original simulation.
+
+| Setting | Default | Effect |
+| --- | ---: | --- |
+| Student proficiency (logits) | 0 | Adds the same offset to each KC’s starting logit. Negative values lower proficiency. |
+| Learning-rate multiplier | 1 | Multiplies the student’s gain on every answer. Zero holds actual proficiency constant. |
+| Assistance discount | 0 | Both SPARC and the simulated student divide the base gain by `1 + discount × instructional assistance`. |
+
+The simulator bounds each base probability between 0.0001 and 0.9999 before converting it to logits and adding the proficiency offset. **Initial** shows the adjusted starting probability. The probability of a correct response is `logistic(actual KC logit + move assistance + format assistance)`. Format and correctness determine the base gain. At a discount of 0.5 and multiplier of 1, a student retains the full gain with a question alone, two thirds with an explanation and half with an explanation plus an example or visual.
+
+SPARC starts its own estimates at 20% and advances at 80% estimated mastery. The tracer and the Best Case and Worst Case bars use the same assistance discount as the student. Only the student uses the proficiency offset and learning-rate multiplier. For example, with a 0.5 discount and a 0.75 multiplier, an explanation plus an example gives SPARC 50% of the base gain and the student 37.5%. Previously saved assessments retain their original gains. Student control samples uniformly from offered move and format combinations on the current KC until mastery. Agent control uses the regular competition.
+
+**Expected time** is SPARC’s forecast before the student answers. SPARC uses its own KC estimate and the assistance from the planned instruction and question format to predict the probability of an error. It adds 10 seconds times that probability to the planned activity time. For example, a question alone with a 20% predicted chance of success takes 18 seconds on average. The forecast is available under both preview policies. Neither currently uses time to choose moves.
+
+**Modeled time** starts at 10 seconds per question alone, 20 seconds with text instruction (including a written example), or 30 seconds with a visual or table. Each incorrect answer adds 10 seconds of review. For example, a question with a table takes 30 seconds if correct and 40 seconds if incorrect. Each trial in **Run details and history** shows its modeled time and the student and SPARC gains. Modeled time does not affect knowledge tracing, instructional selection, playback speed or recorded response timestamps. Reopening a run preserves its saved times and gains. Older histories show no total when modeled time was never recorded.
+
+The simulator uses the [same shared library](#finding-reusable-instruction) as real learners. It looks up instruction and questions separately. If no usable match qualifies, SPARC generates and saves the missing content for future runs, including real lessons. The mock run keeps its own record of which items it has used. Embedding and generation can incur provider charges through the signed-in account.
+
+SPARC generates the answer with the question in the same call for both regular lessons and Learning Preview. The shared library stores the answer separately from the visible question. The answer has no role in embedding search.
+
+After drawing correctness, the simulator selects the keyed option or submits the reference answer. For cloze it submits only the missing text. A miss leaves a typed response blank, selects the opposite true/false value or samples uniformly among the incorrect multiple-choice options. SPARC saves the response, result and brief feedback in the mock student’s history. The sampled result determines the gain without another model call. **Progress** counts each assessed answer as one turn, including a blank miss. Choosing a move does not add a turn.
 
 ## Target progression
 
@@ -53,7 +105,7 @@ The agent compares activations for one target. The student menu offers the four 
 
 ### Interpreting the learner estimate
 
-The history-derived estimate uses expectation coverage for an expectation and `1 − supportStrength` for a detected misconception. An observation records the new oriented logit minus the previous raw sum. Selection applies the 0.2 floor after summing observations; flooring each change would distort later gains. Probabilities are bounded to [0.0001, 0.9999] for the logit calculation.
+With preview off, the history-derived estimate uses expectation coverage for an expectation and `1 − supportStrength` for a detected misconception. An observation records the new oriented logit minus the previous raw sum. Selection applies the 0.2 floor after summing observations; flooring each change would distort later gains. Probabilities are bounded to [0.0001, 0.9999] for the logit calculation.
 
 The passive expectation diagnostic takes the inverse logit of the sum of recorded expectation-logit changes. With no diagnostic history it is 0.5; the competitive selector starts at 0.2. Interpret an estimate in the context of the policy that uses it.
 
@@ -72,6 +124,10 @@ Multiple-choice labels must be complete, concise, conceptually distinct plain te
 Generated and retrieved questions use the same format-specific validation and matching. Saved move identities preserve the actual response format through scoring, retry, and reload. A defective library item can be excluded from future reuse without rewriting a saved conversation.
 
 ### Presenting a complete move
+
+In categorized SPARC conversations, the tutor's explanation and support share one message. The complete question has its own message, including any setup sentences and answer options. A question-only move has one message. Speaker labels appear once per group. Typed and cloze replies appear on the learner side. Multiple-choice and true/false selections stay in their question.
+
+The Theme editor's **Question font** setting changes the question text independently of the body, heading and answer button fonts. The default is Georgia, Cambria, serif.
 
 A move appears in explanation, support, question order, with only the question asking for a response. Explanations remain unframed. Other support is framed, including text-based worked examples, comparisons, tables, and images. Worked examples use **Worked Example**; comparisons may use **Comparison**. Other support can have a concise heading naming its instructional form. Images have no displayed caption or title, though labels needed to interpret the image remain within it. Compact frames and application theme styles keep the support readable.
 
@@ -106,9 +162,9 @@ Coverage represents the fraction of minimum distinct substantive authored requir
 
 The evaluator determines which requirements the question elicited and credits the tested meaning of a correct contextual answer. It must not demand an unrequested justification or infer untested parts of the KC. Response-format safeguards apply when that format occurs in the current response or retained dialogue.
 
-Evidence summaries preserve demonstrated and unresolved requirements. The evaluator receives the same retained lists used for question generation, carries earlier demonstrations forward, and adds newly resolved requirements. A learner need not repeat earlier demonstrations on every turn. Omission alone does not make a requirement unresolved again, and the evaluator infers an initial decomposition only when none is retained.
+Evidence summaries preserve demonstrated and unresolved requirements. The evaluator receives the retained lists, carries earlier demonstrations forward, and adds newly resolved requirements. A learner need not repeat earlier demonstrations on every turn. Omission alone does not make a requirement unresolved again, and the evaluator infers an initial decomposition only when none is retained.
 
-KC summaries contain demonstrated and unresolved requirements; incorrect claims belong to misconception summaries. Output omits unaddressed targets, preserving their existing scores and evidence. Returned entries must support or contradict selected targets and cite the learner's actual response. Quotations are checked for source attribution and retained as response/character-span references when evidence changes. Subsequent instruction uses the evidence summaries.
+KC summaries contain demonstrated and unresolved requirements; incorrect claims belong to misconception summaries. Output omits unaddressed targets, preserving their existing scores and evidence. Returned entries must support or contradict selected targets and cite the learner's actual response. Quotations are checked for source attribution and retained as response/character-span references when evidence changes. Outside Learning Preview, subsequent instruction uses the evidence summaries.
 
 ### What the assessor sees
 
@@ -164,7 +220,9 @@ See [Shared instructional content library](Admin-Reference#shared-instructional-
 
 Image generation uses the configured SPARC image boundary: GPT-6.1 Sol (`openai/gpt-6.1-sol`) invokes OpenRouter's `openrouter:image_generation` tool for GPT Image 2.5 Sunburst (`openai/gpt-image-2.5-sunburst`), Medium quality, PNG output. The controller is pinned to OpenAI, with provider fallback and response storage disabled and one tool call. Exactly one completed raster result is required. The dialogue model remains account-configured.
 
-New image searches use compatible Sunburst entries. Previously saved images and accepted learner decisions remain readable. The actual returned resource grounds instruction and the question; a video transcript cannot establish unseen visual details. An interrupted image request retains its saved brief. The lesson-authorized resolver shares the authenticated OpenRouter rate limit.
+New image searches use compatible Sunburst entries. Previously saved images and accepted learner decisions remain readable. The actual returned resource grounds instruction and the question. A video transcript cannot establish unseen visual details. An interrupted image request retains its saved brief.
+
+MoFaCTS applies no hourly request cap to signed-in users’ instructional generation, embeddings, library matching or visual resolution. This includes simulations. Lesson permissions, public-demo quotas and the provider’s own limits still apply.
 
 Instruction uses the prepared video catalog; it does not perform live video search, transcript segmentation, visual inspection, or frame analysis. Administrators prepare assets using the [video catalog workflow](Admin-Reference#preparing-a-video-catalog).
 
