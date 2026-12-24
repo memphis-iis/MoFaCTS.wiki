@@ -74,6 +74,8 @@ Individual and progressive launches check the selected assignment, current enrol
 
 Course creation and editing use `courseMethods.ts` and `courseSectionEdit.ts`. Section edits preserve IDs and validate the complete set in a replica-set transaction. The server-side edit method supports administrator reassignment of the owner, while the current Course Management form submits the existing owner. Course management and reports include all courses for the selected instructor. Learner directories use the course date window. New courses omit the semester field, and existing values are ignored. Course names are checked per instructor on creation, renaming and ownership transfer. [Course workflow](Class-Setup-and-Assignment-Workflow)
 
+Courses requests `getLearnerCoursesSnapshot` once on entry. The server applies newly committed dashboard history, then joins current progress for the displayed lessons and progressive members with cached course metadata. Progress and settings saves leave that metadata intact. Practice, Courses, analytics, sign-in and direct lesson routes all use `lessonLaunchRunner.ts`.
+
 Course snapshot version 6 represents lessons needing identity repair as unavailable. Practice snapshot version 5 excludes course-only lessons and carries repair status. The course snapshot uses a server-owned `expiresAt` deadline for the next course start or end, assignment release or overdue-label change. Hidden future courses contribute their start boundary. Each response supplies a fresh, unpersisted `serverNow`. The browser uses that server-relative interval and a monotonic clock. The cache rebuilds on expiry without requiring practice history, and an open Courses page schedules one deadline refresh plus focus/visibility expiry checks. Old derived caches rebuild lazily. Teacher discovery uses current Roles assignments.
 
 ### Application and component responsibilities
@@ -445,14 +447,15 @@ Instructor reporting obtains each lesson name and effective due date from the in
 
 The owned-history HTTP handler revalidates the requested scope before preparing rows and again before writing headers. Projected reads group up to 500 lesson IDs with 500-row cursor batches. `boundedExternalSort.ts` owns scratch storage and merge limits; `serverStartup.ts` calls its abandonment cleanup. The personal-history handler has its own authenticated-account scope. [Download permissions, ordering, and scratch file handling](Data-Output#choose-what-to-download)
 
-`filteredUsers` retains bounded page membership and publishes live role assignments only for those page users, projected to the fields consumed by the role UI. The obsolete `userHistory` publication and `getOutcomesForAdaptiveLearning` method are removed. Use the incremental dashboard cache and `getAdaptiveOutcomeRows`, respectively. The SPARC management browser uses `listSparcInstructionalComponents` for instructional content and images.
+`filteredUsers` retains bounded page membership and publishes live role assignments only for those page users, projected to the fields consumed by the role UI. The obsolete `userHistory` publication and `getOutcomesForAdaptiveLearning` method are removed. Use the incremental dashboard cache for dashboard progress. Adaptive transitions use `getAdaptiveOutcomeRows` for the latest authorized outcome per stimulus. Model hydration retains ordered observations for active clusters. The SPARC management browser uses `listSparcInstructionalComponents` for instructional content and images.
 
 ### Publications
 
 Important publication groups:
 
 - `tdfForEdit` is the owner-only full editor publication. `tdfForContentUploadDetails` supplies projected details to owners and explicit recipients. `saveTdfContent` and `saveTdfStimuli` use the separate `userCanManageTdf` owner-or-shared mutation policy. Only the owner may change a saved lesson credential through the editor. [Lesson access and ownership](Quick-Start-Content-Creation#lesson-access-and-ownership)
-- Runtime and session: `userExperimentState` applies participant scope. `currentTdf` resolves one lesson ID per subscription and excludes course-assigned roots and conditions from that generic publication. Course launch uses its authorized assignment path.
+- `userExperimentState` applies participant scope. `currentTdf` requires independent access to the specified lesson. Course launches use the assignment-aware read.
+- `lessonRouteData.ts` owns instruction and content subscriptions. The scoped `files.assets.all` request supplies media metadata for the active lesson, resolved condition or authorized progressive prefix. Leaving the route releases the handles.
 - assets/settings/theme: `assets`, `settings`, `theme`, `themeLibrary`
 
 When documenting or changing a method, capture:

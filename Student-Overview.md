@@ -60,7 +60,9 @@ For course assignments and progressive practice, see [Enrolled Students](Enrolle
 
 Choose **Start** to open a lesson and **Continue** to resume saved work. Practice usually shows feedback after an answer. Assessments and timed worksheets can delay or omit it. Submitted work saves automatically. If a lesson changed and your saved progress cannot be resumed, ask the lesson owner or site support.
 
-In a timed worksheet, choose your answers, then select **Submit and Continue** to finish work. The work deadline also ends the answer phase. Review opens after the worksheet saves your answers and records any omissions. Select **Continue** to leave review early. If the worksheet reports a save or load error, reload to reopen its saved work. Contact site support if the error persists.
+When the same word or phrase fills several blanks in a practice question, type it once. If you type the same correct answer more than once, you still get credit and the feedback reminds you that one copy is enough.
+
+In a timed worksheet, choose your answers, then select **Submit and Continue** to finish work. The countdown beside the button shows how long you have before the worksheet submits automatically. During review it shows how long you have before the lesson continues automatically. Review opens after the worksheet saves your answers and records any omissions. Select **Continue** to leave review early. If the worksheet reports a save or load error, reload to reopen its saved work. Contact site support if the error persists.
 
 Use **Save and return to practice menu** to leave a lesson. If your answer is still being checked or feedback is showing, the button displays **Saving...** while the answered trial finishes saving. Wait for the practice menu before closing the page. Leaving during a correction prompt saves the original attempt without requiring you to enter the correction first.
 

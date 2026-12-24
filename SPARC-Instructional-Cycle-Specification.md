@@ -20,9 +20,9 @@ For both human and simulated learners, Learning Preview uses earlier tutor quest
 
 ### Student simulator
 
-1. Open a categorized learning preview unit as an administrator and select **Student simulator**.
+1. Open a categorized learning preview unit as an administrator and select **Student simulator**. The setup panel takes the place of the conversation and pauses the learner’s clock. Select **Close** or press **Escape** in the panel to return to the same conversation.
 2. Choose **New mock user**. Leave both personas blank or open **Student and teacher personas (optional)** to describe either or both. Set the student model and one base probability per KC, then select **Start simulation**. Each new run creates a separate user in the database and starts at the beginning of the lesson. Mock users have no sign-in credentials.
-3. The setup window closes. Watch the simulated student’s questions, responses and feedback in the lesson. The run advances automatically until mastery. Select **Pause** to stop after the current step, then **Run automatically** to continue or **Choose move** and **Answer question** to advance one step at a time.
+3. The setup panel collapses. Watch the simulated student’s questions, responses and feedback in the lesson. The run advances automatically until mastery. Select **Pause** to stop after the current step, then **Run automatically** to continue or **Choose move** and **Answer question** to advance one step at a time.
 4. The panel below the conversation shows the answer count, assistance, probability of a correct response, latest gain and proficiency. Expand **Run details and history** to compare actual proficiency with SPARC’s estimate for every KC, review individual trials or select **Download JSON** to save the initial probabilities, results, current proficiency values and SPARC history. Each trial includes the question ID and [library sources](Data-Output#sparc-library-sources) for the instruction, question and figure when available.
 5. **Exit simulation** returns to the learner’s own conversation and stops automatic playback. To resume, open **Student simulator** under the same administrator account in the same preview lesson and select the saved mock user. The run opens paused.
 
