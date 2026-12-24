@@ -20,11 +20,11 @@ A unit can include `unitinstructions` before the fixed schedule. For instruction
 
 ## Resume and Persistence Behavior
 
-Assessment sessions use a fixed schedule, but resume is still history-first.
+MoFaCTS uses the saved schedule to determine the order of trials and the learner's history to find the next entry.
 
 - The schedule artifact is created once for the unit and remains the source for `clusterIndex`, `whichStim`, and `testType`.
-- Resume uses the number of scored, committed assessment attempts to index into the saved schedule. A displayed question without a committed response leaves the count unchanged.
-- Study-only entries advance the schedule during uninterrupted practice. The resume count excludes those entries, which can reposition a learner earlier than expected in a mixed study-and-test schedule.
+- Each saved answer (correct or incorrect) and each saved study trial advances the resume position by one entry. If the learner leaves before a trial is saved, that entry appears again on return.
+- For example, after two saved answers and one saved study trial, the learner resumes at the fourth entry. Study trials remain unscored.
 - The count is scoped to the learner, delivered lesson, and unit. It is shared by different assignment contexts for the same lesson and unit. Use dedicated assessment lessons when separate assignment attempts must resume independently.
 - Schedule construction rejects overlapping template positions and unassigned positions before practice begins. It does not compact gaps or overwrite an earlier trial. For two blocks of ten words, each word's two template entries use position offsets `0` and `10`; `permutefinalresult: "0-9 10-19"` then shuffles the blocks independently. Two entries with offset `0` would overwrite the same position and are invalid.
 

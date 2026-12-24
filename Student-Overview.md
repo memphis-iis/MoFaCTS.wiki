@@ -62,7 +62,9 @@ Choose **Start** to open a lesson and **Continue** to resume saved work. Practic
 
 In a timed worksheet, choose your answers, then select **Submit and Continue** to finish work. The work deadline also ends the answer phase. Review opens after the worksheet saves your answers and records any omissions. Select **Continue** to leave review early. If the worksheet reports a save or load error, reload to reopen its saved work. Contact site support if the error persists.
 
-Use **Save and return to practice menu** to leave a lesson. If your answer is still being checked or feedback is showing, the button displays **Saving...** while the answered trial finishes saving. Wait for the practice menu before closing the page. Leaving during a correction prompt saves the original attempt without requiring you to enter the correction first. If saving fails, an inline message keeps you on the lesson page; returning to the menu has not been confirmed.
+Use **Save and return to practice menu** to leave a lesson. If your answer is still being checked or feedback is showing, the button displays **Saving...** while the answered trial finishes saving. Wait for the practice menu before closing the page. Leaving during a correction prompt saves the original attempt without requiring you to enter the correction first.
+
+If MoFaCTS says your answer is still on this page, keep the page open and select **Try again**. MoFaCTS finishes saving the same attempt. When practice resumes, select **Save and return to practice menu** again if you want to leave. Reloading or closing the page can lose an unconfirmed answer.
 
 ## Reset practice progress
 

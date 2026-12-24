@@ -17,6 +17,8 @@ Probability preparation uses one captured evaluation time for the selection pass
 
 Lessons in the same course can intentionally share evidence for a knowledge component by using the same `clusterKC`. Shared model scope combines the learner, course, and normalized cluster identity. Standalone practice uses a lesson scope, so matching a concept name alone does not merge all of a learner's unrelated practice.
 
+When a course assignment selects an experimental condition, MoFaCTS keeps the assignment linked to the parent lesson and saves practice under the condition the learner received. On return, the adaptive model uses that condition's practice history. The learning unit can also draw on matching concepts from the same course. If two conditions should keep their evidence separate, give their concepts distinct `clusterKC` values.
+
 Authors can place `clusterKC` on the cluster. That cluster-level identity takes precedence over per-stimulus cluster values. String cluster identities are trimmed and normalized to lowercase. Use the same identity for the same concept, and distinct identities for concepts whose evidence should remain separate. Numeric identities remain supported, but reusing an identity across course lessons has consequences for model evidence.
 
 Course-scoped model evidence and assignment progress serve different purposes: shared practice can inform a concept's model, while the assignment retains its own launch and completion scope. Model-linked SPARC and ordinary card practice use the shared history contract rather than separate model stores.

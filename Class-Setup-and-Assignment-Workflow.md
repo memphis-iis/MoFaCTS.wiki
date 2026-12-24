@@ -7,7 +7,7 @@ Create a class and section, assign a lesson, confirm learner access, and review 
 ### 1. Create a course and sections
 
 - Open **Course Management** in the admin/teacher interface.
-- Enter the course name, time zone, availability dates, visibility, and one section name per line. The editor uses the installation's current semester. Course names are unique per teacher and semester, ignoring case. If you leave section names blank on creation, MoFaCTS creates section `001`.
+- Enter the course name, time zone, availability dates, visibility, and one section name per line. Use a distinct course name for each class you teach. MoFaCTS ignores capitalization when checking names. You can keep the original name when editing an older class that shares its name with another term. If you leave section names blank on creation, MoFaCTS creates section `001`.
 - Courses start private. Use section links for private enrollment. Choose **Public** when you want the course to appear under **Unenrolled courses** during its availability window.
 - To rename an existing section, edit its name and choose **Save course**. Its link and enrollments stay valid. To remove a section and its enrollments, select **Delete** beside it and save. Enter new section names under **Additional sections**. Keep at least one distinctly named section.
 - Leave either course date blank to keep that end of the availability window open. To remove a saved start or end date, clear that field and save. Enter replacement dates in the course time zone.
@@ -64,7 +64,8 @@ Verify the experience with an ordinary learner account enrolled in the intended 
 
 - Verify the lesson appears.
 - Confirm sign-in completes and the student is enrolled in the expected class/section.
-- Confirm the assignment opens from **Courses** under the correct learner account. If you also expect the lesson in **Practice**, check its visibility or direct share in [Content](Quick-Start-Content-Creation#lesson-access-and-ownership).
+- Confirm the assignment opens from **Courses** under the correct learner account. A learner who only has access through the course will find the lesson there. **Practice** also lists lessons the learner owns, lessons shared directly with them, and public lessons. [Check lesson access](Quick-Start-Content-Creation#lesson-access-and-ownership)
+- As the course owner, you can preview a lesson before it opens to students. Administrators can do the same. To check student access, use an enrolled learner account during the course window after the assignment opens.
 - Confirm `Start`/`Continue` behavior and basic trial rendering.
 - Verify media/audio if used.
 
@@ -72,15 +73,19 @@ Verify the experience with an ordinary learner account enrolled in the intended 
 
 ### 5. Review activity
 
-For a single lesson, check the class report after an enrolled learner records a trial. For condition families or individual trial rows from a lesson you own, use [Data Download](Data-Output#choose-what-to-download).
+Check the class report after an enrolled learner records a trial. For individual trial rows from a lesson you own, use [Data Download](Data-Output#choose-what-to-download).
 
 ## Instructor reporting
 
-Open **Instructor Reporting**, select the course, and choose the assigned lesson under **Select a module**. The report uses records for that exact lesson from learners currently enrolled in the course, including practice completed independently or through another course. A progressive group's members are selectable separately. If an enrolled learner has no qualifying rows for the selected lesson, they do not appear in the report.
+Open **Instructor Reporting**, select the course, and choose the assigned lesson under **Select a module**. The report includes practice by currently enrolled learners, even when they started the lesson independently or through another course. When you assign a root lesson with multiple conditions, its report combines practice on the root and all its declared conditions. For a progressive group, select each member separately. Learners appear once they have a practice trial or recorded active learning time.
 
-- **Count** includes eligible records other than instruction views. Study exposures and non-answer events can contribute when recorded for the selected lesson.
-- **Percent correct** divides records marked correct by that count. Interpret it as a share of the report's records, especially for lessons that log study, video, or worksheet events.
-- **Total time (min)** adds the recorded trial and feedback durations and converts them to minutes. It measures logged activity and can differ from total time on the site.
+The report uses the same practice measures as the Practice Dashboard.
+
+- **Count** includes study trials and response attempts. Instruction views, worksheet reviews, and intermediate scoring steps do not add trials.
+- **Percent correct** divides correct answers by all answers scored correct or incorrect. **N/A** means there are no scored answers. The class percentage uses all scored answers across learners.
+- **Total time (min)** includes trial and feedback time for ordinary practice and recorded active learning time for SPARC. A dash means timing is incomplete.
+
+For example, 10 study trials, 8 correct answers, and 2 incorrect answers give a count of 20 and a score of 80%.
 
 ### Review deadlines and exceptions
 
@@ -90,7 +95,7 @@ Enter a **Custom report cutoff** to compare attempts against another date and ti
 
 With the deadline groups visible, enter an **Exception date** and time and choose **Add exception** from the learner's row at or after the cutoff. Use **Remove exception** on an existing one. The action requires current enrollment and can extend the reporting window for that learner, including all members of a progressive assignment. The assignment's **Due on** date still governs the learner's overdue status. A change in section membership preserves an existing exception.
 
-For a study with multiple conditions or for record-level interpretation, use the [lesson-owner downloads](Data-Output#choose-what-to-download).
+To compare individual conditions or examine specific trials, use the [lesson-owner downloads](Data-Output#choose-what-to-download).
 
 ## When an assignment is missing
 
